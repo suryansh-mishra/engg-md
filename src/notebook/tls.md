@@ -1,0 +1,10 @@
+---
+title: "TLS"
+description: "What TLS secures on a connection, and why it does not authorize anyone."
+---
+
+TLS protects a connection with encryption, integrity protection, and authentication. Since TLS 1.3, records are protected with authenticated encryption (AEAD), which hides the data and detects tampering in one step; HMAC survives only in pieces such as key derivation and the handshake's Finished message.[^rfc8446] In TLS 1.3 the server is always authenticated, by a certificate or a pre-shared key, and the client only optionally, for example with a client certificate. Validating a server certificate means more than checking that it has not expired: the client builds a chain to a trusted root, checks validity dates and signatures, and confirms the certificate matches the hostname it meant to reach.[^rfc9525] That proves which server you reached; it says nothing about what any user may do. Authorization, meaning who may perform which action, is a separate decision made by the application. A full handshake takes two round trips in TLS 1.2 and one in TLS 1.3, and 0-RTT resumption trades latency for replay risk, which is another reason to reuse connections.[^rfc8446] [^tls] It usually runs over [TCP](/notebook/tcp/) beneath [HTTP](/notebook/http/).
+
+[^rfc8446]: E. Rescorla, [RFC 8446, "TLS 1.3"](https://www.rfc-editor.org/rfc/rfc8446.html), §1 (server always authenticated by certificate or PSK, client optionally), §1.2 (AEAD, 0-RTT tradeoffs), §4.4.2.4 (certificate validation per RFC 5280), §4.4.4 (Finished), §5.2 (record protection), §8 (replay).
+[^rfc9525]: P. Saint-Andre and R. Salz, [RFC 9525, "Service Identity in TLS"](https://www.rfc-editor.org/rfc/rfc9525.html), §6: matching the reference identifier to the certificate; validity and revocation checks are separate but expected.
+[^tls]: Roberto Vitillo, Understanding Distributed Systems, ch. 3, "Secure links," printed pp. 30-34 (PDF pp. 32-36): certificate chains and expiry, and handshake round trips (TLS 1.2 versus 1.3). Its integrity description names HMAC; RFC 8446 supersedes that for TLS 1.3 records.

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">Ray casting through a polygon with a hole</title>
+  <desc id="d">A square polygon from 0,0 to 10,10 with a square hole from 4,4 to 6,6. Rays are cast to the right from three points. Point A at 2,5.5 crosses the hole's left edge, the hole's right edge, and the outer right edge: three crossings, inside. Point B at 5,4.5 is inside the hole and crosses the hole's right edge and the outer right edge: two crossings, outside. Point C at 12,5 is outside the square and crosses nothing: zero crossings, outside.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-size="22" font-weight="bold" fill="#111111">Count edge crossings along a ray</text>
+
+  <rect x="100" y="130" width="320" height="320" fill="none" stroke="#111111" stroke-width="3"/>
+  <rect x="228" y="258" width="64" height="64" fill="#e6e6e6" stroke="#111111" stroke-width="3"/>
+  <text x="100" y="120" font-size="14" fill="#111111">outer ring (0,0)-(10,10)</text>
+  <text x="260" y="346" font-size="14" fill="#111111" text-anchor="middle">hole (4,4)-(6,6)</text>
+
+  <g stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" fill="none">
+    <line x1="164" y1="274" x2="540" y2="274"/>
+    <line x1="260" y1="306" x2="540" y2="306"/>
+    <line x1="484" y1="290" x2="540" y2="290"/>
+  </g>
+  <g fill="#111111">
+    <path d="M540 274 l-8 -4 v8 z"/><path d="M540 306 l-8 -4 v8 z"/><path d="M540 290 l-8 -4 v8 z"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="2.5">
+    <circle cx="228" cy="274" r="5"/><circle cx="292" cy="274" r="5"/><circle cx="420" cy="274" r="5"/>
+    <circle cx="292" cy="306" r="5"/><circle cx="420" cy="306" r="5"/>
+  </g>
+  <g fill="#111111" font-size="12" text-anchor="middle">
+    <text x="216" y="266">1</text><text x="302" y="266">2</text><text x="432" y="266">3</text>
+    <text x="302" y="298">1</text><text x="432" y="298">2</text>
+  </g>
+
+  <g fill="#111111" font-size="16" font-weight="bold">
+    <circle cx="164" cy="274" r="6"/><text x="150" y="264">A</text>
+    <circle cx="260" cy="306" r="6"/><text x="237" y="312">B</text>
+    <circle cx="484" cy="290" r="6"/><text x="476" y="320">C</text>
+  </g>
+
+  <text x="600" y="150" font-size="15" font-weight="bold" fill="#111111">Point</text>
+  <text x="680" y="150" font-size="15" font-weight="bold" fill="#111111">Crossings</text>
+  <text x="790" y="150" font-size="15" font-weight="bold" fill="#111111">Result</text>
+  <line x1="590" y1="160" x2="930" y2="160" stroke="#111111" stroke-width="1.5"/>
+  <g font-size="15" fill="#111111">
+    <text x="600" y="190">A (2, 5.5)</text><text x="700" y="190">3</text><text x="790" y="190">inside</text>
+    <text x="600" y="224">B (5, 4.5)</text><text x="700" y="224">2</text><text x="790" y="224">outside (in hole)</text>
+    <text x="600" y="258">C (12, 5)</text><text x="700" y="258">0</text><text x="790" y="258">outside</text>
+  </g>
+  <line x1="590" y1="272" x2="930" y2="272" stroke="#111111" stroke-width="1.5"/>
+  <g font-size="14" fill="#111111">
+    <text x="590" y="306">Odd count = inside. Even count = outside.</text>
+    <text x="590" y="332">Every ring counts, outer ring and holes alike.</text>
+    <text x="590" y="372">Edge counts only if (y1 &gt; y) != (y2 &gt; y):</text>
+    <text x="590" y="392">a vertex exactly on the ray counts as</text>
+    <text x="590" y="412">below it: a crossing counts once, a touch 0 or 2.</text>
+  </g>
+  <text x="40" y="494" font-size="13" fill="#555555">Open circles = crossings, numbered along each ray. Dashed arrows = rays. Shaded square = hole.</text>
+  <text x="40" y="516" font-size="13" fill="#555555">A point exactly on an edge is a policy decision, not a result of the count (see the text).</text>
+</svg>

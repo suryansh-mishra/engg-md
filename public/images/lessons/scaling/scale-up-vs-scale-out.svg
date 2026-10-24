@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sc1-title sc1-desc">
+  <title id="sc1-title">Scaling up compared with scaling out</title>
+  <desc id="sc1-desc">Left panel, scale up: clients send requests to one large server; if that server fails, the service is down. Right panel, scale out: clients send requests to a load balancer, which spreads them over four smaller app servers that share one database; if one app server fails, three remain.</desc>
+  <defs>
+    <marker id="sc1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Same demand, two ways to add capacity</text>
+  <line x1="480" y1="70" x2="480" y2="510" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <text x="40" y="92" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111111">Scale up (vertical)</text>
+  <rect x="60" y="150" width="120" height="50" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="120" y="180" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Clients</text>
+  <line x1="180" y1="175" x2="262" y2="175" stroke="#111111" stroke-width="2" marker-end="url(#sc1-arrow)"/>
+  <rect x="266" y="110" width="170" height="130" fill="#f2f2f2" stroke="#111111" stroke-width="3"/>
+  <text x="351" y="165" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">One larger server</text>
+  <text x="351" y="186" font-family="monospace" font-size="12" fill="#111111" text-anchor="middle">16 cores</text>
+  <text x="60" y="290" font-family="sans-serif" font-size="14" fill="#111111">Capacity: more cores, RAM, disk</text>
+  <text x="60" y="316" font-family="sans-serif" font-size="14" fill="#111111">Limit: the largest machine you can get</text>
+  <text x="60" y="342" font-family="sans-serif" font-size="14" fill="#111111">If it fails: the whole service stops</text>
+  <text x="60" y="368" font-family="sans-serif" font-size="14" fill="#111111">New problems: few, but a hard ceiling</text>
+
+  <text x="520" y="92" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111111">Scale out (horizontal)</text>
+  <rect x="510" y="150" width="90" height="50" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="555" y="180" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Clients</text>
+  <line x1="600" y1="175" x2="632" y2="175" stroke="#111111" stroke-width="2" marker-end="url(#sc1-arrow)"/>
+  <rect x="636" y="140" width="90" height="70" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="681" y="170" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Load</text>
+  <text x="681" y="188" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">balancer</text>
+  <g stroke="#111111" stroke-width="2" fill="#ffffff">
+    <rect x="770" y="100" width="150" height="34"/>
+    <rect x="770" y="144" width="150" height="34"/>
+    <rect x="770" y="188" width="150" height="34"/>
+    <rect x="770" y="232" width="150" height="34"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="845" y="122">app server 1 (4 cores)</text>
+    <text x="845" y="166">app server 2 (4 cores)</text>
+    <text x="845" y="210">app server 3 (4 cores)</text>
+    <text x="845" y="254">app server 4 (4 cores)</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none">
+    <line x1="726" y1="175" x2="766" y2="117" marker-end="url(#sc1-arrow)"/>
+    <line x1="726" y1="175" x2="766" y2="161" marker-end="url(#sc1-arrow)"/>
+    <line x1="726" y1="175" x2="766" y2="205" marker-end="url(#sc1-arrow)"/>
+    <line x1="726" y1="175" x2="766" y2="249" marker-end="url(#sc1-arrow)"/>
+  </g>
+  <line x1="845" y1="266" x2="845" y2="310" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="740" y="312" width="180" height="44" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="830" y="339" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">One shared database</text>
+  <text x="520" y="290" font-family="sans-serif" font-size="14" fill="#111111">Capacity: add servers to the pool</text>
+  <text x="520" y="316" font-family="sans-serif" font-size="14" fill="#111111">If one fails: three of four remain</text>
+  <text x="520" y="342" font-family="sans-serif" font-size="14" fill="#111111">New problems: routing, state, coordination</text>
+  <text x="520" y="368" font-family="sans-serif" font-size="14" fill="#111111">The database is still one machine</text>
+
+  <line x1="40" y1="420" x2="920" y2="420" stroke="#111111" stroke-width="1"/>
+  <text x="40" y="452" font-family="sans-serif" font-size="14" fill="#111111">Illustrative: 8 cores of work at peak. One 16-core server runs at 50% load, but its failure is an outage.</text>
+  <text x="40" y="478" font-family="sans-serif" font-size="14" fill="#111111">Four 4-core servers also run at 50%; after one fails, three 4-core servers (12 cores) run at about 67%.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-labelledby="trt-title trt-desc">
+  <title id="trt-title">One CPU lane serving two overlapping requests</title>
+  <desc id="trt-desc">Timeline in example milliseconds on a uniform scale. The single CPU lane runs request 1 handling from 0 to 1 ms and request 2 handling from 1 to 2 ms. Request 1 then waits on the database from 1 to 5 ms and request 2 from 2 to 4 ms. The CPU lane is idle from 2 to 4 ms, runs the request 2 reply from 4 to 5 ms, and the request 1 reply from 5 to 6 ms.</desc>
+  <rect width="840" height="340" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="sans-serif" font-size="16" fill="#111111">One CPU lane, two requests, overlapping waits</text>
+
+  <g font-family="sans-serif" font-size="12" fill="#333333">
+    <text x="24" y="96">CPU lane</text>
+    <text x="24" y="156">R1 database wait</text>
+    <text x="24" y="206">R2 database wait</text>
+  </g>
+
+  <g stroke="#bfbfbf" stroke-dasharray="2 4">
+    <line x1="150" y1="60" x2="150" y2="240"/>
+    <line x1="250" y1="60" x2="250" y2="240"/>
+    <line x1="350" y1="60" x2="350" y2="240"/>
+    <line x1="450" y1="60" x2="450" y2="240"/>
+    <line x1="550" y1="60" x2="550" y2="240"/>
+    <line x1="650" y1="60" x2="650" y2="240"/>
+    <line x1="750" y1="60" x2="750" y2="240"/>
+  </g>
+  <g font-family="monospace" font-size="11" fill="#333333" text-anchor="middle">
+    <text x="150" y="258">0</text>
+    <text x="250" y="258">1</text>
+    <text x="350" y="258">2</text>
+    <text x="450" y="258">3</text>
+    <text x="550" y="258">4</text>
+    <text x="650" y="258">5</text>
+    <text x="750" y="258">6 ms</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="11" text-anchor="middle">
+    <rect x="150" y="76" width="100" height="28" rx="4" fill="#f0f0f0" stroke="#111111"/>
+    <text x="200" y="95" fill="#111111">R1 handle</text>
+    <rect x="250" y="76" width="100" height="28" rx="4" fill="#d9d9d9" stroke="#111111"/>
+    <text x="300" y="95" fill="#111111">R2 handle</text>
+    <rect x="350" y="76" width="200" height="28" rx="4" fill="#ffffff" stroke="#333333" stroke-dasharray="3 3"/>
+    <text x="450" y="95" fill="#333333">CPU idle, nothing ready</text>
+    <rect x="550" y="76" width="100" height="28" rx="4" fill="#d9d9d9" stroke="#111111"/>
+    <text x="600" y="95" fill="#111111">R2 reply</text>
+    <rect x="650" y="76" width="100" height="28" rx="4" fill="#f0f0f0" stroke="#111111"/>
+    <text x="700" y="95" fill="#111111">R1 reply</text>
+
+    <rect x="250" y="136" width="400" height="28" rx="4" fill="#f0f0f0" stroke="#111111"/>
+    <text x="450" y="155" fill="#111111">R1 waits on the database: 4 ms</text>
+
+    <rect x="350" y="186" width="200" height="28" rx="4" fill="#d9d9d9" stroke="#111111"/>
+    <text x="450" y="205" fill="#111111">R2 waits: 2 ms</text>
+  </g>
+
+  <rect x="24" y="280" width="792" height="1" fill="#111111"/>
+  <text x="24" y="300" font-family="sans-serif" font-size="11" fill="#333333">Example timings only. Handle = parse the request and send its query (1 ms CPU); reply = build and send the response (1 ms CPU).</text>
+  <text x="24" y="318" font-family="sans-serif" font-size="11" fill="#333333">The CPU lane never runs two callbacks at once: 4 of 6 ms are busy. Only the two database waits overlap.</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="lv-title" aria-describedby="lv-desc">
+  <title id="lv-title">Two live paths: pulled segments and negotiated WebRTC sessions</title>
+  <desc id="lv-desc">Top: an encoder feeds an origin holding a sliding window of segments and a playlist. A CDN caches the files and many players reload the playlist and fetch segments. Bottom: two peers exchange offer, answer, and candidates through a signaling server, use STUN to learn public addresses, use a TURN relay when no direct path works, and otherwise send media directly. A group of peers sends to a selective forwarding unit that forwards suitable streams to each recipient.</desc>
+  <defs>
+    <marker id="lv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="34" font-family="sans-serif" font-size="20" fill="#111111">Pulled segments scale like files; WebRTC sessions need negotiation</text>
+
+  <text x="40" y="64" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">A. Segmented live: viewers pull cached files, seconds behind</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="80" width="140" height="60" fill="#ffffff"/>
+    <rect x="230" y="80" width="230" height="60" fill="#f2f2f2"/>
+    <rect x="510" y="80" width="130" height="60" fill="#e0e0e0"/>
+    <rect x="690" y="80" width="230" height="60" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="104" font-weight="bold">Encoder</text>
+    <text x="52" y="124">cuts new segments</text>
+    <text x="242" y="104" font-weight="bold">Origin</text>
+    <text x="242" y="124">segments + playlist window</text>
+    <text x="522" y="104" font-weight="bold">CDN</text>
+    <text x="522" y="124">caches files</text>
+    <text x="702" y="104" font-weight="bold">Many players</text>
+    <text x="702" y="124">reload playlist, get segments</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#lv-arrow)">
+    <path d="M182 110H228"/>
+    <path d="M462 110H508"/>
+    <path d="M642 110H688"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="230" y="162" width="48" height="28" fill="#ffffff" stroke-dasharray="4 3"/>
+    <rect x="286" y="162" width="48" height="28" fill="#e0e0e0"/>
+    <rect x="342" y="162" width="48" height="28" fill="#e0e0e0"/>
+    <rect x="398" y="162" width="48" height="28" fill="#e0e0e0"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="254" y="181">s6</text>
+    <text x="310" y="181">s7</text>
+    <text x="366" y="181">s8</text>
+    <text x="422" y="181">s9</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="230" y="212">Dashed: dropped from the playlist, file kept briefly.</text>
+    <text x="510" y="181">Delay = segment length x segments buffered,</text>
+    <text x="510" y="199">plus encode and CDN time.</text>
+  </g>
+
+  <path d="M40 232H920" stroke="#111111" stroke-width="1" fill="none"/>
+
+  <text x="40" y="258" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">B. WebRTC: signaling, ICE, and often a server in the media path</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="190" y="276" width="220" height="34" fill="#f2f2f2"/>
+    <rect x="40" y="330" width="130" height="56" fill="#ffffff"/>
+    <rect x="430" y="330" width="130" height="56" fill="#ffffff"/>
+    <rect x="200" y="420" width="200" height="64" fill="#e0e0e0"/>
+    <rect x="620" y="290" width="100" height="40" fill="#ffffff"/>
+    <rect x="620" y="350" width="100" height="40" fill="#ffffff"/>
+    <rect x="620" y="410" width="100" height="40" fill="#ffffff"/>
+    <rect x="770" y="290" width="150" height="160" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="202" y="298">signaling: offer, answer, candidates</text>
+    <text x="52" y="354" font-size="13" font-weight="bold">Peer A</text>
+    <text x="52" y="372">capture, encode</text>
+    <text x="442" y="354" font-size="13" font-weight="bold">Peer B</text>
+    <text x="442" y="372">decode, play</text>
+    <text x="212" y="442" font-weight="bold">STUN: learn public address</text>
+    <text x="212" y="460" font-weight="bold">TURN: relay if needed</text>
+    <text x="212" y="476" font-size="11">or by policy; adds overhead</text>
+    <text x="632" y="315" font-size="13">Peer 1</text>
+    <text x="632" y="375" font-size="13">Peer 2</text>
+    <text x="632" y="435" font-size="13">Peer 3</text>
+    <text x="782" y="312" font-size="13" font-weight="bold">SFU</text>
+    <text x="782" y="334">each peer sends one</text>
+    <text x="782" y="352">stream up; the SFU</text>
+    <text x="782" y="370">forwards a suitable</text>
+    <text x="782" y="388">quality to each</text>
+    <text x="782" y="406">recipient. Sessions set</text>
+    <text x="782" y="424">capacity; add SFUs.</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#lv-arrow)">
+    <path d="M172 358H428"/>
+    <path d="M722 310H768"/>
+    <path d="M722 370H768"/>
+    <path d="M722 430H768"/>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#lv-arrow)">
+    <path d="M105 330L188 304"/>
+    <path d="M495 330L412 304"/>
+    <path d="M105 388L198 440"/>
+    <path d="M495 388L402 440"/>
+  </g>
+  <text x="300" y="350" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">direct media if ICE finds a path</text>
+  <text x="40" y="520" font-family="sans-serif" font-size="12" fill="#111111">Dashed arrows: setup traffic. Solid arrows: media.</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="pool-title pool-desc">
+  <title id="pool-title">A connection pool cap makes callers wait, and the deadline must cover that wait; reused connections can be dead</title>
+  <desc id="pool-desc">The top panel is a timeline from 0 to 0.6 seconds for six simultaneous requests through a pool capped at 2 connections, each with a 0.5 second deadline and a 0.2 second service time. Requests 0 and 1 get connections immediately and finish at 0.2 seconds. Requests 2 and 3 wait 0.2 seconds, are served from 0.2 to 0.4 and finish. Requests 4 and 5 wait 0.4 seconds, are served from 0.4 and would need until 0.6 seconds, but the 0.5 second deadline expires first, so they time out and their connection is discarded. The bottom panel shows four ordered steps for a stale reused connection: request 1 succeeds and the connection goes idle in the pool; the server closes its end; request 2 on the reused connection has its write accepted locally and its read finds the connection closed, so the pool discards it; and the retry on a new connection succeeds, which is safe only if the request can be repeated. A note says an HTTP/2 or HTTP/3 connection cap does not bound concurrent streams.</desc>
+  <defs>
+    <marker id="pool-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="28" font-size="20" font-weight="bold">The cap queues callers; the deadline has to cover the queue</text>
+    <text x="30" y="54" font-size="13" font-weight="bold">Six requests at once, cap 2, 0.2 s service time, 0.5 s deadline each</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="200" y="66" width="187" height="30" fill="#e8e8e8"/>
+      <rect x="387" y="104" width="186" height="30" fill="#e8e8e8"/>
+      <rect x="573" y="142" width="94" height="30" fill="#e8e8e8"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" stroke-dasharray="5,4" fill="#ffffff">
+      <rect x="200" y="104" width="187" height="30"/>
+      <rect x="200" y="142" width="373" height="30"/>
+      <rect x="667" y="142" width="93" height="30" fill="none" stroke-dasharray="2,4"/>
+    </g>
+    <path d="M667,60 L667,184" stroke="#111111" stroke-width="3" fill="none"/>
+    <path d="M200,184 L760,184" stroke="#111111" stroke-width="2" fill="none"/>
+    <g stroke="#111111" stroke-width="2">
+      <path d="M200,180 L200,190"/>
+      <path d="M387,180 L387,190"/>
+      <path d="M573,180 L573,190"/>
+      <path d="M667,180 L667,190"/>
+      <path d="M760,180 L760,190"/>
+    </g>
+
+    <g font-size="13">
+      <text x="30" y="86">requests 0, 1</text>
+      <text x="30" y="124">requests 2, 3</text>
+      <text x="30" y="162">requests 4, 5</text>
+    </g>
+    <g font-size="12" text-anchor="middle">
+      <text x="293" y="86">serve 0.2 s: done at 0.2</text>
+      <text x="293" y="124">wait for a slot</text>
+      <text x="480" y="124">serve: done at 0.4</text>
+      <text x="386" y="162">wait for a slot (0.4 s)</text>
+      <text x="620" y="162">serve</text>
+      <text x="713" y="162">needs until 0.6</text>
+      <text x="200" y="204">0</text>
+      <text x="387" y="204">0.2</text>
+      <text x="573" y="204">0.4</text>
+      <text x="667" y="204">0.5</text>
+      <text x="760" y="204">0.6 s</text>
+    </g>
+    <g font-size="12">
+      <text x="780" y="76" font-weight="bold">Deadline expires at 0.5 s</text>
+      <text x="780" y="94">Requests 4 and 5 time out</text>
+      <text x="780" y="112">while being served; their</text>
+      <text x="780" y="130">connections are discarded.</text>
+      <text x="780" y="154">Waiting, connecting and the</text>
+      <text x="780" y="172">response share one deadline.</text>
+    </g>
+
+    <text x="30" y="236" font-size="13" font-weight="bold">A reused connection may already be dead, in order</text>
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="246" width="207" height="118" fill="#ffffff"/>
+      <rect x="261" y="246" width="207" height="118" fill="#ffffff"/>
+      <rect x="492" y="246" width="207" height="118" fill="#e8e8e8"/>
+      <rect x="723" y="246" width="207" height="118" fill="#ffffff"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#pool-arrow)">
+      <path d="M239,305 L259,305"/>
+      <path d="M470,305 L490,305"/>
+      <path d="M701,305 L721,305"/>
+    </g>
+    <g font-size="12">
+      <text x="42" y="268" font-weight="bold">1. First request</text>
+      <text x="42" y="288">sent on a new connection;</text>
+      <text x="42" y="304">reply OK 1 arrives. The</text>
+      <text x="42" y="320">connection goes back to the</text>
+      <text x="42" y="336">pool as idle.</text>
+
+      <text x="273" y="268" font-weight="bold">2. Server closes its end</text>
+      <text x="273" y="288">The FIN sits in the client's</text>
+      <text x="273" y="304">kernel; nothing in the pool</text>
+      <text x="273" y="320">has looked at it yet.</text>
+
+      <text x="504" y="268" font-weight="bold">3. Reuse: request 2</text>
+      <text x="504" y="288">The write is accepted</text>
+      <text x="504" y="304">locally; the read finds the</text>
+      <text x="504" y="320">connection closed. The pool</text>
+      <text x="504" y="336">discards it: stale.</text>
+
+      <text x="735" y="268" font-weight="bold">4. Retry, if safe</text>
+      <text x="735" y="288">Request 2 goes on a new</text>
+      <text x="735" y="304">connection and succeeds.</text>
+      <text x="735" y="320">Safe here only because it</text>
+      <text x="735" y="336">can be repeated.</text>
+    </g>
+    <text x="30" y="392" font-size="13">A connection cap does not bound streams: HTTP/2 and HTTP/3 allow many concurrent streams on one connection.</text>
+    <text x="30" y="414" font-size="13" font-style="italic">Timings measured in connection-pool.py on macOS loopback. It is a small illustration of a pool, not a production client.</text>
+  </g>
+</svg>

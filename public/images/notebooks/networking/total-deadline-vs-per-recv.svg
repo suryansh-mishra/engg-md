@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-labelledby="td-title td-desc">
+  <title id="td-title">A per-recv timeout restarts on every byte but a total deadline does not</title>
+  <desc id="td-desc">Two timelines show the same server sending one byte every 0.1 seconds for 3 seconds. In the first, the client uses a 0.5 second timeout on each recv call, so every byte restarts the clock and the read finishes normally after about 3.1 seconds. In the second, the client uses one monotonic deadline of 1.0 second and stops after about 9 bytes.</desc>
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">Same slow server, two ways to wait</text>
+
+  <text x="40" y="85" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">A. A fresh 0.5 s timeout on every recv</text>
+  <path d="M110 130H830" stroke="#111111" stroke-width="1.5" fill="none"/>
+  <path d="M134 120V140M158 120V140M182 120V140M206 120V140M230 120V140M254 120V140M278 120V140M302 120V140M326 120V140M350 120V140M374 120V140M398 120V140M422 120V140M446 120V140M470 120V140M494 120V140M518 120V140M542 120V140M566 120V140M590 120V140M614 120V140M638 120V140M662 120V140M686 120V140M710 120V140M734 120V140M758 120V140M782 120V140M806 120V140M830 120V140" stroke="#111111" stroke-width="1.5" fill="none"/>
+  <text x="110" y="168" font-family="sans-serif" font-size="12" fill="#111111">Each byte arrives within 0.5 s, so the clock restarts and no timeout ever fires.</text>
+  <text x="110" y="188" font-family="sans-serif" font-size="12" fill="#111111">The read returns normally at about 3.1 s with all 30 bytes.</text>
+
+  <text x="40" y="235" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">B. One monotonic deadline of 1.0 s for the whole read</text>
+  <path d="M110 280H830" stroke="#111111" stroke-width="1.5" fill="none"/>
+  <path d="M134 270V290M158 270V290M182 270V290M206 270V290M230 270V290M254 270V290M278 270V290M302 270V290M326 270V290" stroke="#111111" stroke-width="1.5" fill="none"/>
+  <path d="M350 270V290M374 270V290M398 270V290M422 270V290M446 270V290M470 270V290M494 270V290M518 270V290M542 270V290M566 270V290M590 270V290M614 270V290M638 270V290M662 270V290M686 270V290M710 270V290M734 270V290M758 270V290M782 270V290M806 270V290M830 270V290" stroke="#d9d9d9" stroke-width="1.5" fill="none"/>
+  <path d="M350 250V300" stroke="#111111" stroke-width="3" fill="none"/>
+  <text x="358" y="258" font-family="sans-serif" font-size="12" fill="#111111">deadline reached: DeadlineExceeded</text>
+  <text x="110" y="326" font-family="sans-serif" font-size="12" fill="#111111">About 9 bytes were read. The client closes the socket; the later bytes (gray) are never read.</text>
+
+  <path d="M110 360H830" stroke="#111111" stroke-width="1.5" fill="none"/>
+  <path d="M110 354V366M350 354V366M590 354V366M830 354V366" stroke="#111111" stroke-width="1.5" fill="none"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="110" y="384">0 s</text>
+    <text x="350" y="384">1 s</text>
+    <text x="590" y="384">2 s</text>
+    <text x="830" y="384">3 s</text>
+  </g>
+  <text x="40" y="408" font-family="sans-serif" font-size="12" fill="#111111">Companion model: deadline_demo.py</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dpc-title dpc-desc">
+  <title id="dpc-title">Why a received-operations frontier is not enough to purge a tombstone</title>
+  <desc id="dpc-desc">A sequence between replica A, the server operation log, and replica B. The text ab has elements a with id A1 and b with id A2. Replica B, offline, inserts X after a as operation B1 with Lamport clock 3. Replica A deletes a as operation A3, which the server commits at log position 5. B reconnects, receives the delete and acknowledges frontier A3, but B1 is still in its outbox. A server that purges a because every frontier covers the delete then receives B1 anchored on the purged element and cannot place it. The safe rule is a purge barrier that runs under the same document row lock as appends: B drains its original outbox unchanged and reports its highest sequence, the server commits those operations first, and a node that still has children stays. Three boxes below state the RGA ordering rule with a worked result aYXb, the purge barrier with an epoch, and the authority and durable state of the log.</desc>
+  <defs>
+    <marker id="dpc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="34" font-family="sans-serif" font-size="20" fill="#111111">Sequence CRDT: a frontier of received ops cannot purge a tombstone</text>
+  <text x="30" y="56" font-family="sans-serif" font-size="14" fill="#111111">Illustrative. Text "ab": a is (A,1), b is (A,2). B offline inserts X after a; A deletes a.</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="50" y="70" width="150" height="34" fill="#d9d9d9"/><text x="125" y="92" stroke="none">Replica A (online)</text>
+    <rect x="395" y="70" width="170" height="34" fill="#d9d9d9"/><text x="480" y="92" stroke="none">Server op log</text>
+    <rect x="760" y="70" width="150" height="34" fill="#d9d9d9"/><text x="835" y="92" stroke="none">Replica B</text>
+  </g>
+
+  <g stroke="#737373" stroke-width="1" stroke-dasharray="3 4">
+    <line x1="125" y1="104" x2="125" y2="324"/>
+    <line x1="480" y1="104" x2="480" y2="324"/>
+    <line x1="835" y1="104" x2="835" y2="324"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dpc-arrow)">
+    <line x1="125" y1="182" x2="478" y2="182"/>
+    <line x1="482" y1="240" x2="833" y2="240"/>
+    <line x1="835" y1="262" x2="482" y2="262"/>
+    <line x1="835" y1="316" x2="482" y2="316"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12.5" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+    <text x="302" y="176">2 op (A,3): delete element (A,1)</text>
+    <text x="658" y="234">4 ops after pos 4: (A,3)</text>
+    <text x="658" y="256">5 ack frontier A:3; outbox holds (B,1)</text>
+    <text x="725" y="310">7 send (B,1), parent (A,1)</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="12.5" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.2">
+    <rect x="620" y="118" width="300" height="44" fill="#ffffff"/><text x="770" y="136" stroke="none">1 offline: insert X after (A,1) as (B,1), lc 3</text><text x="770" y="153" stroke="none">B shows "aXb"</text>
+    <rect x="330" y="190" width="300" height="22" fill="#ffffff"/><text x="480" y="205" stroke="none">3 pos 5 = (A,3); a is a tombstone</text>
+    <rect x="330" y="270" width="300" height="34" fill="#ffffff"/><text x="480" y="285" stroke="none">6 unsafe rule: all frontiers cover (A,3),</text><text x="480" y="299" stroke="none">so purge a</text>
+  </g>
+
+  <rect x="30" y="330" width="900" height="46" fill="#d9d9d9" stroke="#111111" stroke-width="1.2"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="480" y="348">Step 7 fails: parent (A,1) is gone, so X has no anchor and cannot be placed or honestly acked.</text>
+    <text x="480" y="366">Safe: B drains its outbox, server commits (B,1) first, and a stays while X hangs from it.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" stroke="#111111" stroke-width="1.2">
+    <rect x="30" y="388" width="290" height="132" fill="#ffffff"/>
+    <rect x="335" y="388" width="290" height="132" fill="#ffffff"/>
+    <rect x="640" y="388" width="290" height="132" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" stroke="none">
+    <text x="44" y="408" font-weight="bold">Order: RGA</text>
+    <text x="44" y="428">Children sorted by (lc, replica),</text>
+    <text x="44" y="446">descending; text is a pre-order walk.</text>
+    <text x="44" y="464">a: Y(3,C), X(3,B), b(2,A) gives</text>
+    <text x="44" y="482">aYXb on every replica. Op ID</text>
+    <text x="44" y="500">(replica, seq) is separate: dedup.</text>
+    <text x="349" y="408" font-weight="bold">Safe purge</text>
+    <text x="349" y="428">Frontier = received, not created.</text>
+    <text x="349" y="446">Barrier under doc lock: drain outbox</text>
+    <text x="349" y="464">unchanged, ack top seq; one purge</text>
+    <text x="349" y="482">entry for all; old epoch gets rebase.</text>
+    <text x="349" y="500">Default: keep node, drop payload.</text>
+    <text x="654" y="408" font-weight="bold">Authority and state</text>
+    <text x="654" y="428">Lock doc row, THEN check ACL, take</text>
+    <text x="654" y="446">log_pos, append; revokes same order.</text>
+    <text x="654" y="464">Unique (replica, seq) + fingerprint;</text>
+    <text x="654" y="482">same id, other body: reject.</text>
+    <text x="654" y="500">Snapshot: contiguous frontier at pos.</text>
+  </g>
+</svg>

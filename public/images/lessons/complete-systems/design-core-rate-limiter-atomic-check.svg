@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="drl-title drl-desc">
+  <title id="drl-title">A rate limiter's check and update must be one atomic step</title>
+  <desc id="drl-desc">Two panels compare two gateways, A and B, using a bucket that holds one token. In the left panel each gateway reads the token count and later writes it back, so both see one token, both allow the request, and two requests are admitted for one token. In the right panel each gateway runs a single script that reads and writes the count together, so A is allowed and B is rejected with 429. A box below lists where the state can live, including the burst risk of leased batches, and what to do when the store is unreachable.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Check and update in one step, or two gateways spend one token twice</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Illustrative bucket with one token left, shared by two gateways.</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="78" width="435" height="30" fill="#d9d9d9"/>
+    <rect x="495" y="78" width="435" height="30" fill="#d9d9d9"/>
+    <rect x="30" y="108" width="435" height="200" fill="#ffffff"/>
+    <rect x="495" y="108" width="435" height="200" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" font-weight="bold">
+    <text x="46" y="99">Read, then write (unsafe)</text>
+    <text x="511" y="99">One atomic script (safe)</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" font-weight="bold">
+    <text x="46" y="130">Step</text>
+    <text x="360" y="130">Tokens in store</text>
+    <text x="511" y="130">Step</text>
+    <text x="825" y="130">Tokens in store</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="160">1. Start</text>
+    <text x="46" y="188">2. A reads the count: sees 1, allows</text>
+    <text x="46" y="216">3. B reads the count: sees 1, allows</text>
+    <text x="46" y="244">4. A writes the count 0</text>
+    <text x="46" y="272">5. B writes the count 0</text>
+    <text x="440" y="160" text-anchor="end">1</text>
+    <text x="440" y="188" text-anchor="end">1</text>
+    <text x="440" y="216" text-anchor="end">1</text>
+    <text x="440" y="244" text-anchor="end">0</text>
+    <text x="440" y="272" text-anchor="end">0</text>
+
+    <text x="511" y="160">1. Start</text>
+    <text x="511" y="188">2. A runs the script: read 1, write 0, allow</text>
+    <text x="511" y="216">3. B runs the script: read 0, reject with 429</text>
+    <text x="905" y="160" text-anchor="end">1</text>
+    <text x="905" y="188" text-anchor="end">0</text>
+    <text x="905" y="216" text-anchor="end">0</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" font-weight="bold">
+    <text x="46" y="294">Result: 2 admitted, 1 token spent</text>
+    <text x="511" y="250">Result: 1 admitted, as intended</text>
+  </g>
+
+  <rect x="30" y="318" width="900" height="204" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="340" font-weight="bold">Where the budget lives</text>
+    <text x="46" y="362">Local per gateway: divide both rate and burst by N; no network hop, but uneven when traffic is skewed.</text>
+    <text x="46" y="384">One bucket per key in a shared store: exact for that key, but an extra hop and a dependency.</text>
+    <text x="46" y="406">Leased batches: refill while leased tokens sit unspent can burst past capacity; bound it or cap refill.</text>
+    <text x="46" y="436" font-weight="bold">When the shared store is unreachable</text>
+    <text x="46" y="458">Fail open: keep serving, lose protection during the outage.</text>
+    <text x="46" y="480">Fail closed: protect the backend, turn the limiter outage into an API outage.</text>
+    <text x="46" y="502">Local fallback: divided rate and burst. Each switch back can add one extra shared burst.</text>
+  </g>
+</svg>

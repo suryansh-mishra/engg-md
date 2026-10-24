@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="fen-title fen-desc">
+  <title id="fen-title">A fencing token rejects a stale lock holder</title>
+  <desc id="fen-desc">Client 1 acquires a lease and receives token 33, then pauses. The lease expires. Client 2 acquires the lock and receives token 34 and writes to the storage service with token 34, which is accepted. Client 1 resumes and writes with token 33. The storage service compares tokens and rejects the write because 33 is lower than 34. The rejection works only because token 34 had already been accepted; before that, token 33 would still have been accepted.</desc>
+  <defs>
+    <marker id="fen-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">The storage service checks the token, not the lease</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="45" y="56" width="150" height="36" fill="#f0f0f0"/><text x="120" y="79" stroke="none">Client 1</text>
+    <rect x="265" y="56" width="150" height="36" fill="#f0f0f0"/><text x="340" y="79" stroke="none">Lock service</text>
+    <rect x="485" y="56" width="150" height="36" fill="#f0f0f0"/><text x="560" y="79" stroke="none">Client 2</text>
+    <rect x="725" y="56" width="150" height="36" fill="#f0f0f0"/><text x="800" y="79" stroke="none">Storage service</text>
+  </g>
+  <g stroke="#111111" stroke-width="1" stroke-dasharray="3 5" fill="none">
+    <path d="M120 92V432"/><path d="M340 92V432"/><path d="M560 92V432"/><path d="M800 92V432"/>
+  </g>
+
+  <rect x="100" y="188" width="40" height="152" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="150" y="258">Client 1 paused</text>
+    <text x="150" y="274">(GC, VM suspend)</text>
+  </g>
+  <rect x="265" y="196" width="150" height="28" fill="#d9d9d9" stroke="#111111"/>
+  <text x="340" y="215" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#111111">lease 33 expires</text>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M120 130H340" marker-end="url(#fen-arrow)"/>
+    <path d="M340 160H120" marker-end="url(#fen-arrow)"/>
+    <path d="M560 256H340" marker-end="url(#fen-arrow)"/>
+    <path d="M340 286H560" marker-end="url(#fen-arrow)"/>
+    <path d="M560 322H800" marker-end="url(#fen-arrow)"/>
+    <path d="M800 350H560" marker-end="url(#fen-arrow)"/>
+    <path d="M120 388H800" marker-end="url(#fen-arrow)"/>
+    <path d="M800 416H120" marker-end="url(#fen-arrow)"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+    <text x="230" y="124">acquire lease</text>
+    <text x="230" y="154">granted: token 33</text>
+    <text x="450" y="250">acquire lease</text>
+    <text x="450" y="280">granted: token 34</text>
+    <text x="680" y="316">write, token 34</text>
+    <text x="680" y="344">accepted (highest seen: 34)</text>
+    <text x="690" y="382">write, token 33</text>
+    <text x="690" y="410">rejected: 33 is lower than 34</text>
+  </g>
+
+  <rect x="30" y="444" width="900" height="80" fill="#ffffff" stroke="#111111"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="46" y="468">Expiry only told the lock service to stop waiting; it did not stop Client 1 from running.</text>
+    <text x="46" y="490">Storage rejects 33 only because it had already accepted 34. Before that, it would still accept 33.</text>
+    <text x="46" y="508">The compare and the write must be one atomic step, and the highest token must be stored durably.</text>
+  </g>
+</svg>

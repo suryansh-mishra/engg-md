@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="li-title" aria-describedby="li-desc">
+  <title id="li-title">A partitioned log: ordered within a partition, replayed from each consumer's saved position</title>
+  <desc id="li-desc">Two partitions of a log keyed by user. Partition 0 holds six numbered records for user 7; partition 1 holds four records for user 9. A note says no order is promised between partitions. Three consumers each keep a saved position. A four-step failure trace shows a search-index consumer applying a likes-plus-one record at offset 2, crashing before saving its position, restarting from the saved position and applying the record a second time unless the write is idempotent or the offset is stored with the update. A third panel lists what the log gives and does not give. At the bottom, a drawing contrasts four systems wired pairwise, six links, with four systems connected to one log.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="38" font-family="sans-serif" font-size="20" fill="#111111">A log gives replay and per-partition order, not exactly-once effects</text>
+
+  <g font-family="sans-serif" fill="#111111">
+    <text x="40" y="72" font-size="13" font-weight="bold">Partition 0 (key: user 7)</text>
+    <text x="40" y="164" font-size="13" font-weight="bold">Partition 1 (key: user 9)</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="40" y="80" width="115" height="40"/>
+    <rect x="155" y="80" width="115" height="40"/>
+    <rect x="270" y="80" width="115" height="40" fill="#e0e0e0"/>
+    <rect x="385" y="80" width="115" height="40"/>
+    <rect x="500" y="80" width="115" height="40"/>
+    <rect x="615" y="80" width="115" height="40"/>
+    <rect x="40" y="172" width="115" height="40"/>
+    <rect x="155" y="172" width="115" height="40"/>
+    <rect x="270" y="172" width="115" height="40"/>
+    <rect x="385" y="172" width="115" height="40"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="97" y="105">name = A</text>
+    <text x="212" y="105">name = B</text>
+    <text x="327" y="105" font-weight="bold">likes + 1</text>
+    <text x="442" y="105">name = C</text>
+    <text x="557" y="105">likes + 1</text>
+    <text x="672" y="105">name = D</text>
+    <text x="97" y="197">name = X</text>
+    <text x="212" y="197">likes + 1</text>
+    <text x="327" y="197">name = Y</text>
+    <text x="442" y="197">likes + 1</text>
+    <text x="97" y="136">offset 0</text>
+    <text x="212" y="136">1</text>
+    <text x="327" y="136">2</text>
+    <text x="442" y="136">3</text>
+    <text x="557" y="136">4</text>
+    <text x="672" y="136">5</text>
+    <text x="97" y="228">offset 0</text>
+    <text x="212" y="228">1</text>
+    <text x="327" y="228">2</text>
+    <text x="442" y="228">3</text>
+  </g>
+  <rect x="750" y="80" width="170" height="132" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="762" y="104" font-weight="bold">Between partitions</text>
+    <text x="762" y="124">No global order. Records</text>
+    <text x="762" y="140">for one key stay in one</text>
+    <text x="762" y="156">partition, so that key's</text>
+    <text x="762" y="172">updates keep their order.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="248" width="260" height="124" fill="#ffffff"/>
+    <rect x="316" y="248" width="360" height="124" fill="#e0e0e0"/>
+    <rect x="692" y="248" width="228" height="124" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="270" font-size="13" font-weight="bold">Each consumer keeps a position</text>
+    <text x="52" y="292">Search index: next offset 2</text>
+    <text x="52" y="310">Cache: next offset 5</text>
+    <text x="52" y="328">Hadoop (hourly): next offset 0</text>
+    <text x="52" y="350">Each reads at its own pace. The cache's</text>
+    <text x="52" y="364">read check needs applied, not fetched.</text>
+    <text x="328" y="270" font-size="13" font-weight="bold">Failure trace: search index, partition 0</text>
+    <text x="328" y="292">1. Reads offset 2 (likes + 1), updates the index.</text>
+    <text x="328" y="310">2. Crashes before saving the new position (3).</text>
+    <text x="328" y="328">3. Restarts from the saved position, offset 2.</text>
+    <text x="328" y="346">4. Applies likes + 1 again: count is off by one unless</text>
+    <text x="328" y="362">writes are version-guarded or deduplicated.</text>
+    <text x="704" y="270" font-size="13" font-weight="bold">The log gives</text>
+    <text x="704" y="290">Replay from a retained offset</text>
+    <text x="704" y="306">Order of offsets in a partition</text>
+    <text x="704" y="326" font-size="13" font-weight="bold">It does not give</text>
+    <text x="704" y="346">Order across partitions</text>
+    <text x="704" y="362">Ordered or exactly-once effects</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <circle cx="70" cy="420" r="10"/><circle cx="190" cy="420" r="10"/>
+    <circle cx="70" cy="486" r="10"/><circle cx="190" cy="486" r="10"/>
+    <circle cx="300" cy="420" r="10"/><circle cx="510" cy="420" r="10"/>
+    <circle cx="300" cy="486" r="10"/><circle cx="510" cy="486" r="10"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5">
+    <line x1="80" y1="420" x2="180" y2="420"/><line x1="70" y1="430" x2="70" y2="476"/>
+    <line x1="190" y1="430" x2="190" y2="476"/><line x1="80" y1="486" x2="180" y2="486"/>
+    <line x1="78" y1="427" x2="183" y2="479"/><line x1="182" y1="427" x2="77" y2="479"/>
+    <line x1="308" y1="426" x2="368" y2="446"/><line x1="502" y1="426" x2="442" y2="446"/>
+    <line x1="308" y1="480" x2="368" y2="462"/><line x1="502" y1="480" x2="442" y2="462"/>
+  </g>
+  <rect x="365" y="440" width="80" height="28" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="387" y="458">log</text>
+    <text x="40" y="516">Pairwise: 4 systems, 6 pipelines</text>
+    <text x="270" y="516">One log: 4 systems, 4 connections</text>
+    <text x="560" y="428" font-size="13" font-weight="bold">Why the article wanted a central log</text>
+    <text x="560" y="450">Pairwise pipelines head toward O(N²)</text>
+    <text x="560" y="468">as systems multiply. With a log, each</text>
+    <text x="560" y="486">system integrates once and reads at</text>
+    <text x="560" y="504">its own pace. Illustrative counts.</text>
+  </g>
+</svg>

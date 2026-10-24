@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="gf-title gf-desc">
+  <title id="gf-title">A record append that is retried leaves replicas that differ</title>
+  <desc id="gf-desc">A numbered list describes a record append: the client pushes the record to all three replicas of the last chunk, the primary picks offset 100 and the secondaries write there, one secondary fails, the client retries, and the primary picks offset 140 where all three replicas succeed. On the right, three replica rows show earlier records, then the region at offset 100, then the region at offset 140. The primary and the first secondary hold the record at offset 100, the second secondary holds missing or partial data there, and all three hold the record at offset 140. The offset 100 region is marked inconsistent and the offset 140 region is marked defined. Notes explain what a reader may see and what record append does and does not guarantee.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="32" font-family="sans-serif" font-size="22" fill="#111111">Record append after a failed attempt</text>
+  <text x="40" y="54" font-family="sans-serif" font-size="14" fill="#111111">An original trace of the behavior the 2003 paper describes: at least once, at an offset the system chooses.</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="92" font-weight="bold">Appending record R to the last chunk</text>
+    <text x="40" y="118">1  The client pushes R to all three replicas.</text>
+    <text x="40" y="142">2  The client asks the primary to append R.</text>
+    <text x="40" y="166">3  The primary picks offset 100, writes R there,</text>
+    <text x="40" y="184">    and tells the secondaries to do the same.</text>
+    <text x="40" y="208">4  Secondary S2 fails. The client sees an error</text>
+    <text x="40" y="226">    and retries.</text>
+    <text x="40" y="250">5  The primary picks offset 140. All three replicas</text>
+    <text x="40" y="268">    write R there and the client gets a success.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="590" y="96">offsets below 100</text>
+    <text x="718" y="96">offset 100</text>
+    <text x="846" y="96">offset 140</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="420" y="144">Primary</text>
+    <text x="420" y="198">Secondary S1</text>
+    <text x="420" y="252">Secondary S2</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="530" y="116" width="120" height="44"/>
+    <rect x="658" y="116" width="120" height="44" fill="#d9d9d9"/>
+    <rect x="786" y="116" width="120" height="44"/>
+    <rect x="530" y="170" width="120" height="44"/>
+    <rect x="658" y="170" width="120" height="44" fill="#d9d9d9"/>
+    <rect x="786" y="170" width="120" height="44"/>
+    <rect x="530" y="224" width="120" height="44"/>
+    <rect x="658" y="224" width="120" height="44" fill="#d9d9d9" stroke-dasharray="6 4"/>
+    <rect x="786" y="224" width="120" height="44"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="590" y="143">earlier data</text>
+    <text x="718" y="143">R (try 1)</text>
+    <text x="846" y="143">R (try 2)</text>
+    <text x="590" y="197">earlier data</text>
+    <text x="718" y="197">R (try 1)</text>
+    <text x="846" y="197">R (try 2)</text>
+    <text x="590" y="251">earlier data</text>
+    <text x="718" y="245">missing or</text>
+    <text x="718" y="260">partial data</text>
+    <text x="846" y="251">R (try 2)</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="718" y="288">inconsistent</text>
+    <text x="718" y="304">(replicas differ)</text>
+    <text x="846" y="288">defined</text>
+    <text x="846" y="304">(same on all three)</text>
+  </g>
+
+  <rect x="40" y="326" width="880" height="66" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="56" y="348">Our analysis: a reader may see R twice (via the primary or S1), once (via S2), or a damaged fragment.</text>
+    <text x="56" y="368">The paper's answer is on the application side: records carry checksums so readers drop padding and fragments,</text>
+    <text x="56" y="384">and unique IDs so readers can drop duplicates.</text>
+  </g>
+
+  <rect x="40" y="410" width="880" height="112" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="56" y="434">Record append guarantees R is written at least once, as one atomic piece, at an offset the system chooses.</text>
+    <text x="56" y="456">A success means every replica of some chunk holds R at the same offset.</text>
+    <text x="56" y="478">It does not promise one copy, and it does not promise replicas are identical byte for byte.</text>
+    <text x="56" y="500">This is the 2003 paper's design for its own workload, not a statement about any current system.</text>
+  </g>
+</svg>

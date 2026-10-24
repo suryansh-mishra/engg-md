@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dns-title dns-desc">
+  <title id="dns-title">Notification intent is atomic, delivery is conditional and ordered</title>
+  <desc id="dns-desc">A left-to-right path: a business transaction writes the order change and a notification row in one commit; a dispatcher claims the row with a conditional update; a channel queue holds it; a send worker re-checks the user's preference and the expiry and then calls the provider. Below, the row moves through ordered states: pending, sending with a lease and a claim generation, provider accepted. From pending or sending it can be suppressed or expired with no provider call. From sending it can end unknown, retried within an attempt budget and then moved to needs review, or failed, which is a definite provider rejection. A box notes that accepted is not delivered, that a crashed worker leaves a row in sending until its lease expires and a sweeper re-offers it, that completion must match the claim generation, that duplicates are possible after an unknown outcome, and that an opt-out does not stop a message already admitted.</desc>
+  <defs>
+    <marker id="dns-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Record the intent atomically, then deliver only if still allowed</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Illustrative path for one notification. Every arrow after the first commit may be retried.</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="80" width="150" height="96" fill="#d9d9d9"/>
+    <rect x="217" y="80" width="150" height="96" fill="#ffffff"/>
+    <rect x="404" y="80" width="150" height="96" fill="#ffffff"/>
+    <rect x="591" y="80" width="150" height="96" fill="#ffffff"/>
+    <rect x="778" y="80" width="150" height="96" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="104" font-weight="bold">Business transaction</text>
+    <text x="40" y="126">state change plus</text>
+    <text x="40" y="146">notification row,</text>
+    <text x="40" y="166">one commit</text>
+    <text x="227" y="104" font-weight="bold">Dispatcher</text>
+    <text x="227" y="126">claims with a lease</text>
+    <text x="227" y="146">and a claim_gen;</text>
+    <text x="227" y="166">also sweeps stale rows</text>
+    <text x="414" y="104" font-weight="bold">Channel queue</text>
+    <text x="414" y="126">one queue per channel</text>
+    <text x="414" y="146">may redeliver</text>
+    <text x="601" y="104" font-weight="bold">Send worker</text>
+    <text x="601" y="126">re-checks preference</text>
+    <text x="601" y="146">and expiry, then</text>
+    <text x="601" y="166">calls the provider</text>
+    <text x="788" y="104" font-weight="bold">Provider</text>
+    <text x="788" y="126">accepts, errors, or</text>
+    <text x="788" y="146">times out</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dns-arrow)">
+    <line x1="180" y1="128" x2="215" y2="128"/>
+    <line x1="367" y1="128" x2="402" y2="128"/>
+    <line x1="554" y1="128" x2="589" y2="128"/>
+    <line x1="741" y1="128" x2="776" y2="128"/>
+  </g>
+
+  <text x="30" y="212" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Row states, in order</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="224" width="170" height="40" fill="#ffffff"/>
+    <rect x="360" y="224" width="200" height="40" fill="#ffffff"/>
+    <rect x="720" y="224" width="200" height="40" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="115" y="249">pending</text>
+    <text x="460" y="249">sending (lease, claim_gen)</text>
+    <text x="820" y="249">provider accepted</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dns-arrow)">
+    <line x1="200" y1="244" x2="358" y2="244"/>
+    <line x1="560" y1="244" x2="718" y2="244"/>
+    <line x1="115" y1="264" x2="115" y2="308"/>
+    <line x1="460" y1="264" x2="460" y2="308"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="310" width="280" height="50" fill="#d9d9d9"/>
+    <rect x="360" y="310" width="300" height="50" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="42" y="331">suppressed or expired</text>
+    <text x="42" y="351">no provider call is made</text>
+    <text x="372" y="331">unknown: retry within budget, then</text>
+    <text x="372" y="351">needs_review. failed is definite.</text>
+  </g>
+
+  <rect x="30" y="388" width="900" height="132" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="412">Accepted by the provider is not delivered: the reply may only mean the message was taken for delivery.</text>
+    <text x="46" y="436">A crash leaves the row in sending; its lease expires and a sweeper re-offers it. Completion must match claim_gen.</text>
+    <text x="46" y="460">After a timeout the outcome is unknown. A retry can duplicate unless the provider honors a repeated request key.</text>
+    <text x="46" y="484">Opt-out is checked at admission. A message already admitted can still reach the provider after the opt-out.</text>
+    <text x="46" y="508">There is no state called delivered unless the provider reports it, and some providers do not.</text>
+  </g>
+</svg>

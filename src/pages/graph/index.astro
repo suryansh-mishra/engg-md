@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { knowledgeGraph } from '../../data/knowledge-graph';
+const groups = [...new Set(knowledgeGraph.nodes.map((node) => node.group))];
+---
+<Layout title="Notebook graph" description="Explore connections between lessons, engineering cases and terms. Follow a concept across the notebook.">
+  <div class="container graph-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Notebook</a><span>/</span><span aria-current="page">Graph</span></nav>
+    <header class="workspace-header"><div><p class="eyebrow">IDEAS ARE NOT ISLANDS</p><h1>The notebook, connected<span class="accent-text">.</span></h1><p class="intro-copy">Follow a term into a lesson. Follow that lesson somewhere new.</p></div><span class="local-badge">{knowledgeGraph.nodes.length} PUBLISHED PAGES</span></header>
+    <div class="graph-controls">
+      <label class="visually-hidden" for="graph-search">Find a concept</label><input type="search" id="graph-search" class="personal-input" placeholder="Find a concept…" />
+      <label class="visually-hidden" for="graph-group">Collection</label><select id="graph-group" class="personal-input"><option value="">All collections</option>{groups.map((group) => <option>{group}</option>)}<option>Self</option><option>Personal notes</option></select>
+      <label class="graph-check"><input type="checkbox" id="graph-personal" checked />Include my writing</label>
+      <button type="button" class="personal-button" id="graph-fit">Fit view</button><button type="button" class="personal-button" id="graph-reset">Show all</button>
+    </div>
+    <div class="graph-workspace">
+      <div class="graph-surface"><div id="graph-canvas" role="img" aria-label="Interactive notebook graph; use the page directory below for keyboard navigation."></div><p class="graph-instruction">Drag to explore · scroll to zoom · select a node to follow its connections</p><div class="graph-legend" id="graph-legend"></div></div>
+      <aside class="graph-detail" aria-labelledby="graph-selection-heading"><p class="eyebrow">FOLLOW A CONNECTION</p><h2 id="graph-selection-heading">Pick a starting point.</h2><p id="graph-selection-description">Terms connect mechanisms across collections. Solid links are authored links; dashed links are detected term mentions.</p><a id="graph-open" class="button button-primary" hidden>Open page ↗</a><button type="button" class="personal-button" id="graph-neighborhood" hidden>Focus these connections</button><ul id="graph-neighbors"></ul></aside>
+    </div>
+    <p id="graph-status" class="personal-status" role="status" aria-live="polite">The public graph regenerates with every site build. Private writing is added only in this browser.</p>
+    <details class="graph-directory" open><summary>Page directory <span id="graph-count">{knowledgeGraph.nodes.length} pages</span></summary><p>Every page is a normal link. The directory also works without JavaScript.</p><ul id="graph-list">{knowledgeGraph.nodes.map((node) => <li><a href={node.url}>{node.title}<span>{node.group}</span></a></li>)}</ul></details>
+  </div>
+</Layout>
+<script>
+  import '../../lib/knowledge-map';
+</script>

@@ -1,0 +1,26 @@
+<p class="personal-feedback" id="personal-feedback" role="status" aria-live="polite"></p>
+<div class="selection-actions" id="selection-actions" role="toolbar" aria-label="Selection tools" hidden>
+  <button type="button" data-selection-action="highlight">Highlight</button>
+  <button type="button" data-selection-action="note">Add note</button>
+</div>
+<dialog class="notes-panel" id="notes-panel" aria-labelledby="notes-panel-heading">
+  <header class="notes-panel-header"><div><p class="eyebrow">YOUR MARGIN</p><h2 id="notes-panel-heading">Notes</h2><p id="notes-resource-title"></p></div><button type="button" class="personal-button" id="notes-close" aria-label="Close notes">Close ×</button></header>
+  <div class="notes-panel-body">
+    <p class="personal-privacy"><span data-storage-privacy>Private to this browser.</span> <a href="/self/">Manage writing & backups in Self ↗</a></p>
+    <div class="notes-section-heading"><h3>Notes on this section</h3><button type="button" class="personal-button" id="note-new">+ New note</button></div>
+    <div id="notes-list" class="personal-entry-list"></div>
+    <section id="note-edit" class="note-edit" aria-label="Edit note" hidden>
+      <label class="field-label" for="note-title">Note title</label><input id="note-title" class="personal-input" maxlength="240" placeholder="Give this thought a title" />
+      <blockquote class="anchor-quote" id="note-anchor" hidden></blockquote>
+      <div id="note-anchor-actions" class="annotation-actions" hidden><button type="button" class="personal-button" id="note-find-passage">Go to attached passage</button><button type="button" class="personal-button" id="note-detach-passage">Detach highlight</button></div>
+      <div id="note-editor-host" class="editor-host"></div>
+      <div class="editor-save-row"><button type="button" class="button button-primary" id="note-save">Save note</button><button type="button" class="personal-button" id="note-delete" hidden>Delete note</button><span id="note-save-state" role="status"></span></div>
+    </section>
+    <section class="highlight-section" aria-labelledby="highlight-heading"><h3 id="highlight-heading">Highlighted passages</h3><div id="highlights-list" class="personal-entry-list"></div></section>
+    <p id="notes-status" class="personal-status" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+<noscript><p class="personal-noscript">Reading works without JavaScript. Enable it for private notes, highlights and reading progress.</p></noscript>
+<script>
+  import '../lib/reading-tools';
+</script>

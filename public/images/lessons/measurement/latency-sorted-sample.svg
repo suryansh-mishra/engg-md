@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="lss-title lss-desc">
+  <title id="lss-title">Twenty sorted request latencies with mean and percentiles</title>
+  <desc id="lss-desc">Bar chart of an illustrative sample of 20 request latencies in milliseconds, sorted ascending. Eighteen are between 12 and 46 ms; the 19th is 420 ms and the 20th is 950 ms. The mean is 86.65 ms, which is higher than the 90th percentile of 46 ms. A table gives p50 18 ms, p90 46 ms, p95 420 ms, and p99 950 ms using the nearest-rank method.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+    <text x="40" y="34" font-size="18" font-weight="bold">Sorted latencies of 20 requests (illustrative sample, milliseconds)</text>
+
+    <line x1="70" y1="400" x2="640" y2="400" stroke="#111111" stroke-width="1.5"/>
+    <line x1="70" y1="80" x2="70" y2="400" stroke="#111111" stroke-width="1.5"/>
+
+    <g stroke="#111111" stroke-width="1">
+      <rect x="74" y="396.1" width="20" height="3.9" fill="#ffffff"/>
+      <rect x="102" y="395.8" width="20" height="4.2" fill="#ffffff"/>
+      <rect x="130" y="395.4" width="20" height="4.6" fill="#ffffff"/>
+      <rect x="158" y="395.4" width="20" height="4.6" fill="#ffffff"/>
+      <rect x="186" y="395.1" width="20" height="4.9" fill="#ffffff"/>
+      <rect x="214" y="394.8" width="20" height="5.2" fill="#ffffff"/>
+      <rect x="242" y="394.8" width="20" height="5.2" fill="#ffffff"/>
+      <rect x="270" y="394.5" width="20" height="5.5" fill="#ffffff"/>
+      <rect x="298" y="394.1" width="20" height="5.9" fill="#ffffff"/>
+      <rect x="326" y="394.1" width="20" height="5.9" fill="#ffffff"/>
+      <rect x="354" y="393.8" width="20" height="6.2" fill="#ffffff"/>
+      <rect x="382" y="393.5" width="20" height="6.5" fill="#ffffff"/>
+      <rect x="410" y="393.1" width="20" height="6.9" fill="#ffffff"/>
+      <rect x="438" y="392.8" width="20" height="7.2" fill="#ffffff"/>
+      <rect x="466" y="392.2" width="20" height="7.8" fill="#ffffff"/>
+      <rect x="494" y="391.2" width="20" height="8.8" fill="#ffffff"/>
+      <rect x="522" y="389.9" width="20" height="10.1" fill="#ffffff"/>
+      <rect x="550" y="385.0" width="20" height="15.0" fill="#ffffff"/>
+      <rect x="578" y="262.9" width="20" height="137.1" fill="#e6e6e6" stroke-width="3.5"/>
+      <rect x="606" y="90.0" width="20" height="310.0" fill="#e6e6e6" stroke-width="3.5"/>
+    </g>
+
+    <line x1="70" y1="371.7" x2="640" y2="371.7" stroke="#111111" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <text x="80" y="362" font-size="14" font-weight="bold">dashed line: mean = 86.65 ms</text>
+
+    <g font-size="11" text-anchor="middle">
+      <text x="84" y="391.1">12</text><text x="112" y="390.8">13</text><text x="140" y="390.4">14</text><text x="168" y="390.4">14</text>
+      <text x="196" y="390.1">15</text><text x="224" y="389.8">16</text><text x="252" y="389.8">16</text><text x="280" y="389.5">17</text>
+      <text x="308" y="389.1">18</text><text x="336" y="389.1">18</text><text x="364" y="388.8">19</text><text x="392" y="388.5">20</text>
+      <text x="420" y="388.1">21</text><text x="448" y="387.8">22</text><text x="476" y="387.2">24</text><text x="504" y="386.2">27</text>
+      <text x="532" y="384.9">31</text><text x="560" y="383.0">46</text>
+      <text x="588" y="257.9" font-weight="bold">420</text><text x="616" y="85.0" font-weight="bold">950</text>
+    </g>
+
+    <g font-size="11" text-anchor="middle">
+      <text x="84" y="418">1</text><text x="112" y="418">2</text><text x="140" y="418">3</text><text x="168" y="418">4</text>
+      <text x="196" y="418">5</text><text x="224" y="418">6</text><text x="252" y="418">7</text><text x="280" y="418">8</text>
+      <text x="308" y="418">9</text><text x="336" y="418">10</text><text x="364" y="418">11</text><text x="392" y="418">12</text>
+      <text x="420" y="418">13</text><text x="448" y="418">14</text><text x="476" y="418">15</text><text x="504" y="418">16</text>
+      <text x="532" y="418">17</text><text x="560" y="418">18</text><text x="588" y="418">19</text><text x="616" y="418">20</text>
+    </g>
+    <g font-size="13" font-weight="bold" text-anchor="middle">
+      <text x="336" y="438">p50</text>
+      <text x="560" y="438">p90</text>
+      <text x="588" y="456">p95</text>
+      <text x="616" y="474">p99</text>
+    </g>
+    <g stroke="#111111" stroke-width="1">
+      <line x1="336" y1="422" x2="336" y2="428"/>
+      <line x1="560" y1="422" x2="560" y2="428"/>
+      <line x1="588" y1="422" x2="588" y2="446"/>
+      <line x1="616" y1="422" x2="616" y2="464"/>
+    </g>
+    <text x="70" y="500" font-size="13">Horizontal axis: rank in sorted order. Bold-outlined bars (ranks 19 and 20) are the tail.</text>
+    <text x="70" y="520" font-size="13">Ranks 1 to 18 are all 46 ms or less, yet the mean is above all of them except ranks 19 and 20.</text>
+
+    <rect x="690" y="70" width="240" height="250" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+    <g font-size="15">
+      <text x="704" y="98" font-weight="bold">Statistic</text>
+      <text x="920" y="98" font-weight="bold" text-anchor="end">Value</text>
+      <line x1="700" y1="108" x2="920" y2="108" stroke="#111111" stroke-width="1"/>
+      <text x="704" y="134">mean</text><text x="920" y="134" text-anchor="end">86.65 ms</text>
+      <text x="704" y="164">p50 (rank 10)</text><text x="920" y="164" text-anchor="end">18 ms</text>
+      <text x="704" y="194">p90 (rank 18)</text><text x="920" y="194" text-anchor="end">46 ms</text>
+      <text x="704" y="224">p95 (rank 19)</text><text x="920" y="224" text-anchor="end">420 ms</text>
+      <text x="704" y="254">p99 (rank 20)</text><text x="920" y="254" text-anchor="end">950 ms</text>
+    </g>
+    <g font-size="12">
+      <text x="704" y="282">Nearest rank: rank = ceil(p/100 x n).</text>
+      <text x="704" y="302">With n = 20, p99 is the maximum.</text>
+    </g>
+  </g>
+</svg>

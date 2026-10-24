@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="qp-title qp-desc">
+  <title id="qp-title">Reading a query plan tree with estimates and actuals</title>
+  <desc id="qp-desc">An illustrative plan tree with three nodes: Limit at the top, Sort in the middle, and Seq Scan on orders at the bottom. Each node shows estimated cost and rows. A second set of lines, labeled as added by EXPLAIN ANALYZE, shows actual rows and loops. The bottom scan estimates 10 rows but actually returns 4800, which is marked as the place to investigate. All numbers are invented for illustration.</desc>
+  <defs>
+    <marker id="qp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Rows flow up the tree; compare estimates with actuals</text>
+
+  <g stroke="#111111" stroke-width="2" fill="#f2f2f2">
+    <rect x="40" y="90" width="460" height="100"/>
+    <rect x="40" y="226" width="460" height="100"/>
+    <rect x="40" y="362" width="460" height="100" fill="#ffffff"/>
+  </g>
+  <g font-family="monospace" font-size="15" fill="#111111">
+    <text x="58" y="118" font-weight="bold">Limit</text>
+    <text x="58" y="144">cost=95.0..95.3  est rows=10</text>
+    <text x="58" y="170">actual rows=20  loops=1</text>
+    <text x="58" y="254" font-weight="bold">Sort  (by created_at DESC)</text>
+    <text x="58" y="280">cost=95.0..95.3  est rows=10</text>
+    <text x="58" y="306">actual rows=4800  loops=1</text>
+    <text x="58" y="390" font-weight="bold">Seq Scan on orders</text>
+    <text x="58" y="416">Filter: customer_id = 7</text>
+    <text x="58" y="442">cost=0.00..90.0  est rows=10  actual rows=4800</text>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="270" y1="362" x2="270" y2="330" marker-end="url(#qp-arrow)"/>
+    <line x1="270" y1="226" x2="270" y2="194" marker-end="url(#qp-arrow)"/>
+  </g>
+
+  <rect x="36" y="358" width="468" height="108" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+  <path d="M504 412H560" stroke="#111111" stroke-width="2" fill="none" marker-end="url(#qp-arrow)"/>
+  <g font-family="sans-serif" font-size="15" fill="#111111">
+    <text x="570" y="398" font-weight="bold">Investigate here first</text>
+    <text x="570" y="422">Estimate 10 rows, actual 4800:</text>
+    <text x="570" y="444">the planner's row estimate is far off.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="570" y="110" font-weight="bold">EXPLAIN</text>
+    <text x="570" y="132">Plans only. Shows cost and est rows.</text>
+    <text x="570" y="170" font-weight="bold">EXPLAIN ANALYZE</text>
+    <text x="570" y="192">Runs the statement. Adds actual time,</text>
+    <text x="570" y="214">actual rows, and loops per node.</text>
+    <text x="570" y="252" font-weight="bold">Cost</text>
+    <text x="570" y="274">Planner units, startup..total.</text>
+    <text x="570" y="296">A parent's cost includes its children.</text>
+  </g>
+  <text x="40" y="500" font-family="sans-serif" font-size="13" fill="#111111">All numbers are invented for illustration. Real plans are printed with the same tree layout.</text>
+</svg>

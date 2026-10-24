@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ops-incident-title ops-incident-desc">
+  <title id="ops-incident-title">Incident response from detection to learning</title>
+  <desc id="ops-incident-desc">Five stages left to right: detect, declare and assign roles, contain, recover, and learn. A bar below says that throughout the incident the team keeps a written timeline, preserves evidence, and gives regular updates. Four role boxes list incident command, operations, communications, and planning.</desc>
+  <defs>
+    <marker id="ops-incident-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Contain first, restore service, keep the evidence, then learn</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <rect x="30" y="80" width="168" height="110" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="114" y="108" font-size="15" font-weight="bold">1. Detect</text>
+    <text x="114" y="138">Alert or report</text>
+    <text x="114" y="160">Judge user impact</text>
+
+    <rect x="213" y="80" width="168" height="110" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="297" y="108" font-size="15" font-weight="bold">2. Declare</text>
+    <text x="297" y="138">Name a commander</text>
+    <text x="297" y="160">Assign roles</text>
+
+    <rect x="396" y="80" width="168" height="110" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+    <text x="480" y="108" font-size="15" font-weight="bold">3. Contain</text>
+    <text x="480" y="138">Limit the damage</text>
+    <text x="480" y="160">Stop the spread</text>
+
+    <rect x="579" y="80" width="168" height="110" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="663" y="108" font-size="15" font-weight="bold">4. Recover</text>
+    <text x="663" y="138">Restore service</text>
+    <text x="663" y="160">Verify it is healthy</text>
+
+    <rect x="762" y="80" width="168" height="110" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="846" y="108" font-size="15" font-weight="bold">5. Learn</text>
+    <text x="846" y="138">Blameless review</text>
+    <text x="846" y="160">Follow-up actions</text>
+  </g>
+
+  <path d="M198 135H209" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-incident-arrow)"/>
+  <path d="M381 135H392" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-incident-arrow)"/>
+  <path d="M564 135H575" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-incident-arrow)"/>
+  <path d="M747 135H758" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-incident-arrow)"/>
+
+  <rect x="30" y="215" width="900" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="480" y="243" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Throughout: keep a written timeline, preserve evidence, send regular updates</text>
+
+  <text x="30" y="298" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">Separate roles so people do not step on each other</text>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <rect x="30" y="316" width="210" height="110" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="135" y="346" font-size="15" font-weight="bold">Incident command</text>
+    <text x="135" y="378">Holds the whole picture</text>
+    <text x="135" y="400">Delegates the rest</text>
+
+    <rect x="270" y="316" width="210" height="110" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="375" y="346" font-size="15" font-weight="bold">Operations</text>
+    <text x="375" y="378">Works on the system</text>
+    <text x="375" y="400">Only group changing it</text>
+
+    <rect x="510" y="316" width="210" height="110" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="615" y="346" font-size="15" font-weight="bold">Communications</text>
+    <text x="615" y="378">Updates responders</text>
+    <text x="615" y="400">and stakeholders</text>
+
+    <rect x="750" y="316" width="180" height="110" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="840" y="346" font-size="15" font-weight="bold">Planning</text>
+    <text x="840" y="378">Bugs, handoffs, and</text>
+    <text x="840" y="400">changes to undo later</text>
+  </g>
+
+  <text x="30" y="470" font-family="sans-serif" font-size="13" fill="#111111">Small incidents may have one person in several roles; the roles still need to be explicit.</text>
+</svg>

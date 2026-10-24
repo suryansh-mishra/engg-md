@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">A bounding box keeps false candidates that the exact distance removes</title>
+  <desc id="d">A 20 km by 20 km square bounding box around a center point with an inscribed circle of radius 10 km. Points A, B and C are inside the circle. Points D and E are inside the box but outside the circle, so they are false candidates. Point F is outside the box. A table lists each point's membership and its distance in kilometers.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-size="22" font-weight="bold" fill="#111111">The box finds candidates. The distance decides.</text>
+
+  <rect x="100" y="90" width="400" height="400" fill="none" stroke="#111111" stroke-width="2.5"/>
+  <circle cx="300" cy="290" r="200" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="8 5"/>
+  <line x1="300" y1="290" x2="500" y2="290" stroke="#777777" stroke-width="1"/>
+  <text x="400" y="282" font-size="13" fill="#555555" text-anchor="middle">r = 10 km</text>
+
+  <g fill="#111111" font-size="16" font-weight="bold">
+    <circle cx="300" cy="290" r="6"/><text x="312" y="310">A</text>
+    <circle cx="480" cy="290" r="6"/><text x="456" y="312">B</text>
+    <circle cx="300" cy="100" r="6"/><text x="312" y="108">C</text>
+  </g>
+  <g fill="#ffffff" stroke="#111111" stroke-width="2.5" font-size="16">
+    <rect x="454" y="144" width="12" height="12"/>
+    <rect x="154" y="434" width="12" height="12"/>
+  </g>
+  <g fill="#111111" font-size="16" font-weight="bold">
+    <text x="474" y="156">D</text>
+    <text x="134" y="446">E</text>
+  </g>
+  <path d="M520 282 L528 296 L512 296 Z" fill="#111111"/>
+  <text x="536" y="296" font-size="16" font-weight="bold" fill="#111111">F</text>
+
+  <text x="100" y="516" font-size="13" fill="#555555">Box half-width 10 km at 60&#176;N (about &#177;0.17986&#176; lon, &#177;0.08993&#176; lat). Circle area / box area = &#960;/4 &#8776; 78.5%.</text>
+
+  <text x="580" y="130" font-size="15" font-weight="bold" fill="#111111">Point</text>
+  <text x="650" y="130" font-size="15" font-weight="bold" fill="#111111">In box</text>
+  <text x="730" y="130" font-size="15" font-weight="bold" fill="#111111">In circle</text>
+  <text x="830" y="130" font-size="15" font-weight="bold" fill="#111111">Distance</text>
+  <line x1="570" y1="140" x2="930" y2="140" stroke="#111111" stroke-width="1.5"/>
+  <g font-size="15" fill="#111111">
+    <text x="580" y="168">A</text><text x="650" y="168">yes</text><text x="730" y="168">yes</text><text x="830" y="168">0.00 km</text>
+    <text x="580" y="200">B</text><text x="650" y="200">yes</text><text x="730" y="200">yes</text><text x="830" y="200">9.00 km</text>
+    <text x="580" y="232">C</text><text x="650" y="232">yes</text><text x="730" y="232">yes</text><text x="830" y="232">9.50 km</text>
+    <text x="580" y="264">D</text><text x="650" y="264">yes</text><text x="730" y="264">no</text><text x="830" y="264">10.63 km</text>
+    <text x="580" y="296">E</text><text x="650" y="296">yes</text><text x="730" y="296">no</text><text x="830" y="296">10.26 km</text>
+    <text x="580" y="328">F</text><text x="650" y="328">no</text><text x="730" y="328">no</text><text x="830" y="328">11.00 km</text>
+  </g>
+  <line x1="570" y1="342" x2="930" y2="342" stroke="#111111" stroke-width="1.5"/>
+
+  <g font-size="15" fill="#111111">
+    <text x="570" y="376">Box keeps 5 candidates (A to E).</text>
+    <text x="570" y="400">Exact distance keeps 3 (A, B, C).</text>
+    <text x="570" y="424">D and E are false candidates.</text>
+  </g>
+  <g font-size="13" fill="#555555">
+    <circle cx="578" cy="444" r="5" fill="#111111"/><text x="592" y="449">filled dot: inside the circle</text>
+    <rect x="573" y="458" width="10" height="10" fill="#ffffff" stroke="#111111" stroke-width="2"/><text x="592" y="467">hollow square: in box, outside circle</text>
+    <path d="M578 475 L584 485 L572 485 Z" fill="#111111"/><text x="592" y="485">triangle: outside the box</text>
+  </g>
+</svg>

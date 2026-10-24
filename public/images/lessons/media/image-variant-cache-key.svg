@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ik-title" aria-describedby="ik-desc">
+  <title id="ik-title">Image variants: normalize requests, then build the cache key</title>
+  <desc id="ik-desc">Four example requests enter edge rules. The rules check authorization, keep only width and format, and allow listed values. Two valid requests become cache keys naming image, version, width, and format. Two requests with unlisted widths are rejected before any origin work. Three boxes below describe a key that is too small, a key that is too large, and per-user bytes stored under a shared key.</desc>
+  <defs>
+    <marker id="ik-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="34" font-family="sans-serif" font-size="20" fill="#111111">The cache key names every input that changes the bytes</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="40" y="56" width="280" height="44"/>
+    <rect x="40" y="116" width="280" height="44"/>
+    <rect x="40" y="176" width="280" height="44"/>
+    <rect x="40" y="236" width="280" height="44"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#111111">
+    <text x="52" y="76">/img/9f2/v3?w=400&amp;fmt=webp</text>
+    <text x="52" y="92" font-family="sans-serif" font-size="11">valid</text>
+    <text x="52" y="136">/img/9f2/v3?w=800&amp;fmt=jpeg</text>
+    <text x="52" y="152" font-family="sans-serif" font-size="11">valid</text>
+    <text x="52" y="196">/img/9f2/v3?w=403</text>
+    <text x="52" y="212" font-family="sans-serif" font-size="11">width not on the list</text>
+    <text x="52" y="256">/img/9f2/v3?w=99999</text>
+    <text x="52" y="272" font-family="sans-serif" font-size="11">width not on the list</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="380" y="56" width="220" height="224" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="392" y="80" font-weight="bold">Edge rules</text>
+    <text x="392" y="106">1 check signature or cookie</text>
+    <text x="392" y="130">2 keep only w and fmt</text>
+    <text x="392" y="154">3 w must be 200, 400, or 800</text>
+    <text x="392" y="178">4 fmt must be webp or jpeg</text>
+    <text x="392" y="202">5 build key from what is left</text>
+    <text x="392" y="236">Rules run before the cache</text>
+    <text x="392" y="254">lookup and before any origin</text>
+    <text x="392" y="270">or transform work.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="680" y="56" width="240" height="44" fill="#e0e0e0"/>
+    <rect x="680" y="116" width="240" height="44" fill="#e0e0e0"/>
+    <rect x="680" y="176" width="240" height="104" fill="#ffffff" stroke-dasharray="6 4"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#111111">
+    <text x="692" y="76">key 9f2|v3|400|webp</text>
+    <text x="692" y="136">key 9f2|v3|800|jpeg</text>
+  </g>
+  <g font-family="sans-serif" font-size="11" fill="#111111">
+    <text x="692" y="92">one cached object</text>
+    <text x="692" y="152">one cached object</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="692" y="200" font-weight="bold">Rejected</text>
+    <text x="692" y="224">400 error returned.</text>
+    <text x="692" y="244">No origin fetch, no</text>
+    <text x="692" y="264">image decode.</text>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ik-arrow)">
+    <path d="M322 78H378"/>
+    <path d="M322 138H378"/>
+    <path d="M322 198H378"/>
+    <path d="M322 258H378"/>
+    <path d="M602 78H678"/>
+    <path d="M602 138H678"/>
+    <path d="M602 228H678" stroke-dasharray="6 4"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#f2f2f2">
+    <rect x="40" y="320" width="280" height="130"/>
+    <rect x="340" y="320" width="280" height="130"/>
+    <rect x="640" y="320" width="280" height="130"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="344" font-weight="bold">Key too small</text>
+    <text x="52" y="368">Key is domain + path only.</text>
+    <text x="52" y="388">w=400 fills the entry; a</text>
+    <text x="52" y="408">w=800 request gets the</text>
+    <text x="52" y="428">400 px image.</text>
+    <text x="352" y="344" font-weight="bold">Key too large</text>
+    <text x="352" y="368">utm=a and utm=b make two</text>
+    <text x="352" y="388">entries for identical bytes.</text>
+    <text x="352" y="408">Hit ratio falls, transforms</text>
+    <text x="352" y="428">repeat.</text>
+    <text x="652" y="344" font-weight="bold">Per-user bytes, shared key</text>
+    <text x="652" y="368">A valid signature proves access</text>
+    <text x="652" y="388">to the path, not which bytes.</text>
+    <text x="652" y="408">Key the variant, authorize each</text>
+    <text x="652" y="428">request, or do not share-cache.</text>
+  </g>
+</svg>

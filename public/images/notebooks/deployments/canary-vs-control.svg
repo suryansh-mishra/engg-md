@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dep-canary-title dep-canary-desc">
+  <title id="dep-canary-title">Canary compared with a control group</title>
+  <desc id="dep-canary-desc">Incoming traffic is split into a small canary population that runs the new version and a large control population that runs the current version, with comparable concurrent traffic. Both call one shared dependency such as a database. Three checks are shown: compare canary and control in the same time window; check absolute service level objectives, not just the difference; and watch the shared dependency for harm. A note says that no difference between canary and control does not clear a change that harms the shared dependency, and that missing or NaN data is not a pass.</desc>
+  <defs>
+    <marker id="dep-canary-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">A canary is judged against a control, a target, and what it shares</text>
+
+  <rect x="30" y="80" width="150" height="70" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="105" y="110" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111111">Incoming</text>
+  <text x="105" y="130" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111111">traffic</text>
+
+  <rect x="290" y="62" width="250" height="60" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <rect x="290" y="150" width="250" height="100" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="415" y="88" font-size="14" font-weight="bold">Canary: new version</text>
+    <text x="415" y="108" font-size="12">small share, e.g. 5%</text>
+    <text x="415" y="188" font-size="14" font-weight="bold">Control: current version</text>
+    <text x="415" y="210" font-size="12">large share, same time window,</text>
+    <text x="415" y="228" font-size="12">comparable users and requests</text>
+  </g>
+  <rect x="680" y="100" width="250" height="110" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="805" y="136" font-size="14" font-weight="bold">Shared dependency</text>
+    <text x="805" y="158" font-size="12">database, cache, queue,</text>
+    <text x="805" y="176" font-size="12">downstream service</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M180 105L286 92" marker-end="url(#dep-canary-arrow)"/>
+    <path d="M180 125L286 195" marker-end="url(#dep-canary-arrow)"/>
+    <path d="M540 92L676 130" marker-end="url(#dep-canary-arrow)"/>
+    <path d="M540 195L676 175" marker-end="url(#dep-canary-arrow)"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="30" y="285" width="285" height="125"/>
+    <rect x="337" y="285" width="285" height="125"/>
+    <rect x="645" y="285" width="285" height="125"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="46" y="311" font-size="14" font-weight="bold">1 Compare to control</text>
+    <text x="46" y="335" font-size="12">Same window, comparable traffic.</text>
+    <text x="46" y="353" font-size="12">Small samples are noisy: wait</text>
+    <text x="46" y="371" font-size="12">for enough requests, and for</text>
+    <text x="46" y="389" font-size="12">slow effects to appear.</text>
+    <text x="353" y="311" font-size="14" font-weight="bold">2 Check absolute targets</text>
+    <text x="353" y="335" font-size="12">Canary and control can both be</text>
+    <text x="353" y="353" font-size="12">bad, or already burning budget.</text>
+    <text x="353" y="371" font-size="12">Judge against the SLO, not only</text>
+    <text x="353" y="389" font-size="12">against the control.</text>
+    <text x="661" y="311" font-size="14" font-weight="bold">3 Watch what is shared</text>
+    <text x="661" y="335" font-size="12">A change can harm the shared</text>
+    <text x="661" y="353" font-size="12">dependency equally for both groups,</text>
+    <text x="661" y="371" font-size="12">for example by slower queries</text>
+    <text x="661" y="389" font-size="12">or more connections.</text>
+  </g>
+
+  <rect x="30" y="435" width="900" height="75" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="463" font-size="14" font-weight="bold">No difference is not the same as safe.</text>
+    <text x="48" y="487" font-size="13">If both groups suffer together, the comparison shows nothing. Missing or NaN data is not a pass. Set abort rules first.</text>
+  </g>
+</svg>

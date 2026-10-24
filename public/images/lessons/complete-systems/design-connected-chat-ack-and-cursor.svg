@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dcc-title dcc-desc">
+  <title id="dcc-title">A lost acknowledgment is repaired by a retry and a cursor</title>
+  <desc id="dcc-desc">A sequence between a phone, the chat service with its database, and a laptop. Step 1: the phone sends message c-91. Step 2: in one transaction the service locks the conversation row, checks for a duplicate and for current membership, moves the counter from 41 to 42, and commits the row for c-91. Step 3: the acknowledgment is lost when the link drops. Step 4: the phone reconnects and resends c-91. Step 5: the same sender, client ID and body find the existing row, and the service returns sequence 42 with no new row. Step 6: the laptop reconnects with after-sequence 40. Step 7: the service returns sequences 41 and 42 after a membership check, and the laptop cursor becomes 42. A note says the acknowledgment is the commit, the retry key is conversation plus sender plus client ID, and the cursor is the highest contiguous stored sequence.</desc>
+  <defs>
+    <marker id="dcc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">The commit is the acknowledgment; the cursor is the repair</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">One conversation, last_seq = 41 before the send. The laptop has been closed since sequence 40.</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="70" y="78" width="160" height="40" fill="#d9d9d9"/>
+    <rect x="370" y="78" width="220" height="40" fill="#d9d9d9"/>
+    <rect x="730" y="78" width="160" height="40" fill="#d9d9d9"/>
+  </g>
+  <g stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4">
+    <line x1="150" y1="118" x2="150" y2="446"/>
+    <line x1="480" y1="118" x2="480" y2="446"/>
+    <line x1="810" y1="118" x2="810" y2="446"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="150" y="103">Phone</text>
+    <text x="480" y="103">Chat service + database</text>
+    <text x="810" y="103">Laptop</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dcc-arrow)">
+    <line x1="150" y1="164" x2="478" y2="164"/>
+    <line x1="480" y1="266" x2="152" y2="266" stroke-dasharray="6 4"/>
+    <line x1="150" y1="304" x2="478" y2="304"/>
+    <line x1="480" y1="342" x2="152" y2="342"/>
+    <line x1="810" y1="380" x2="482" y2="380"/>
+    <line x1="480" y1="418" x2="808" y2="418"/>
+  </g>
+  <rect x="325" y="174" width="310" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <g stroke="#111111" stroke-width="2.5">
+    <line x1="296" y1="256" x2="316" y2="276"/>
+    <line x1="316" y1="256" x2="296" y2="276"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="315" y="156">1  send c-91 (client message id)</text>
+    <text x="480" y="192">2  one transaction: lock conversation row,</text>
+    <text x="480" y="210">dedup, member check, last_seq 41 to 42,</text>
+    <text x="480" y="228">insert row (42, c-91), commit</text>
+    <text x="420" y="259">3  ack lost, link drops</text>
+    <text x="315" y="296">4  reconnect, resend c-91</text>
+    <text x="315" y="334">5  same id and body: ack seq 42, no new row</text>
+    <text x="645" y="372">6  reconnect, after_seq = 40</text>
+    <text x="645" y="410">7  rows 41, 42 after member check; cursor 42</text>
+  </g>
+
+  <rect x="30" y="456" width="900" height="66" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="44" y="478">Acknowledged means committed. The sequence is the order; the retry key is conversation, sender and client id.</text>
+    <text x="44" y="498">The cursor is the highest contiguous stored sequence, so an own ack of 42 does not skip a missing 41.</text>
+  </g>
+</svg>

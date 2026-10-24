@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">Recommendation feedback loop with a seen-item filter</title>
+  <desc id="d">A loop of eight boxes. Candidates flow into a seen filter, then a ranker that logs rank and propensity, then shown items, then user feedback. Feedback flows into an at-least-once event log. The event log feeds a training and offline evaluation box, which feeds the ranker, and a seen store, which feeds the seen filter.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-size="22" font-weight="bold" fill="#111111">What the system shows becomes what it learns from</text>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="2">
+    <rect x="45" y="110" width="180" height="64"/><rect x="275" y="110" width="180" height="64"/>
+    <rect x="505" y="110" width="180" height="64"/><rect x="735" y="110" width="180" height="64"/>
+    <rect x="735" y="360" width="180" height="64"/><rect x="505" y="360" width="180" height="64"/>
+    <rect x="275" y="360" width="180" height="64"/><rect x="45" y="360" width="180" height="64"/>
+  </g>
+  <g font-size="15" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="135" y="138">Candidates</text><text x="365" y="138">Seen filter</text>
+    <text x="595" y="138">Ranker</text><text x="825" y="138">Shown items</text>
+    <text x="825" y="388">User feedback</text><text x="595" y="388">Event log</text>
+    <text x="365" y="388">Train and evaluate</text><text x="135" y="388">Seen store</text>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="135" y="158">from retrieval</text><text x="365" y="158">drops seen items</text>
+    <text x="595" y="158">logs rank + propensity</text><text x="825" y="158">ranked list</text>
+    <text x="825" y="408">click, dwell, hide</text><text x="595" y="408">dedupe by event ID</text>
+    <text x="365" y="408">temporal split, IPS</text><text x="135" y="408">set or rotating Bloom</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="225" y1="142" x2="267" y2="142"/><line x1="455" y1="142" x2="497" y2="142"/><line x1="685" y1="142" x2="727" y2="142"/>
+    <line x1="825" y1="174" x2="825" y2="352"/>
+    <line x1="735" y1="392" x2="693" y2="392"/><line x1="505" y1="392" x2="463" y2="392"/>
+    <polyline points="335,360 335,300 560,300 560,182"/>
+    <polyline points="595,424 595,470 135,470 135,432"/>
+    <polyline points="135,360 135,240 400,240 400,182"/>
+  </g>
+  <g fill="#111111">
+    <path d="M275 142 l-10 -5 v10 z"/><path d="M505 142 l-10 -5 v10 z"/><path d="M735 142 l-10 -5 v10 z"/>
+    <path d="M825 360 l-5 -10 h10 z"/>
+    <path d="M685 392 l10 -5 v10 z"/><path d="M455 392 l10 -5 v10 z"/>
+    <path d="M560 174 l-5 10 h10 z"/><path d="M135 424 l-5 10 h10 z"/><path d="M400 174 l-5 10 h10 z"/>
+  </g>
+
+  <g font-size="13" fill="#111111">
+    <text x="815" y="270" text-anchor="end">user sees, or never sees</text>
+    <text x="410" y="294">new model</text>
+    <text x="145" y="264">seen IDs</text>
+    <text x="145" y="488">rebuildable from the log</text>
+  </g>
+  <text x="40" y="518" font-size="13" fill="#555555">A small randomized slice of eligible items, with logged propensities, keeps evaluation from reflecting only what the old ranker chose.</text>
+</svg>

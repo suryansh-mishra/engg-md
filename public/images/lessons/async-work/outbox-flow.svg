@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ob-title ob-desc">
+  <title id="ob-title">Transactional outbox: one commit, then at-least-once relay</title>
+  <desc id="ob-desc">A service writes a business row and an outbox row in one database transaction. After the commit, a relay or a change-data-capture reader reads the outbox and publishes to a broker. A crash after publishing and before recording progress republishes the event, so the consumer deduplicates by event id. The atomic part is only the database transaction; everything after the commit is asynchronous and can repeat.</desc>
+  <defs>
+    <marker id="ob-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Only the first step is atomic</text>
+
+  <rect x="30" y="100" width="130" height="80" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="95" y="145" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Service</text>
+  <line x1="160" y1="140" x2="206" y2="140" stroke="#111111" stroke-width="2" marker-end="url(#ob-arrow)"/>
+
+  <rect x="210" y="86" width="240" height="108" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="330" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Database, one transaction</text>
+  <rect x="226" y="124" width="95" height="50" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="273" y="154" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">orders</text>
+  <rect x="337" y="124" width="95" height="50" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="384" y="154" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">outbox</text>
+  <line x1="450" y1="140" x2="496" y2="140" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ob-arrow)"/>
+
+  <rect x="500" y="100" width="150" height="80" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="575" y="135" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Relay (poll) or</text>
+  <text x="575" y="155" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">CDC reader</text>
+  <line x1="650" y1="140" x2="696" y2="140" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ob-arrow)"/>
+  <rect x="700" y="100" width="100" height="80" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="750" y="145" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Broker</text>
+  <line x1="800" y1="140" x2="826" y2="140" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ob-arrow)"/>
+  <rect x="830" y="100" width="105" height="80" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="882" y="135" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Consumer</text>
+  <text x="882" y="155" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">dedup by id</text>
+
+  <text x="330" y="222" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">solid: atomic</text>
+  <text x="700" y="222" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">dashed: asynchronous, can repeat</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="276" font-weight="bold">1. Business row and outbox row commit together, or neither exists.</text>
+    <text x="40" y="304">2. The relay or CDC reader sees only committed outbox rows.</text>
+    <text x="40" y="332">3. It publishes, then records its progress (published_at, or a log position).</text>
+    <text x="40" y="360" font-weight="bold">4. A crash between publish and progress republishes the event.</text>
+    <text x="40" y="388">5. The consumer deduplicates by the outbox id and commits its own effect.</text>
+  </g>
+
+  <line x1="30" y1="412" x2="930" y2="412" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="444" font-weight="bold">Not covered</text>
+    <text x="40" y="468">The outbox does not commit work in other systems. An offset committed after the consumer</text>
+    <text x="40" y="490">reads says nothing about whether its email was sent.</text>
+  </g>
+</svg>

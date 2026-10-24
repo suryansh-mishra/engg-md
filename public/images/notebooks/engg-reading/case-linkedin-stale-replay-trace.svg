@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="lis-title" aria-describedby="lis-desc">
+  <title id="lis-title">A lagging saved position replays old records over newer state</title>
+  <desc id="lis-desc">One invented log partition holds offsets 2 to 5: name equals B, name equals C, likes plus one, and name equals D. The sink applied offsets 2 to 5 but only position 3 was saved. After a restart the consumer resumes at offset 3. An unguarded sink writes name equals C after D was already stored, then writes D again, so readers can briefly see the older value; replaying the likes increment would also count it twice. A sink that stores the source offset as a version and applies only newer offsets ignores the replayed records and stays at D, version 5. The guard is this lesson's mitigation, not from the essay.</desc>
+  <defs>
+    <marker id="lis-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-family="sans-serif" font-size="20" fill="#111111">Ordered offsets do not order the effects of a replay</text>
+
+  <text x="40" y="76" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Log partition for user 7 (invented records)</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="88" width="140" height="46" fill="#ffffff"/>
+    <rect x="200" y="88" width="140" height="46" fill="#ffffff"/>
+    <rect x="360" y="88" width="140" height="46" fill="#ffffff"/>
+    <rect x="520" y="88" width="140" height="46" fill="#ffffff"/>
+    <rect x="690" y="88" width="230" height="46" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="110" y="107" font-weight="bold">offset 2</text>
+    <text x="110" y="124">name = B</text>
+    <text x="270" y="107" font-weight="bold">offset 3</text>
+    <text x="270" y="124">name = C</text>
+    <text x="430" y="107" font-weight="bold">offset 4</text>
+    <text x="430" y="124">likes + 1</text>
+    <text x="590" y="107" font-weight="bold">offset 5</text>
+    <text x="590" y="124">name = D</text>
+    <text x="805" y="107">Sink applied offsets 2 to 5</text>
+    <text x="805" y="124">Saved position: 3</text>
+  </g>
+  <path d="M270 168V138" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#lis-arrow)"/>
+  <text x="270" y="186" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">After restart, resume here</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="206" width="430" height="290" fill="#ffffff"/>
+    <rect x="490" y="206" width="430" height="290" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="56" y="232" font-size="14" font-weight="bold">Unguarded sink: applies what it reads</text>
+    <text x="506" y="232" font-size="14" font-weight="bold">Guarded sink: stores the offset as a version</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="56" y="272" width="96" height="52" fill="#ffffff"/>
+    <rect x="204" y="272" width="96" height="52" fill="#d9d9d9"/>
+    <rect x="352" y="272" width="96" height="52" fill="#ffffff"/>
+    <rect x="506" y="272" width="96" height="52" fill="#ffffff"/>
+    <rect x="654" y="272" width="96" height="52" fill="#ffffff"/>
+    <rect x="802" y="272" width="96" height="52" fill="#ffffff"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none">
+    <path d="M152 298H200" marker-end="url(#lis-arrow)"/>
+    <path d="M300 298H348" marker-end="url(#lis-arrow)"/>
+    <path d="M602 298H650" marker-end="url(#lis-arrow)"/>
+    <path d="M750 298H798" marker-end="url(#lis-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="104" y="294">name = D</text>
+    <text x="104" y="311">at start</text>
+    <text x="252" y="294">name = C</text>
+    <text x="252" y="311">regressed</text>
+    <text x="400" y="294">name = D</text>
+    <text x="400" y="311">again</text>
+    <text x="554" y="294">name = D</text>
+    <text x="554" y="311">version 5</text>
+    <text x="702" y="294">name = D</text>
+    <text x="702" y="311">version 5</text>
+    <text x="850" y="294">name = D</text>
+    <text x="850" y="311">version 5</text>
+    <text x="176" y="268">replay 3</text>
+    <text x="324" y="268">replay 5</text>
+    <text x="626" y="268">replay 3</text>
+    <text x="774" y="268">replay 5</text>
+    <text x="702" y="344">3 &lt; 5, skip</text>
+    <text x="850" y="344">5 not newer, skip</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="56" y="376">Offset 3 is applied after offset 5 already took effect,</text>
+    <text x="56" y="394">so readers can briefly see the older name.</text>
+    <text x="56" y="420">Replaying offset 4 also counts the like twice unless</text>
+    <text x="56" y="438">the increment is made repeat-safe.</text>
+    <text x="506" y="376">Apply a record only if its offset is newer than the</text>
+    <text x="506" y="394">version stored with the value; the sink stays at D.</text>
+    <text x="506" y="420">One live owner must still advance the saved position.</text>
+    <text x="506" y="438">Not in the essay: this lesson's mitigation.</text>
+    <text x="56" y="478" font-style="italic">The log's order is intact in both cases.</text>
+    <text x="506" y="478" font-style="italic">Order of effects is protected by the sink.</text>
+  </g>
+  <text x="40" y="520" font-family="sans-serif" font-size="12" fill="#111111">Records and offsets are invented for illustration; they are not from the essay.</text>
+</svg>

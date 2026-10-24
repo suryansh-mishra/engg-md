@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="ci-title ci-desc">
+  <title id="ci-title">One bad interleaving, with and without a version guard</title>
+  <desc id="ci-desc">A table of six steps in one interleaving, showing the database and two caches. Step 1: the reader misses. Step 2: the reader reads version 1 from the database. Step 3: the writer commits version 2. Step 4: the writer invalidates; the plain cache deletes the key and forgets its version, while the guarded cache stores a tombstone for version 2. Step 5: the reader fills version 1; the plain cache now holds a live stale version 1 while the database is at version 2, and the guarded cache refuses the fill and still has a version 2 tombstone.</desc>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">The delete ran before the late fill, so only a remembered version can reject it</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="56" width="330" height="40" fill="#e8e8e8"/>
+      <rect x="360" y="56" width="150" height="40" fill="#e8e8e8"/>
+      <rect x="510" y="56" width="200" height="40" fill="#e8e8e8"/>
+      <rect x="710" y="56" width="220" height="40" fill="#e8e8e8"/>
+    </g>
+    <g font-size="14" font-weight="bold" text-anchor="middle">
+      <text x="195" y="81">Step (one interleaving)</text>
+      <text x="435" y="81">Database</text>
+      <text x="610" y="81">Cache: plain delete</text>
+      <text x="820" y="81">Cache: guard + tombstone</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="1" fill="#ffffff">
+      <rect x="30" y="96" width="330" height="46"/><rect x="360" y="96" width="150" height="46"/><rect x="510" y="96" width="200" height="46"/><rect x="710" y="96" width="220" height="46"/>
+      <rect x="30" y="142" width="330" height="46"/><rect x="360" y="142" width="150" height="46"/><rect x="510" y="142" width="200" height="46"/><rect x="710" y="142" width="220" height="46"/>
+      <rect x="30" y="188" width="330" height="46"/><rect x="360" y="188" width="150" height="46"/><rect x="510" y="188" width="200" height="46"/><rect x="710" y="188" width="220" height="46"/>
+      <rect x="30" y="234" width="330" height="46"/><rect x="360" y="234" width="150" height="46" fill="#e8e8e8"/><rect x="510" y="234" width="200" height="46"/><rect x="710" y="234" width="220" height="46"/>
+      <rect x="30" y="280" width="330" height="46"/><rect x="360" y="280" width="150" height="46"/><rect x="510" y="280" width="200" height="46"/><rect x="710" y="280" width="220" height="46"/>
+      <rect x="30" y="326" width="330" height="46"/><rect x="360" y="326" width="150" height="46"/><rect x="510" y="326" width="200" height="46" fill="#c8c8c8" stroke-width="2"/><rect x="710" y="326" width="220" height="46" stroke-width="2"/>
+    </g>
+
+    <g font-size="13">
+      <text x="42" y="124">0  start</text>
+      <text x="42" y="170">1  reader: cache miss</text>
+      <text x="42" y="216">2  reader: reads database, holds v1</text>
+      <text x="42" y="262">3  writer: commits v2</text>
+      <text x="42" y="308">4  writer: invalidates key</text>
+      <text x="42" y="354">5  reader: fills the cache with v1</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="435" y="124">v1</text><text x="610" y="124">empty</text><text x="820" y="124">empty</text>
+      <text x="435" y="170">v1</text><text x="610" y="170">empty</text><text x="820" y="170">empty</text>
+      <text x="435" y="216">v1</text><text x="610" y="216">empty</text><text x="820" y="216">empty</text>
+      <text x="435" y="262" font-weight="bold">v2</text><text x="610" y="262">empty</text><text x="820" y="262">empty</text>
+      <text x="435" y="308">v2</text><text x="610" y="308">deleted, version forgotten</text><text x="820" y="308">tombstone: v2 or newer only</text>
+      <text x="435" y="354">v2</text><text x="610" y="354" font-weight="bold">live v1: stale</text><text x="820" y="354" font-weight="bold">fill refused, stays tombstone</text>
+    </g>
+
+    <text x="30" y="404" font-size="13">The fence must be kept while an old fill can still be applied at the cache; versions must advance across delete and recreate.</text>
+    <text x="30" y="424" font-size="13">Bounded model (no tombstone expiry), all 10 interleavings in cache-invalidation.py: 1 stale for the plain delete, 0 with the tombstone.</text>
+  </g>
+</svg>

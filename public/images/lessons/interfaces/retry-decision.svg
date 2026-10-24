@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="er-title er-desc">
+  <title id="er-title">Deciding whether to retry after a failure</title>
+  <desc id="er-desc">A decision diagram. A failure is observed and falls into one of three cases. No response means the outcome is unknown. An error response such as 400, 401, 403, 404, 409 or 422 is a refusal or conflict, and the same request should not be repeated unchanged. A 429 or 503 response, or gRPC UNAVAILABLE, is an error that asks the caller to wait, though it does not by itself prove whether any side effect happened. The first and third cases lead to a retry gate with three conditions: the repeat is safe, budget remains, and the wait uses backoff with jitter. The second case, refusals and conflicts, ends with no automatic retry.</desc>
+  <defs>
+    <marker id="er-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="36" font-size="20" font-weight="bold">A failure is not a retry decision</text>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#e6e6e6">
+      <rect x="370" y="56" width="220" height="40"/>
+    </g>
+    <text x="480" y="82" font-size="15" font-weight="bold" text-anchor="middle">Failure observed by caller</text>
+
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#er-arrow)">
+      <path d="M480,96 L480,116 L165,116 L165,140"/>
+      <path d="M480,96 L480,140"/>
+      <path d="M480,96 L480,116 L795,116 L795,140"/>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="30" y="142" width="270" height="86"/>
+      <rect x="345" y="142" width="270" height="86"/>
+      <rect x="660" y="142" width="270" height="86"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="165" y="166" font-weight="bold">No response</text>
+      <text x="165" y="186">Timeout, reset, lost reply</text>
+      <text x="165" y="206">Outcome is unknown</text>
+
+      <text x="480" y="166" font-weight="bold">Refused or conflicting</text>
+      <text x="480" y="186">400, 401, 403, 404, 409, 422</text>
+      <text x="480" y="206">Terminal for this exact request</text>
+
+      <text x="795" y="166" font-weight="bold">Asked to wait</text>
+      <text x="795" y="186">429 or 503, maybe Retry-After</text>
+      <text x="795" y="206">gRPC UNAVAILABLE</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#er-arrow)">
+      <path d="M165,228 L165,380 L240,380"/>
+      <path d="M795,228 L795,380 L720,380"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#er-arrow)">
+      <line x1="480" y1="228" x2="480" y2="268"/>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" stroke-dasharray="7 5" fill="#ffffff">
+      <rect x="345" y="270" width="270" height="86"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="480" y="294" font-weight="bold">Do not retry unchanged</text>
+      <text x="480" y="314">Fix the input or credentials,</text>
+      <text x="480" y="332">or re-read state after a 409</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#e6e6e6">
+      <rect x="242" y="364" width="476" height="150"/>
+    </g>
+    <g font-size="13">
+      <text x="480" y="388" font-weight="bold" text-anchor="middle">Retry gate: all three must hold</text>
+      <text x="260" y="416">1. The repeat is safe: idempotent by contract, or the</text>
+      <text x="278" y="434">server recognizes a client-supplied request ID.</text>
+      <text x="260" y="460">2. Budget remains: attempt cap and overall deadline.</text>
+      <text x="260" y="486">3. The wait uses backoff with jitter, or Retry-After.</text>
+    </g>
+
+  </g>
+</svg>

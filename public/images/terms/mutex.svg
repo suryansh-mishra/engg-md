@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="mutex-title mutex-desc">
+  <title id="mutex-title">A mutex must cover the whole span where the invariant is false</title>
+  <desc id="mutex-desc">Two timelines for a transfer that subtracts 30 from a and adds 30 to b. With one lock per variable, the transfer releases the lock on a after its first write, so the auditor runs in the gap and reads a plus b as 70. With one pair lock held across both writes, the auditor's trylock fails with EBUSY and the audit after unlock reads 100.</desc>
+  <defs>
+    <marker id="mutex-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">A mutex protects the invariant, not one variable</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="50" width="900" height="162" fill="#ececec"/>
+      <rect x="150" y="84" width="220" height="44" fill="#ffffff"/>
+      <rect x="400" y="84" width="200" height="44" fill="#cfcfcf" stroke-dasharray="6 4"/>
+      <rect x="630" y="84" width="220" height="44" fill="#ffffff"/>
+      <rect x="400" y="148" width="200" height="44" fill="#ffffff"/>
+
+      <rect x="30" y="228" width="900" height="162" fill="#ececec"/>
+      <rect x="150" y="262" width="550" height="44" fill="#cfcfcf"/>
+      <rect x="400" y="326" width="200" height="44" fill="#ffffff"/>
+      <rect x="715" y="326" width="200" height="44" fill="#ffffff"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="46" y="72">A. one lock per variable</text>
+      <text x="46" y="250">B. one lock for the pair</text>
+    </g>
+
+    <g font-size="13">
+      <text x="46" y="111">transfer</text>
+      <text x="46" y="175">auditor</text>
+      <text x="46" y="289">transfer</text>
+      <text x="46" y="353">auditor</text>
+    </g>
+
+    <g font-size="13" text-anchor="middle">
+      <text x="260" y="103">lock a_lock, a = 70,</text>
+      <text x="260" y="119">unlock</text>
+      <text x="500" y="103">a + b = 70</text>
+      <text x="500" y="119">no lock is held</text>
+      <text x="740" y="103">lock b_lock, b = 30,</text>
+      <text x="740" y="119">unlock</text>
+      <text x="500" y="167">reads a and b</text>
+      <text x="500" y="183">sees 70: wrong</text>
+
+      <text x="425" y="281">lock pair_lock, a = 70, b = 30, unlock</text>
+      <text x="425" y="297">a + b = 70 only while the lock is held</text>
+      <text x="500" y="345">trylock fails</text>
+      <text x="500" y="361">EBUSY</text>
+      <text x="815" y="345">lock waits, then reads</text>
+      <text x="815" y="361">sees 100: right</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="500" y1="130" x2="500" y2="145" marker-end="url(#mutex-arrow)"/>
+      <line x1="602" y1="348" x2="712" y2="348" marker-end="url(#mutex-arrow)"/>
+    </g>
+    <text x="656" y="340" font-size="12" text-anchor="middle">after unlock</text>
+
+    <text x="30" y="420" font-size="13">The lock must be held across every moment when a + b is not 100, and every reader must take the same lock.</text>
+  </g>
+</svg>

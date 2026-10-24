@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ack-title ack-desc">
+  <title id="ack-title">Where a consumer crash lands depends on when it acknowledges</title>
+  <desc id="ack-desc">Two rows of three steps. Top row: receive, do the work, then acknowledge. A crash after receive and before the work causes redelivery and the work runs once; a crash after the work and before the ack causes redelivery and the work runs twice; a crash after the ack leaves everything done. Bottom row: receive, acknowledge, then do the work. A crash after receive causes redelivery and the work runs once; a crash after the ack and before the work loses the message and the work never runs; a crash after the work leaves everything done.</desc>
+  <defs>
+    <marker id="ack-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Crash at each gap: what the broker does next</text>
+  <text x="40" y="72" font-family="sans-serif" font-size="14" fill="#111111">An X marks a worker crash between two steps. The work is an effect outside the broker.</text>
+
+  <text x="40" y="118" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111111">Acknowledge after the work</text>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="40" y="134" width="170" height="50" fill="#ffffff"/>
+    <rect x="370" y="134" width="170" height="50" fill="#f2f2f2"/>
+    <rect x="700" y="134" width="170" height="50" fill="#ffffff"/>
+    <line x1="210" y1="159" x2="366" y2="159" marker-end="url(#ack-arrow)"/>
+    <line x1="540" y1="159" x2="696" y2="159" marker-end="url(#ack-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="15" fill="#111111" text-anchor="middle">
+    <text x="125" y="165">1. receive</text><text x="455" y="165">2. do the work</text><text x="785" y="165">3. ack</text>
+  </g>
+  <g stroke="#111111" stroke-width="3">
+    <line x1="280" y1="146" x2="296" y2="162"/><line x1="296" y1="146" x2="280" y2="162"/>
+    <line x1="610" y1="146" x2="626" y2="162"/><line x1="626" y1="146" x2="610" y2="162"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="288" y="206">redelivered;</text><text x="288" y="224">work runs once</text>
+    <text x="618" y="206" font-weight="bold">redelivered;</text><text x="618" y="224" font-weight="bold">work runs twice</text>
+    <text x="900" y="206">after the ack:</text><text x="900" y="224">done</text>
+  </g>
+
+  <line x1="40" y1="256" x2="920" y2="256" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+
+  <text x="40" y="294" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111111">Acknowledge before the work</text>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="40" y="310" width="170" height="50" fill="#ffffff"/>
+    <rect x="370" y="310" width="170" height="50" fill="#ffffff"/>
+    <rect x="700" y="310" width="170" height="50" fill="#f2f2f2"/>
+    <line x1="210" y1="335" x2="366" y2="335" marker-end="url(#ack-arrow)"/>
+    <line x1="540" y1="335" x2="696" y2="335" marker-end="url(#ack-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="15" fill="#111111" text-anchor="middle">
+    <text x="125" y="341">1. receive</text><text x="455" y="341">2. ack</text><text x="785" y="341">3. do the work</text>
+  </g>
+  <g stroke="#111111" stroke-width="3">
+    <line x1="280" y1="322" x2="296" y2="338"/><line x1="296" y1="322" x2="280" y2="338"/>
+    <line x1="610" y1="322" x2="626" y2="338"/><line x1="626" y1="322" x2="610" y2="338"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="288" y="382">redelivered;</text><text x="288" y="400">work runs once</text>
+    <text x="618" y="382" font-weight="bold">message lost;</text><text x="618" y="400" font-weight="bold">work never runs</text>
+    <text x="900" y="382">after the work:</text><text x="900" y="400">done</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="450">Ack after the work gives at-least-once: a duplicate is possible, loss is not.</text>
+    <text x="40" y="474">Ack before the work gives at-most-once: loss is possible, a duplicate is not.</text>
+    <text x="40" y="498">A lost ack, or a timeout that fires while the first worker is still running, looks like the bold case on top.</text>
+  </g>
+</svg>

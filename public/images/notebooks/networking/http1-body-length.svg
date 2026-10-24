@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-labelledby="hb-title hb-desc">
+  <title id="hb-title">How an HTTP/1.1 recipient decides where a message body ends</title>
+  <desc id="hb-desc">A simplified ladder of six questions applied in order, leaving out CONNECT tunnels and a final transfer coding other than chunked. If the message has no body by definition, such as a response to HEAD or a 204 or 304 status, it ends at the blank line after the headers. If both Transfer-Encoding and Content-Length are present, treat it as an error. If chunked is the final transfer coding, read chunks until the zero-size chunk. If there is a valid Content-Length, read exactly that many bytes and treat early end of stream as incomplete. A request with neither has no body. A response with neither is read until the connection closes, so a truncated response cannot be told from a complete one.</desc>
+  <defs>
+    <marker id="hb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="900" height="460" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">Where does the body end? Simplified: first rule that matches</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="60" width="400" height="40" fill="#ffffff"/>
+    <rect x="40" y="126" width="400" height="40" fill="#ffffff"/>
+    <rect x="40" y="192" width="400" height="40" fill="#ffffff"/>
+    <rect x="40" y="258" width="400" height="40" fill="#ffffff"/>
+    <rect x="40" y="324" width="400" height="40" fill="#ffffff"/>
+    <rect x="40" y="390" width="400" height="40" fill="#ffffff"/>
+    <rect x="540" y="60" width="320" height="40" fill="#d9d9d9"/>
+    <rect x="540" y="126" width="320" height="40" fill="#d9d9d9"/>
+    <rect x="540" y="192" width="320" height="40" fill="#d9d9d9"/>
+    <rect x="540" y="258" width="320" height="40" fill="#d9d9d9"/>
+    <rect x="540" y="324" width="320" height="40" fill="#d9d9d9"/>
+    <rect x="540" y="390" width="320" height="40" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="85">1. Response to HEAD, or status 1xx, 204, 304?</text>
+    <text x="52" y="151">2. Both Transfer-Encoding and Content-Length?</text>
+    <text x="52" y="217">3. Transfer-Encoding ends with chunked?</text>
+    <text x="52" y="283">4. A valid Content-Length?</text>
+    <text x="52" y="349">5. A request with neither header?</text>
+    <text x="52" y="415">6. A response with neither header?</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="552" y="85">No body: ends at the blank line</text>
+    <text x="552" y="151">Error: reject, never guess</text>
+    <text x="552" y="217">Read chunks to the size-0 chunk</text>
+    <text x="552" y="283">Read N bytes; early EOF = incomplete</text>
+    <text x="552" y="349">No body</text>
+    <text x="552" y="415">Read to close; truncation invisible</text>
+  </g>
+  <g font-family="sans-serif" font-size="11" fill="#111111">
+    <text x="486" y="76" text-anchor="middle">yes</text>
+    <text x="486" y="142" text-anchor="middle">yes</text>
+    <text x="486" y="208" text-anchor="middle">yes</text>
+    <text x="486" y="274" text-anchor="middle">yes</text>
+    <text x="486" y="340" text-anchor="middle">yes</text>
+    <text x="486" y="406" text-anchor="middle">yes</text>
+    <text x="250" y="117">no</text>
+    <text x="250" y="183">no</text>
+    <text x="250" y="249">no</text>
+    <text x="250" y="315">no</text>
+    <text x="250" y="381">no</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#hb-a)">
+    <path d="M442 90H536"/>
+    <path d="M442 156H536"/>
+    <path d="M442 222H536"/>
+    <path d="M442 288H536"/>
+    <path d="M442 354H536"/>
+    <path d="M442 420H536"/>
+    <path d="M240 102V122"/>
+    <path d="M240 168V188"/>
+    <path d="M240 234V254"/>
+    <path d="M240 300V320"/>
+    <path d="M240 366V386"/>
+  </g>
+  <text x="450" y="452" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">Omits CONNECT tunnels and a final transfer coding other than chunked (see RFC 9112 6.3).</text>
+</svg>

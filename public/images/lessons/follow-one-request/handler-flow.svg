@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 570" width="840" height="570" role="img" aria-labelledby="title desc">
+  <title id="title">The handler's decision flow</title>
+  <desc id="desc">Validate the book ID. Invalid input returns 400. Valid input leads to a database query. A temporary database outage returns 503. A successful query with no matching row returns 404; a matching row returns 200 and JSON.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="m1 1 5 3-5 3" fill="none" stroke="#627656" stroke-width="1.4"/></marker>
+  </defs>
+  <rect width="840" height="570" rx="8" fill="#f5f6ed"/>
+  <text x="25" y="31" font-family="monospace" font-size="10" fill="#687363">02 / AN EXPLICIT RESPONSE POLICY</text>
+  <g fill="none" stroke="#627656" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M420 76v28"/>
+    <path d="M320 151h-88"/>
+    <path d="M420 198v39"/>
+    <path d="M530 264h91"/>
+    <path d="M420 290v33"/>
+    <path d="M320 370h-88"/>
+    <path d="M420 417v43"/>
+  </g>
+  <rect x="310" y="32" width="220" height="44" rx="8" fill="#234737"/>
+  <text x="420" y="60" text-anchor="middle" font-family="monospace" font-size="13" fill="#f5f7ed">GET /books/:id</text>
+  <path d="m420 104 100 47-100 47-100-47Z" fill="#e8efdc" stroke="#bccaab"/>
+  <g text-anchor="middle" font-family="sans-serif" fill="#28392e"><text x="420" y="148" font-size="12">Positive integer</text><text x="420" y="165" font-size="12">ID?</text></g>
+  <rect x="41" y="126" width="190" height="50" rx="8" fill="#f3ebdf" stroke="#d7cbb5"/>
+  <text x="136" y="156" text-anchor="middle" font-family="monospace" font-size="12" fill="#715c38">400 Bad Request</text>
+  <rect x="310" y="238" width="220" height="52" rx="8" fill="#fffef8" stroke="#cad4bc"/>
+  <text x="420" y="269" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#28392e">Query PostgreSQL</text>
+  <rect x="622" y="239" width="192" height="50" rx="8" fill="#f3ebdf" stroke="#d7cbb5"/>
+  <text x="718" y="260" text-anchor="middle" font-family="monospace" font-size="12" fill="#715c38">503 Service</text><text x="718" y="278" text-anchor="middle" font-family="monospace" font-size="12" fill="#715c38">Unavailable</text>
+  <path d="m420 323 100 47-100 47-100-47Z" fill="#e8efdc" stroke="#bccaab"/>
+  <g text-anchor="middle" font-family="sans-serif" fill="#28392e"><text x="420" y="367" font-size="12">Matching row</text><text x="420" y="384" font-size="12">returned?</text></g>
+  <rect x="41" y="345" width="190" height="50" rx="8" fill="#eeeedf" stroke="#d0d1b8"/>
+  <text x="136" y="375" text-anchor="middle" font-family="monospace" font-size="12" fill="#5d644c">404 Not Found</text>
+  <rect x="310" y="461" width="220" height="52" rx="8" fill="#234737"/>
+  <text x="420" y="493" text-anchor="middle" font-family="monospace" font-size="13" fill="#f5f7ed">200 OK + book JSON</text>
+  <g font-family="monospace" font-size="10" fill="#687363">
+    <text x="252" y="139">invalid</text><text x="431" y="220">valid</text>
+    <text x="540" y="235">temporary</text><text x="540" y="248">outage</text>
+    <text x="431" y="311">query succeeded</text><text x="263" y="359">no row</text><text x="431" y="440">row exists</text>
+  </g>
+  <text x="420" y="548" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#687363">Missing data and unavailable data are different outcomes. Unexpected errors require their own reporting.</text>
+</svg>

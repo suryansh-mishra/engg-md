@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dpc-title dpc-desc">
+  <title id="dpc-title">Authoritative catalog, derived copies, and the order boundary</title>
+  <desc id="dpc-desc">An authoritative database holds products, prices with a version, and inventory. Change events flow to derived copies: a search index and a page cache that can lag. A shopper sees price version 7 from the derived copy and sends a checkout that carries that version back to the authoritative database. A box describes the order transaction: it validates quantities and active SKUs, locks each price row and compares versions, answers with a conflict and the current price when they differ, applies conditional stock updates that must each change exactly one row or roll back the whole order, and stores a server-computed total.</desc>
+  <defs>
+    <marker id="dpc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Browse from derived copies, decide orders from the authority</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Illustrative numbers: a price changes from version 7 to version 8 while a cached page still shows 7.</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="90" width="270" height="150" fill="#d9d9d9"/>
+    <rect x="620" y="90" width="300" height="150" fill="#f2f2f2"/>
+    <rect x="620" y="290" width="300" height="60" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="56" y="116" font-weight="bold">Authoritative database</text>
+    <text x="56" y="142">products, sku_prices (with version)</text>
+    <text x="56" y="164">inventory, on_hand never below 0</text>
+    <text x="56" y="204">price is now version 8 = 15.00</text>
+    <text x="636" y="116" font-weight="bold">Derived copies</text>
+    <text x="636" y="142">search index, page cache</text>
+    <text x="636" y="164">may lag; can be rebuilt</text>
+    <text x="636" y="204">still shows version 7 = 20.00</text>
+    <text x="636" y="316">Shopper</text>
+    <text x="636" y="338">sees 20.00 and checks out</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dpc-arrow)">
+    <line x1="310" y1="165" x2="618" y2="165"/>
+    <line x1="770" y1="240" x2="770" y2="288"/>
+    <polyline points="618,325 175,325 175,242"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="464" y="154">change events, in order per product</text>
+    <text x="400" y="314">checkout carries sku, quantity, price version 7</text>
+  </g>
+
+  <rect x="30" y="366" width="900" height="152" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="387" font-weight="bold">Order transaction, against the authoritative database only</text>
+    <text x="46" y="406">1. Validate: positive quantities, active SKUs, lines sorted by SKU; claim the unique intent_key.</text>
+    <text x="46" y="425">2. Lock each price row (FOR SHARE) and compare versions. Version 8 differs from 7: roll back, reply 409.</text>
+    <text x="46" y="444">3. Take stock per line; exactly one row must change, or the whole order rolls back:</text>
+  </g>
+  <text x="62" y="463" font-family="monospace" font-size="13" fill="#111111">UPDATE inventory SET on_hand = on_hand - :q WHERE sku = :sku AND on_hand &gt;= :q</text>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="483">4. Store price and quantity on each line and a server-computed total; payment charges that total.</text>
+    <text x="46" y="504">Search and cache only decide what to show. They never decide what to charge or whether stock exists.</text>
+  </g>
+</svg>

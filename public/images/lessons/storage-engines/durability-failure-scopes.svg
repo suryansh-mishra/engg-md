@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dr-title" aria-describedby="dr-desc">
+  <title id="dr-title">Durability depends on which failure you name</title>
+  <desc id="dr-desc">A five-row table. For each failure, it shows what must be true for data to survive and what remains uncovered. Process crash needs the data handed to the operating system. Operating system crash or power loss needs a flush to stable media that the drive honors. Loss of one disk or machine needs a second copy on another machine before acknowledgment. Loss of a rack, zone, or site needs copies in separate failure domains. Silent corruption or operator error needs checksums to detect it plus an older, independent, tested backup. Notes below say that checksums detect but do not repair or authenticate, and that a replica is not a backup.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">"Durable" means durable against a stated failure</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">
+    <text x="40" y="82">Failure</text>
+    <text x="290" y="82">What must be true for the data to survive</text>
+    <text x="640" y="82">What it does not cover</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="92" width="230" height="56" fill="#e0e0e0"/>
+    <rect x="270" y="92" width="360" height="56" fill="#ffffff"/>
+    <rect x="630" y="92" width="290" height="56" fill="#f2f2f2"/>
+    <rect x="40" y="148" width="230" height="56" fill="#e0e0e0"/>
+    <rect x="270" y="148" width="360" height="56" fill="#ffffff"/>
+    <rect x="630" y="148" width="290" height="56" fill="#f2f2f2"/>
+    <rect x="40" y="204" width="230" height="56" fill="#e0e0e0"/>
+    <rect x="270" y="204" width="360" height="56" fill="#ffffff"/>
+    <rect x="630" y="204" width="290" height="56" fill="#f2f2f2"/>
+    <rect x="40" y="260" width="230" height="56" fill="#e0e0e0"/>
+    <rect x="270" y="260" width="360" height="56" fill="#ffffff"/>
+    <rect x="630" y="260" width="290" height="56" fill="#f2f2f2"/>
+    <rect x="40" y="316" width="230" height="56" fill="#e0e0e0"/>
+    <rect x="270" y="316" width="360" height="56" fill="#ffffff"/>
+    <rect x="630" y="316" width="290" height="56" fill="#f2f2f2"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="114" font-weight="bold">1. Process crash</text>
+    <text x="52" y="132">(the OS keeps running)</text>
+    <text x="282" y="114">The data was handed to the operating</text>
+    <text x="282" y="132">system, for example a write that returned</text>
+    <text x="642" y="114">An OS crash or power loss can still</text>
+    <text x="642" y="132">drop data that was only buffered</text>
+
+    <text x="52" y="170" font-weight="bold">2. OS crash or power loss</text>
+    <text x="282" y="170">A flush such as fsync reached stable</text>
+    <text x="282" y="188">media, and the drive honors the flush</text>
+    <text x="642" y="170">Write-back caches and drives that</text>
+    <text x="642" y="188">ignore flush can still lose it</text>
+
+    <text x="52" y="226" font-weight="bold">3. One disk or machine lost</text>
+    <text x="282" y="226">A second copy exists on another machine</text>
+    <text x="282" y="244">before the write is acknowledged</text>
+    <text x="642" y="226">Async replicas lag; losing the leader</text>
+    <text x="642" y="244">can drop recent writes</text>
+
+    <text x="52" y="282" font-weight="bold">4. Rack, zone, or site lost</text>
+    <text x="282" y="282">Copies sit in separate failure domains</text>
+    <text x="282" y="300">(power, network, building)</text>
+    <text x="642" y="282">Correlated faults: one bug or bad</text>
+    <text x="642" y="300">deploy can hit every copy</text>
+
+    <text x="52" y="338" font-weight="bold">5. Silent corruption,</text>
+    <text x="52" y="356" font-weight="bold">    or operator error</text>
+    <text x="282" y="338">Checksums to detect it, plus an older,</text>
+    <text x="282" y="356">independent, restore-tested backup</text>
+    <text x="642" y="338">Replicas can copy the damage; a</text>
+    <text x="642" y="356">checksum cannot repair it</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="408">Each row adds protection and leaves a gap. Name the row you are claiming before you call data durable.</text>
+    <text x="40" y="436">A checksum can show that a block changed by accident. It does not repair the block or show who wrote it.</text>
+    <text x="40" y="464">A replica applies the same writes, mistakes and damage included. A backup is a separate, tested copy.</text>
+    <text x="40" y="492">Process crash and power loss are different failures; a success reply does not say which one it survives.</text>
+  </g>
+</svg>

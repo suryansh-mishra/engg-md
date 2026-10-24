@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="bp-title bp-desc">
+  <title id="bp-title">A bounded queue needs a producer that reacts</title>
+  <desc id="bp-desc">A producer sends 3 jobs per tick into a bounded queue with 10 slots, drained by 4 workers that each take 2 ticks per job, a capacity of 2 jobs per tick. When the queue is full, a dashed signal returns to the producer. Three outcomes are listed from the simulation: if the producer reacts by refusing work upstream, depth stays at most 9 and latency at most 7 ticks while 91 of 300 jobs are refused; if the producer ignores the signal and retries at once, there are 6,580 attempts for 300 jobs and 259 are late; with an unbounded queue the backlog reaches 100 and 259 of 300 jobs are late.</desc>
+  <defs>
+    <marker id="bp-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">Capacity is workers / service time; the signal is what protects the queue</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="80" width="150" height="90" fill="#ffffff"/>
+      <rect x="650" y="80" width="140" height="90" fill="#ffffff"/>
+      <rect x="830" y="80" width="100" height="90" fill="#e8e8e8"/>
+    </g>
+    <g stroke="#111111" stroke-width="1" fill="#c8c8c8">
+      <rect x="290" y="105" width="30" height="40"/><rect x="320" y="105" width="30" height="40"/>
+      <rect x="350" y="105" width="30" height="40"/><rect x="380" y="105" width="30" height="40"/>
+      <rect x="410" y="105" width="30" height="40"/><rect x="440" y="105" width="30" height="40"/>
+      <rect x="470" y="105" width="30" height="40"/><rect x="500" y="105" width="30" height="40"/>
+      <rect x="530" y="105" width="30" height="40"/><rect x="560" y="105" width="30" height="40"/>
+    </g>
+    <rect x="285" y="100" width="310" height="50" fill="none" stroke="#111111" stroke-width="2"/>
+    <g font-size="15" font-weight="bold" text-anchor="middle">
+      <text x="105" y="118">Producer</text>
+      <text x="720" y="118">4 workers</text>
+      <text x="880" y="118">Work</text>
+    </g>
+    <g font-size="12" text-anchor="middle">
+      <text x="105" y="140">3 jobs per tick</text>
+      <text x="720" y="140">2 ticks per job</text>
+      <text x="720" y="158">capacity 2 per tick</text>
+      <text x="880" y="140">done</text>
+      <text x="440" y="90" font-size="13" font-weight="bold">bounded queue, K = 10 slots</text>
+      <text x="440" y="170">full: the next job cannot be accepted</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="180" y1="125" x2="281" y2="125" marker-end="url(#bp-arrow)"/>
+      <line x1="599" y1="125" x2="646" y2="125" marker-end="url(#bp-arrow)"/>
+      <line x1="790" y1="125" x2="826" y2="125" marker-end="url(#bp-arrow)"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none" stroke-dasharray="7 5">
+      <line x1="440" y1="176" x2="440" y2="204"/>
+      <line x1="440" y1="204" x2="105" y2="204"/>
+      <line x1="105" y1="204" x2="105" y2="174" marker-end="url(#bp-arrow)"/>
+    </g>
+    <text x="250" y="198" font-size="12" text-anchor="middle" fill="#111111">signal: reject, block, or slow down</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="236" width="290" height="160" fill="#ffffff"/>
+      <rect x="335" y="236" width="290" height="160" fill="#ffffff"/>
+      <rect x="640" y="236" width="290" height="160" fill="#e8e8e8"/>
+    </g>
+    <g font-size="14" font-weight="bold">
+      <text x="46" y="262">Producer reacts</text>
+      <text x="351" y="262">Producer ignores the signal</text>
+      <text x="656" y="262">No bound at all</text>
+    </g>
+    <g font-size="13">
+      <text x="46" y="288">Excess is refused to its caller.</text>
+      <text x="46" y="310">Depth at most 9, latency at most</text>
+      <text x="46" y="332">7 ticks, none late.</text>
+      <text x="46" y="354">91 of 300 jobs refused, visibly.</text>
+
+      <text x="351" y="288">Queue depth stays under 10, but</text>
+      <text x="351" y="310">retries repeat at once: 6,580</text>
+      <text x="351" y="332">attempts for 300 jobs, and 259</text>
+      <text x="351" y="354">are late. The wait moved upstream.</text>
+
+      <text x="656" y="288">Everything is accepted, so depth</text>
+      <text x="656" y="310">reaches 100 and the last job waits</text>
+      <text x="656" y="332">50 ticks. 259 of 300 are late.</text>
+      <text x="656" y="354">Latency and memory both grow.</text>
+    </g>
+    <text x="30" y="424" font-size="12">Numbers are from backpressure.py, a queueing simulation with deadline = 8 ticks; they are not measurements of a real system.</text>
+  </g>
+</svg>

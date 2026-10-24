@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="tls-title tls-desc">
+  <title id="tls-title">A TLS 1.3 handshake and what the client must check</title>
+  <desc id="tls-desc">The client sends ClientHello with its key share and the server name. The server replies with ServerHello and then encrypted EncryptedExtensions, Certificate, CertificateVerify and Finished. The client sends Finished and application data follows, protected by authenticated encryption. A side panel lists what the client checks: the chain leads to a trusted root and is valid in time, the name matches the certificate, and CertificateVerify proves the key. A separate note says that early data sent before the handshake completes can be replayed.</desc>
+  <defs>
+    <marker id="tls-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">TLS 1.3: one round trip to a secured, authenticated channel</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="52" width="120" height="34" fill="#ffffff"/>
+    <rect x="360" y="52" width="120" height="34" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="100" y="74">Client</text>
+    <text x="420" y="74">Server</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.3" stroke-dasharray="5 4" fill="none">
+    <path d="M100 88V440"/>
+    <path d="M420 88V440"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#tls-a)">
+    <path d="M102 124H416"/>
+    <path d="M418 172H104"/>
+    <path d="M418 236H104"/>
+    <path d="M102 292H416"/>
+    <path d="M102 346H416"/>
+    <path d="M418 396H104"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="260" y="114">ClientHello: key share, server name</text>
+    <text x="260" y="162">ServerHello (key share); the rest is encrypted</text>
+    <text x="260" y="208">EncryptedExtensions, Certificate,</text>
+    <text x="260" y="224">CertificateVerify, Finished</text>
+    <text x="260" y="282">Finished, after checking the certificate</text>
+    <text x="260" y="336">Application data: AEAD-protected records</text>
+    <text x="260" y="386">Application data: AEAD-protected records</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.3">
+    <rect x="540" y="90" width="320" height="214" fill="#d9d9d9"/>
+    <rect x="540" y="320" width="320" height="130" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="556" y="116" font-weight="bold">What the client verifies</text>
+    <text x="556" y="144">1. Chain reaches a root it trusts</text>
+    <text x="556" y="168">2. Each certificate is within its validity</text>
+    <text x="556" y="192">3. The name it dialed is in the certificate</text>
+    <text x="556" y="216">4. CertificateVerify: server holds the key</text>
+    <text x="556" y="240">5. Finished: handshake was not altered</text>
+    <text x="556" y="268" font-size="12">Passing proves who you reached,</text>
+    <text x="556" y="286" font-size="12">not what it is allowed to do.</text>
+    <text x="556" y="346" font-weight="bold">0-RTT early data</text>
+    <text x="556" y="372">Sent with the first flight, before the</text>
+    <text x="556" y="392">handshake completes. A network attacker</text>
+    <text x="556" y="412">can replay it, so only send requests that</text>
+    <text x="556" y="432">are safe to run twice.</text>
+  </g>
+</svg>

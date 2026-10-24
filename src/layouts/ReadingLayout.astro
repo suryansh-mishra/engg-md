@@ -1,0 +1,54 @@
+---
+import Layout from './Layout.astro';
+import ReadingTools from '../components/ReadingTools.astro';
+import Connections from '../components/Connections.astro';
+import { foundationPath } from '../data/learning-path';
+import { publishedLessons } from '../data/lesson-content';
+import '../styles/lesson.css';
+
+interface Props {
+  lesson: (typeof publishedLessons)[number];
+}
+
+const { lesson } = Astro.props;
+const metadata = lesson.document.frontmatter;
+const headings = lesson.document.getHeadings();
+const sectionLessons = publishedLessons.filter((entry) => entry.sectionSlug === lesson.sectionSlug);
+const index = publishedLessons.findIndex((entry) => entry.slug === lesson.slug);
+const previous = publishedLessons[index - 1];
+const next = publishedLessons[index + 1];
+const sectionNumber = String(lesson.sectionNumber).padStart(2, '0');
+const outline = headings.filter((heading) => heading.depth === 2 && heading.text !== 'Footnotes');
+---
+<Layout title={metadata.title} description={metadata.description} personalTools>
+  <div class="container lesson-preview">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Notebook</a><span>/</span><a href="/system/">System design</a><span>/</span><a href={`/system/#section-${sectionNumber}`}>{lesson.sectionTitle}</a>
+    </nav>
+    <header class="pilot-header">
+      <div class="pilot-meta"><span class="pilot-badge">SECTION {sectionNumber} / LESSON {String(lesson.number).padStart(2, '0')}</span><span>{metadata.readingTime} read</span></div>
+      <h1>{metadata.title}</h1>
+      <p class="pilot-subtitle">{metadata.subtitle}</p>
+    </header>
+    <ReadingTools resource={foundationPath(lesson.slug)} title={metadata.title} />
+    <div class="reading-layout">
+      <article class="lesson-prose" aria-label="Lesson content" data-reading-root><slot /></article>
+      <aside class="reading-sidebar">
+        <nav aria-label="Section lessons">
+          <p class="eyebrow">{lesson.sectionTitle.toUpperCase()}</p>
+          <ol class="section-reading-nav">{sectionLessons.map((entry) => <li><a href={foundationPath(entry.slug)} aria-current={entry.slug === lesson.slug ? 'page' : undefined}><span>{String(entry.number).padStart(2, '0')}</span>{entry.title}</a></li>)}</ol>
+        </nav>
+        <nav aria-label="On this page" class="page-outline">
+          <p class="eyebrow">ON THIS PAGE</p>
+          <ol>{outline.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text.replace(/^\d+\.\s*/, '')}</a></li>)}</ol>
+        </nav>
+        <div class="reading-note"><p>Sources are cited inline. Open or scroll diagrams for a larger view.</p></div>
+      </aside>
+    </div>
+    <Connections resource={foundationPath(lesson.slug)} />
+    <nav class="lesson-pagination section-pagination" aria-label="Lesson navigation">
+      {previous ? <a class="pagination-link" href={foundationPath(previous.slug)} rel="prev"><span class="eyebrow">← PREVIOUS</span><span>{previous.title}</span></a> : <a class="pagination-link" href="/system/"><span class="eyebrow">← CURRICULUM</span><span>System design</span></a>}
+      {next ? <a class="pagination-link next" href={foundationPath(next.slug)} rel="next"><span class="eyebrow">NEXT →</span><span>{next.title}</span></a> : <a class="pagination-link next" href={`/system/#section-${sectionNumber}`}><span class="eyebrow">BACK TO THE CURRICULUM ↗</span><span>Next lessons appear here when ready</span></a>}
+    </nav>
+  </div>
+</Layout>

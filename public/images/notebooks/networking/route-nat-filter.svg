@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="nat-title nat-desc">
+  <title id="nat-title">Routing, translation and filtering inside one gateway</title>
+  <desc id="nat-desc">An inside host sends a packet through a gateway to a server. The gateway contains three separate functions: route lookup, a NAT translation table, and a filter policy. Packet 1 from 10.0.0.5 port 51000 becomes packet 2 from 203.0.113.7 port 62001. The reply, packet 3, is matched against the translation table and rewritten back in packet 4. A packet to an unmapped port has no translation entry.</desc>
+  <defs>
+    <marker id="nat-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="m1 1 5 3-5 3" fill="none" stroke="#111111" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">One device, three separate jobs: route, translate, filter</text>
+
+  <g stroke="#111111" stroke-width="1.3">
+    <rect x="30" y="118" width="160" height="64" fill="#d9d9d9"/>
+    <rect x="290" y="56" width="320" height="248" fill="#ffffff"/>
+    <rect x="306" y="72" width="288" height="68" fill="#ffffff"/>
+    <rect x="306" y="150" width="288" height="68" fill="#d9d9d9"/>
+    <rect x="306" y="228" width="288" height="68" fill="#ffffff"/>
+    <rect x="710" y="118" width="160" height="64" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="42" y="146" font-weight="bold">Inside host</text>
+    <text x="42" y="166">10.0.0.5</text>
+    <text x="722" y="146" font-weight="bold">Server</text>
+    <text x="722" y="166">198.51.100.20</text>
+    <text x="318" y="94" font-weight="bold">1. Route lookup</text>
+    <text x="318" y="172" font-weight="bold">2. NAT translation table</text>
+    <text x="318" y="250" font-weight="bold">3. Filter policy</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="318" y="116">Longest prefix picks the next hop</text>
+    <text x="318" y="194" font-family="monospace">10.0.0.5:51000 = 203.0.113.7:62001</text>
+    <text x="318" y="272">Rules and flow state allow or deny</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.6">
+    <path d="M190 140H285" marker-end="url(#nat-arrow)"/>
+    <path d="M615 140H705" marker-end="url(#nat-arrow)"/>
+    <path d="M705 162H615" stroke-dasharray="6 4" marker-end="url(#nat-arrow)"/>
+    <path d="M285 162H195" stroke-dasharray="6 4" marker-end="url(#nat-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="240" y="132">1</text>
+    <text x="660" y="132">2</text>
+    <text x="660" y="184">3</text>
+    <text x="240" y="184">4</text>
+  </g>
+
+  <g font-family="monospace" font-size="12" fill="#111111">
+    <text x="40" y="338">1  inside to gateway   10.0.0.5:51000     to 198.51.100.20:443</text>
+    <text x="40" y="360">2  gateway to server   203.0.113.7:62001  to 198.51.100.20:443</text>
+    <text x="40" y="382">3  server to gateway   198.51.100.20:443 to 203.0.113.7:62001</text>
+    <text x="40" y="404">4  gateway to inside   198.51.100.20:443 to 10.0.0.5:51000</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="436">A packet to 203.0.113.7:62002 matches no translation entry; what happens next is a policy choice.</text>
+    <text x="40" y="456">Translation changes addresses and ports. It does not decide who is allowed.</text>
+  </g>
+</svg>

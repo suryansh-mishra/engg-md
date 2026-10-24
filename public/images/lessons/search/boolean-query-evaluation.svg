@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="bq-title bq-desc">
+  <title id="bq-title">A Boolean query is analyzed, looked up, and combined with set operations</title>
+  <desc id="bq-desc">The query running OR trail, AND shoes, AND NOT sale is analyzed with the same rules as the index. Each term is looked up to get a set of document IDs: running is d1, d2, d4; trail is d4; shoes is d1, d2, d3; sale is d2. The union of running and trail is d1, d2, d4. Intersecting with shoes gives d1 and d2. Removing sale leaves d1. The result is a set with no order or score.</desc>
+  <defs>
+    <marker id="bq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Boolean retrieval: analyze, look up, combine sets</text>
+
+  <rect x="40" y="70" width="880" height="52" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <text x="56" y="102" font-family="monospace" font-size="16" fill="#111111">Query: (Running OR trail) AND shoes AND NOT sale  -&gt; lowercased like the index</text>
+
+  <line x1="480" y1="122" x2="480" y2="152" stroke="#111111" stroke-width="2" marker-end="url(#bq-arrow)"/>
+  <text x="494" y="142" font-family="sans-serif" font-size="13" fill="#111111">one postings lookup per term</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="40" y="160" width="190" height="64"/>
+    <rect x="250" y="160" width="190" height="64"/>
+    <rect x="460" y="160" width="190" height="64"/>
+    <rect x="670" y="160" width="190" height="64"/>
+  </g>
+  <g font-family="monospace" font-size="15" fill="#111111" text-anchor="middle">
+    <text x="135" y="186">running</text>
+    <text x="135" y="210">{d1, d2, d4}</text>
+    <text x="345" y="186">trail</text>
+    <text x="345" y="210">{d4}</text>
+    <text x="555" y="186">shoes</text>
+    <text x="555" y="210">{d1, d2, d3}</text>
+    <text x="765" y="186">sale</text>
+    <text x="765" y="210">{d2}</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="135" y1="224" x2="135" y2="262"/>
+    <line x1="345" y1="224" x2="345" y2="262"/>
+    <line x1="135" y1="262" x2="345" y2="262"/>
+  </g>
+  <rect x="140" y="278" width="200" height="56" fill="#e6e6e6" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="240" y="300">OR (union)</text>
+    <text x="240" y="322">{d1, d2, d4}</text>
+  </g>
+  <line x1="240" y1="262" x2="240" y2="276" stroke="#111111" stroke-width="2" marker-end="url(#bq-arrow)"/>
+
+  <line x1="340" y1="306" x2="400" y2="306" stroke="#111111" stroke-width="2" marker-end="url(#bq-arrow)"/>
+  <rect x="404" y="278" width="200" height="56" fill="#e6e6e6" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="504" y="300">AND shoes</text>
+    <text x="504" y="322">{d1, d2}</text>
+  </g>
+  <line x1="555" y1="224" x2="555" y2="252" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="555" y1="252" x2="520" y2="252" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="520" y1="252" x2="520" y2="276" stroke="#111111" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#bq-arrow)"/>
+
+  <line x1="604" y1="306" x2="664" y2="306" stroke="#111111" stroke-width="2" marker-end="url(#bq-arrow)"/>
+  <rect x="668" y="278" width="200" height="56" fill="#e6e6e6" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="768" y="300">AND NOT sale</text>
+    <text x="768" y="322">{d1}</text>
+  </g>
+  <line x1="765" y1="224" x2="765" y2="252" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="765" y1="252" x2="790" y2="252" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="790" y1="252" x2="790" y2="276" stroke="#111111" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#bq-arrow)"/>
+
+  <rect x="40" y="380" width="880" height="120" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="56" y="410" font-weight="bold">Result: the set {d1}. Each document is either in the set or not.</text>
+    <text x="56" y="438">There is no score and no order inside the set. Ranking is a separate step applied afterward.</text>
+    <text x="56" y="464">Dashed lines carry a term's set into the combining step. Solid arrows carry the running result.</text>
+    <text x="56" y="488">If the query were not lowercased, "Running" would look up a term the index never stored.</text>
+  </g>
+</svg>

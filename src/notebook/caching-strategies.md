@@ -1,0 +1,10 @@
+---
+title: "Caching strategies"
+description: "Read-through, cache-aside, write-through, write-around, and write-back: who touches the cache, and what that does and does not guarantee."
+---
+
+Caching strategies describe who reads and writes the cache and the store. In cache-aside, the application checks the cache, loads from the store on a miss, and fills the cache itself. Read-through puts that same miss logic inside the cache layer. On writes, write-through updates the store and the cache as part of one write path; write-around writes only the store and lets the cache fill on a later read; write-back acknowledges after updating the cache and flushes to the store later.[^azure] [^aws] These names describe the wrapper, not a guarantee. Write-through narrows the stale window but is not automatically atomic or always latest: the two updates can partly fail, and concurrent writers can interleave. Write-back is fast, but writes not yet flushed are at risk if the cache's durable or replicated state is lost; the exposure is the unflushed backlog minus whatever persistence and replication the cache provides, so a process restart alone need not lose them.[^redis] Pick by the staleness and loss you can accept. The caching lessons cover each in depth; start with [cache-aside and write patterns](/system/learn/cache-aside-and-write-patterns/).
+
+[^azure]: Microsoft Azure Architecture Center, ["Cache-Aside pattern"](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside): staleness after writes, and the contrast with write-through.
+[^aws]: AWS Whitepaper, ["Database Caching Strategies Using Redis: Caching patterns"](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html): lazy loading and write-through, and their trade-offs.
+[^redis]: Redis documentation, ["Redis persistence"](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/): AOF with fsync every second can lose about one second of writes; RDB snapshots can lose minutes.

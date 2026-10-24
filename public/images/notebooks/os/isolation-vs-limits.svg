@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="iso-title iso-desc" font-family="sans-serif" font-size="14">
+  <title id="iso-title">Namespaces change what a process sees; cgroups change how much it may use</title>
+  <desc id="iso-desc">A process box in the center. On the left, namespaces control the view: process IDs, mounts, network, hostname, IPC, user IDs, the visible cgroup root (a view, not a limit), and clocks. On the right, cgroup controllers control usage: CPU weight as a share under contention and CPU max as a cap, memory protection and the memory high throttle and max limit, IO weight and IO max, and a task count limit that counts threads. The bottom compares two cases: a process in its own namespaces with no cgroup limits can still consume host memory, and a process with limits but shared namespaces still sees every process.</desc>
+  <defs>
+    <marker id="iso-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">Two separate mechanisms: what it sees, and how much it can use</text>
+
+  <rect x="40" y="62" width="300" height="250" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="56" y="90" font-weight="bold" fill="#111111">Namespaces: the view</text>
+  <text x="56" y="120" fill="#111111">PID: process IDs and visibility</text>
+  <text x="56" y="144" fill="#111111">Mount: the filesystem tree</text>
+  <text x="56" y="168" fill="#111111">Network: devices, ports, stacks</text>
+  <text x="56" y="192" fill="#111111">UTS: hostname</text>
+  <text x="56" y="216" fill="#111111">IPC: System V and POSIX queues</text>
+  <text x="56" y="240" fill="#111111">User: user and group IDs</text>
+  <text x="56" y="264" fill="#111111">Cgroup: view root, not a limit</text>
+  <text x="56" y="288" fill="#111111">Time: boot and monotonic clocks</text>
+
+  <rect x="380" y="150" width="200" height="74" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="400" y="182" font-weight="bold" fill="#111111">A process</text>
+  <text x="400" y="204" fill="#111111">(and its descendants)</text>
+  <line x1="340" y1="187" x2="378" y2="187" stroke="#111111" stroke-width="1.5" marker-end="url(#iso-arrow)"/>
+  <line x1="620" y1="187" x2="582" y2="187" stroke="#111111" stroke-width="1.5" marker-end="url(#iso-arrow)"/>
+
+  <rect x="620" y="62" width="300" height="250" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="636" y="90" font-weight="bold" fill="#111111">cgroup v2: the budget</text>
+  <text x="636" y="120" fill="#111111">cpu.weight: share when contended</text>
+  <text x="636" y="144" fill="#111111">cpu.max: bandwidth cap, throttles</text>
+  <text x="636" y="168" fill="#111111">memory.low / min: protection</text>
+  <text x="636" y="192" fill="#111111">memory.high: throttle and reclaim</text>
+  <text x="636" y="216" fill="#111111">memory.max: limit, then OOM kill</text>
+  <text x="636" y="240" fill="#111111">io.weight / io.max: device share</text>
+  <text x="636" y="264" fill="#111111">pids.max: task (thread) cap</text>
+  <text x="636" y="288" fill="#111111">Limits can be over-committed</text>
+
+  <line x1="40" y1="336" x2="920" y2="336" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <rect x="40" y="356" width="430" height="150" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="56" y="384" font-weight="bold" fill="#111111">Isolated view, no limits</text>
+  <text x="56" y="412" fill="#111111">The process sees only its own PIDs</text>
+  <text x="56" y="434" fill="#111111">and mounts. It can still use host CPU</text>
+  <text x="56" y="456" fill="#111111">and memory until the host runs short,</text>
+  <text x="56" y="478" fill="#111111">and it can hurt its neighbors.</text>
+  <rect x="490" y="356" width="430" height="150" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="506" y="384" font-weight="bold" fill="#111111">Limits, shared view</text>
+  <text x="506" y="412" fill="#111111">The process is capped, yet still sees</text>
+  <text x="506" y="434" fill="#111111">every process, every mount, and the</text>
+  <text x="506" y="456" fill="#111111">host network. Caps do not hide anything,</text>
+  <text x="506" y="478" fill="#111111">and a cap does not grant isolation.</text>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dep-topo-title dep-topo-desc">
+  <title id="dep-topo-title">Recreate, rolling and blue-green deployments</title>
+  <desc id="dep-topo-desc">Three panels. Recreate: all old instances stop, then there is a gap with no instances serving, then new instances start; this is the ordinary upgrade, not hard fencing. Rolling: old and new instances serve together while old ones are replaced a few at a time, with surge possibly zero and capacity reduced. Blue-green: two full stacks, with a router sending traffic to one of them in the baseline variant, though gradual weighted shifts are also possible; the switch takes time to reach every client, and queue consumers and cron jobs need their own fencing or separate queues. A note says all three share the database unless it is separated, so compatibility between versions still matters.</desc>
+  <defs>
+    <marker id="dep-topo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">Three ways to replace instances; they differ in what runs at the same time</text>
+
+  <rect x="30" y="60" width="290" height="340" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="335" y="60" width="290" height="340" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="640" y="60" width="290" height="340" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+
+  <g font-family="sans-serif" fill="#111111">
+    <text x="46" y="88" font-size="16" font-weight="bold">Recreate</text>
+    <text x="351" y="88" font-size="16" font-weight="bold">Rolling</text>
+    <text x="656" y="88" font-size="16" font-weight="bold">Blue-green</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.2">
+    <rect x="46" y="110" width="80" height="34" fill="#ffffff"/>
+    <rect x="46" y="150" width="80" height="34" fill="#ffffff"/>
+    <rect x="46" y="190" width="80" height="34" fill="#ffffff"/>
+    <rect x="234" y="270" width="70" height="34" fill="#d9d9d9"/>
+    <rect x="234" y="310" width="70" height="34" fill="#d9d9d9"/>
+    <rect x="234" y="350" width="70" height="34" fill="#d9d9d9"/>
+    <rect x="140" y="230" width="86" height="34" fill="#ffffff" stroke-dasharray="5 4"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle" font-size="12">
+    <text x="86" y="132">old</text>
+    <text x="86" y="172">old</text>
+    <text x="86" y="212">old</text>
+    <text x="269" y="292">new</text>
+    <text x="269" y="332">new</text>
+    <text x="269" y="372">new</text>
+    <text x="183" y="252">none</text>
+  </g>
+  <g font-family="sans-serif" fill="#111111" font-size="13">
+    <text x="140" y="130">1 stop all old</text>
+    <text x="140" y="190">no instances: a</text>
+    <text x="140" y="208">gap in service</text>
+    <text x="46" y="290">2 then start new</text>
+    <text x="46" y="330">Simple. A normal upgrade has</text>
+    <text x="46" y="350">no overlap, but has downtime.</text>
+    <text x="46" y="370">It is not hard fencing.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.2">
+    <rect x="351" y="110" width="60" height="30" fill="#ffffff"/>
+    <rect x="351" y="146" width="60" height="30" fill="#ffffff"/>
+    <rect x="351" y="182" width="60" height="30" fill="#d9d9d9"/>
+    <rect x="351" y="218" width="60" height="30" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle" font-size="12">
+    <text x="381" y="130">old</text>
+    <text x="381" y="166">old</text>
+    <text x="381" y="202">new</text>
+    <text x="381" y="238">new</text>
+  </g>
+  <g font-family="sans-serif" fill="#111111" font-size="13">
+    <text x="425" y="130">Old and new serve</text>
+    <text x="425" y="150">together while old</text>
+    <text x="425" y="170">instances are replaced</text>
+    <text x="425" y="190">a few at a time.</text>
+    <text x="351" y="285">Surge can be zero, with less</text>
+    <text x="351" y="305">capacity. Terminating Pods</text>
+    <text x="351" y="325">still use resources. Both</text>
+    <text x="351" y="345">versions must work with the</text>
+    <text x="351" y="365">same data and each other.</text>
+  </g>
+
+  <rect x="656" y="110" width="258" height="34" fill="#f0f0f0" stroke="#111111" stroke-width="1.2"/>
+  <text x="785" y="132" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111111">Router / load balancer</text>
+  <path d="M740 144V176" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#dep-topo-arrow)"/>
+  <path d="M830 144V176" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#dep-topo-arrow)"/>
+  <rect x="656" y="180" width="124" height="60" fill="#d9d9d9" stroke="#111111" stroke-width="1.2"/>
+  <rect x="790" y="180" width="124" height="60" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle" font-size="13">
+    <text x="718" y="206" font-weight="bold">Blue</text>
+    <text x="718" y="224" font-size="12">live, full stack</text>
+    <text x="852" y="206" font-weight="bold">Green</text>
+    <text x="852" y="224" font-size="12">new, full stack</text>
+  </g>
+  <g font-family="sans-serif" fill="#111111" font-size="13">
+    <text x="656" y="268">Baseline: one router switch;</text>
+    <text x="656" y="288">weighted, gradual shifts also fit.</text>
+    <text x="656" y="308">DNS, connections, sessions lag.</text>
+    <text x="656" y="336">Queue consumers and cron jobs</text>
+    <text x="656" y="356">need fencing or separate queues.</text>
+    <text x="656" y="384">Costs a second full stack.</text>
+  </g>
+
+  <rect x="30" y="425" width="900" height="85" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="452" font-size="15" font-weight="bold">None of these separates the database</text>
+    <text x="48" y="476" font-size="13">Unless the data is split too, both versions read and write the same tables, so switching back does not undo</text>
+    <text x="48" y="496" font-size="13">anything already written. Compatibility between versions is a separate design job.</text>
+  </g>
+</svg>

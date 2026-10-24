@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="gossip-title gossip-desc">
+  <title id="gossip-title">One possible gossip run across eight nodes</title>
+  <desc id="gossip-desc">A table with one row per round and one column per node, A to H. In round 0 only node A has an update. In each round every node that knows the update sends it to one random peer. The count of nodes that know it grows 1, 2, 4, 7, 8. In round 3 node C sends to node F, which already knows, so that message is redundant. Node H learns it only in round 4.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">Gossip spreads an update by random peer-to-peer rounds</text>
+  <text x="30" y="62" font-family="sans-serif" font-size="13" fill="#111111">Each node that knows the update sends it to one random peer per round (fanout 1). This is one possible run.</text>
+  <g font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="75" y="104">Round</text>
+    <text x="148" y="104">A</text>
+    <text x="204" y="104">B</text>
+    <text x="260" y="104">C</text>
+    <text x="316" y="104">D</text>
+    <text x="372" y="104">E</text>
+    <text x="428" y="104">F</text>
+    <text x="484" y="104">G</text>
+    <text x="540" y="104">H</text>
+    <text x="616" y="104">Know it</text>
+    <text x="797" y="104">Messages sent in the round</text>
+  </g>
+  <rect x="40" y="114" width="890" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="120" y="114" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="3"/>
+  <rect x="176" y="114" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="232" y="114" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="288" y="114" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="344" y="114" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="400" y="114" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="456" y="114" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="512" y="114" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="75" y="152" font-size="14" font-weight="bold">0</text>
+    <text x="148" y="151" font-size="11" font-weight="bold">origin</text>
+    <text x="204" y="151" font-size="11">not yet</text>
+    <text x="260" y="151" font-size="11">not yet</text>
+    <text x="316" y="151" font-size="11">not yet</text>
+    <text x="372" y="151" font-size="11">not yet</text>
+    <text x="428" y="151" font-size="11">not yet</text>
+    <text x="484" y="151" font-size="11">not yet</text>
+    <text x="540" y="151" font-size="11">not yet</text>
+    <text x="616" y="152" font-size="14" font-weight="bold">1 of 8</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="672" y="151">No messages yet: A has the update</text>
+  </g>
+  <rect x="40" y="180" width="890" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="120" y="180" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="176" y="180" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="232" y="180" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="3"/>
+  <rect x="288" y="180" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="344" y="180" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="400" y="180" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="456" y="180" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="512" y="180" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="75" y="218" font-size="14" font-weight="bold">1</text>
+    <text x="148" y="217" font-size="11">knows</text>
+    <text x="204" y="217" font-size="11">not yet</text>
+    <text x="260" y="217" font-size="11" font-weight="bold">learns</text>
+    <text x="316" y="217" font-size="11">not yet</text>
+    <text x="372" y="217" font-size="11">not yet</text>
+    <text x="428" y="217" font-size="11">not yet</text>
+    <text x="484" y="217" font-size="11">not yet</text>
+    <text x="540" y="217" font-size="11">not yet</text>
+    <text x="616" y="218" font-size="14" font-weight="bold">2 of 8</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="672" y="217">A to C</text>
+  </g>
+  <rect x="40" y="246" width="890" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="120" y="246" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="176" y="246" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="3"/>
+  <rect x="232" y="246" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="288" y="246" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="344" y="246" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="400" y="246" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="3"/>
+  <rect x="456" y="246" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="512" y="246" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="75" y="284" font-size="14" font-weight="bold">2</text>
+    <text x="148" y="283" font-size="11">knows</text>
+    <text x="204" y="283" font-size="11" font-weight="bold">learns</text>
+    <text x="260" y="283" font-size="11">knows</text>
+    <text x="316" y="283" font-size="11">not yet</text>
+    <text x="372" y="283" font-size="11">not yet</text>
+    <text x="428" y="283" font-size="11" font-weight="bold">learns</text>
+    <text x="484" y="283" font-size="11">not yet</text>
+    <text x="540" y="283" font-size="11">not yet</text>
+    <text x="616" y="284" font-size="14" font-weight="bold">4 of 8</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="672" y="283">A to F, C to B</text>
+  </g>
+  <rect x="40" y="312" width="890" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="120" y="312" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="176" y="312" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="232" y="312" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="288" y="312" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="3"/>
+  <rect x="344" y="312" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="3"/>
+  <rect x="400" y="312" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="456" y="312" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="3"/>
+  <rect x="512" y="312" width="56" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="75" y="350" font-size="14" font-weight="bold">3</text>
+    <text x="148" y="349" font-size="11">knows</text>
+    <text x="204" y="349" font-size="11">knows</text>
+    <text x="260" y="349" font-size="11">knows</text>
+    <text x="316" y="349" font-size="11" font-weight="bold">learns</text>
+    <text x="372" y="349" font-size="11" font-weight="bold">learns</text>
+    <text x="428" y="349" font-size="11">knows</text>
+    <text x="484" y="349" font-size="11" font-weight="bold">learns</text>
+    <text x="540" y="349" font-size="11">not yet</text>
+    <text x="616" y="350" font-size="14" font-weight="bold">7 of 8</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="672" y="341">A to D, B to G, F to E</text>
+    <text x="672" y="359">C to F (duplicate)</text>
+  </g>
+  <rect x="40" y="378" width="890" height="66" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="120" y="378" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="176" y="378" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="232" y="378" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="288" y="378" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="344" y="378" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="400" y="378" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="456" y="378" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="1"/>
+  <rect x="512" y="378" width="56" height="66" fill="#d9d9d9" stroke="#111111" stroke-width="3"/>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="75" y="416" font-size="14" font-weight="bold">4</text>
+    <text x="148" y="415" font-size="11">knows</text>
+    <text x="204" y="415" font-size="11">knows</text>
+    <text x="260" y="415" font-size="11">knows</text>
+    <text x="316" y="415" font-size="11">knows</text>
+    <text x="372" y="415" font-size="11">knows</text>
+    <text x="428" y="415" font-size="11">knows</text>
+    <text x="484" y="415" font-size="11">knows</text>
+    <text x="540" y="415" font-size="11" font-weight="bold">learns</text>
+    <text x="616" y="416" font-size="14" font-weight="bold">8 of 8</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="672" y="407">D to H</text>
+    <text x="672" y="425">six more go to nodes that already know</text>
+  </g>
+  <rect x="40" y="462" width="890" height="62" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="56" y="486">Bold borders mark the round in which a node first learns the update. Duplicate messages are the redundancy that</text>
+    <text x="56" y="506">makes gossip robust. Nothing guarantees when the last node learns it, only that it becomes likely.</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="lam-title lam-desc">
+  <title id="lam-title">Lamport timestamps across three nodes</title>
+  <desc id="lam-desc">Three nodes A, B, and C each keep a counter. Node A has events a1 with timestamp 1 and a2 with timestamp 2, and sends a message at a2. Node B has b1 with timestamp 1, receives A's message at b2 with timestamp 3, and sends a message at b3 with timestamp 4. Node C has c1 with timestamp 1 and receives B's message at c2 with timestamp 5. Events b1 and a2 are concurrent, although b1 has the smaller timestamp.</desc>
+  <defs>
+    <marker id="lam-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Lamport timestamps: the number inside each event</text>
+  <text x="30" y="64" font-family="sans-serif" font-size="14" fill="#111111">Rule: add 1 for each local event or send; on receive, take max(own, message) and add 1.</text>
+
+  <g font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">
+    <text x="30" y="160">Node A</text>
+    <text x="30" y="260">Node B</text>
+    <text x="30" y="360">Node C</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none">
+    <path d="M110 156H900" marker-end="url(#lam-arrow)"/>
+    <path d="M110 256H900" marker-end="url(#lam-arrow)"/>
+    <path d="M110 356H900" marker-end="url(#lam-arrow)"/>
+  </g>
+  <text x="900" y="96" text-anchor="end" font-family="sans-serif" font-size="13" fill="#111111">time on each node, left to right</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" stroke-dasharray="7 4">
+    <path d="M330 170L444 244" marker-end="url(#lam-arrow)"/>
+    <path d="M580 270L714 344" marker-end="url(#lam-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="394" y="196">message m1</text>
+    <text x="654" y="296">message m2</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111111">
+    <circle cx="200" cy="156" r="16" fill="#f0f0f0"/><text x="200" y="161" stroke="none">1</text>
+    <circle cx="330" cy="156" r="16" fill="#f0f0f0"/><text x="330" y="161" stroke="none">2</text>
+    <circle cx="200" cy="256" r="16" fill="#d9d9d9"/><text x="200" y="261" stroke="none">1</text>
+    <circle cx="450" cy="256" r="16" fill="#f0f0f0"/><text x="450" y="261" stroke="none">3</text>
+    <circle cx="580" cy="256" r="16" fill="#f0f0f0"/><text x="580" y="261" stroke="none">4</text>
+    <circle cx="200" cy="356" r="16" fill="#f0f0f0"/><text x="200" y="361" stroke="none">1</text>
+    <circle cx="720" cy="356" r="16" fill="#f0f0f0"/><text x="720" y="361" stroke="none">5</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111111">
+    <text x="200" y="128">a1 local</text>
+    <text x="330" y="128">a2 send m1</text>
+    <text x="200" y="228">b1 local</text>
+    <text x="450" y="290">b2 receive m1</text>
+    <text x="580" y="228">b3 send m2</text>
+    <text x="200" y="328">c1 local</text>
+    <text x="742" y="334" text-anchor="start">c2 receive m2</text>
+  </g>
+
+  <rect x="30" y="396" width="900" height="122" fill="#ffffff" stroke="#111111"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="46" y="422">Causal chain a2 → b2 → b3 → c2: timestamps 2 &lt; 3 &lt; 4 &lt; 5. Cause always has the smaller number.</text>
+    <text x="46" y="448">The reverse is not true: b1 (1) and a2 (2) have no message path between them, so they are</text>
+    <text x="46" y="468">concurrent even though 1 &lt; 2. Equal numbers (a1, b1, c1) are ordered by node ID to get one total order.</text>
+    <text x="46" y="494">A timestamp can say "not later than" but cannot say "unrelated"; vector clocks record that.</text>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+---
+interface Props { resources: string[]; }
+const { resources } = Astro.props;
+---
+<div class="progress-summary" data-progress-paths={JSON.stringify(resources)}>
+  <progress value="0" max={resources.length || 1} aria-label="Reading progress"></progress>
+  <span data-progress-text>Reading progress · saved on this device</span>
+</div>

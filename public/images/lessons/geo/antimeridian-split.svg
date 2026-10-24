@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">A longitude range that crosses the antimeridian becomes two ranges</title>
+  <desc id="d">A longitude axis drawn in two pieces, 179.6 to 180 degrees east on the left and minus 180 to minus 179.6 on the right, meeting at the antimeridian. A query centered at 179.9 degrees east with a 20 km radius has a longitude interval of 179.7201 to 180.0799. Stored as one range it would run past 180 and match nothing. Split correctly it becomes 179.7201 to 180 and minus 180 to minus 179.9201.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-size="22" font-weight="bold" fill="#111111">Crossing the antimeridian</text>
+  <text x="40" y="66" font-size="15" fill="#555555">Query: center 179.9&#176;E on the equator, radius 20 km (about &#177;0.1799&#176; of longitude).</text>
+
+  <line x1="80" y1="200" x2="440" y2="200" stroke="#111111" stroke-width="2"/>
+  <line x1="520" y1="200" x2="880" y2="200" stroke="#111111" stroke-width="2"/>
+  <line x1="480" y1="120" x2="480" y2="420" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="480" y="108" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">180&#176; = &#8722;180&#176;</text>
+  <text x="480" y="440" font-size="13" fill="#555555" text-anchor="middle">antimeridian</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <line x1="80" y1="194" x2="80" y2="206"/><line x1="260" y1="194" x2="260" y2="206"/><line x1="440" y1="194" x2="440" y2="206"/>
+    <line x1="520" y1="194" x2="520" y2="206"/><line x1="700" y1="194" x2="700" y2="206"/><line x1="880" y1="194" x2="880" y2="206"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="80" y="224">179.6</text><text x="260" y="224">179.8</text><text x="440" y="224">180</text>
+    <text x="520" y="224">&#8722;180</text><text x="700" y="224">&#8722;179.8</text><text x="880" y="224">&#8722;179.6</text>
+  </g>
+
+  <circle cx="350" cy="200" r="6" fill="#111111"/>
+  <text x="350" y="180" font-size="13" fill="#111111" text-anchor="middle">center 179.9</text>
+
+  <text x="40" y="270" font-size="15" font-weight="bold" fill="#111111">Naive: one range 179.7201 to 180.0799</text>
+  <rect x="188" y="284" width="324" height="16" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="520" y="297" font-size="14" fill="#111111">  runs past 180: no stored longitude is there</text>
+
+  <text x="40" y="350" font-size="15" font-weight="bold" fill="#111111">Correct: two ranges, either one may match</text>
+  <rect x="188" y="364" width="252" height="16" fill="#111111"/>
+  <rect x="520" y="364" width="72" height="16" fill="#111111"/>
+  <text x="188" y="398" font-size="14" fill="#111111">[179.7201, 180]</text>
+  <text x="520" y="398" font-size="14" fill="#111111">[&#8722;180, &#8722;179.9201]</text>
+
+  <text x="40" y="490" font-size="14" fill="#111111">GeoJSON writes such a box with west &gt; east, for example [177, &#8722;20, &#8722;178, &#8722;16] (RFC 7946, section 5.2).</text>
+  <text x="40" y="514" font-size="14" fill="#111111">Near a pole the longitude interval is the whole range: if latitude + radius/R reaches 90&#176;, drop the longitude test.</text>
+</svg>

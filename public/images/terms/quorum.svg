@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="qu-title qu-desc">
+  <title id="qu-title">Overlap is not ordering: a partial write and a sloppy write</title>
+  <desc id="qu-desc">Top: three replicas A, B and C with N=3, W=2, R=2. A write of version 2 reached only replica A before the writer crashed. Read one asks A and B and sees version 2. Read two, later, asks B and C and sees version 1, so reads went backward. Bottom: a sloppy write acknowledged on A and a stand-in D, while a read of B and C holds only version 1 and misses it.</desc>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">R + W &gt; N guarantees a shared replica, not a single timeline</text>
+
+    <text x="30" y="68" font-size="14" font-weight="bold">1. Partial write: N=3, W=2, R=2, version 2 reached only A</text>
+    <g stroke="#111111" stroke-width="2">
+      <rect x="60" y="84" width="150" height="64" fill="#c8c8c8"/>
+      <rect x="260" y="84" width="150" height="64" fill="#ffffff"/>
+      <rect x="460" y="84" width="150" height="64" fill="#ffffff"/>
+    </g>
+    <g font-size="14" text-anchor="middle">
+      <text x="135" y="112" font-weight="bold">A</text><text x="135" y="134">v2 "new"</text>
+      <text x="335" y="112" font-weight="bold">B</text><text x="335" y="134">v1 "old"</text>
+      <text x="535" y="112" font-weight="bold">C</text><text x="535" y="134">v1 "old"</text>
+    </g>
+    <g font-size="13">
+      <text x="650" y="104">Read 1 asks {A, B}: sees v2.</text>
+      <text x="650" y="126">Read 2 asks {B, C}, later: sees v1.</text>
+      <text x="650" y="148" font-weight="bold">Reads went backward.</text>
+    </g>
+    <g stroke="#111111" stroke-width="1.5" fill="none">
+      <path d="M135 160 L135 172 L335 172 L335 160"/>
+      <path d="M335 186 L335 198 L535 198 L535 186" stroke-dasharray="6 4"/>
+    </g>
+    <g font-size="12">
+      <text x="560" y="178">read 1 (solid)</text>
+      <text x="560" y="204">read 2 (dashed)</text>
+    </g>
+
+    <line x1="30" y1="228" x2="930" y2="228" stroke="#888888" stroke-width="1"/>
+
+    <text x="30" y="258" font-size="14" font-weight="bold">2. Sloppy write: owners are A, B, C; the write was acknowledged on A and stand-in D</text>
+    <g stroke="#111111" stroke-width="2">
+      <rect x="60" y="274" width="130" height="64" fill="#c8c8c8"/>
+      <rect x="230" y="274" width="130" height="64" fill="#ffffff"/>
+      <rect x="400" y="274" width="130" height="64" fill="#ffffff"/>
+      <rect x="600" y="274" width="130" height="64" fill="#c8c8c8" stroke-dasharray="6 4"/>
+    </g>
+    <g font-size="14" text-anchor="middle">
+      <text x="125" y="302" font-weight="bold">A</text><text x="125" y="324">v2 "new"</text>
+      <text x="295" y="302" font-weight="bold">B</text><text x="295" y="324">v1 "old"</text>
+      <text x="465" y="302" font-weight="bold">C</text><text x="465" y="324">v1 "old"</text>
+      <text x="665" y="302" font-weight="bold">D (stand-in)</text><text x="665" y="324">v2 "new"</text>
+    </g>
+    <g font-size="13">
+      <text x="30" y="372">W=2 counted {A, D}, so 2 + 2 &gt; 3 on paper.</text>
+      <text x="30" y="394">A later read of {B, C} touches no replica that has v2, and returns v1.</text>
+      <text x="30" y="416">Hinted handoff copies v2 to the owners later; until then the overlap does not hold.</text>
+    </g>
+    <g font-size="12" stroke="#111111" stroke-width="1" fill="none">
+      <rect x="750" y="274" width="170" height="64"/>
+    </g>
+    <g font-size="13" text-anchor="middle" fill="#111111">
+      <text x="835" y="300">Read {B, C}</text>
+      <text x="835" y="322">misses A and D</text>
+    </g>
+  </g>
+</svg>

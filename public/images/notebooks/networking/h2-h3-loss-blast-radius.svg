@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="hol-title hol-desc">
+  <title id="hol-title">One lost packet: HTTP/2 over TCP versus HTTP/3 over QUIC</title>
+  <desc id="hol-desc">Two rows show the same six packets, alternating among three request streams, with packet 1 lost. In the HTTP/2 over TCP row, packets 2 through 6 arrive but wait behind the gap, so every stream stalls until packet 1 is resent. In the HTTP/3 over QUIC row, packets for the other two streams are delivered immediately and only the stream that lost data waits. A side panel lists what stays shared on QUIC: connection-wide congestion control, the connection-level flow-control allowance, packets that carry frames from several streams, QPACK table references, and application-level dependencies.</desc>
+  <defs>
+    <marker id="hol-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="900" height="400" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">Same loss, different blast radius</text>
+
+  <g font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">
+    <text x="40" y="68">HTTP/2 over TCP: one ordered byte stream</text>
+    <text x="40" y="218">HTTP/3 over QUIC: ordering per stream</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="80" width="76" height="44" fill="#ffffff" stroke-dasharray="5 3"/>
+    <rect x="128" y="80" width="76" height="44" fill="#d9d9d9"/>
+    <rect x="216" y="80" width="76" height="44" fill="#d9d9d9"/>
+    <rect x="304" y="80" width="76" height="44" fill="#d9d9d9"/>
+    <rect x="392" y="80" width="76" height="44" fill="#d9d9d9"/>
+    <rect x="480" y="80" width="76" height="44" fill="#d9d9d9"/>
+    <rect x="40" y="230" width="76" height="44" fill="#ffffff" stroke-dasharray="5 3"/>
+    <rect x="128" y="230" width="76" height="44" fill="#ffffff"/>
+    <rect x="216" y="230" width="76" height="44" fill="#ffffff"/>
+    <rect x="304" y="230" width="76" height="44" fill="#ffffff"/>
+    <rect x="392" y="230" width="76" height="44" fill="#ffffff"/>
+    <rect x="480" y="230" width="76" height="44" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="78" y="98">P1 s0</text>
+    <text x="78" y="114">lost</text>
+    <text x="166" y="98">P2 s1</text>
+    <text x="166" y="114">waits</text>
+    <text x="254" y="98">P3 s2</text>
+    <text x="254" y="114">waits</text>
+    <text x="342" y="98">P4 s0</text>
+    <text x="342" y="114">waits</text>
+    <text x="430" y="98">P5 s1</text>
+    <text x="430" y="114">waits</text>
+    <text x="518" y="98">P6 s2</text>
+    <text x="518" y="114">waits</text>
+    <text x="78" y="248">P1 s0</text>
+    <text x="78" y="264">lost</text>
+    <text x="166" y="248">P2 s1</text>
+    <text x="166" y="264">delivered</text>
+    <text x="254" y="248">P3 s2</text>
+    <text x="254" y="264">delivered</text>
+    <text x="342" y="248">P4 s0</text>
+    <text x="342" y="264">waits</text>
+    <text x="430" y="248">P5 s1</text>
+    <text x="430" y="264">delivered</text>
+    <text x="518" y="248">P6 s2</text>
+    <text x="518" y="264">delivered</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="40" y="150">P2-P6 reach the receiver but sit in its queue behind the gap.</text>
+    <text x="40" y="168">No stream sees new data until P1 is retransmitted.</text>
+    <text x="40" y="300">Only s0 depends on P1, so s1 and s2 keep making progress.</text>
+    <text x="40" y="318">The sender still treats the loss as a congestion signal.</text>
+    <text x="40" y="370" font-size="11">Packet numbers are send order. Companion model: hol_model.py, case A.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="600" y="60" width="260" height="290" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="614" y="86" font-size="13" font-weight="bold">Still shared on QUIC</text>
+    <text x="614" y="108">Congestion control for the</text>
+    <text x="614" y="124">whole path.</text>
+    <text x="614" y="150">Connection flow control:</text>
+    <text x="614" y="166">one MAX_DATA allowance.</text>
+    <text x="614" y="192">A lost packet that carried</text>
+    <text x="614" y="208">frames from two streams</text>
+    <text x="614" y="224">delays both.</text>
+    <text x="614" y="250">A QPACK header that refers to</text>
+    <text x="614" y="266">a lost table insert must wait.</text>
+    <text x="614" y="292">Application dependencies:</text>
+    <text x="614" y="308">a page that needs the slow</text>
+    <text x="614" y="324">response is still slow.</text>
+  </g>
+</svg>

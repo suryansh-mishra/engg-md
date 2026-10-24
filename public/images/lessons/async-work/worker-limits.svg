@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="wc-title wc-desc">
+  <title id="wc-title">The tightest pool sets worker throughput</title>
+  <desc id="wc-desc">A queue feeds 24 worker slots, which share 12 database connections. Each job takes 2 seconds and holds a connection for 1.5 seconds. The worker pool alone could finish 12 jobs per second, but the connection pool allows 8 jobs per second, so throughput is 8 per second and the extra workers wait for connections.</desc>
+  <defs>
+    <marker id="wc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Throughput is capped by the tightest stage</text>
+  <text x="40" y="72" font-family="sans-serif" font-size="14" fill="#111111">Each job takes 2 s and holds a database connection for 1.5 s of that time.</text>
+
+  <rect x="40" y="110" width="150" height="80" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="115" y="146" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Queue</text>
+  <text x="115" y="166" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">backlog waiting</text>
+  <line x1="190" y1="150" x2="296" y2="150" stroke="#111111" stroke-width="2" marker-end="url(#wc-arrow)"/>
+  <rect x="300" y="110" width="170" height="80" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="385" y="146" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">24 worker slots</text>
+  <text x="385" y="166" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">2 s per job</text>
+  <line x1="470" y1="150" x2="576" y2="150" stroke="#111111" stroke-width="2" marker-end="url(#wc-arrow)"/>
+  <rect x="580" y="110" width="190" height="80" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="675" y="146" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">12 DB connections</text>
+  <text x="675" y="166" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">1.5 s held per job</text>
+
+  <text x="40" y="250" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Most jobs per second each stage could finish alone</text>
+  <text x="40" y="294" font-family="sans-serif" font-size="14" fill="#111111">Worker slots</text>
+  <rect x="200" y="274" width="480" height="30" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="692" y="295" font-family="monospace" font-size="14" fill="#111111">24 / 2 s = 12 jobs/s</text>
+  <text x="40" y="344" font-family="sans-serif" font-size="14" fill="#111111">DB connections</text>
+  <rect x="200" y="324" width="320" height="30" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="532" y="345" font-family="monospace" font-size="14" fill="#111111">12 / 1.5 s = 8 jobs/s</text>
+  <line x1="520" y1="266" x2="520" y2="362" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="410" font-weight="bold">Result: 8 jobs/s, set by the connection pool.</text>
+    <text x="40" y="436">Workers needed for 8 jobs/s: 8 jobs/s x 2 s = 16. The other 8 slots only wait.</text>
+    <text x="40" y="462">With 24 jobs in the system at 8 jobs/s, each takes 24 / 8 = 3 s, so 1 s is queueing for a connection.</text>
+    <text x="40" y="488">Adding workers makes jobs slower; adding connections moves the cap to the next stage.</text>
+  </g>
+</svg>

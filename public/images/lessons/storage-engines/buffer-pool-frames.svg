@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="bp-title" aria-describedby="bp-desc">
+  <title id="bp-title">A buffer pool with a page table, frame states, and eviction rules</title>
+  <desc id="bp-desc">A page table maps page ids 7, 12, and 31 to frames 0, 1, and 2. Frame 0 holds page 7 with two pins and is clean, so it cannot be evicted. Frame 1 holds page 12, unpinned and dirty with page LSN 300; before it can be reused, the log must be flushed through LSN 300 and then the page written to the data file. Frame 2 holds page 31, unpinned and clean, and can be reused immediately. Frame 3 is free and receives the next page read from the data file on a miss.</desc>
+  <defs>
+    <marker id="bp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">A buffer pool: which pages are in memory, and what each frame may do next</text>
+
+  <rect x="40" y="100" width="220" height="270" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <text x="40" y="90" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Page table</text>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="54" y="140">page 7  &#8594; frame 0</text>
+    <text x="54" y="206">page 12 &#8594; frame 1</text>
+    <text x="54" y="272">page 31 &#8594; frame 2</text>
+    <text x="54" y="338">(no entry)</text>
+  </g>
+
+  <text x="320" y="90" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Frames in memory</text>
+  <g stroke="#111111" stroke-width="1.5" fill="#f2f2f2">
+    <rect x="320" y="110" width="280" height="52"/>
+    <rect x="320" y="176" width="280" height="52" stroke-dasharray="7 4"/>
+    <rect x="320" y="242" width="280" height="52"/>
+    <rect x="320" y="308" width="280" height="52" fill="#ffffff"/>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="330" y="130">frame 0  page 7   pins 2</text>
+    <text x="330" y="196">frame 1  page 12  pins 0</text>
+    <text x="330" y="262">frame 2  page 31  pins 0</text>
+    <text x="330" y="328">frame 3  (free)</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="330" y="150">clean; pinned, so not a victim</text>
+    <text x="330" y="216">dirty, LSN 300; write before reuse</text>
+    <text x="330" y="282">clean; can be reused at once</text>
+    <text x="330" y="348">empty; the next miss loads here</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#bp-arrow)">
+    <path d="M262 136 H318"/>
+    <path d="M262 202 H318"/>
+    <path d="M262 268 H318"/>
+  </g>
+
+  <rect x="720" y="110" width="200" height="80" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="732" y="132" font-weight="bold">WAL file</text>
+    <text x="732" y="152">1. flush log through</text>
+    <text x="732" y="170">LSN 300 first</text>
+  </g>
+  <rect x="720" y="290" width="200" height="90" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="732" y="312" font-weight="bold">Data file</text>
+    <text x="732" y="332">2. then write page 12</text>
+    <text x="732" y="352">Misses read pages</text>
+    <text x="732" y="370">from here</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#bp-arrow)">
+    <path d="M600 196 H700 V150 H718"/>
+    <path d="M600 208 H660 V320 H718"/>
+    <path d="M718 346 H602"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="640" y="190" font-weight="bold">1</text>
+    <text x="668" y="224" font-weight="bold">2</text>
+    <text x="640" y="340">read miss</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="412">A frame can be a victim only when its pin count is 0. A clean victim is simply reused; a dirty victim is written first.</text>
+    <text x="40" y="436">Writing a dirty page waits for the log through that page's LSN (steps 1 and 2): the write-ahead rule.</text>
+    <text x="40" y="460">Dashed border: dirty frame. Solid border: clean frame or pinned frame; the text names the state.</text>
+    <text x="40" y="484">Not shown: the operating system's own page cache between the data file and the disk, unless direct I/O is used.</text>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">Hysteresis reduces geofence flapping at the cost of delay</title>
+  <desc id="d">Signed distance from a geofence edge in meters over 14 GPS samples, positive meaning inside: minus 30, minus 12, 6, minus 4, 5, minus 8, 7, 14, 25, 40, 8, minus 3, minus 6, minus 15. A naive rule that flips state at zero reports six events at samples 3 in, 4 out, 5 in, 6 out, 7 in and 12 out. A rule that enters at plus 10 or more and exits at minus 10 or less reports two events, in at sample 8 and out at sample 14.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="38" font-size="22" font-weight="bold" fill="#111111">Hysteresis: fewer flaps, later events</text>
+  <text x="40" y="60" font-size="14" fill="#555555">Invented signed distances to a fence edge in meters (positive = inside), one GPS sample every 5 s.</text>
+
+  <g font-size="12" fill="#111111" text-anchor="end">
+    <text x="78" y="94">+40</text><text x="78" y="199">+10</text><text x="78" y="234">0</text><text x="78" y="269">&#8722;10</text><text x="78" y="339">&#8722;30</text>
+  </g>
+  <line x1="90" y1="230" x2="850" y2="230" stroke="#111111" stroke-width="1.5"/>
+  <line x1="90" y1="195" x2="850" y2="195" stroke="#777777" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="90" y1="265" x2="850" y2="265" stroke="#777777" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="858" y="199" font-size="12" fill="#111111">enter</text>
+  <text x="858" y="269" font-size="12" fill="#111111">exit</text>
+  <text x="858" y="234" font-size="12" fill="#111111">edge</text>
+
+  <polyline fill="none" stroke="#111111" stroke-width="2" points="90,335 145,272 200,209 255,244 310,212.5 365,258 420,205.5 475,181 530,142.5 585,90 640,202 695,240.5 750,251 805,282.5"/>
+  <g fill="#111111">
+    <circle cx="90" cy="335" r="4"/><circle cx="145" cy="272" r="4"/><circle cx="200" cy="209" r="4"/><circle cx="255" cy="244" r="4"/>
+    <circle cx="310" cy="212.5" r="4"/><circle cx="365" cy="258" r="4"/><circle cx="420" cy="205.5" r="4"/><circle cx="475" cy="181" r="4"/>
+    <circle cx="530" cy="142.5" r="4"/><circle cx="585" cy="90" r="4"/><circle cx="640" cy="202" r="4"/><circle cx="695" cy="240.5" r="4"/>
+    <circle cx="750" cy="251" r="4"/><circle cx="805" cy="282.5" r="4"/>
+  </g>
+  <g font-size="12" fill="#111111" text-anchor="middle">
+    <text x="90" y="356">1</text><text x="145" y="356">2</text><text x="200" y="356">3</text><text x="255" y="356">4</text><text x="310" y="356">5</text>
+    <text x="365" y="356">6</text><text x="420" y="356">7</text><text x="475" y="356">8</text><text x="530" y="356">9</text><text x="585" y="356">10</text>
+    <text x="640" y="356">11</text><text x="695" y="356">12</text><text x="750" y="356">13</text><text x="805" y="356">14</text>
+  </g>
+  <text x="90" y="374" font-size="12" fill="#555555">sample number</text>
+
+  <text x="40" y="402" font-size="15" font-weight="bold" fill="#111111">Naive (state flips at 0): 6 events</text>
+  <g fill="#ffffff" stroke="#111111" stroke-width="1.5">
+    <rect x="182" y="410" width="36" height="24"/><rect x="237" y="410" width="36" height="24"/><rect x="292" y="410" width="36" height="24"/>
+    <rect x="347" y="410" width="36" height="24"/><rect x="402" y="410" width="36" height="24"/><rect x="677" y="410" width="36" height="24"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="200" y="427">in</text><text x="255" y="427">out</text><text x="310" y="427">in</text><text x="365" y="427">out</text><text x="420" y="427">in</text><text x="695" y="427">out</text>
+  </g>
+
+  <text x="40" y="462" font-size="15" font-weight="bold" fill="#111111">Hysteresis (enter at +10 or more, exit at &#8722;10 or less): 2 events</text>
+  <g fill="#111111" stroke="#111111" stroke-width="1.5">
+    <rect x="457" y="470" width="36" height="24"/><rect x="787" y="470" width="36" height="24"/>
+  </g>
+  <g font-size="13" fill="#ffffff" text-anchor="middle">
+    <text x="475" y="487">in</text><text x="805" y="487">out</text>
+  </g>
+  <text x="40" y="520" font-size="13" fill="#111111">"In" now arrives at sample 8 instead of 3 (25 s later), and a real visit that never passes 10 m deep is never reported.</text>
+</svg>

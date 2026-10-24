@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ops-backup-title ops-backup-desc">
+  <title id="ops-backup-title">A backup is proven by a timed restore</title>
+  <desc id="ops-backup-desc">Four steps left to right: a base backup with a manifest; an unbroken WAL archive from the backup start to the target time; an isolated restore on a separate host and network; and verification of the application, keys and credentials with timing. Below, two panels. The first says a replica is not a backup because it also copies a bad delete or corruption. The second says to compare configured recovery point and recovery time targets with the measured values from the drill.</desc>
+  <defs>
+    <marker id="ops-backup-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">A backup counts only after a restore has worked</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <rect x="30" y="80" width="207" height="130" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="133" y="108" font-size="15" font-weight="bold">1. Base backup</text>
+    <text x="133" y="140">File-level copy of the data</text>
+    <text x="133" y="162">plus the WAL it requires</text>
+    <text x="133" y="184">and a manifest of files</text>
+
+    <rect x="261" y="80" width="207" height="130" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="364" y="108" font-size="15" font-weight="bold">2. Log archive</text>
+    <text x="364" y="140">Unbroken WAL from backup</text>
+    <text x="364" y="162">start to the target time</text>
+    <text x="364" y="184">Timeline history kept</text>
+
+    <rect x="492" y="80" width="207" height="130" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+    <text x="595" y="108" font-size="15" font-weight="bold">3. Isolated restore</text>
+    <text x="595" y="140">Separate host and network</text>
+    <text x="595" y="162">Recover to a chosen time</text>
+    <text x="595" y="184">Inspect before opening</text>
+
+    <rect x="723" y="80" width="207" height="130" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="826" y="108" font-size="15" font-weight="bold">4. Verify and time</text>
+    <text x="826" y="140">Application checks pass</text>
+    <text x="826" y="162">Keys and credentials work</text>
+    <text x="826" y="184">Clock the whole run</text>
+  </g>
+
+  <path d="M237 145H257" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-backup-arrow)"/>
+  <path d="M468 145H488" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-backup-arrow)"/>
+  <path d="M699 145H719" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-backup-arrow)"/>
+
+  <g font-family="sans-serif" fill="#111111">
+    <rect x="30" y="250" width="438" height="150" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="48" y="280" font-size="15" font-weight="bold">A replica is not a backup</text>
+    <text x="48" y="308" font-size="13">A replica follows the primary, so a bad delete or</text>
+    <text x="48" y="328" font-size="13">bad write is copied to it too. A backup keeps an</text>
+    <text x="48" y="348" font-size="13">older state you can return to. Archiving the log can</text>
+    <text x="48" y="368" font-size="13">be part of a backup; the log alone is not one.</text>
+
+    <rect x="492" y="250" width="438" height="150" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="510" y="280" font-size="15" font-weight="bold">Configured versus measured</text>
+    <text x="510" y="308" font-size="13">Recovery point: the newest data the drill actually</text>
+    <text x="510" y="328" font-size="13">recovered, against the target you configured.</text>
+    <text x="510" y="348" font-size="13">Recovery time: clock time until the application works,</text>
+    <text x="510" y="368" font-size="13">against the target. Write down both gaps.</text>
+  </g>
+
+  <rect x="30" y="430" width="900" height="50" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="480" y="460" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Until a restore has run, a backup is an unproven assumption</text>
+</svg>

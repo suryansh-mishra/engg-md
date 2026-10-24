@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sc10-title sc10-desc">
+  <title id="sc10-title">Bit layouts of UUIDv4, UUIDv7, and a snowflake-style ID</title>
+  <desc id="sc10-desc">Three horizontal bars drawn at the same scale. UUIDv4 has 128 bits: 48 random, 4 version, 12 random, 2 variant, 62 random. UUIDv7 has 128 bits: 48-bit Unix millisecond timestamp, 4 version, 12 rand_a, 2 variant, 62 rand_b. The snowflake-style ID from the interview chapter has 64 bits: 1 sign, 41 timestamp, 5 datacenter, 5 machine, 12 sequence. The timestamp segments lead the layout in UUIDv7 and the snowflake-style ID.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Three ID layouts at the same scale (6 px per bit)</text>
+
+  <text x="100" y="98" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">UUIDv4, 128 bits (RFC 9562)</text>
+  <g stroke="#111111" stroke-width="2" fill="#ffffff">
+    <rect x="100" y="110" width="288" height="50"/><rect x="388" y="110" width="24" height="50"/><rect x="412" y="110" width="72" height="50"/><rect x="484" y="110" width="12" height="50"/><rect x="496" y="110" width="372" height="50"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="244" y="140">random (48)</text><text x="448" y="140">random (12)</text><text x="682" y="140">random (62)</text>
+    <text x="400" y="180" font-size="11">ver 4</text><text x="490" y="180" font-size="11">var 2</text>
+  </g>
+
+  <text x="100" y="218" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">UUIDv7, 128 bits (RFC 9562)</text>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="100" y="230" width="288" height="50" fill="#f2f2f2"/><rect x="388" y="230" width="24" height="50" fill="#ffffff"/><rect x="412" y="230" width="72" height="50" fill="#ffffff"/><rect x="484" y="230" width="12" height="50" fill="#ffffff"/><rect x="496" y="230" width="372" height="50" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="244" y="260">Unix time, ms (48)</text><text x="448" y="260">rand_a (12)</text><text x="682" y="260">rand_b (62)</text>
+    <text x="400" y="300" font-size="11">ver 4</text><text x="490" y="300" font-size="11">var 2</text>
+  </g>
+
+  <text x="100" y="338" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Snowflake-style, 64 bits (interview design, not a standard)</text>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="100" y="350" width="6" height="50" fill="#ffffff"/><rect x="106" y="350" width="246" height="50" fill="#f2f2f2"/><rect x="352" y="350" width="30" height="50" fill="#ffffff"/><rect x="382" y="350" width="30" height="50" fill="#ffffff"/><rect x="412" y="350" width="72" height="50" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="229" y="380">timestamp, ms (41)</text><text x="367" y="380">DC</text><text x="397" y="380">M</text><text x="448" y="380">seq (12)</text>
+    <text x="103" y="420" font-size="11">sign 1</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="510" y="372">DC = datacenter ID (5 bits), M = machine ID (5 bits)</text>
+    <text x="510" y="392">Machine and DC IDs must be assigned uniquely.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="468">Gray = timestamp: ordering by time is only as good as the clock that wrote it.</text>
+    <text x="40" y="490">UUIDv4 has no time field. Version and variant bits are fixed, so v4 has 122 random bits.</text>
+  </g>
+</svg>

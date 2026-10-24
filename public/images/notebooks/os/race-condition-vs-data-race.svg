@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="hb-title hb-desc" font-family="sans-serif" font-size="14">
+  <title id="hb-title">A race condition with every access locked</title>
+  <desc id="hb-desc">Two timelines with thread 1 and thread 2 lanes. In the first, each thread locks, checks that the balance is at least 80, and unlocks. Both see 100, so both then lock and subtract 80, leaving negative 60. Every access holds the mutex, so there is no data race, but the check and the update are separate critical sections. In the second timeline, thread 1 checks and updates in one critical section and leaves 20. Thread 2 then locks, sees 20, and declines. The unlock by thread 1 followed by the lock by thread 2 orders the two sections.</desc>
+  <defs>
+    <marker id="hb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">Locking every access does not make a multi-step decision safe.</text>
+
+  <text x="40" y="74" font-weight="bold" fill="#111111">Check, then act in two critical sections</text>
+  <text x="40" y="118" fill="#111111">Thread 1</text>
+  <text x="40" y="178" fill="#111111">Thread 2</text>
+  <rect x="120" y="92" width="120" height="48" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="130" y="113" fill="#111111">check</text>
+  <text x="130" y="131" fill="#111111">100 ≥ 80: yes</text>
+  <rect x="250" y="152" width="120" height="48" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="260" y="173" fill="#111111">check</text>
+  <text x="260" y="191" fill="#111111">100 ≥ 80: yes</text>
+  <rect x="380" y="92" width="120" height="48" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="390" y="113" fill="#111111">act</text>
+  <text x="390" y="131" fill="#111111">balance = 20</text>
+  <rect x="510" y="152" width="120" height="48" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="520" y="173" fill="#111111">act</text>
+  <text x="520" y="191" fill="#111111">balance = -60</text>
+  <text x="660" y="118" fill="#111111">Each box holds the mutex.</text>
+  <text x="660" y="140" fill="#111111">No data race, wrong result.</text>
+  <text x="660" y="178" fill="#111111">Both checks ran before</text>
+  <text x="660" y="200" fill="#111111">either update.</text>
+
+  <text x="40" y="262" font-weight="bold" fill="#111111">Check and act in one critical section</text>
+  <text x="40" y="306" fill="#111111">Thread 1</text>
+  <text x="40" y="366" fill="#111111">Thread 2</text>
+  <rect x="120" y="280" width="120" height="48" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="130" y="301" fill="#111111">check + act</text>
+  <text x="130" y="319" fill="#111111">balance = 20</text>
+  <rect x="250" y="340" width="120" height="48" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="260" y="361" fill="#111111">check + act</text>
+  <text x="260" y="379" fill="#111111">20 ≥ 80: no</text>
+  <path d="M240 304 L310 304 L310 338" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#hb-arrow)"/>
+  <text x="330" y="312" fill="#111111">unlock, then lock: the second section sees the first</text>
+
+  <line x1="40" y1="414" x2="920" y2="414" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="40" y="442" fill="#111111">Data race: unsynchronized conflicting accesses. A language-level defect, often undefined behavior in C and C++.</text>
+  <text x="40" y="468" fill="#111111">Race condition: correctness depends on timing. It can exist even when every access is locked.</text>
+  <text x="40" y="494" fill="#111111">Fix: make the whole decision one atomic unit under the same lock, or restructure the protocol.</text>
+</svg>

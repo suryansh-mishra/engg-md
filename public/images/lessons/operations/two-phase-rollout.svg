@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ops-deploy-title ops-deploy-desc">
+  <title id="ops-deploy-title">Two-phase deployment keeps rollback safe</title>
+  <desc id="ops-deploy-desc">Three stages left to right. Stage one, old version: reads old format, writes old format. Stage two, prepare: new code reads both formats but still writes the old format. Stage three, activate: new code reads both formats and writes the new format. A note says that once new-format data exists, rolling back to code that cannot read it is unsafe, so roll back one stage at a time, and only after every server can read the new format is it safe to start writing it.</desc>
+  <defs>
+    <marker id="ops-deploy-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Make every step reversible before taking the next</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="30" y="90" width="250" height="190" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="155" y="122" text-anchor="middle" font-size="16" font-weight="bold">1. Current</text>
+    <text x="155" y="160" text-anchor="middle">Reads: old format</text>
+    <text x="155" y="190" text-anchor="middle">Writes: old format</text>
+    <text x="155" y="240" text-anchor="middle">Rollback: nothing to undo</text>
+
+    <rect x="355" y="90" width="250" height="190" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="480" y="122" text-anchor="middle" font-size="16" font-weight="bold">2. Prepare</text>
+    <text x="480" y="160" text-anchor="middle">Reads: old and new</text>
+    <text x="480" y="190" text-anchor="middle">Writes: still old format</text>
+    <text x="480" y="240" text-anchor="middle">Rollback: safe, no new data</text>
+
+    <rect x="680" y="90" width="250" height="190" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+    <text x="805" y="122" text-anchor="middle" font-size="16" font-weight="bold">3. Activate</text>
+    <text x="805" y="160" text-anchor="middle">Reads: old and new</text>
+    <text x="805" y="190" text-anchor="middle">Writes: new format</text>
+    <text x="805" y="240" text-anchor="middle">Rollback: only to stage 2</text>
+  </g>
+
+  <path d="M280 185H351" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-deploy-arrow)"/>
+  <path d="M605 185H676" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-deploy-arrow)"/>
+  <path d="M680 300H605" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ops-deploy-arrow)"/>
+  <path d="M355 300H280" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ops-deploy-arrow)"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="318" y="170">Deploy</text>
+    <text x="643" y="170">Flip</text>
+    <text x="643" y="320">Back</text>
+    <text x="318" y="320">Back</text>
+  </g>
+
+  <rect x="30" y="360" width="900" height="120" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="390" font-size="15" font-weight="bold">Why the order matters</text>
+    <text x="48" y="416" font-size="13">Start writing the new format only after every reader (servers, workers, jobs) can read it. Once new-format data exists,</text>
+    <text x="48" y="436" font-size="13">code that cannot read it is no longer a safe rollback target, so move back one stage at a time.</text>
+    <text x="48" y="456" font-size="13">Rolling back code does not remove data already written or effects already sent outside the system.</text>
+  </g>
+</svg>

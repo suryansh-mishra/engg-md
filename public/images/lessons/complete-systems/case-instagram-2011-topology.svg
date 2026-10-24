@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ig-title ig-desc">
+  <title id="ig-title">Reported 2011 request and state topology of a small photo-sharing service</title>
+  <desc id="ig-desc">Clients send requests through a load balancer, then three web proxies, then more than 25 stateless application servers. The application servers talk to a sharded relational database with 12 primaries and 12 replicas in another zone, an in-memory store used for feeds, activity and sessions, and six cache servers. A dashed path sends background work to a task queue consumed by about 200 workers for sharing, notifications and feed fan-out. A separate dashed line shows photo bytes delivered to clients from object storage through a content delivery network.</desc>
+  <defs>
+    <marker id="ig-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Request and state paths as reported on December 2, 2011</text>
+  <text x="30" y="62" font-family="sans-serif" font-size="14" fill="#111111">Solid lines: synchronous request path. Dashed lines: background work and image delivery.</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="250" width="110" height="60" fill="#ffffff"/>
+    <text x="85" y="285" stroke="none">Clients</text>
+
+    <rect x="180" y="250" width="120" height="60" fill="#ffffff"/>
+    <text x="240" y="276" stroke="none">Load balancer</text>
+    <text x="240" y="296" stroke="none" font-size="12">TLS ends here</text>
+
+    <rect x="340" y="250" width="120" height="60" fill="#ffffff"/>
+    <text x="400" y="276" stroke="none">Web proxies</text>
+    <text x="400" y="296" stroke="none" font-size="12">3, swappable</text>
+
+    <rect x="500" y="250" width="140" height="60" fill="#d9d9d9"/>
+    <text x="570" y="276" stroke="none">App servers</text>
+    <text x="570" y="296" stroke="none" font-size="12">25+, stateless</text>
+
+    <rect x="700" y="100" width="230" height="64" fill="#ffffff"/>
+    <text x="815" y="126" stroke="none">Sharded relational DB</text>
+    <text x="815" y="146" stroke="none" font-size="12">12 primaries + 12 replicas, other zone</text>
+
+    <rect x="700" y="190" width="230" height="64" fill="#ffffff"/>
+    <text x="815" y="216" stroke="none">In-memory data store</text>
+    <text x="815" y="236" stroke="none" font-size="12">feeds, activity, sessions</text>
+
+    <rect x="700" y="280" width="230" height="64" fill="#ffffff"/>
+    <text x="815" y="306" stroke="none">Cache servers</text>
+    <text x="815" y="326" stroke="none" font-size="12">6 instances</text>
+
+    <rect x="500" y="420" width="140" height="56" fill="#ffffff"/>
+    <text x="570" y="453" stroke="none">Task queue</text>
+
+    <rect x="700" y="420" width="230" height="56" fill="#ffffff"/>
+    <text x="815" y="443" stroke="none">Workers, about 200</text>
+    <text x="815" y="461" stroke="none" font-size="12">sharing, notices, feed fan-out</text>
+
+    <rect x="180" y="110" width="280" height="56" fill="#ffffff" stroke-dasharray="6 4"/>
+    <text x="320" y="134" stroke="none">Photo bytes: object storage</text>
+    <text x="320" y="152" stroke="none" font-size="12">delivered through a CDN</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#ig-arrow)">
+    <line x1="140" y1="280" x2="178" y2="280"/>
+    <line x1="300" y1="280" x2="338" y2="280"/>
+    <line x1="460" y1="280" x2="498" y2="280"/>
+    <line x1="640" y1="270" x2="698" y2="140"/>
+    <line x1="640" y1="278" x2="698" y2="222"/>
+    <line x1="640" y1="290" x2="698" y2="312"/>
+    <line x1="570" y1="310" x2="570" y2="418" stroke-dasharray="6 4"/>
+    <line x1="640" y1="448" x2="698" y2="448" stroke-dasharray="6 4"/>
+    <path d="M178,138 L85,138 L85,248" stroke-dasharray="6 4"/>
+  </g>
+
+  <text x="30" y="520" font-family="sans-serif" font-size="12" fill="#111111">Counts are the article's December 2011 figures. Illustration only: not a current architecture, and not every request touches every store.</text>
+</svg>

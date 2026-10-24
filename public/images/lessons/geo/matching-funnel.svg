@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">A matching funnel from all drivers to one claimed driver</title>
+  <desc id="d">Five stacked boxes of decreasing width with invented counts: all online drivers 100,000; spatial candidates 120; eligible, fresh, available drivers 40; ranked top 5 by ETA; one claimed driver. Text beside each box says what that stage does and what goes wrong if it is skipped or wrong.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-size="22" font-weight="bold" fill="#111111">Narrow the set, then make one exclusive</text>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="2">
+    <rect x="40" y="70" width="440" height="60"/>
+    <rect x="70" y="160" width="380" height="60"/>
+    <rect x="100" y="250" width="320" height="60"/>
+    <rect x="130" y="340" width="260" height="60"/>
+    <rect x="160" y="430" width="200" height="60" fill="#111111"/>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="#111111">
+    <line x1="260" y1="130" x2="260" y2="152"/><path d="M260 160 l-6 -10 h12 z"/>
+    <line x1="260" y1="220" x2="260" y2="242"/><path d="M260 250 l-6 -10 h12 z"/>
+    <line x1="260" y1="310" x2="260" y2="332"/><path d="M260 340 l-6 -10 h12 z"/>
+    <line x1="260" y1="400" x2="260" y2="422"/><path d="M260 430 l-6 -10 h12 z"/>
+  </g>
+
+  <g font-size="15" fill="#111111" text-anchor="middle">
+    <text x="260" y="96" font-weight="bold">All online drivers</text><text x="260" y="116">100,000</text>
+    <text x="260" y="186" font-weight="bold">Spatial candidates</text><text x="260" y="206">120 near the rider</text>
+    <text x="260" y="276" font-weight="bold">Eligible, fresh, available</text><text x="260" y="296">40</text>
+    <text x="260" y="366" font-weight="bold">Ranked by ETA</text><text x="260" y="386">top 5 kept</text>
+    <text x="260" y="456" font-weight="bold" fill="#ffffff">Claim</text><text x="260" y="476" fill="#ffffff">1 driver</text>
+  </g>
+
+  <g font-size="14" fill="#111111">
+    <text x="520" y="94" font-weight="bold">Too many to score</text>
+    <text x="520" y="114">Never loop over every driver.</text>
+    <text x="520" y="184" font-weight="bold">Index, then exact distance</text>
+    <text x="520" y="204">A driver missed here is never considered.</text>
+    <text x="520" y="274" font-weight="bold">Volatile and rule-based checks</text>
+    <text x="520" y="294">Vehicle type, region, busy, location too old.</text>
+    <text x="520" y="364" font-weight="bold">Costly scoring on survivors only</text>
+    <text x="520" y="384">Route ETA is not straight-line distance.</text>
+    <text x="520" y="454" font-weight="bold">Atomic conditional write</text>
+    <text x="520" y="474">The losing request moves to its next candidate.</text>
+  </g>
+  <text x="40" y="520" font-size="13" fill="#555555">Counts are invented for illustration. Box widths show the narrowing, not a scale.</text>
+</svg>

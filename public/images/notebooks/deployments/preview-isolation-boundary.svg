@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dep-preview-title dep-preview-desc">
+  <title id="dep-preview-title">Preview environment isolation boundary</title>
+  <desc id="dep-preview-desc">On the left, a preview environment contains the app, a database with synthetic data, preview-only secrets, a test identity provider, and sandbox payment and email services. On the right, production contains the production database, production secrets, the real identity provider, and real payments and email. A thick boundary separates them, with crossed-out arrows showing that nothing from preview reaches production. A pull request from a fork reaches only an unprivileged build with no secrets.</desc>
+  <defs>
+    <marker id="dep-preview-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">A preview shares code with production, and nothing else</text>
+
+  <rect x="30" y="60" width="400" height="320" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="530" y="60" width="400" height="320" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <path d="M480 55V385" stroke="#111111" stroke-width="6"/>
+
+  <g font-family="sans-serif" fill="#111111">
+    <text x="46" y="86" font-size="16" font-weight="bold">Preview (one per pull request)</text>
+    <text x="546" y="86" font-size="16" font-weight="bold">Production</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.2">
+    <rect x="50" y="105" width="170" height="52" fill="#d9d9d9"/>
+    <rect x="240" y="105" width="170" height="52" fill="#f0f0f0"/>
+    <rect x="50" y="175" width="170" height="52" fill="#f0f0f0"/>
+    <rect x="240" y="175" width="170" height="52" fill="#f0f0f0"/>
+    <rect x="50" y="245" width="360" height="52" fill="#f0f0f0"/>
+    <rect x="550" y="105" width="170" height="52" fill="#d9d9d9"/>
+    <rect x="740" y="105" width="170" height="52" fill="#f0f0f0"/>
+    <rect x="550" y="175" width="170" height="52" fill="#f0f0f0"/>
+    <rect x="740" y="175" width="170" height="52" fill="#f0f0f0"/>
+    <rect x="550" y="245" width="360" height="52" fill="#f0f0f0"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="135" y="137" font-size="13">App (PR code)</text>
+    <text x="325" y="137" font-size="13">Synthetic-data DB</text>
+    <text x="135" y="207" font-size="13">Preview-only secrets</text>
+    <text x="325" y="207" font-size="13">Test identity provider</text>
+    <text x="230" y="276" font-size="13">Sandbox payments and email</text>
+    <text x="230" y="291" font-size="11">(or recorded, or disabled)</text>
+    <text x="635" y="137" font-size="13">App (merged code)</text>
+    <text x="825" y="137" font-size="13">Production database</text>
+    <text x="635" y="207" font-size="13">Production secrets</text>
+    <text x="825" y="207" font-size="13">Real identity provider</text>
+    <text x="730" y="276" font-size="13">Real payments and email</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <path d="M430 340H466" marker-end="url(#dep-preview-arrow)"/>
+    <path d="M466 328L494 352M466 352L494 328"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111" font-size="13">
+    <text x="50" y="326">No production credentials, no network path to</text>
+    <text x="50" y="346">production data, no real payments or email.</text>
+    <text x="550" y="326">Production never depends on a preview</text>
+    <text x="550" y="346">or receives data or traffic from it.</text>
+  </g>
+
+  <rect x="30" y="405" width="900" height="105" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="431" font-size="15" font-weight="bold">Pull request from a fork</text>
+    <text x="48" y="455" font-size="13">Its code is untrusted. It may build and run unit tests in an unprivileged job with no secrets and a read-only token.</text>
+    <text x="48" y="475" font-size="13">A preview with credentials is created only for code a maintainer has reviewed, and a preview is deleted when the PR closes.</text>
+    <text x="48" y="495" font-size="13">Shadow traffic copied into a preview must not write to real systems or send real email.</text>
+  </g>
+</svg>

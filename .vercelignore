@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.git
+dist
+.astro
+scratch
+server-tests
+tests
+test-results
+playwright-report
+docs

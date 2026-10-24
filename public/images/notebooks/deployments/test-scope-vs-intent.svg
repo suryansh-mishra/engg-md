@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dep-scope-title dep-scope-desc">
+  <title id="dep-scope-title">Test scope against test intent</title>
+  <desc id="dep-scope-desc">A grid. Rows are four scopes: unit, integration, contract, and end-to-end. Columns are six intents: smoke, regression, property, fuzz, security, and performance. Shaded cells give an example of a useful test at that scope and intent, such as a property test of an invariant at unit scope, a regression test for a query bug at integration scope, a field-rename check at contract scope, and a login-and-purchase smoke test at end-to-end scope. Empty cells are optional. A note says any intent can be asked at several scopes and that no cell is mandatory.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Scope is what runs. Intent is the question asked.</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="270" y="88">Smoke</text>
+    <text x="390" y="88">Regression</text>
+    <text x="510" y="88">Property</text>
+    <text x="630" y="88">Fuzz</text>
+    <text x="750" y="88">Security</text>
+    <text x="870" y="88">Performance</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">
+    <text x="30" y="143">Unit</text>
+    <text x="30" y="213">Integration</text>
+    <text x="30" y="283">Contract</text>
+    <text x="30" y="353">End-to-end</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.2">
+    <rect x="210" y="105" width="120" height="60" fill="#ffffff"/>
+    <rect x="330" y="105" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="450" y="105" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="570" y="105" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="690" y="105" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="810" y="105" width="120" height="60" fill="#f0f0f0"/>
+
+    <rect x="210" y="175" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="330" y="175" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="450" y="175" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="570" y="175" width="120" height="60" fill="#ffffff"/>
+    <rect x="690" y="175" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="810" y="175" width="120" height="60" fill="#f0f0f0"/>
+
+    <rect x="210" y="245" width="120" height="60" fill="#ffffff"/>
+    <rect x="330" y="245" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="450" y="245" width="120" height="60" fill="#ffffff"/>
+    <rect x="570" y="245" width="120" height="60" fill="#ffffff"/>
+    <rect x="690" y="245" width="120" height="60" fill="#ffffff"/>
+    <rect x="810" y="245" width="120" height="60" fill="#ffffff"/>
+
+    <rect x="210" y="315" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="330" y="315" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="450" y="315" width="120" height="60" fill="#ffffff"/>
+    <rect x="570" y="315" width="120" height="60" fill="#ffffff"/>
+    <rect x="690" y="315" width="120" height="60" fill="#f0f0f0"/>
+    <rect x="810" y="315" width="120" height="60" fill="#f0f0f0"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="270" y="140">not needed</text>
+    <text x="390" y="140">bug repro</text>
+    <text x="510" y="140">invariant</text>
+    <text x="630" y="140">parser input</text>
+    <text x="750" y="140">authz rule</text>
+    <text x="870" y="140">microbenchmark</text>
+
+    <text x="270" y="210">boots with DB</text>
+    <text x="390" y="210">query bug</text>
+    <text x="510" y="210">round trip</text>
+    <text x="630" y="210">not needed</text>
+    <text x="750" y="210">access check</text>
+    <text x="870" y="210">query timing</text>
+
+    <text x="270" y="280">not needed</text>
+    <text x="390" y="280">field rename</text>
+    <text x="510" y="280">not needed</text>
+    <text x="630" y="280">not needed</text>
+    <text x="750" y="280">not needed</text>
+    <text x="870" y="280">not needed</text>
+
+    <text x="270" y="350">login and buy</text>
+    <text x="390" y="350">key journey</text>
+    <text x="510" y="350">not needed</text>
+    <text x="630" y="350">not needed</text>
+    <text x="750" y="350">session flow</text>
+    <text x="870" y="350">load and soak</text>
+  </g>
+
+  <rect x="30" y="400" width="900" height="110" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="428" font-size="15" font-weight="bold">How to read it</text>
+    <text x="48" y="452" font-size="13">Shaded cells are examples of useful tests for some change. White cells are not requirements, so most changes need only a few cells.</text>
+    <text x="48" y="474" font-size="13">The same intent can be asked at more than one scope. Choose the cheapest cell that would fail for the risk in front of you.</text>
+    <text x="48" y="496" font-size="13">Line coverage says which code ran in these tests. It does not say whether any cell asserted the right thing.</text>
+  </g>
+</svg>

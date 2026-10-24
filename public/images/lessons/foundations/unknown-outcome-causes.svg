@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 450" width="840" height="450" role="img" aria-labelledby="uo-title uo-desc">
+  <title id="uo-title">Three different causes of no reply</title>
+  <desc id="uo-desc">Sequence diagram between a client and a server showing three cases. In case A the request is lost before reaching the server. In case B the request arrives and the server fails, stalls, or is slow, possibly after doing part of the work. In case C the server completes the work but its reply is lost. In all three cases the client only sees its timeout expire.</desc>
+  <rect width="840" height="450" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="sans-serif" font-size="16" fill="#111111">No reply before the timeout: three different causes</text>
+
+  <defs>
+    <marker id="uo-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="m1 1 5 3-5 3" fill="none" stroke="#111111" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <g font-family="sans-serif" font-size="13" text-anchor="middle">
+    <rect x="40" y="46" width="140" height="34" rx="4" fill="#f0f0f0" stroke="#111111"/>
+    <text x="110" y="68" fill="#111111">Client</text>
+    <rect x="660" y="46" width="140" height="34" rx="4" fill="#f0f0f0" stroke="#111111"/>
+    <text x="730" y="68" fill="#111111">Server</text>
+  </g>
+  <g stroke="#111111" stroke-dasharray="3 5">
+    <line x1="110" y1="80" x2="110" y2="394"/>
+    <line x1="730" y1="80" x2="730" y2="394"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="130" y="106">A. The request is lost before it reaches the server</text>
+    <text x="130" y="182">B. The server receives it, then fails, stalls, or is slow</text>
+    <text x="130" y="272">C. The server finishes the work, but the reply is lost</text>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.6">
+    <path d="M110 128H400" marker-end="url(#uo-arrow)"/>
+    <path d="M110 206H725" marker-end="url(#uo-arrow)"/>
+    <path d="M110 296H725" marker-end="url(#uo-arrow)"/>
+    <path d="M725 366H440" stroke-dasharray="6 4" marker-end="url(#uo-arrow)"/>
+  </g>
+  <g stroke="#111111" stroke-width="2.2">
+    <path d="M410 120l16 16M426 120l-16 16"/>
+    <path d="M420 358l16 16M436 358l-16 16"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="11" fill="#111111">
+    <text x="440" y="132">lost in transit</text>
+    <text x="470" y="356">reply lost</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="11" fill="#111111" text-anchor="middle">
+    <rect x="520" y="216" width="205" height="38" rx="4" fill="#f0f0f0" stroke="#111111"/>
+    <text x="622" y="232">work started; some effects</text>
+    <text x="622" y="247">may already be applied</text>
+    <rect x="520" y="306" width="205" height="38" rx="4" fill="#f0f0f0" stroke="#111111"/>
+    <text x="622" y="322">work completed in full</text>
+    <text x="622" y="337">and the reply was sent</text>
+  </g>
+
+  <rect x="60" y="402" width="720" height="34" rx="4" fill="#d9d9d9" stroke="#111111"/>
+  <text x="420" y="424" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">In every case the client sees only this: its timeout expires with no reply</text>
+</svg>

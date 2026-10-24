@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="cache-title cache-desc">
+  <title id="cache-title">Who owns the truth in a read cache</title>
+  <desc id="cache-desc">A reader asks a cache for a key. On a hit the cache returns its copy and the source is not touched. On a miss the cache reads the source, stores a copy, and returns it. A writer changes the source directly and sends nothing to the cache, so the cached copy stays old until it expires or is invalidated. A footer states that source load equals the miss ratio times the request rate: 90 percent hits means 100 source reads per 1000 requests and 99 percent hits means 10.</desc>
+  <defs>
+    <marker id="cache-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">The cache holds a copy; the source owns the answer</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="140" width="150" height="90" fill="#ffffff"/>
+      <rect x="330" y="110" width="300" height="150" fill="#e8e8e8"/>
+      <rect x="790" y="140" width="140" height="90" fill="#ffffff"/>
+      <rect x="790" y="320" width="140" height="50" fill="#ffffff"/>
+    </g>
+    <g font-size="16" font-weight="bold" text-anchor="middle">
+      <text x="105" y="180">Reader</text>
+      <text x="480" y="140">Cache (a copy)</text>
+      <text x="860" y="176">Source</text>
+      <text x="860" y="200">of truth</text>
+      <text x="860" y="351">Writer</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="480" y="170">key to copy, bounded size</text>
+      <text x="480" y="192">may lose any entry at any time</text>
+      <text x="480" y="214">empty at start: first reads miss</text>
+      <text x="480" y="236">hit: source is not touched</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="180" y1="165" x2="326" y2="165" marker-end="url(#cache-arrow)"/>
+      <line x1="326" y1="210" x2="184" y2="210" marker-end="url(#cache-arrow)"/>
+      <line x1="630" y1="165" x2="786" y2="165" marker-end="url(#cache-arrow)"/>
+      <line x1="786" y1="210" x2="634" y2="210" marker-end="url(#cache-arrow)"/>
+      <line x1="860" y1="320" x2="860" y2="234" marker-end="url(#cache-arrow)"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none" stroke-dasharray="7 5">
+      <line x1="790" y1="345" x2="560" y2="345"/>
+      <line x1="560" y1="345" x2="560" y2="266" marker-end="url(#cache-arrow)"/>
+    </g>
+    <g font-size="13">
+      <text x="196" y="156">1 get(key)</text>
+      <text x="196" y="232">hit: return copy</text>
+      <text x="646" y="156">2 miss: read</text>
+      <text x="646" y="232">3 fill, return</text>
+      <text x="872" y="282">update</text>
+      <text x="330" y="332">no message reaches the cache,</text>
+      <text x="330" y="352">so the copy is old until expiry</text>
+      <text x="330" y="372">or invalidation</text>
+    </g>
+
+    <rect x="30" y="396" width="900" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+    <text x="480" y="417" font-size="14" text-anchor="middle">Source reads = miss ratio x requests: 90% hits = 100 per 1000, 99% hits = 10 per 1000</text>
+  </g>
+</svg>

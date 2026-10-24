@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="cs-title cs-desc">
+  <title id="cs-title">Write paths and where each one can be cut short</title>
+  <desc id="cs-desc">Five write paths shown as ordered steps. Write-through with the store first: store write, cache write, acknowledge; a crash between the first two leaves the store new and the cache old. Write-through with the cache first: cache write, store write, acknowledge; a crash between the first two leaves the cache holding a value the store never received. Update store then delete key: store write, cache delete, acknowledge; a crash between leaves the old cached value until expiry. Write-around: store write then acknowledge; an existing cached entry stays old. Write-back: cache write, acknowledge, flush to store later; losing the cache after the acknowledgment and before the flush loses the write.</desc>
+  <defs>
+    <marker id="cs-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="32" font-size="20" font-weight="bold">The acknowledgment is a promise; the gaps between steps are the risk</text>
+
+    <g font-size="14" font-weight="bold">
+      <text x="30" y="68">Write-through, store first</text>
+      <text x="30" y="148">Write-through, cache first</text>
+      <text x="30" y="228">Update store, then delete key</text>
+      <text x="30" y="308">Write-around</text>
+      <text x="30" y="388">Write-back</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="76" width="150" height="32" fill="#ffffff"/>
+      <rect x="210" y="76" width="150" height="32" fill="#ffffff"/>
+      <rect x="390" y="76" width="130" height="32" fill="#c8c8c8"/>
+
+      <rect x="30" y="156" width="150" height="32" fill="#ffffff"/>
+      <rect x="210" y="156" width="150" height="32" fill="#ffffff"/>
+      <rect x="390" y="156" width="130" height="32" fill="#c8c8c8"/>
+
+      <rect x="30" y="236" width="150" height="32" fill="#ffffff"/>
+      <rect x="210" y="236" width="150" height="32" fill="#ffffff"/>
+      <rect x="390" y="236" width="130" height="32" fill="#c8c8c8"/>
+
+      <rect x="30" y="316" width="150" height="32" fill="#ffffff"/>
+      <rect x="390" y="316" width="130" height="32" fill="#c8c8c8"/>
+
+      <rect x="30" y="396" width="150" height="32" fill="#ffffff"/>
+      <rect x="210" y="396" width="150" height="32" fill="#c8c8c8"/>
+      <rect x="390" y="396" width="130" height="32" fill="#ffffff" stroke-dasharray="6 4"/>
+    </g>
+
+    <g font-size="13" text-anchor="middle">
+      <text x="105" y="97">1 store write</text>
+      <text x="285" y="97">2 cache write</text>
+      <text x="455" y="97">3 ack</text>
+      <text x="105" y="177">1 cache write</text>
+      <text x="285" y="177">2 store write</text>
+      <text x="455" y="177">3 ack</text>
+      <text x="105" y="257">1 store write</text>
+      <text x="285" y="257">2 delete key</text>
+      <text x="455" y="257">3 ack</text>
+      <text x="105" y="337">1 store write</text>
+      <text x="455" y="337">2 ack</text>
+      <text x="105" y="417">1 cache write</text>
+      <text x="285" y="417">2 ack</text>
+      <text x="455" y="417">3 flush later</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="180" y1="92" x2="206" y2="92" marker-end="url(#cs-arrow)"/>
+      <line x1="360" y1="92" x2="386" y2="92" marker-end="url(#cs-arrow)"/>
+      <line x1="180" y1="172" x2="206" y2="172" marker-end="url(#cs-arrow)"/>
+      <line x1="360" y1="172" x2="386" y2="172" marker-end="url(#cs-arrow)"/>
+      <line x1="180" y1="252" x2="206" y2="252" marker-end="url(#cs-arrow)"/>
+      <line x1="360" y1="252" x2="386" y2="252" marker-end="url(#cs-arrow)"/>
+      <line x1="180" y1="332" x2="386" y2="332" marker-end="url(#cs-arrow)"/>
+      <line x1="180" y1="412" x2="206" y2="412" marker-end="url(#cs-arrow)"/>
+      <line x1="360" y1="412" x2="386" y2="412" marker-end="url(#cs-arrow)" stroke-dasharray="6 4"/>
+    </g>
+
+    <g font-size="13">
+      <text x="560" y="88">Cut between 1 and 2: store has v2, cache</text>
+      <text x="560" y="106">still has v1 (stale), and no ack was sent.</text>
+      <text x="560" y="168">Cut between 1 and 2: cache serves v2, a</text>
+      <text x="560" y="186">value the store never received.</text>
+      <text x="560" y="248">Cut between 1 and 2: old v1 stays until it</text>
+      <text x="560" y="266">expires; concurrent refills can also undo it.</text>
+      <text x="560" y="328">No cache step at all: an existing cached v1</text>
+      <text x="560" y="346">stays stale with no crash needed.</text>
+      <text x="560" y="408">Acked at step 2: if the cache is lost before</text>
+      <text x="560" y="426">the flush, an acknowledged write is gone.</text>
+    </g>
+  </g>
+</svg>

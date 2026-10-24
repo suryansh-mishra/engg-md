@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ca-title ca-desc">
+  <title id="ca-title">Counting without double counting</title>
+  <desc id="ca-desc">A producer creates events with stable ids and may resend one. The log holds event e42 twice. A consumer reads the log and writes the counter together with the last applied offset and an id set in one atomic update, skipping the repeat. A dashed outline marks the framework boundary around the consumer and its state. Outside it, an email or other database is not covered by that guarantee. A fourth rule says a fence token is checked in the same atomic write. The ids and offsets are illustrative.</desc>
+  <defs>
+    <marker id="ca-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Write the marker, count and position in one atomic update</text>
+
+  <rect x="30" y="108" width="140" height="70" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="100" y="136" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Producer</text>
+  <text x="100" y="158" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">id made here</text>
+  <line x1="170" y1="143" x2="196" y2="143" stroke="#111111" stroke-width="2" marker-end="url(#ca-arrow)"/>
+
+  <rect x="200" y="96" width="330" height="94" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="365" y="115" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">Log</text>
+  <g font-family="monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <rect x="210" y="124" width="72" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><text x="246" y="148">e41 @0</text>
+    <rect x="288" y="124" width="72" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><text x="324" y="148">e42 @1</text>
+    <rect x="366" y="124" width="72" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/><text x="402" y="148">e42 @2</text>
+    <rect x="444" y="124" width="72" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><text x="480" y="148">e43 @3</text>
+  </g>
+  <text x="402" y="182" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">resend, same id</text>
+  <line x1="530" y1="143" x2="566" y2="143" stroke="#111111" stroke-width="2" marker-end="url(#ca-arrow)"/>
+
+  <rect x="545" y="84" width="390" height="148" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="560" y="76" font-family="sans-serif" font-size="12" fill="#111111">Framework boundary: its state and offsets</text>
+  <rect x="570" y="113" width="100" height="60" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="620" y="148" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Consumer</text>
+  <line x1="670" y1="143" x2="706" y2="143" stroke="#111111" stroke-width="2" marker-end="url(#ca-arrow)"/>
+  <rect x="710" y="98" width="215" height="120" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="817" y="120" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">State, one atomic update</text>
+  <g font-family="monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="817" y="148">count[ad7] = 3</text>
+    <text x="817" y="170">offset p0 = 3</text>
+    <text x="817" y="192">ids seen: e41 e42 e43</text>
+  </g>
+
+  <line x1="620" y1="173" x2="716" y2="262" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ca-arrow)"/>
+  <rect x="720" y="262" width="205" height="62" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="822" y="288" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Email, payment API,</text>
+  <text x="822" y="306" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">other database: not covered</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="262" font-weight="bold">The resend e42 @2 is skipped by id.</text>
+    <text x="40" y="284" font-size="13">A consumer re-read is skipped by offset. Without dedup the count would be 4.</text>
+  </g>
+
+  <line x1="30" y1="350" x2="930" y2="350" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="380" font-weight="bold">Rules</text>
+    <text x="40" y="406">1. Create the event id at the origin and reuse it on every resend.</text>
+    <text x="40" y="430">2. Keep ids at least as long as the longest gap between a first delivery and a repeat, replays included.</text>
+    <text x="40" y="454">3. Write id marker, count and offset in one atomic update. Offsets are per partition; ids stop resends.</text>
+    <text x="40" y="478">4. Check a fence token in the same atomic write; handoff installs a higher one.</text>
+    <text x="40" y="508" font-size="12">Dashed arrow: an effect outside the boundary. Dashed cell: a repeated delivery.</text>
+  </g>
+</svg>

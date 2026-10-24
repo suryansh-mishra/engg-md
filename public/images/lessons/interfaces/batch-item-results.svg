@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="bt-title bt-desc">
+  <title id="bt-title">A batch response with one outer status and separate item results</title>
+  <desc id="bt-desc">A batch request contains three items. Item 1 creates a reservation, item 2 creates a reservation the caller may not make, and item 3 depends on item 2. The outer response is 200 because the envelope was valid. The inner results are listed in a different order: item 2 returned 403, item 1 returned 201, and item 3 returned 424 because its dependency failed. The client matches results to requests by id.</desc>
+  <defs>
+    <marker id="bt-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="36" font-size="20" font-weight="bold">One envelope, separate outcomes</text>
+    <text x="30" y="58" font-size="13">Shape modeled on Microsoft Graph JSON batching. Other APIs may use different fields and limits.</text>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="30" y="84" width="380" height="270"/>
+      <rect x="550" y="84" width="380" height="270"/>
+    </g>
+    <g stroke="#111111" stroke-width="1.5" fill="#e6e6e6">
+      <rect x="30" y="84" width="380" height="32"/>
+      <rect x="550" y="84" width="380" height="32"/>
+    </g>
+    <g font-size="14" font-weight="bold">
+      <text x="42" y="106">Request: POST /batch</text>
+      <text x="562" y="106">Response: 200 OK (envelope was valid)</text>
+    </g>
+
+    <g font-size="13">
+      <text x="42" y="146" font-weight="bold">id 1</text>
+      <text x="92" y="146">POST /reservations  (book 42)</text>
+      <text x="42" y="196" font-weight="bold">id 2</text>
+      <text x="92" y="196">POST /reservations  (book 77)</text>
+      <text x="42" y="246" font-weight="bold">id 3</text>
+      <text x="92" y="246">POST /reservations/notes</text>
+      <text x="92" y="264">depends on id 2</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="1" fill="none">
+      <line x1="42" y1="166" x2="398" y2="166"/>
+      <line x1="42" y1="216" x2="398" y2="216"/>
+    </g>
+    <g stroke="#111111" stroke-width="1" fill="none">
+      <line x1="562" y1="166" x2="918" y2="166"/>
+      <line x1="562" y1="216" x2="918" y2="216"/>
+    </g>
+
+    <g font-size="13">
+      <text x="562" y="146" font-weight="bold">id 2</text>
+      <text x="612" y="146">403 Forbidden</text>
+      <text x="562" y="196" font-weight="bold">id 1</text>
+      <text x="612" y="196">201 Created</text>
+      <text x="562" y="246" font-weight="bold">id 3</text>
+      <text x="612" y="246">424 Failed Dependency</text>
+      <text x="562" y="300" font-size="12">Items may come back in any order.</text>
+      <text x="562" y="318" font-size="12">Match each result to its request by id.</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#bt-arrow)">
+      <line x1="410" y1="220" x2="548" y2="220"/>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="30" y="378" width="900" height="130"/>
+    </g>
+    <g font-size="13">
+      <text x="44" y="404" font-weight="bold">What the client must do</text>
+      <text x="44" y="428">1. Read every item status. The outer 200 says only that the envelope was understood.</text>
+      <text x="44" y="450">2. Keep id 1 (it committed). Do not assume ids 2 and 3 changed anything.</text>
+      <text x="44" y="472">3. Retry only failed items, and only if repeating each one is safe.</text>
+      <text x="44" y="494">4. If the whole call times out, item outcomes are unknown until checked.</text>
+    </g>
+  </g>
+</svg>

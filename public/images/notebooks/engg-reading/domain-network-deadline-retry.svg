@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="nw-title" aria-describedby="nw-desc">
+  <title id="nw-title">Deadline propagation, transport acknowledgement versus application commit, and retry amplification</title>
+  <desc id="nw-desc">Top left: an illustrative deadline of 1000 milliseconds shrinks to 940 at the service and 800 at the database as each hop spends time. Top right: a client sends a request, the server's transport stack acknowledges the bytes, and only later the application commits and replies; a timeout before the reply leaves the outcome unknown. Bottom: bars from a toy model compare capacity of 100 requests per tick with offered load of 200 under naive retries and 121 with a retry budget.</desc>
+  <defs>
+    <marker id="nw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Each layer answers its own question</text>
+
+  <text x="40" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">The deadline is fixed; remaining budget shrinks (ms)</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="98" width="400" height="26" fill="#e0e0e0"/>
+    <rect x="40" y="136" width="376" height="26" fill="#f2f2f2"/>
+    <rect x="40" y="174" width="320" height="26" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="48" y="115">client: deadline 1000</text>
+    <text x="48" y="153">service: 940 remain</text>
+    <text x="48" y="191">database: 800 remain</text>
+  </g>
+  <text x="40" y="222" font-family="sans-serif" font-size="12" fill="#111111">Every hop must stop when the budget is gone; a handler that</text>
+  <text x="40" y="238" font-family="sans-serif" font-size="12" fill="#111111">ignores cancellation keeps working for a caller that left.</text>
+
+  <text x="500" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Transport ACK is not application commit</text>
+  <g font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="540" y="104">client</text>
+    <text x="710" y="104">server TCP/QUIC</text>
+    <text x="865" y="104">server app</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5">
+    <path d="M540 112 V236"/>
+    <path d="M710 112 V236"/>
+    <path d="M865 112 V236"/>
+  </g>
+  <path d="M542 132 L708 132" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#nw-arrow)"/>
+  <text x="560" y="126" font-family="sans-serif" font-size="12" fill="#111111">request bytes</text>
+  <path d="M708 156 L542 156" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#nw-arrow)"/>
+  <text x="580" y="150" font-family="sans-serif" font-size="12" fill="#111111">ACK (bytes held)</text>
+  <path d="M712 180 L863 180" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#nw-arrow)"/>
+  <text x="730" y="174" font-family="sans-serif" font-size="12" fill="#111111">read later</text>
+  <rect x="780" y="190" width="170" height="22" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <text x="790" y="206" font-family="sans-serif" font-size="12" fill="#111111">commit, maybe</text>
+  <text x="500" y="256" font-family="sans-serif" font-size="12" fill="#111111">Client times out here: did the commit happen? Unknown.</text>
+
+  <text x="40" y="296" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Retry amplification in a toy model (capacity 100, new load 110 per tick)</text>
+  <line x1="60" y1="318" x2="60" y2="430" stroke="#111111" stroke-width="1.5"/>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="60" y="324" width="200" height="24" fill="#f2f2f2"/>
+    <rect x="60" y="360" width="400" height="24" fill="#e0e0e0"/>
+    <rect x="60" y="396" width="242" height="24" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="68" y="341">capacity: 100</text>
+    <text x="68" y="377">unbudgeted retries: 200 offered</text>
+    <text x="68" y="413">10% retry cap: 121 offered</text>
+  </g>
+  <path d="M260 318 V430" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="60" y="450" font-family="sans-serif" font-size="12" fill="#111111">Offered per tick at tick 10 and later, from domain-retry-budget.py. Read the shape.</text>
+
+  <rect x="520" y="300" width="400" height="150" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="532" y="322" font-weight="bold">What to do about it</text>
+    <text x="532" y="346">Retry only idempotent calls, or add a request id.</text>
+    <text x="532" y="366">Use backoff with jitter and a local retry budget.</text>
+    <text x="532" y="386">Carry one deadline; discard work past it.</text>
+    <text x="532" y="406">Bound queues and shed load early, since a</text>
+    <text x="532" y="424">rejection is cheaper than a late answer.</text>
+  </g>
+  <text x="40" y="496" font-family="sans-serif" font-size="12" fill="#111111">The deadline numbers are illustrative; the bars are a toy model and not a measurement.</text>
+</svg>

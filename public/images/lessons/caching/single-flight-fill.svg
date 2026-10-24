@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sf-title sf-desc">
+  <title id="sf-title">Concurrent misses without and with single-flight</title>
+  <desc id="sf-desc">Two panels. On the left, five requests for the same missing key each send their own query to the database, giving five identical queries. On the right, the same five requests go to one in-process fill, which sends one query to the database; requests 2 to 5 wait for the result of the first. A note says each process has its own fill map, so several processes can still each send one query.</desc>
+  <defs>
+    <marker id="sf-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="34" y="36" font-size="20" font-weight="bold">Five misses on one key</text>
+    <line x1="480" y1="60" x2="480" y2="440" stroke="#111111" stroke-width="1" stroke-dasharray="8 5"/>
+
+    <text x="34" y="82" font-size="15" font-weight="bold">Without coalescing</text>
+    <text x="510" y="82" font-size="15" font-weight="bold">Single-flight in one process</text>
+
+    <g stroke="#111111" stroke-width="2" fill="#ffffff">
+      <rect x="40" y="110" width="110" height="34"/>
+      <rect x="40" y="170" width="110" height="34"/>
+      <rect x="40" y="230" width="110" height="34"/>
+      <rect x="40" y="290" width="110" height="34"/>
+      <rect x="40" y="350" width="110" height="34"/>
+      <rect x="340" y="190" width="110" height="130" fill="#e8e8e8"/>
+
+      <rect x="510" y="110" width="110" height="34"/>
+      <rect x="510" y="170" width="110" height="34"/>
+      <rect x="510" y="230" width="110" height="34"/>
+      <rect x="510" y="290" width="110" height="34"/>
+      <rect x="510" y="350" width="110" height="34"/>
+      <rect x="680" y="190" width="110" height="130"/>
+      <rect x="830" y="190" width="100" height="130" fill="#e8e8e8"/>
+    </g>
+    <g font-size="14" text-anchor="middle">
+      <text x="95" y="132">Request 1</text>
+      <text x="95" y="192">Request 2</text>
+      <text x="95" y="252">Request 3</text>
+      <text x="95" y="312">Request 4</text>
+      <text x="95" y="372">Request 5</text>
+      <text x="395" y="260" font-weight="bold">Database</text>
+
+      <text x="565" y="132">Request 1</text>
+      <text x="565" y="192">Request 2</text>
+      <text x="565" y="252">Request 3</text>
+      <text x="565" y="312">Request 4</text>
+      <text x="565" y="372">Request 5</text>
+      <text x="735" y="248" font-weight="bold">One fill</text>
+      <text x="735" y="268">for this key</text>
+      <text x="880" y="260" font-weight="bold">Database</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="150" y1="127" x2="336" y2="230" marker-end="url(#sf-arrow)"/>
+      <line x1="150" y1="187" x2="336" y2="245" marker-end="url(#sf-arrow)"/>
+      <line x1="150" y1="247" x2="336" y2="260" marker-end="url(#sf-arrow)"/>
+      <line x1="150" y1="307" x2="336" y2="275" marker-end="url(#sf-arrow)"/>
+      <line x1="150" y1="367" x2="336" y2="290" marker-end="url(#sf-arrow)"/>
+
+      <line x1="620" y1="127" x2="676" y2="230" marker-end="url(#sf-arrow)"/>
+      <line x1="620" y1="187" x2="676" y2="245" stroke-dasharray="8 5" marker-end="url(#sf-arrow)"/>
+      <line x1="620" y1="247" x2="676" y2="258" stroke-dasharray="8 5" marker-end="url(#sf-arrow)"/>
+      <line x1="620" y1="307" x2="676" y2="272" stroke-dasharray="8 5" marker-end="url(#sf-arrow)"/>
+      <line x1="620" y1="367" x2="676" y2="285" stroke-dasharray="8 5" marker-end="url(#sf-arrow)"/>
+      <line x1="790" y1="255" x2="826" y2="255" marker-end="url(#sf-arrow)"/>
+    </g>
+
+    <text x="34" y="420" font-size="14" font-weight="bold">5 requests, 5 identical queries</text>
+    <text x="510" y="420" font-size="14" font-weight="bold">5 requests, 1 query</text>
+    <text x="510" y="440" font-size="13">Solid: starts the fill. Dashed: waits for its result.</text>
+
+    <text x="34" y="480" font-size="13">The fill map belongs to one process. With 20 processes, up to 20 queries can still reach the database.</text>
+    <text x="34" y="504" font-size="13">Illustrative.</text>
+  </g>
+</svg>

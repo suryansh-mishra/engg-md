@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="aa-title aa-desc">
+  <title id="aa-title">Authentication and authorization on every request</title>
+  <desc id="aa-desc">A request carrying a credential and an object ID passes an authentication step that produces a caller identity, then an authorization step that checks that caller against the specific object, then the handler reads data. Dashed arrows show a 401 response when authentication fails and a 403 or 404 response when authorization fails. A note says the check runs again on every request.</desc>
+  <defs>
+    <marker id="aa-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="40" font-size="20" font-weight="bold">GET /v1/reservations/981 with a bearer credential</text>
+    <text x="30" y="64" font-size="14">Solid arrow: request continues.  Dashed arrow: request stops with an error.</text>
+
+    <g stroke="#111111" stroke-width="1.5">
+      <rect x="30" y="120" width="150" height="110" fill="#ffffff"/>
+      <rect x="260" y="120" width="190" height="110" fill="#e6e6e6"/>
+      <rect x="530" y="120" width="190" height="110" fill="#e6e6e6"/>
+      <rect x="800" y="120" width="130" height="110" fill="#ffffff"/>
+    </g>
+
+    <g font-size="14" text-anchor="middle">
+      <text x="105" y="146" font-weight="bold">Client</text>
+      <text x="105" y="172" font-size="13">credential +</text>
+      <text x="105" y="190" font-size="13">object ID 981</text>
+      <text x="105" y="212" font-size="13">(both untrusted)</text>
+
+      <text x="355" y="146" font-weight="bold">Authenticate</text>
+      <text x="355" y="172" font-size="13">Is the credential</text>
+      <text x="355" y="190" font-size="13">valid and current?</text>
+      <text x="355" y="212" font-size="13">Output: caller = member 7</text>
+
+      <text x="625" y="146" font-weight="bold">Authorize</text>
+      <text x="625" y="172" font-size="13">May member 7 read</text>
+      <text x="625" y="190" font-size="13">reservation 981?</text>
+      <text x="625" y="212" font-size="13">Deny unless a rule allows</text>
+
+      <text x="865" y="146" font-weight="bold">Handler</text>
+      <text x="865" y="172" font-size="13">Reads row 981</text>
+      <text x="865" y="190" font-size="13">and returns it</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#aa-arrow)">
+      <line x1="180" y1="175" x2="258" y2="175"/>
+      <line x1="450" y1="175" x2="528" y2="175"/>
+      <line x1="720" y1="175" x2="798" y2="175"/>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#aa-arrow)">
+      <line x1="355" y1="230" x2="355" y2="300"/>
+      <line x1="625" y1="230" x2="625" y2="300"/>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" stroke-dasharray="7 5" fill="#ffffff">
+      <rect x="260" y="302" width="190" height="80"/>
+      <rect x="530" y="302" width="190" height="80"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="355" y="328" font-weight="bold">401 Unauthorized</text>
+      <text x="355" y="348">Identity not established.</text>
+      <text x="355" y="366">Response challenges for credentials.</text>
+
+      <text x="625" y="328" font-weight="bold">403 or 404</text>
+      <text x="625" y="348">Identity known, access denied.</text>
+      <text x="625" y="366">404 can hide that 981 exists.</text>
+    </g>
+
+    <g font-size="14">
+      <text x="30" y="426" font-weight="bold">Both steps run on the server for every request.</text>
+      <text x="30" y="448" font-size="13">A decision from an earlier request, a hidden button, or a hard-to-guess ID does not replace the object check.</text>
+      <text x="30" y="482" font-weight="bold">Weak version of the check: "the user is logged in, so return row 981".</text>
+      <text x="30" y="504" font-size="13">Any logged-in member could then read any reservation by changing the number in the URL.</text>
+    </g>
+  </g>
+</svg>

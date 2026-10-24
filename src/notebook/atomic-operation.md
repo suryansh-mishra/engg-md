@@ -1,0 +1,9 @@
+---
+title: "Atomic operation"
+description: "An operation other threads see as all-or-nothing; one atomic step does not make a multi-step rule safe."
+---
+
+An atomic operation is one that other threads observe as indivisible: they see it before or after, never half done. C11 atomics provide such operations on atomic objects, including read-modify-write operations such as fetch-and-add and compare-and-swap. A successful read-modify-write reads the value immediately before its own write in the object's modification order; ordinary atomic loads and failed compare-and-swaps are governed by the chosen memory order, not a wall-clock "latest value" guarantee, and the default order is sequentially consistent.[^c11] Atomic does not mean lock-free or faster: an implementation may use a lock, and the standard lets you query lock-freedom. Two things are often mistaken. `volatile` does not make a variable atomic; it only limits compiler optimization of accesses, and a data race on a plain variable is undefined behavior in C, with atomics exempt.[^volatile] [^c11] And an atomic operation covers one variable, not a rule across several: two atomic updates are two steps, and another thread can run between them. For invariants such as "balance and ledger agree", use a [mutex](/notebook/mutex/). Use a lock first. See [Concurrency](/os/#concurrency).
+
+[^c11]: ISO/IEC 9899:2011, draft [N1570](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf), §5.1.2.4 ¶25 (data races; atomics exempt), §7.17.3 ¶12 (read-modify-write reads the last value in modification order), §7.17.5 (lock-free property), and the default `memory_order_seq_cst`.
+[^volatile]: Linux kernel documentation, ["Why the 'volatile' type class should not be used"](https://docs.kernel.org/process/volatile-considered-harmful.html): `volatile` is not a substitute for locking or atomic types.

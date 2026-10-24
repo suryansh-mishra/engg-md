@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="fe-title fe-desc">
+  <title id="fe-title">Process lifecycle: fork, exec, exit, and wait</title>
+  <desc id="fe-desc">The parent calls fork and receives the child's PID. The child starts as a copy of the parent and gets zero from fork. The child calls exec, which replaces its program but keeps the same PID and open descriptors not marked close-on-exec. The child exits and becomes a zombie that keeps only its status. The parent's wait call returns that status and releases the zombie. If the parent never waits, the zombie stays. If the parent exits first, init or a subreaper adopts the child.</desc>
+  <defs>
+    <marker id="fe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">A child is not gone until its parent collects its status</text>
+
+  <rect x="30" y="64" width="900" height="136" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="44" y="86" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">PARENT</text>
+  <rect x="30" y="270" width="900" height="136" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="44" y="292" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">CHILD</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="150" y="100" width="170" height="80"/>
+    <rect x="390" y="100" width="190" height="80"/>
+    <rect x="690" y="100" width="210" height="80"/>
+    <rect x="150" y="310" width="170" height="80"/>
+    <rect x="370" y="310" width="190" height="80"/>
+    <rect x="640" y="310" width="170" height="80"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="235" y="128" font-weight="bold">fork() returns</text>
+    <text x="235" y="152">the child's PID</text>
+
+    <text x="485" y="128" font-weight="bold">Other work, or</text>
+    <text x="485" y="152">waitpid(), may block</text>
+
+    <text x="795" y="128" font-weight="bold">waitpid() returns</text>
+    <text x="795" y="152">exit status</text>
+
+    <text x="235" y="338" font-weight="bold">Copy of parent</text>
+    <text x="235" y="362">fork() returned 0</text>
+
+    <text x="465" y="334" font-weight="bold">exec: new program</text>
+    <text x="465" y="356">same PID; descriptors</text>
+    <text x="465" y="376">stay unless close-on-exec</text>
+
+    <text x="725" y="334" font-weight="bold">Zombie</text>
+    <text x="725" y="356">exited; kernel keeps</text>
+    <text x="725" y="376">status until waited</text>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#fe-arrow)">
+    <path d="M320 140H388"/>
+    <path d="M580 140H688"/>
+    <path d="M235 180V308"/>
+    <path d="M320 350H368"/>
+    <path d="M560 350H638"/>
+    <path d="M725 308V236H795V182"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="245" y="248">fork</text>
+    <text x="570" y="338">exit(status)</text>
+    <text x="800" y="252">reap: slot released</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="30" y="440" font-weight="bold">Never waited:</text>
+    <text x="150" y="440">the zombie stays and keeps a process-table slot.</text>
+    <text x="30" y="468" font-weight="bold">Parent exits first:</text>
+    <text x="185" y="468">init or a subreaper adopts the child and reaps it later.</text>
+    <text x="30" y="496" font-weight="bold">exec fails:</text>
+    <text x="125" y="496">the child is still a copy of the parent; it must report and _exit.</text>
+  </g>
+</svg>

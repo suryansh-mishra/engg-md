@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="pt-title pt-desc">
+  <title id="pt-title">What threads share and what a context switch changes</title>
+  <desc id="pt-desc">Process A has one address space, one set of open files and one page table shared by its two threads. Each thread has its own registers, program counter, stack, thread-local storage, signal mask and scheduling state. Process B has a separate address space. A single-CPU timeline shows thread 1 running, a switch to thread 2 in the same process that changes registers but not the page table, then a switch to process B that also changes the page table.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">Threads share an address space; a switch saves only per-thread state</text>
+
+  <rect x="30" y="60" width="610" height="240" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="44" y="84" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">PROCESS A: shared by all of its threads</text>
+  <rect x="670" y="60" width="260" height="240" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="684" y="84" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">PROCESS B: separate</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="50" y="100" width="110" height="44"/>
+    <rect x="175" y="100" width="110" height="44"/>
+    <rect x="300" y="100" width="150" height="44"/>
+    <rect x="465" y="100" width="155" height="44"/>
+    <rect x="50" y="170" width="270" height="110"/>
+    <rect x="350" y="170" width="270" height="110"/>
+    <rect x="690" y="100" width="220" height="64"/>
+    <rect x="690" y="180" width="220" height="100"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="105" y="127">Code</text>
+    <text x="230" y="127">Heap</text>
+    <text x="375" y="127">Open files</text>
+    <text x="542" y="127">Page table</text>
+
+    <text x="185" y="196" font-weight="bold">Thread 1</text>
+    <text x="185" y="220">own registers and PC</text>
+    <text x="185" y="242">own stack</text>
+    <text x="185" y="264">own TLS, signal mask, scheduling</text>
+    <text x="485" y="196" font-weight="bold">Thread 2</text>
+    <text x="485" y="220">own registers and PC</text>
+    <text x="485" y="242">own stack</text>
+    <text x="485" y="264">own TLS, signal mask, scheduling</text>
+
+    <text x="800" y="126">Own address space,</text>
+    <text x="800" y="148">page table, descriptors</text>
+    <text x="800" y="206" font-weight="bold">Thread</text>
+    <text x="800" y="230">own registers and PC</text>
+    <text x="800" y="252">own stack</text>
+  </g>
+
+  <text x="30" y="338" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">ONE CPU OVER TIME</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="354" width="170" height="60" fill="#ffffff"/>
+    <rect x="200" y="354" width="50" height="60" fill="#d9d9d9"/>
+    <rect x="250" y="354" width="170" height="60" fill="#ffffff"/>
+    <rect x="420" y="354" width="50" height="60" fill="#d9d9d9"/>
+    <rect x="470" y="354" width="170" height="60" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="115" y="389">Thread 1 runs</text>
+    <text x="225" y="389" font-weight="bold">1</text>
+    <text x="335" y="389">Thread 2 runs</text>
+    <text x="445" y="389" font-weight="bold">2</text>
+    <text x="555" y="389">Process B runs</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="30" y="448" font-weight="bold">Switch 1, same process</text>
+    <text x="30" y="470">registers and kernel stack change;</text>
+    <text x="30" y="492">the address space stays in use</text>
+    <text x="400" y="448" font-weight="bold">Switch 2, different process</text>
+    <text x="400" y="470">also changes the page table, so cached</text>
+    <text x="400" y="492">translations may be lost or tagged</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="670" y="338" font-weight="bold">NOT SHOWN ON THE BAR</text>
+    <text x="670" y="362">the scheduler's choice,</text>
+    <text x="670" y="384">cache and TLB warmth, and</text>
+    <text x="670" y="406">kernel entry and exit</text>
+  </g>
+</svg>

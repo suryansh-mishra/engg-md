@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="bg-title" aria-describedby="bg-desc">
+  <title id="bg-title">Resource reclamation on one machine: a worked trace with illustrative numbers</title>
+  <desc id="bg-desc">Three stacked bars represent a machine with 48 illustrative memory units. First, a production task with a limit of 30 is admitted and its reservation equals its limit, next to 18 units of other tasks. Second, after 300 seconds the reservation decays toward usage of 16 plus a margin of 4, and a batch task uses 10 reclaimed units. Third, production usage rises to 28 and its reservation is raised rapidly to match, so reservations sum to 56 against a capacity of 48; because memory cannot be slowed down, the batch task is killed, leaving 46. Two panels follow: the five-step trace, and what the 2015 Borg paper reports and does not establish.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="38" font-family="sans-serif" font-size="20" fill="#111111">One machine, one bet: reclaim what the reservation does not need</text>
+  <text x="40" y="60" font-family="sans-serif" font-size="12" fill="#111111">Illustrative units; the machine has 48. The numbers are invented, the mechanism is from section 5.5 of the 2015 paper.</text>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="40" y="104" font-weight="bold">A. Admit</text>
+    <text x="40" y="120">limit = 30</text>
+    <text x="40" y="170" font-weight="bold">B. After 300 s</text>
+    <text x="40" y="186">reservation = 20</text>
+    <text x="40" y="236" font-weight="bold">C. Usage spike</text>
+    <text x="40" y="252">reservation = 28</text>
+    <text x="740" y="80" text-anchor="middle">capacity 48</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="140" y="88" width="375" height="44" fill="#e0e0e0"/>
+    <rect x="515" y="88" width="225" height="44" fill="#ffffff"/>
+    <rect x="140" y="154" width="200" height="44" fill="#e0e0e0"/>
+    <rect x="340" y="154" width="50" height="44" fill="#f2f2f2"/>
+    <rect x="390" y="154" width="125" height="44" fill="#ffffff"/>
+    <rect x="515" y="154" width="225" height="44" fill="#ffffff"/>
+    <rect x="140" y="220" width="350" height="44" fill="#e0e0e0"/>
+    <rect x="490" y="220" width="125" height="44" fill="#ffffff"/>
+    <rect x="615" y="220" width="225" height="44" fill="#ffffff"/>
+    <line x1="740" y1="84" x2="740" y2="268" stroke-width="2.5"/>
+    <line x1="490" y1="220" x2="615" y2="264"/><line x1="615" y1="220" x2="490" y2="264"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="327" y="115">prod reservation = limit 30</text>
+    <text x="627" y="115">other tasks 18</text>
+    <text x="240" y="181">prod usage 16</text>
+    <text x="365" y="181">+4</text>
+    <text x="452" y="181">batch 10</text>
+    <text x="627" y="181">other tasks 18</text>
+    <text x="315" y="247">prod usage 28</text>
+    <text x="678" y="247">other tasks 18</text>
+  </g>
+  <text x="140" y="284" font-family="sans-serif" font-size="12" fill="#111111">Reservations 28 + 10 + 18 = 56 exceed capacity 48, so the batch task's 10 units are killed, leaving 46. The +4 is the margin.</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="298" width="440" height="214" fill="#ffffff"/>
+    <rect x="500" y="298" width="420" height="214" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="54" y="320" font-size="13" font-weight="bold">Decision trace</text>
+    <text x="54" y="342">1. Prod feasibility counts its limit (30).</text>
+    <text x="54" y="362">2. The reservation starts at the limit; after 300 s it</text>
+    <text x="54" y="378">   decays slowly toward usage plus a margin (20).</text>
+    <text x="54" y="398">3. Batch may use the reclaimed 10.</text>
+    <text x="54" y="418">4. Usage spikes to 28; the reservation is raised rapidly</text>
+    <text x="54" y="434">   to match. Reservations now sum to 56 &gt; 48.</text>
+    <text x="54" y="454">5. Memory cannot be throttled: the Borglet kills from</text>
+    <text x="54" y="470">   lowest priority until reservations fit; batch dies.</text>
+    <text x="54" y="490">Cost: batch work pays for a wrong estimate. A CPU</text>
+    <text x="54" y="504">shortfall would be throttled instead.</text>
+    <text x="514" y="320" font-size="13" font-weight="bold">What the 2015 paper reports, and does not</text>
+    <text x="514" y="342">About 20% of the workload ran in reclaimed resources</text>
+    <text x="514" y="358">in a median cell.</text>
+    <text x="514" y="378">Segregating prod and non-prod would need 20 to 30%</text>
+    <text x="514" y="394">more machines in the median cell (15-cell study).</text>
+    <text x="514" y="414">Shared cells measured about 3% worse CPU performance.</text>
+    <text x="514" y="434">Interference still happens: memory bandwidth, L3 cache.</text>
+    <text x="514" y="458">Not established: today's Google fleet, or how current</text>
+    <text x="514" y="474">Kubernetes behaves. The paper is from 2015.</text>
+    <text x="514" y="498">It reports Borg in 2015, after about a decade of use.</text>
+  </g>
+</svg>

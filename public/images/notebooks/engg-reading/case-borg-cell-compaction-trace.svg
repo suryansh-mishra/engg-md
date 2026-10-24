@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="bgc-title" aria-describedby="bgc-desc">
+  <title id="bgc-title">What segregating work and rounding up requests would cost, compared with sharing a cell</title>
+  <desc id="bgc-desc">Three horizontal bars scaled from a shared-cell baseline of 100 percent, using the 2015 Borg paper's cell compaction results on 15 cells replayed from an October 1, 2014 snapshot. Segregating production and non-production work into separate cells would need 20 to 30 percent more machines in the median cell. Rounding production requests up to the next power of two, as fixed-size containers would, would need 30 to 50 percent more resources in the median case. A panel notes that the two measures count different things, and that sharing cost about 3 percent in CPU performance, with mean cycles per instruction of 1.58 in shared cells against 1.53 in dedicated cells.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-family="sans-serif" font-size="20" fill="#111111">What sharing a cell saves, measured by cell compaction</text>
+  <text x="40" y="64" font-family="sans-serif" font-size="12" fill="#111111">The paper's authors replayed 15 cells from an October 1, 2014 snapshot in a simulator (Fauxmaster) and asked how small each cell could be.</text>
+
+  <text x="550" y="98" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">100% = shared cell</text>
+  <path d="M550 106V312" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="250" y="120" width="300" height="44" fill="#e0e0e0"/>
+    <rect x="250" y="190" width="300" height="44" fill="#e0e0e0"/>
+    <rect x="550" y="190" width="60" height="44" fill="#d0d0d0"/>
+    <rect x="610" y="190" width="30" height="44" fill="#ffffff" stroke-dasharray="4 3"/>
+    <rect x="250" y="260" width="300" height="44" fill="#e0e0e0"/>
+    <rect x="550" y="260" width="90" height="44" fill="#d0d0d0"/>
+    <rect x="640" y="260" width="60" height="44" fill="#ffffff" stroke-dasharray="4 3"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="138" font-weight="bold">Shared cell</text>
+    <text x="40" y="155" font-size="12">production and other work</text>
+    <text x="40" y="208" font-weight="bold">Segregated cells</text>
+    <text x="40" y="225" font-size="12">production apart from the rest</text>
+    <text x="40" y="278" font-weight="bold">Rounded-up requests</text>
+    <text x="40" y="295" font-size="12">next power of two</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="266" y="147">baseline</text>
+    <text x="566" y="147">Smallest cell that holds the replayed workload</text>
+    <text x="656" y="216">+20 to 30% machines,</text>
+    <text x="656" y="232">median cell</text>
+    <text x="716" y="286">+30 to 50% resources,</text>
+    <text x="716" y="302">median case</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="338" width="430" height="150" fill="#ffffff"/>
+    <rect x="490" y="338" width="430" height="150" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="56" y="362" font-size="13" font-weight="bold">How to read the bars</text>
+    <text x="56" y="384" font-size="12">Grey is the lower end of the reported range and the</text>
+    <text x="56" y="402" font-size="12">dashed box is the rest of it. The two lower bars count</text>
+    <text x="56" y="420" font-size="12">different things: machines for separate cells, resources</text>
+    <text x="56" y="438" font-size="12">for fixed-size rounding. Do not add them together.</text>
+    <text x="56" y="462" font-size="12" font-style="italic">Segregation costs more because production jobs reserve</text>
+    <text x="56" y="478" font-size="12" font-style="italic">for spikes that they rarely use.</text>
+    <text x="506" y="362" font-size="13" font-weight="bold">The price of sharing, and the limits</text>
+    <text x="506" y="384" font-size="12">Mean cycles per instruction: 1.58 in shared cells,</text>
+    <text x="506" y="402" font-size="12">1.53 in dedicated cells, about 3% worse CPU performance.</text>
+    <text x="506" y="420" font-size="12">The authors still judge sharing a win.</text>
+    <text x="506" y="446" font-size="12">These are Google's cells at one date under its own</text>
+    <text x="506" y="464" font-size="12">policies, not a forecast for another company or scheduler.</text>
+  </g>
+</svg>

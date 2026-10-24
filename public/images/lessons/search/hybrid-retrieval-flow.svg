@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="hy-title hy-desc">
+  <title id="hy-title">Hybrid retrieval: lexical and vector lists fused by reciprocal rank</title>
+  <desc id="hy-desc">A query goes down two paths. The lexical path searches an inverted index with BM25 and returns A, B, C. The vector path embeds the query into a vector space compatible with the documents and searches an approximate nearest neighbor index, returning B, D, A. A filter inside the vector search returns k matches, while a filter after it may return fewer. Reciprocal rank fusion with a rank constant of 60 scores B 0.03252, A 0.03227, D 0.01613 and C 0.01587.</desc>
+  <defs>
+    <marker id="hy-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Two retrievers, one fused ranking</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="155" width="120" height="64" fill="#ffffff"/>
+    <rect x="200" y="80" width="160" height="64" fill="#ffffff"/>
+    <rect x="400" y="80" width="160" height="64" fill="#ffffff"/>
+    <rect x="600" y="80" width="120" height="64" fill="#d9d9d9"/>
+    <rect x="200" y="230" width="160" height="64" fill="#ffffff"/>
+    <rect x="400" y="230" width="160" height="64" fill="#ffffff"/>
+    <rect x="600" y="230" width="120" height="64" fill="#d9d9d9"/>
+    <rect x="760" y="155" width="160" height="64" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="100" y="192">Query</text>
+    <text x="280" y="108">Lexical retriever</text>
+    <text x="480" y="108">Inverted index</text>
+    <text x="660" y="108">Lexical top</text>
+    <text x="280" y="258">Embed query</text>
+    <text x="480" y="258">Vector index (ANN)</text>
+    <text x="660" y="258">Vector top</text>
+    <text x="840" y="184">Fuse (RRF)</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="280" y="128">analyzed terms</text>
+    <text x="480" y="128">postings + BM25</text>
+    <text x="660" y="128">1: A, 2: B, 3: C</text>
+    <text x="280" y="278">compatible space with docs</text>
+    <text x="480" y="278">approximate neighbors</text>
+    <text x="660" y="278">1: B, 2: D, 3: A</text>
+    <text x="840" y="204">1 / (60 + rank), summed</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="160" y1="175" x2="196" y2="120" marker-end="url(#hy-arrow)"/>
+    <line x1="160" y1="199" x2="196" y2="252" marker-end="url(#hy-arrow)"/>
+    <line x1="360" y1="112" x2="396" y2="112" marker-end="url(#hy-arrow)"/>
+    <line x1="560" y1="112" x2="596" y2="112" marker-end="url(#hy-arrow)"/>
+    <line x1="360" y1="262" x2="396" y2="262" marker-end="url(#hy-arrow)"/>
+    <line x1="560" y1="262" x2="596" y2="262" marker-end="url(#hy-arrow)"/>
+    <line x1="720" y1="112" x2="756" y2="168" marker-end="url(#hy-arrow)"/>
+    <line x1="720" y1="262" x2="756" y2="208" marker-end="url(#hy-arrow)"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff" stroke-dasharray="8 5">
+    <rect x="200" y="318" width="190" height="62"/>
+    <rect x="400" y="318" width="320" height="62"/>
+  </g>
+  <line x1="480" y1="294" x2="480" y2="318" stroke="#111111" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="210" y="340">A new vector space needs</text>
+    <text x="210" y="358">re-embedding and reindexing.</text>
+    <text x="410" y="340">Filter inside kNN: k hits if k are eligible.</text>
+    <text x="410" y="358">Filter after kNN: may return fewer than k.</text>
+  </g>
+
+  <rect x="40" y="404" width="880" height="108" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="56" y="430" font-weight="bold">RRF example, rank constant 60 (illustrative lists)</text>
+    <text x="56" y="454" font-family="monospace">B = 1/62 + 1/61 = 0.03252; A = 1/61 + 1/63 = 0.03227</text>
+    <text x="56" y="474" font-family="monospace">D = 1/62 = 0.01613; C = 1/63 = 0.01587; order B, A, D, C</text>
+    <text x="56" y="496">Appearing in both lists dominates. Fusion is a rule to evaluate, not a universal best.</text>
+  </g>
+</svg>

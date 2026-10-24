@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="pc-title pc-desc" font-family="sans-serif" font-size="14">
+  <title id="pc-title">Where a write() is, and what fsync waits for</title>
+  <desc id="pc-desc">A left-to-right path from the application buffer through the page cache, the filesystem and block layer, the device write cache, and the persistent media. A marker under the page cache says write returns here and the data is visible to readers but not durable. A marker under the device stage says fsync returns after the device reports the transfer complete, while macOS fsync alone does not flush the drive cache and F_FULLFSYNC does. Three boxes below cover directory entries needing their own fsync, write-back errors reported later, and the limit of what any test can prove about power loss.</desc>
+  <defs>
+    <marker id="pc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">A successful write() means the kernel has the bytes, not that the disk does.</text>
+
+  <rect x="40" y="70" width="160" height="60" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="52" y="96" fill="#111111">Application</text>
+  <text x="52" y="116" fill="#111111">buffer</text>
+  <rect x="220" y="70" width="160" height="60" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="232" y="96" fill="#111111">Page cache</text>
+  <text x="232" y="116" fill="#111111">dirty pages</text>
+  <rect x="400" y="70" width="160" height="60" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="412" y="96" fill="#111111">Filesystem and</text>
+  <text x="412" y="116" fill="#111111">block layer</text>
+  <rect x="580" y="70" width="160" height="60" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="592" y="96" fill="#111111">Device write</text>
+  <text x="592" y="116" fill="#111111">cache</text>
+  <rect x="760" y="70" width="160" height="60" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="772" y="96" fill="#111111">Persistent</text>
+  <text x="772" y="116" fill="#111111">media</text>
+  <line x1="200" y1="100" x2="218" y2="100" stroke="#111111" stroke-width="1.5" marker-end="url(#pc-arrow)"/>
+  <line x1="380" y1="100" x2="398" y2="100" stroke="#111111" stroke-width="1.5" marker-end="url(#pc-arrow)"/>
+  <line x1="560" y1="100" x2="578" y2="100" stroke="#111111" stroke-width="1.5" marker-end="url(#pc-arrow)"/>
+  <line x1="740" y1="100" x2="758" y2="100" stroke="#111111" stroke-width="1.5" marker-end="url(#pc-arrow)"/>
+
+  <line x1="300" y1="130" x2="300" y2="168" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#pc-arrow)"/>
+  <text x="40" y="190" font-weight="bold" fill="#111111">write() returns here</text>
+  <text x="40" y="212" fill="#111111">Other readers see the bytes. A crash can lose them.</text>
+  <line x1="660" y1="130" x2="660" y2="168" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#pc-arrow)"/>
+  <text x="500" y="190" font-weight="bold" fill="#111111">fsync() returns after the device reports done</text>
+  <text x="500" y="212" fill="#111111">On macOS, fsync alone stops earlier:</text>
+  <text x="500" y="234" fill="#111111">F_FULLFSYNC asks the drive to flush its cache.</text>
+
+  <line x1="40" y1="262" x2="920" y2="262" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <rect x="40" y="282" width="280" height="180" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="310" font-weight="bold" fill="#111111">The name is separate</text>
+  <text x="54" y="338" fill="#111111">A new file's name lives in its</text>
+  <text x="54" y="360" fill="#111111">directory. fsync(file) does not</text>
+  <text x="54" y="382" fill="#111111">necessarily persist that entry.</text>
+  <text x="54" y="404" fill="#111111">Also fsync the directory.</text>
+  <rect x="340" y="282" width="280" height="180" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="354" y="310" font-weight="bold" fill="#111111">Errors arrive late</text>
+  <text x="354" y="338" fill="#111111">A write-back failure can show up</text>
+  <text x="354" y="360" fill="#111111">at fsync, as EIO, not at write.</text>
+  <text x="354" y="382" fill="#111111">Check the result of fsync and</text>
+  <text x="354" y="404" fill="#111111">close, and treat failure as a</text>
+  <text x="354" y="426" fill="#111111">possible loss of data.</text>
+  <rect x="640" y="282" width="280" height="180" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="654" y="310" font-weight="bold" fill="#111111">Limits of testing</text>
+  <text x="654" y="338" fill="#111111">A returned fsync is evidence only</text>
+  <text x="654" y="360" fill="#111111">as good as the filesystem, driver,</text>
+  <text x="654" y="382" fill="#111111">and drive firmware beneath it.</text>
+  <text x="654" y="404" fill="#111111">Power-loss behavior cannot be</text>
+  <text x="654" y="426" fill="#111111">proved by running it once.</text>
+</svg>

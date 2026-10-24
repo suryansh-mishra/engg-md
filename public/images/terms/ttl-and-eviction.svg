@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="ttl-title ttl-desc">
+  <title id="ttl-title">Expiry, residency, eviction, and clocks for one cache entry</title>
+  <desc id="ttl-desc">Four lanes on a time axis from the moment an entry is stored with a 10 second TTL. Freshness: fresh for 10 seconds, then expired and never served. Residency: the entry stays in memory after it expires until a later access or an active sweep deletes it. Eviction: under space pressure the entry can be removed at 4 seconds while it is still fresh. Clocks: with a monotonic clock the entry expires at 10 seconds; with expiry stored as a wall-clock time, stepping the wall clock back an hour makes the entry live about an hour longer.</desc>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">Three ways an entry stops being served, and the clock that decides one of them</text>
+
+    <g stroke="#111111" stroke-width="1">
+      <line x1="250" y1="76" x2="890" y2="76"/>
+      <line x1="250" y1="70" x2="250" y2="82"/>
+      <line x1="330" y1="70" x2="330" y2="82"/>
+      <line x1="450" y1="70" x2="450" y2="82"/>
+      <line x1="770" y1="70" x2="770" y2="82"/>
+    </g>
+    <g font-size="12" text-anchor="middle">
+      <text x="250" y="64">t = 0 put</text>
+      <text x="330" y="64">4 s</text>
+      <text x="450" y="64">10 s: TTL ends</text>
+      <text x="770" y="64">26 s: access or sweep</text>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="30" y="118">Freshness</text>
+      <text x="30" y="198">Physical residency</text>
+      <text x="30" y="278">Eviction</text>
+      <text x="30" y="358">Clock choice</text>
+    </g>
+    <g font-size="12">
+      <text x="30" y="136">may it be served?</text>
+      <text x="30" y="216">is it using memory?</text>
+      <text x="30" y="296">space pressure</text>
+      <text x="30" y="376">when does the TTL end?</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="250" y="96" width="200" height="36" fill="#ffffff"/>
+      <rect x="450" y="96" width="440" height="36" fill="#c8c8c8"/>
+      <rect x="250" y="176" width="200" height="36" fill="#ffffff"/>
+      <rect x="450" y="176" width="320" height="36" fill="#e0e0e0"/>
+      <rect x="250" y="256" width="80" height="36" fill="#ffffff"/>
+      <rect x="250" y="336" width="200" height="24" fill="#ffffff"/>
+      <rect x="250" y="368" width="640" height="24" fill="#e0e0e0"/>
+    </g>
+    <g stroke="#111111" stroke-width="3">
+      <line x1="318" y1="262" x2="342" y2="286"/>
+      <line x1="342" y1="262" x2="318" y2="286"/>
+    </g>
+    <g font-size="12" text-anchor="middle">
+      <text x="350" y="119">fresh: served</text>
+      <text x="670" y="119">expired: must not be served</text>
+      <text x="350" y="199">resident</text>
+      <text x="610" y="199">expired but still resident, unseen</text>
+      <text x="350" y="353">monotonic: ends at 10 s</text>
+      <text x="570" y="385">wall-clock expiry after the clock steps back 1 h: still served</text>
+    </g>
+    <g font-size="12">
+      <text x="350" y="279">evicted at 4 s while fresh; later reads miss</text>
+      <text x="780" y="199">deleted</text>
+    </g>
+
+    <text x="30" y="420" font-size="13">Expiry says when a copy may no longer be used. Eviction and deletion are separate events; none of them is a business decision.</text>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="tst-title" aria-describedby="tst-desc">
+  <title id="tst-title">A successful write read back stale after a follower-tier failover</title>
+  <desc id="tst-desc">A sequence with four lanes: client, primary follower tier, leaders in the master region with the master database, and backup follower tier. The client's write goes through the primary follower tier to the master region, where MySQL is written, and a changeset returns to the primary follower. The primary follower tier is then marked down and the client's read goes to the backup tier, which returns the old value because the refill carried by replication has not arrived. The refill or invalidation arrives later. As an alternative, a read marked critical is proxied to the master region. The write succeeded and only the reader's view is stale, and the paper gives no hard bound on how long.</desc>
+  <defs>
+    <marker id="tst-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-family="sans-serif" font-size="20" fill="#111111">Stale view, successful write: failover between follower tiers</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="52" width="160" height="38" fill="#ffffff"/>
+    <rect x="250" y="52" width="160" height="38" fill="#ffffff"/>
+    <rect x="470" y="52" width="200" height="38" fill="#f2f2f2"/>
+    <rect x="730" y="52" width="160" height="38" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle" font-weight="bold">
+    <text x="110" y="76">Client</text>
+    <text x="330" y="76">Primary follower tier</text>
+    <text x="570" y="68" font-size="12">Master-region leaders</text>
+    <text x="570" y="83" font-size="12">and MySQL</text>
+    <text x="810" y="76">Backup follower tier</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1" stroke-dasharray="3 4">
+    <path d="M110 90V462"/>
+    <path d="M330 90V462"/>
+    <path d="M570 90V462"/>
+    <path d="M810 90V462"/>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M110 140H326" marker-end="url(#tst-arrow)"/>
+    <path d="M330 190H566" marker-end="url(#tst-arrow)"/>
+    <path d="M570 232H334" stroke-dasharray="6 4" marker-end="url(#tst-arrow)"/>
+    <path d="M110 306H806" marker-end="url(#tst-arrow)"/>
+    <path d="M810 344H114" stroke-dasharray="6 4" marker-end="url(#tst-arrow)"/>
+    <path d="M570 404H806" stroke-dasharray="6 4" marker-end="url(#tst-arrow)"/>
+    <path d="M110 452H566" stroke-dasharray="2 3" marker-end="url(#tst-arrow)"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="280" y="252" width="100" height="26" fill="#d9d9d9"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="130" y="132">1. write</text>
+    <text x="350" y="168">2. forwarded to the master region;</text>
+    <text x="350" y="182">MySQL is written</text>
+    <text x="350" y="224">3. changeset returns to primary</text>
+    <text x="330" y="269" text-anchor="middle">marked down</text>
+    <text x="592" y="298">4. read, via the backup tier</text>
+    <text x="592" y="336">5. old value: no refill yet</text>
+    <text x="592" y="376">6. refill or invalidation</text>
+    <text x="592" y="390">arrives later</text>
+    <text x="130" y="428">Alternative: a read marked critical</text>
+    <text x="130" y="444">is proxied to the master region</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="40" y="488">Solid arrows are requests; dashed arrows are replies or the delayed replication stream.</text>
+    <text x="40" y="506">The write succeeded and only this reader's view is stale; the paper gives no hard bound on how long.</text>
+    <text x="40" y="524">The step order is an invented trace based on the paper's failover warning, not a measurement.</text>
+  </g>
+</svg>

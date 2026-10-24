@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="pg-title pg-desc">
+  <title id="pg-title">Offset pagination versus keyset pagination when a row is inserted</title>
+  <desc id="pg-desc">Two rows of boxes show the same list, newest first, read in pages of three. After page one returns rows 10, 9, 8, a new row 11 is inserted at the top. In the offset version, page two starts at position 3 and returns 8, 7, 6, so row 8 appears twice. In the keyset version, page two asks for rows after row 8 and returns 7, 6, 5 with no repeat.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="40" font-size="20" font-weight="bold">Same list, newest first, page size 3. Row 11 is inserted after page 1.</text>
+
+    <text x="30" y="84" font-size="16" font-weight="bold">A. Offset pagination</text>
+    <text x="30" y="106" font-size="13">Page 2 asks: skip the first 3 rows, then return 3.</text>
+
+    <g font-size="13" text-anchor="middle">
+      <text x="30" y="146" text-anchor="start" font-weight="bold">Page 1</text>
+      <text x="30" y="164" text-anchor="start" font-size="12">offset 0</text>
+      <text x="470" y="122" text-anchor="start" font-weight="bold">Page 2 (offset 3)</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="130" y="128" width="64" height="44"/>
+      <rect x="204" y="128" width="64" height="44"/>
+      <rect x="278" y="128" width="64" height="44"/>
+      <rect x="470" y="128" width="64" height="44" fill="#e6e6e6"/>
+      <rect x="544" y="128" width="64" height="44"/>
+      <rect x="618" y="128" width="64" height="44"/>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="162" y="156">10</text>
+      <text x="236" y="156">9</text>
+      <text x="310" y="156">8</text>
+      <text x="502" y="156">8</text>
+      <text x="576" y="156">7</text>
+      <text x="650" y="156">6</text>
+    </g>
+    <text x="700" y="156" font-size="13">Row 8 is returned again.</text>
+
+    <g stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" fill="#ffffff">
+      <rect x="362" y="128" width="64" height="44"/>
+    </g>
+    <text x="394" y="156" font-size="15" text-anchor="middle">11</text>
+    <text x="362" y="190" font-size="12">new row</text>
+
+    <line x1="30" y1="250" x2="930" y2="250" stroke="#111111" stroke-width="1"/>
+
+    <text x="30" y="290" font-size="16" font-weight="bold">B. Keyset pagination</text>
+    <text x="30" y="312" font-size="13">Page 2 asks: rows after (created_at, id) of the last row seen, ordered the same way, limit 3.</text>
+
+    <g font-size="13">
+      <text x="30" y="352" font-weight="bold">Page 1</text>
+      <text x="30" y="370" font-size="12">last row = 8</text>
+      <text x="470" y="328" font-weight="bold">Page 2 (after row 8)</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="130" y="334" width="64" height="44"/>
+      <rect x="204" y="334" width="64" height="44"/>
+      <rect x="278" y="334" width="64" height="44" fill="#e6e6e6"/>
+      <rect x="470" y="334" width="64" height="44"/>
+      <rect x="544" y="334" width="64" height="44"/>
+      <rect x="618" y="334" width="64" height="44"/>
+    </g>
+    <g stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" fill="#ffffff">
+      <rect x="362" y="334" width="64" height="44"/>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="162" y="362">10</text>
+      <text x="236" y="362">9</text>
+      <text x="310" y="362">8</text>
+      <text x="394" y="362">11</text>
+      <text x="502" y="362">7</text>
+      <text x="576" y="362">6</text>
+      <text x="650" y="362">5</text>
+    </g>
+    <text x="362" y="396" font-size="12">new row</text>
+    <text x="700" y="362" font-size="13">No repeat.</text>
+
+    <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#pg-arrow)">
+      <path d="M310,382 L310,420 L502,420 L502,384" stroke-dasharray="6 4"/>
+    </g>
+    <defs>
+      <marker id="pg-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+      </marker>
+    </defs>
+    <text x="330" y="440" font-size="12">continue from the last key, not from a position</text>
+
+    <g font-size="13">
+      <text x="30" y="480" font-weight="bold">Requirements for B: a stable order with a unique tiebreaker (id), and the cursor is only a position.</text>
+      <text x="30" y="502" font-size="13">The server still authorizes every page request. Shaded box = last row of the previous page.</text>
+    </g>
+  </g>
+</svg>

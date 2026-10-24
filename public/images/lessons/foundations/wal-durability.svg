@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="wal-title wal-desc">
+  <title id="wal-title">Commit flushes the log, not every data page</title>
+  <desc id="wal-desc">Diagram showing that at commit, PostgreSQL flushes the write-ahead log record to durable storage and returns success; COMMIT does not wait for all changed data pages to be written to the table files. Those writes may happen before or after COMMIT, for example by eviction or at a checkpoint, but a page is never written before its log record is flushed. Recovery replays the log if needed.</desc>
+  <rect width="840" height="300" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="sans-serif" font-size="16" fill="#111111">What COMMIT actually waits for</text>
+
+  <g font-family="sans-serif" font-size="12" text-anchor="middle">
+    <rect x="60" y="70" width="230" height="60" rx="8" fill="#d9d9d9"/>
+    <text x="175" y="95" fill="#111111">WAL record</text>
+    <text x="175" y="112" fill="#111111">flushed to storage</text>
+
+    <rect x="60" y="170" width="230" height="60" rx="8" fill="#ffffff" stroke="#111111"/>
+    <text x="175" y="195" fill="#111111">Changed data pages</text>
+    <text x="175" y="212" fill="#111111">in memory (buffer)</text>
+  </g>
+
+  <g fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#wal-arrow)">
+    <path d="M290 100h130"/>
+    <path d="M290 200h420"/>
+  </g>
+  <defs>
+    <marker id="wal-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="m1 1 5 3-5 3" fill="none" stroke="#333333" stroke-width="1.3"/>
+    </marker>
+  </defs>
+
+  <rect x="420" y="70" width="230" height="60" rx="8" fill="#f0f0f0" stroke="#111111"/>
+  <text x="535" y="95" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111111">COMMIT returns</text>
+  <text x="535" y="112" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111111">success here</text>
+
+  <rect x="710" y="170" width="100" height="60" rx="8" fill="#ffffff" stroke="#111111"/>
+  <text x="760" y="205" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#111111">Table files</text>
+  <text x="500" y="190" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333333">written before or after COMMIT (eviction, checkpoint)</text>
+
+  <text x="450" y="249" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333333">COMMIT need not wait for all of these writes; the log record is flushed before its data page is written.</text>
+  <text x="450" y="263" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#333333">A crash before the data pages are written is recovered by replaying the WAL.</text>
+  <rect x="24" y="272" width="792" height="1" fill="#111111"/>
+  <text x="24" y="291" font-family="sans-serif" font-size="11" fill="#333333">Local crash recovery only (fsync and synchronous_commit on); not replication or backup.</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dep-exp-title dep-exp-desc">
+  <title id="dep-exp-title">Checks that make an experiment readable</title>
+  <desc id="dep-exp-desc">Four stages from left to right. Assign: a stable randomization unit, a salted hash, and the planned split with known probabilities. Collect: the same events for both groups, with bots handled the same way. Validate: check that observed counts are not statistically unexpected given the planned ratio, and run A/A tests. Decide: one primary metric, guardrail metrics, a planned sample size and duration, and one planned analysis. A gate after Validate says that if the sample ratio is unexpected, the result should not be read. A note says stopping at the first significant look inflates false positives.</desc>
+  <defs>
+    <marker id="dep-exp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">An A/B result is only as good as the checks before it</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="64" width="200" height="210" fill="#ffffff"/>
+    <rect x="260" y="64" width="200" height="210" fill="#ffffff"/>
+    <rect x="490" y="64" width="200" height="210" fill="#f0f0f0"/>
+    <rect x="720" y="64" width="210" height="210" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="44" y="92" font-size="15" font-weight="bold">1 Assign</text>
+    <text x="44" y="118" font-size="12">Stable unit (user or</text>
+    <text x="44" y="136" font-size="12">account), not request</text>
+    <text x="44" y="162" font-size="12">Salted hash, so the</text>
+    <text x="44" y="180" font-size="12">same unit stays in</text>
+    <text x="44" y="198" font-size="12">one arm; salt differs</text>
+    <text x="44" y="216" font-size="12">per experiment</text>
+    <text x="44" y="242" font-size="12">Planned split written</text>
+    <text x="44" y="260" font-size="12">with known probabilities</text>
+
+    <text x="274" y="92" font-size="15" font-weight="bold">2 Collect</text>
+    <text x="274" y="118" font-size="12">Same events logged</text>
+    <text x="274" y="136" font-size="12">for both arms</text>
+    <text x="274" y="162" font-size="12">Bots and test traffic</text>
+    <text x="274" y="180" font-size="12">filtered the same way</text>
+    <text x="274" y="206" font-size="12">Watch for interference:</text>
+    <text x="274" y="224" font-size="12">units that affect each</text>
+    <text x="274" y="242" font-size="12">other across arms</text>
+
+    <text x="504" y="92" font-size="15" font-weight="bold">3 Validate</text>
+    <text x="504" y="118" font-size="12">Observed counts vs</text>
+    <text x="504" y="136" font-size="12">planned ratio</text>
+    <text x="504" y="162" font-size="12">(is the gap unexpected?)</text>
+    <text x="504" y="188" font-size="12">A/A tests: no real</text>
+    <text x="504" y="206" font-size="12">difference should look</text>
+    <text x="504" y="224" font-size="12">significant only as</text>
+    <text x="504" y="242" font-size="12">often as planned</text>
+
+    <text x="734" y="92" font-size="15" font-weight="bold">4 Decide</text>
+    <text x="734" y="118" font-size="12">One primary metric</text>
+    <text x="734" y="136" font-size="12">Guardrail metrics</text>
+    <text x="734" y="154" font-size="12">that must not regress</text>
+    <text x="734" y="180" font-size="12">Planned sample size</text>
+    <text x="734" y="198" font-size="12">and duration</text>
+    <text x="734" y="224" font-size="12">One planned analysis;</text>
+    <text x="734" y="242" font-size="12">correct for many looks</text>
+    <text x="734" y="260" font-size="12">or many metrics</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M230 169H256" marker-end="url(#dep-exp-arrow)"/>
+    <path d="M460 169H486" marker-end="url(#dep-exp-arrow)"/>
+    <path d="M690 169H716" marker-end="url(#dep-exp-arrow)"/>
+  </g>
+
+  <rect x="490" y="300" width="200" height="70" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="590" y="326" font-size="13" font-weight="bold">Gate: unexpected ratio?</text>
+    <text x="590" y="346" font-size="12">Do not read the result.</text>
+    <text x="590" y="362" font-size="12">Find the cause first.</text>
+  </g>
+  <path d="M590 274V296" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#dep-exp-arrow)"/>
+
+  <g font-family="sans-serif" fill="#111111" font-size="12">
+    <text x="30" y="318">Counts never match the plan exactly.</text>
+    <text x="30" y="336">A statistically unlikely gap suggests</text>
+    <text x="30" y="354">biased assignment or logging, so the</text>
+    <text x="30" y="372">arms may not be comparable.</text>
+  </g>
+
+  <rect x="30" y="405" width="900" height="105" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="431" font-size="15" font-weight="bold">Stopping at the first significant look inflates false positives</text>
+    <text x="48" y="455" font-size="13">Each peek is another chance for noise to cross the threshold. A p-value below 0.05 does not show business</text>
+    <text x="48" y="475" font-size="13">value: check effect size, guardrails, and whether the change is worth shipping.</text>
+  </g>
+</svg>

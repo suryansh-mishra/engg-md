@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="tpc-title tpc-desc">
+  <title id="tpc-title">Two-phase commit and the in-doubt window</title>
+  <desc id="tpc-desc">A coordinator sends prepare to participants A and B. Both reply yes, which is a promise to commit if told. The coordinator writes its decision to its log, which is the commit point, then sends commit to both. Between voting yes and receiving the decision, each participant is in doubt and holds its locks. If the coordinator crashes after writing its decision and before sending it, both participants stay in doubt until it recovers.</desc>
+  <defs>
+    <marker id="tpc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">Two-phase commit for one transaction across two databases</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="85" y="56" width="150" height="36" fill="#f0f0f0"/><text x="160" y="79" stroke="none">Coordinator</text>
+    <rect x="405" y="56" width="150" height="36" fill="#f0f0f0"/><text x="480" y="79" stroke="none">Participant A</text>
+    <rect x="725" y="56" width="150" height="36" fill="#f0f0f0"/><text x="800" y="79" stroke="none">Participant B</text>
+  </g>
+  <g stroke="#111111" stroke-width="1" stroke-dasharray="3 5" fill="none">
+    <path d="M160 92V400"/><path d="M480 92V400"/><path d="M800 92V400"/>
+  </g>
+
+  <text x="46" y="118" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Phase 1</text>
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M160 134H480" marker-end="url(#tpc-arrow)"/>
+    <path d="M160 156H800" marker-end="url(#tpc-arrow)"/>
+    <path d="M462 190H160" marker-end="url(#tpc-arrow)"/>
+    <path d="M782 212H160" marker-end="url(#tpc-arrow)"/>
+  </g>
+
+  <rect x="60" y="232" width="200" height="40" fill="#d9d9d9" stroke="#111111"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="160" y="249">writes its decision to its log</text>
+    <text x="160" y="264">(the commit point)</text>
+  </g>
+
+  <text x="46" y="298" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Phase 2</text>
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M160 316H462" marker-end="url(#tpc-arrow)"/>
+    <path d="M160 338H782" marker-end="url(#tpc-arrow)"/>
+  </g>
+
+  <rect x="462" y="190" width="36" height="126" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <rect x="782" y="212" width="36" height="126" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="508" y="250">in doubt: voted yes,</text>
+    <text x="508" y="266">locks held, cannot abort alone</text>
+    <text x="772" y="290" text-anchor="end">in doubt:</text>
+    <text x="772" y="306" text-anchor="end">locks held</text>
+  </g>
+
+  <path d="M148 284L172 296M172 284L148 296" fill="none" stroke="#111111" stroke-width="2.5"/>
+  <text x="182" y="292" font-family="sans-serif" font-size="12" fill="#111111">crash here: both stay in doubt</text>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+    <text x="320" y="128">prepare</text>
+    <text x="640" y="150">prepare</text>
+    <text x="320" y="184">yes (promise)</text>
+    <text x="640" y="206">yes (promise)</text>
+    <text x="380" y="310">commit</text>
+    <text x="700" y="332">commit</text>
+  </g>
+
+  <rect x="30" y="418" width="900" height="100" fill="#ffffff" stroke="#111111"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="46" y="442">A "yes" is a promise: the participant gives up the right to abort. The coordinator's logged decision is</text>
+    <text x="46" y="464">the second point of no return. If the decision is lost, participants wait, or an operator guesses.</text>
+    <text x="46" y="486">Unanimity is required: one "no", or a timeout before all votes, aborts the transaction.</text>
+    <text x="46" y="508">This is atomic commit, which is a different problem from consensus.</text>
+  </g>
+</svg>

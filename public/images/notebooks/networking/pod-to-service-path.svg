@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="cn-title cn-desc">
+  <title id="cn-title">A container reaches a Service through namespaces, a veth pair and destination rewriting</title>
+  <desc id="cn-desc">A pod's own network namespace connects through a veth pair to the node's root namespace. Rules there rewrite the destination of traffic sent to a Service virtual IP so that each new connection goes to one of the endpoint pods. One endpoint pod is ready and receives new connections. Another is terminating: once the change propagates it stops being chosen for new connections, but its established connections continue until it closes them. A note says readiness is not a drain.</desc>
+  <defs>
+    <marker id="cn-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="900" height="440" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">One connection from a pod to a Service</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="120" width="170" height="120" fill="#ffffff"/>
+    <rect x="300" y="90" width="250" height="180" fill="#d9d9d9"/>
+    <rect x="660" y="80" width="200" height="90" fill="#ffffff"/>
+    <rect x="660" y="190" width="200" height="110" fill="#ffffff"/>
+    <rect x="40" y="320" width="820" height="80" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="125" y="148" font-weight="bold">Pod A</text>
+    <text x="425" y="118" font-weight="bold">Node, root namespace</text>
+    <text x="760" y="106" font-weight="bold">Pod B</text>
+    <text x="760" y="216" font-weight="bold">Pod C</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="125" y="170">own or Pod-shared netns</text>
+    <text x="125" y="190">eth0 10.244.1.5</text>
+    <text x="125" y="210">own routes and ports</text>
+    <text x="425" y="146">routes between pods</text>
+    <text x="425" y="170">Service 10.96.0.10:80 is a</text>
+    <text x="425" y="188">virtual IP matched by rules;</text>
+    <text x="425" y="206">iptables-mode rules rewrite</text>
+    <text x="425" y="224">the destination (DNAT)</text>
+    <text x="425" y="250">per new connection; kube-proxy or similar</text>
+    <text x="760" y="128">10.244.2.7, ready</text>
+    <text x="760" y="148">receives new connections</text>
+    <text x="760" y="238">10.244.3.4, terminating</text>
+    <text x="760" y="256">new connections stop once</text>
+    <text x="760" y="272">the change propagates;</text>
+    <text x="760" y="287">existing ones stay open</text>
+    <text x="255" y="148">veth pair</text>
+    <text x="605" y="108">new</text>
+    <text x="605" y="244">existing only</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#cn-a)">
+    <path d="M212 180H296"/>
+    <path d="M552 125H656"/>
+    <path d="M552 235H656"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="55" y="346">Readiness removes a pod from future choices after the change propagates. It does not close established ones.</text>
+    <text x="55" y="366">The application must stop accepting, finish in-flight work and exit within the grace period</text>
+    <text x="55" y="386">(30 s by default, preStop hook included) before the container is killed.</text>
+  </g>
+</svg>

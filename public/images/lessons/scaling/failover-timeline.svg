@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sc6-title sc6-desc">
+  <title id="sc6-title">A failover with lost writes and an epoch check at a protected resource</title>
+  <desc id="sc6-desc">A grid of four stages for an old leader, two followers, and a separate protected resource that checks epochs. Before: the old leader acknowledged writes through 120, and writes 119 and 120 exist only on its disk. Follower 1 has durably received through 118 but replayed through 116. Follower 2 has received and replayed through 117. The resource has seen epoch 7. Silence: the old leader stops replying and follower 1 waits for the timeout. Promotion: follower 1 replays 117 and 118, is promoted at epoch 8, and its first epoch 8 write installs epoch 8 at the resource. Return: the old leader may still serve clients unless excluded, and sends write 121 with epoch 7 to the resource, which rejects it. The check protects only that resource.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Failover loses unreplicated writes; an epoch check guards one resource</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="245" y="100">1. Before</text>
+    <text x="445" y="100">2. Silence</text>
+    <text x="645" y="100">3. Promotion</text>
+    <text x="845" y="100">4. Old leader returns</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">
+    <text x="40" y="150">Old leader</text>
+    <text x="40" y="220">Follower 1</text>
+    <text x="40" y="290">Follower 2</text>
+    <text x="40" y="354">Protected</text><text x="40" y="370">resource</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="2" fill="#f2f2f2">
+    <rect x="150" y="116" width="190" height="60"/>
+    <rect x="150" y="186" width="190" height="60"/><rect x="350" y="186" width="190" height="60"/><rect x="550" y="186" width="190" height="60"/><rect x="750" y="186" width="190" height="60"/>
+    <rect x="150" y="256" width="190" height="60"/><rect x="350" y="256" width="190" height="60"/><rect x="550" y="256" width="190" height="60"/><rect x="750" y="256" width="190" height="60"/>
+    <rect x="150" y="326" width="190" height="60"/><rect x="350" y="326" width="190" height="60"/><rect x="550" y="326" width="190" height="60"/><rect x="750" y="326" width="190" height="60"/>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="#ffffff" stroke-dasharray="6 4">
+    <rect x="350" y="116" width="190" height="60"/><rect x="550" y="116" width="190" height="60"/><rect x="750" y="116" width="190" height="60"/>
+  </g>
+
+  <g font-family="monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="245" y="138">acked through 120;</text><text x="245" y="154">119-120 on its disk</text><text x="245" y="170">only</text>
+    <text x="445" y="142">no replies</text><text x="445" y="158">(cause unknown)</text>
+    <text x="645" y="142">may still believe</text><text x="645" y="158">it leads (epoch 7)</text>
+    <text x="845" y="138">serves clients unless</text><text x="845" y="154">excluded; sends 121</text><text x="845" y="170">to resource, epoch 7</text>
+
+    <text x="245" y="212">received 118,</text><text x="245" y="228">replayed 116</text>
+    <text x="445" y="220">waits for timeout</text>
+    <text x="645" y="212">replays 117-118,</text><text x="645" y="228">promoted, epoch 8</text>
+    <text x="845" y="212">new leader, epoch 8,</text><text x="845" y="228">accepts writes</text>
+
+    <text x="245" y="282">received 117,</text><text x="245" y="298">replayed 117</text>
+    <text x="445" y="290">no change</text>
+    <text x="645" y="290">follows follower 1</text>
+    <text x="845" y="290">follows follower 1</text>
+
+    <text x="245" y="348">highest epoch</text><text x="245" y="364">seen: 7</text>
+    <text x="445" y="348">highest epoch</text><text x="445" y="364">seen: 7</text>
+    <text x="645" y="348">first epoch 8 write</text><text x="645" y="364">installs epoch 8</text>
+    <text x="845" y="348">rejects epoch 7 write</text><text x="845" y="364">(guards only itself)</text>
+  </g>
+
+  <line x1="40" y1="406" x2="920" y2="406" stroke="#111111" stroke-width="1"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="432">Writes 119 and 120 were acknowledged and durable on the old host only; the cluster did not retain them.</text>
+    <text x="40" y="456">The epoch check cannot stop the old database writing its own disk: exclude it by protocol, quorum, or isolation.</text>
+    <text x="40" y="480">Solid gray = state known; dashed white = possibly stale. Positions and epochs are illustrative.</text>
+  </g>
+</svg>

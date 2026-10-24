@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="hv-title hv-desc">
+  <title id="hv-title">HTTP freshness and validation between a client cache and an origin</title>
+  <desc id="hv-desc">Sequence between a client with a private cache and an origin server, in four steps. At time 0 the client requests the book and receives 200 with an ETag of version 17 and max-age 60, and stores it. At time 20 the stored response is fresh, so it is reused and no request is sent. At time 90 the stored response is stale, so the client sends a conditional request with If-None-Match version 17 and receives 304 Not Modified with no body, and the stored response is reused. At time 300, after the book changed, the same conditional request receives 200 with a new body and ETag version 18.</desc>
+  <defs>
+    <marker id="hv-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="34" y="36" font-size="20" font-weight="bold">Reuse while fresh, validate when stale</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="200" y="56" width="180" height="40" fill="#e8e8e8"/>
+      <rect x="640" y="56" width="180" height="40" fill="#ffffff"/>
+    </g>
+    <g font-size="15" font-weight="bold" text-anchor="middle">
+      <text x="290" y="82">Client cache</text>
+      <text x="730" y="82">Origin</text>
+    </g>
+    <g stroke="#111111" stroke-width="1">
+      <line x1="290" y1="96" x2="290" y2="440"/>
+      <line x1="730" y1="96" x2="730" y2="440"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="34" y="150">t = 0</text>
+      <text x="34" y="230">t = 20</text>
+      <text x="34" y="296">t = 90</text>
+      <text x="34" y="386">t = 300</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="290" y1="136" x2="726" y2="136" marker-end="url(#hv-arrow)"/>
+      <line x1="730" y1="176" x2="294" y2="176" stroke-dasharray="8 5" marker-end="url(#hv-arrow)"/>
+      <line x1="290" y1="282" x2="726" y2="282" marker-end="url(#hv-arrow)"/>
+      <line x1="730" y1="322" x2="294" y2="322" stroke-dasharray="8 5" marker-end="url(#hv-arrow)"/>
+      <line x1="290" y1="372" x2="726" y2="372" marker-end="url(#hv-arrow)"/>
+      <line x1="730" y1="412" x2="294" y2="412" stroke-dasharray="8 5" marker-end="url(#hv-arrow)"/>
+    </g>
+
+    <g font-size="13">
+      <text x="310" y="128">GET /v1/books/42</text>
+      <text x="310" y="168">200 + body, ETag: "v17", Cache-Control: max-age=60</text>
+      <text x="310" y="206">Age 20 is below 60: fresh. Reused, no request sent.</text>
+      <text x="310" y="274">Age 90 is above 60: stale. GET, If-None-Match: "v17"</text>
+      <text x="310" y="314">304 Not Modified, no body. Stored response reused.</text>
+      <text x="310" y="364">Book changed. GET, If-None-Match: "v17"</text>
+      <text x="310" y="404">200 + new body, ETag: "v18"</text>
+    </g>
+
+    <text x="34" y="472" font-size="13">Solid arrow: request. Dashed arrow: response. Illustrative values; the cache here is a private browser cache.</text>
+    <text x="34" y="496" font-size="13">After a 304 the stored copy is updated and normally fresh again. If the book changed at t = 30, the old copy is reused until t = 60.</text>
+  </g>
+</svg>

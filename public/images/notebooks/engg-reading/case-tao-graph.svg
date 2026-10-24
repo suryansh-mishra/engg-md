@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="tao-title" aria-describedby="tao-desc">
+  <title id="tao-title">A write through TAO's tiers, and where read-after-write can break</title>
+  <desc id="tao-desc">Two regions. In the slave region, a client sends a write to a follower tier, which forwards it to the slave leader. The slave leader forwards it to the master-region leader, which writes the master database. A changeset returns to the originating follower. The master database's replication stream later carries invalidations and refills to the slave database and other followers. A panel traces an invented friend-edge write with an inverse type through six steps and names two failure cases: a crash between the two edge writes may leave one edge without its pair, and a failover to a backup follower tier after a successful write can read before the refill arrives. A second panel lists reported 2013 measurements and what the paper does not establish.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="38" font-family="sans-serif" font-size="20" fill="#111111">One write, two kinds of freshness: the originator sees it first</text>
+
+  <rect x="40" y="56" width="440" height="190" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <rect x="520" y="56" width="400" height="190" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">
+    <text x="52" y="76">Slave region (reads served locally)</text>
+    <text x="532" y="76">Master region (for this shard)</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="52" y="108" width="80" height="40"/>
+    <rect x="156" y="108" width="120" height="40" fill="#e0e0e0"/>
+    <rect x="320" y="108" width="140" height="40"/>
+    <rect x="156" y="184" width="120" height="40"/>
+    <rect x="320" y="184" width="140" height="40"/>
+    <rect x="540" y="108" width="140" height="40"/>
+    <rect x="740" y="108" width="160" height="40" fill="#e0e0e0"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="92" y="132">Client</text>
+    <text x="216" y="132">Follower tier A</text>
+    <text x="390" y="132">Slave leader</text>
+    <text x="216" y="208">Follower tier B</text>
+    <text x="390" y="208">Slave database</text>
+    <text x="610" y="132">Master leader</text>
+    <text x="820" y="132">Master database</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="#111111">
+    <line x1="132" y1="128" x2="152" y2="128"/><polygon points="156,128 148,124 148,132"/>
+    <line x1="276" y1="128" x2="316" y2="128"/><polygon points="320,128 312,124 312,132"/>
+    <line x1="460" y1="128" x2="536" y2="128"/><polygon points="540,128 532,124 532,132"/>
+    <line x1="680" y1="128" x2="736" y2="128"/><polygon points="740,128 732,124 732,132"/>
+    <line x1="820" y1="148" x2="820" y2="204"/><line x1="820" y1="204" x2="464" y2="204"/><polygon points="460,204 468,200 468,208"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="144" y="104">1</text>
+    <text x="296" y="120">2</text>
+    <text x="498" y="120">3</text>
+    <text x="708" y="120">4</text>
+    <text x="640" y="172">5. replication stream carries</text>
+    <text x="640" y="188">invalidations and refills</text>
+    <text x="640" y="228">to the slave database, then tiers</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="266" width="500" height="246" fill="#ffffff"/>
+    <rect x="556" y="266" width="364" height="246" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="288" font-size="13" font-weight="bold">Trace: Alice adds a friend edge (invented example)</text>
+    <text x="52" y="310">1-2. Client writes via follower A; the follower forwards the</text>
+    <text x="52" y="326">     write to its local leader, which forwards it to the master.</text>
+    <text x="52" y="346">3-4. Master leader writes the inverse edge on id2's shard,</text>
+    <text x="52" y="362">     then the edge on id1's shard, with no atomicity.</text>
+    <text x="52" y="382">  Back. A changeset returns to follower A: Alice sees her own</text>
+    <text x="52" y="398">     write in that tier. Tier B waits for the refill (step 5).</text>
+    <text x="52" y="418" font-weight="bold">Failure A</text>
+    <text x="112" y="418">A failure between the two edge writes may leave one</text>
+    <text x="52" y="434">     edge without its pair (a hanging association): the write</text>
+    <text x="52" y="450">     may be incomplete. An asynchronous job repairs it later.</text>
+    <text x="52" y="470" font-weight="bold">Failure B</text>
+    <text x="112" y="470">After a successful write, follower A is down; a read at the</text>
+    <text x="52" y="486">     backup tier can arrive before the refill and show old data.</text>
+    <text x="568" y="288" font-size="13" font-weight="bold">Reported in 2013, and what is not</text>
+    <text x="568" y="310">Sampled workload: 99.8% reads (6.5M requests, 40 days).</text>
+    <text x="568" y="330">Replica lag under 1 s in 85% of the window, under 3 s</text>
+    <text x="568" y="346">99% of the time.</text>
+    <text x="568" y="366">Reads marked critical are proxied to the master region.</text>
+    <text x="568" y="390" font-weight="bold">Not established</text>
+    <text x="568" y="410">Strong consistency, multi-object transactions, or</text>
+    <text x="568" y="426">how any current Meta system behaves. The numbers are</text>
+    <text x="568" y="442">Facebook's own measurements, dated 2013.</text>
+    <text x="568" y="466">The invented trace shows the mechanism, not a</text>
+    <text x="568" y="482">measured request.</text>
+  </g>
+</svg>

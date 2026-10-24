@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="process-title process-desc">
+  <title id="process-title">What fork copies, what it shares, and what exec keeps</title>
+  <desc id="process-desc">A parent process and a child process each have their own address space copy, where the child sets counter to 99 and the parent still has 0. Each has its own table entry for file descriptor 3, but both entries point to a single open file description holding one shared file offset. A strip below shows exec replacing the program image of a process with the same process ID.</desc>
+  <defs>
+    <marker id="process-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">fork copies memory; the descriptors still meet at one shared offset</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="100" width="280" height="200" fill="#ececec"/>
+      <rect x="650" y="100" width="280" height="200" fill="#ececec"/>
+      <rect x="48" y="138" width="244" height="64" fill="#ffffff"/>
+      <rect x="668" y="138" width="244" height="64" fill="#ffffff"/>
+      <rect x="48" y="226" width="110" height="40" fill="#ffffff"/>
+      <rect x="752" y="226" width="110" height="40" fill="#ffffff"/>
+      <rect x="360" y="190" width="240" height="110" fill="#cfcfcf"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="44" y="124">PARENT process</text>
+      <text x="664" y="124">CHILD process</text>
+    </g>
+    <g font-size="13">
+      <text x="60" y="160">own copy of memory</text>
+      <text x="680" y="160">own copy of memory</text>
+      <text x="60" y="184" font-family="monospace" font-size="15">counter = 0</text>
+      <text x="680" y="184" font-family="monospace" font-size="15">counter = 99</text>
+      <text x="76" y="251" font-family="monospace" font-size="15">fd 3</text>
+      <text x="780" y="251" font-family="monospace" font-size="15">fd 3</text>
+      <text x="48" y="288">separate descriptor table</text>
+      <text x="668" y="288">separate descriptor table</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="480" y="216" font-weight="bold">ONE OPEN FILE DESCRIPTION</text>
+      <text x="480" y="244">offset: 8, then 16, then 24</text>
+      <text x="480" y="266">advanced by whichever</text>
+      <text x="480" y="284">process reads next</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#process-arrow)">
+      <line x1="310" y1="140" x2="648" y2="140"/>
+      <line x1="158" y1="246" x2="358" y2="246"/>
+      <line x1="752" y1="246" x2="602" y2="246"/>
+    </g>
+    <text x="480" y="130" font-size="14" font-weight="bold" text-anchor="middle">fork()</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="250" y="340" width="190" height="56" fill="#ffffff"/>
+      <rect x="540" y="340" width="190" height="56" fill="#ffffff"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#process-arrow)">
+      <line x1="440" y1="368" x2="538" y2="368"/>
+    </g>
+    <text x="30" y="372" font-size="14" font-weight="bold">exec in the child:</text>
+    <g font-size="13" text-anchor="middle">
+      <text x="345" y="364">pid Q, program A</text>
+      <text x="345" y="384">memory image A</text>
+      <text x="635" y="364">pid Q, program B</text>
+      <text x="635" y="384">memory image B</text>
+      <text x="489" y="356">exec</text>
+    </g>
+    <text x="30" y="424" font-size="13">The process record survives exec: same PID, descriptors stay open unless close-on-exec.</text>
+  </g>
+</svg>

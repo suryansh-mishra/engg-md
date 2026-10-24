@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sm-title sm-desc" font-family="sans-serif" font-size="14">
+  <title id="sm-title">A counting semaphore as a pool of permits</title>
+  <desc id="sm-desc">Top row: five states of a semaphore starting at three permits. Thread 1 waits, leaving two. Threads 2 and 3 wait, leaving zero. Thread 4 waits and blocks. Thread 1 posts, so thread 4 proceeds and the value stays zero. Below, two boxes contrast a mutex, which has an owner and protects an invariant, with a counting semaphore, which has no owner, counts available permits, and remembers posts made before a wait. A note says unnamed sem_init is unsupported on macOS.</desc>
+  <defs>
+    <marker id="sm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">A semaphore counts permits. It does not track who holds them.</text>
+  <text x="40" y="72" font-weight="bold" fill="#111111">Initial value 3: at most three threads inside at once</text>
+
+  <rect x="40" y="90" width="150" height="70" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="52" y="116" fill="#111111">start</text>
+  <text x="52" y="140" fill="#111111">value = 3</text>
+  <rect x="215" y="90" width="150" height="70" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="227" y="116" fill="#111111">T1 waits</text>
+  <text x="227" y="140" fill="#111111">value = 2</text>
+  <rect x="390" y="90" width="150" height="70" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="402" y="116" fill="#111111">T2, T3 wait</text>
+  <text x="402" y="140" fill="#111111">value = 0</text>
+  <rect x="565" y="90" width="150" height="70" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="577" y="116" fill="#111111">T4 waits</text>
+  <text x="577" y="140" fill="#111111">blocks, value 0</text>
+  <rect x="740" y="90" width="180" height="70" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="752" y="116" fill="#111111">T1 posts</text>
+  <text x="752" y="140" fill="#111111">T4 proceeds, value 0</text>
+  <line x1="190" y1="125" x2="213" y2="125" stroke="#111111" stroke-width="1.5" marker-end="url(#sm-arrow)"/>
+  <line x1="365" y1="125" x2="388" y2="125" stroke="#111111" stroke-width="1.5" marker-end="url(#sm-arrow)"/>
+  <line x1="540" y1="125" x2="563" y2="125" stroke="#111111" stroke-width="1.5" marker-end="url(#sm-arrow)"/>
+  <line x1="715" y1="125" x2="738" y2="125" stroke="#111111" stroke-width="1.5" marker-end="url(#sm-arrow)"/>
+
+  <rect x="40" y="210" width="420" height="150" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="238" font-weight="bold" fill="#111111">Mutex</text>
+  <text x="54" y="266" fill="#111111">Has an owner: the thread that locked it</text>
+  <text x="54" y="292" fill="#111111">Unlock by a non-owner is an error or undefined</text>
+  <text x="54" y="318" fill="#111111">Protects an invariant; checks ownership</text>
+  <text x="54" y="344" fill="#111111">Memory-synchronizing lock and unlock</text>
+
+  <rect x="500" y="210" width="420" height="150" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="514" y="238" font-weight="bold" fill="#111111">Counting semaphore</text>
+  <text x="514" y="266" fill="#111111">No owner: any thread may post</text>
+  <text x="514" y="292" fill="#111111">The value counts available permits</text>
+  <text x="514" y="318" fill="#111111">A post made before any wait is remembered</text>
+  <text x="514" y="344" fill="#111111">Good for limits, handoff, and ordering</text>
+
+  <line x1="40" y1="388" x2="920" y2="388" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="40" y="416" fill="#111111">A limit of N greater than 1 does not protect shared data inside the section. Use a mutex for that.</text>
+  <text x="40" y="442" fill="#111111">sem_* functions return -1 and set errno. pthread_* functions return the error number.</text>
+  <text x="40" y="468" fill="#111111">macOS does not support unnamed sem_init. Use sem_open with a name, or build permits from a mutex and a condition variable.</text>
+</svg>

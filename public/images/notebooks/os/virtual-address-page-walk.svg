@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="pt-title pt-desc" font-family="sans-serif" font-size="14">
+  <title id="pt-title">A virtual address and a four-level page-table walk</title>
+  <desc id="pt-desc">An example 48-bit virtual address with 4 KiB pages splits into four 9-bit table indexes and a 12-bit page offset. Each index selects an entry in a page-table level from the global directory down to the leaf table, and the leaf entry supplies a physical frame number that is combined with the offset. Below, a box notes that unmapped regions need no lower-level tables, and another lists typical leaf-entry fields.</desc>
+  <defs>
+    <marker id="pt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">Translation splits an address, then walks a tree of tables.</text>
+
+  <text x="40" y="74" font-weight="bold" fill="#111111">Example: x86-64, 48-bit virtual address, 4 KiB pages</text>
+  <rect x="40" y="88" width="165" height="50" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="52" y="118" fill="#111111">Index 1, 9 bits</text>
+  <rect x="205" y="88" width="165" height="50" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="217" y="118" fill="#111111">Index 2, 9 bits</text>
+  <rect x="370" y="88" width="165" height="50" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="382" y="118" fill="#111111">Index 3, 9 bits</text>
+  <rect x="535" y="88" width="165" height="50" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="547" y="118" fill="#111111">Index 4, 9 bits</text>
+  <rect x="700" y="88" width="220" height="50" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="712" y="118" fill="#111111">Page offset, 12 bits</text>
+
+  <rect x="40" y="190" width="130" height="64" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="52" y="216" fill="#111111">Top-level</text>
+  <text x="52" y="238" fill="#111111">table</text>
+  <rect x="226" y="190" width="130" height="64" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="238" y="216" fill="#111111">Second-level</text>
+  <text x="238" y="238" fill="#111111">table</text>
+  <rect x="412" y="190" width="130" height="64" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="424" y="216" fill="#111111">Third-level</text>
+  <text x="424" y="238" fill="#111111">table</text>
+  <rect x="598" y="190" width="130" height="64" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="610" y="216" fill="#111111">Leaf table</text>
+  <text x="610" y="238" fill="#111111">(PTEs)</text>
+  <rect x="780" y="190" width="140" height="64" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="792" y="216" fill="#111111">Physical frame</text>
+  <text x="792" y="238" fill="#111111">+ offset</text>
+  <line x1="170" y1="222" x2="224" y2="222" stroke="#111111" stroke-width="1.5" marker-end="url(#pt-arrow)"/>
+  <line x1="356" y1="222" x2="410" y2="222" stroke="#111111" stroke-width="1.5" marker-end="url(#pt-arrow)"/>
+  <line x1="542" y1="222" x2="596" y2="222" stroke="#111111" stroke-width="1.5" marker-end="url(#pt-arrow)"/>
+  <line x1="728" y1="222" x2="778" y2="222" stroke="#111111" stroke-width="1.5" marker-end="url(#pt-arrow)"/>
+  <line x1="122" y1="138" x2="105" y2="188" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#pt-arrow)"/>
+  <line x1="287" y1="138" x2="291" y2="188" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#pt-arrow)"/>
+  <line x1="452" y1="138" x2="477" y2="188" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#pt-arrow)"/>
+  <line x1="617" y1="138" x2="663" y2="188" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#pt-arrow)"/>
+  <path d="M810 138 L850 188" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" fill="none" marker-end="url(#pt-arrow)"/>
+  <text x="40" y="284" fill="#111111">Each index picks one entry. A walk costs one memory read per level, so hardware caches results in a TLB.</text>
+
+  <rect x="40" y="326" width="420" height="150" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="56" y="352" font-weight="bold" fill="#111111">Sparse by design</text>
+  <text x="56" y="380" fill="#111111">An empty entry high in the tree means the</text>
+  <text x="56" y="402" fill="#111111">whole region below it is unmapped, and no</text>
+  <text x="56" y="424" fill="#111111">lower tables are allocated for it. Touching it</text>
+  <text x="56" y="446" fill="#111111">traps to the kernel, which may fault the process.</text>
+  <rect x="500" y="326" width="420" height="150" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="516" y="352" font-weight="bold" fill="#111111">A leaf entry typically holds</text>
+  <text x="516" y="380" fill="#111111">frame number, present bit, permissions,</text>
+  <text x="516" y="402" fill="#111111">user versus supervisor, accessed and dirty</text>
+  <text x="516" y="424" fill="#111111">bits. Exact layout and level count depend</text>
+  <text x="516" y="446" fill="#111111">on the architecture and page size.</text>
+</svg>

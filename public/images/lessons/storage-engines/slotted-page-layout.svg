@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sp-title" aria-describedby="sp-desc">
+  <title id="sp-title">A slotted page before and after a delete and compaction</title>
+  <desc id="sp-desc">Two 8192-byte pages side by side. Left: a header, a slot array with three slots pointing at records A, B and C packed from the end of the page, and 7,796 bytes of contiguous free space. Right: after record B is deleted and the cells are compacted, slot 1 is unused, slot 2 now stores a different offset for record C, and contiguous free space grows to 7,856 bytes. The slot numbers that outside references use are unchanged.</desc>
+  <defs>
+    <marker id="sp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Slots give records stable addresses while the bytes underneath move</text>
+
+  <text x="40" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Before: 8192-byte page, three records</text>
+  <rect x="40" y="92" width="360" height="360" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <rect x="56" y="100" width="328" height="28" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <text x="68" y="119" font-family="sans-serif" font-size="13" fill="#111111">page header (24 bytes)</text>
+  <g fill="#e0e0e0" stroke="#111111" stroke-width="1.5">
+    <rect x="56" y="136" width="220" height="24"/>
+    <rect x="56" y="164" width="220" height="24"/>
+    <rect x="56" y="192" width="220" height="24"/>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="64" y="153">slot 0 &#8594; 8092, 100 B</text>
+    <text x="64" y="181">slot 1 &#8594; 8032, 60 B</text>
+    <text x="64" y="209">slot 2 &#8594; 7832, 200 B</text>
+  </g>
+  <rect x="56" y="228" width="254" height="76" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="183" y="262">free space</text>
+    <text x="183" y="280">7,796 B contiguous</text>
+  </g>
+  <g fill="#f2f2f2" stroke="#111111" stroke-width="1.5">
+    <rect x="56" y="308" width="254" height="52"/>
+    <rect x="56" y="360" width="254" height="40"/>
+    <rect x="56" y="400" width="254" height="44"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="68" y="338">record C (200 B)</text>
+    <text x="68" y="385">record B (60 B)</text>
+    <text x="68" y="427">record A (100 B)</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#sp-arrow)">
+    <path d="M276 148 H360 V422 H312"/>
+    <path d="M276 176 H345 V380 H312"/>
+    <path d="M276 204 H330 V334 H312"/>
+  </g>
+
+  <line x1="414" y1="272" x2="506" y2="272" stroke="#111111" stroke-width="2" marker-end="url(#sp-arrow)"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="460" y="240">delete B,</text>
+    <text x="460" y="258">then compact</text>
+  </g>
+
+  <text x="520" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">After: B deleted, cells compacted</text>
+  <rect x="520" y="92" width="360" height="360" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <rect x="536" y="100" width="328" height="28" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <text x="548" y="119" font-family="sans-serif" font-size="13" fill="#111111">page header (24 bytes)</text>
+  <g fill="#e0e0e0" stroke="#111111" stroke-width="1.5">
+    <rect x="536" y="136" width="220" height="24"/>
+    <rect x="536" y="192" width="220" height="24"/>
+  </g>
+  <rect x="536" y="164" width="220" height="24" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="544" y="153">slot 0 &#8594; 8092, 100 B</text>
+    <text x="544" y="181">slot 1 unused</text>
+    <text x="544" y="209">slot 2 &#8594; 7892, 200 B</text>
+  </g>
+  <rect x="536" y="228" width="254" height="120" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="663" y="284">free space</text>
+    <text x="663" y="302">7,856 B contiguous</text>
+  </g>
+  <g fill="#f2f2f2" stroke="#111111" stroke-width="1.5">
+    <rect x="536" y="348" width="254" height="52"/>
+    <rect x="536" y="400" width="254" height="44"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="548" y="378">record C (200 B), moved</text>
+    <text x="548" y="427">record A (100 B)</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#sp-arrow)">
+    <path d="M756 148 H840 V422 H792"/>
+    <path d="M756 204 H810 V374 H792"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="486">Not to scale. The 24-byte header and 4-byte slots follow PostgreSQL's page layout; offsets count bytes from the page start.</text>
+    <text x="40" y="508">A reference such as (page 12, slot 2) stays valid: only the offset stored in slot 2 changed.</text>
+  </g>
+</svg>

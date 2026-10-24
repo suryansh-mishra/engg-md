@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="nat-title nat-desc">
+  <title id="nat-title">A NAT keeps a table that maps private endpoints to external ports and consults it for every reply</title>
+  <desc id="nat-desc">Two private hosts, a laptop at 192.168.1.10 port 5000 and a phone at 192.168.1.11 port 5000, send outbound packets through a NAT in a toy model. The NAT table records that external port 40000 belongs to the laptop and external port 40001 to the phone, together with the remote endpoints each has contacted and the time of the last outbound packet. Replies from the servers on the right are translated back only if a mapping exists and the sender is one the host contacted. Three panels below explain the rules: an inbound packet is dropped when there is no mapping or the sender was not contacted; endpoint-independent mapping reuses one external port for all servers while address-and-port-dependent mapping allocates a different port per server, so a packet from server B to the port seen by server A is dropped; and a mapping that sees no outbound packet for the idle timeout is deleted and its port freed, while a keepalive keeps it, and a pool of three ports cannot serve a fourth concurrent socket.</desc>
+  <defs>
+    <marker id="nat-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">Outbound packets create state; replies are accepted only against that state</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="60" width="190" height="52" fill="#ffffff"/>
+      <rect x="30" y="128" width="190" height="52" fill="#ffffff"/>
+      <rect x="320" y="56" width="320" height="136" fill="#e8e8e8"/>
+      <rect x="740" y="60" width="190" height="52" fill="#ffffff"/>
+      <rect x="740" y="128" width="190" height="52" fill="#ffffff"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#nat-arrow)">
+      <path d="M222,86 L316,86"/>
+      <path d="M222,154 L316,154"/>
+      <path d="M644,86 L736,86"/>
+      <path d="M644,154 L736,154"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="125" y="82" font-weight="bold">laptop</text>
+      <text x="125" y="100">192.168.1.10:5000</text>
+      <text x="125" y="150" font-weight="bold">phone</text>
+      <text x="125" y="168">192.168.1.11:5000</text>
+      <text x="835" y="82" font-weight="bold">server A</text>
+      <text x="835" y="100">198.51.100.10:443</text>
+      <text x="835" y="150" font-weight="bold">server B</text>
+      <text x="835" y="168">198.51.100.20:443</text>
+    </g>
+    <g font-size="12" text-anchor="middle">
+      <text x="270" y="76">1. outbound</text>
+      <text x="270" y="144">1. outbound</text>
+      <text x="690" y="76">2. rewritten</text>
+      <text x="690" y="144">2. rewritten</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="480" y="78" font-size="14" font-weight="bold">NAT table (model)</text>
+    </g>
+    <g font-family="monospace" font-size="12">
+      <text x="334" y="104">:40000 = 192.168.1.10:5000 [A]</text>
+      <text x="334" y="124">:40001 = 192.168.1.11:5000 [A]</text>
+    </g>
+    <g font-size="12">
+      <text x="334" y="150">[A] = remotes this host has contacted</text>
+      <text x="334" y="168">last_seen: set by outbound packets only</text>
+      <text x="334" y="184">3. a reply is looked up here before delivery</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="222" width="290" height="152" fill="#ffffff"/>
+      <rect x="335" y="222" width="290" height="152" fill="#ffffff"/>
+      <rect x="640" y="222" width="290" height="152" fill="#ffffff"/>
+    </g>
+    <g font-size="13" font-weight="bold" text-anchor="middle">
+      <text x="175" y="244">Delivery needs two matches</text>
+      <text x="480" y="244">Mapping rule decides what A and B see</text>
+      <text x="785" y="244">State has a lifetime and a size</text>
+    </g>
+    <g font-size="12">
+      <text x="44" y="268">Is there an entry for the external port?</text>
+      <text x="44" y="288">Is the sender one this host contacted?</text>
+      <text x="44" y="314">No to either: dropped (model returns None).</text>
+      <text x="44" y="338">Unsolicited B to :40000: dropped.</text>
+      <text x="44" y="358">A, wrong source port 80: dropped.</text>
+
+      <text x="349" y="268" font-weight="bold">Endpoint-independent: A and B both</text>
+      <text x="349" y="284">see :40000; B can send to it.</text>
+      <text x="349" y="308" font-weight="bold">Address-and-port-dependent: A sees</text>
+      <text x="349" y="324">:40000, B sees :40001; B sending to</text>
+      <text x="349" y="340">:40000 is dropped. Two table entries.</text>
+      <text x="349" y="360">Filtering is a separate setting.</text>
+
+      <text x="654" y="268">Idle 120 s, no outbound: entry deleted,</text>
+      <text x="654" y="284">port freed. A reply at t=121: dropped.</text>
+      <text x="654" y="308">Next send leaves as :40001, not :40000.</text>
+      <text x="654" y="328">A keepalive at t=200 keeps the entry</text>
+      <text x="654" y="344">alive at t=300.</text>
+      <text x="654" y="364">3 ports, 4 sockets: the fourth gets none.</text>
+    </g>
+    <text x="30" y="404" font-size="13">A toy NAPT model in nat.py: no packets are captured or sent. Real devices differ in mapping, filtering and timers.</text>
+    <text x="30" y="424" font-size="13" font-style="italic">Order: outbound creates the entry (1, 2), then the reply is checked against it (3).</text>
+  </g>
+</svg>

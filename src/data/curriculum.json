@@ -1,0 +1,944 @@
+{
+  "parts": [
+    {
+      "number": 1,
+      "title": "Fundamentals"
+    },
+    {
+      "number": 2,
+      "title": "Real-world systems"
+    },
+    {
+      "number": 3,
+      "title": "Case studies"
+    }
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Foundations",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Requirements clarification",
+          "slug": "requirements-clarification"
+        },
+        {
+          "title": "Logical system design",
+          "slug": "logical-system-design"
+        },
+        {
+          "title": "Non-functional requirements",
+          "slug": "non-functional-requirements"
+        },
+        {
+          "title": "System design tradeoffs",
+          "slug": "system-design-tradeoffs"
+        },
+        {
+          "title": "Availability, durability, consistency, cost",
+          "slug": "availability-durability-consistency-cost"
+        },
+        {
+          "title": "Back-of-the-envelope capacity planning",
+          "slug": "back-of-the-envelope-capacity-planning"
+        },
+        {
+          "title": "How a server handles many requests",
+          "slug": "concurrency-vs-parallelism"
+        },
+        {
+          "title": "Horizontal vs vertical scaling",
+          "slug": "horizontal-vs-vertical-scaling"
+        },
+        {
+          "title": "Monolith vs microservices",
+          "slug": "monolith-vs-microservices"
+        },
+        {
+          "title": "Repository pattern",
+          "slug": "repository-pattern"
+        },
+        {
+          "title": "Extensible data modeling",
+          "slug": "extensible-data-modeling"
+        },
+        {
+          "title": "Cost-aware architecture",
+          "slug": "cost-aware-architecture"
+        },
+        {
+          "title": "When not to add infrastructure",
+          "slug": "when-not-to-add-infrastructure"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "APIs, services and protocols",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "API design contracts",
+          "slug": "api-design-contracts"
+        },
+        {
+          "title": "Service-to-service communication",
+          "slug": "service-to-service-communication"
+        },
+        {
+          "title": "HTTP, REST, and gRPC",
+          "slug": "http-rest-grpc"
+        },
+        {
+          "title": "TCP vs UDP",
+          "slug": "tcp-vs-udp"
+        },
+        {
+          "title": "API gateway vs load balancer",
+          "slug": "api-gateway-vs-load-balancer"
+        },
+        {
+          "title": "Load balancers",
+          "slug": "load-balancers"
+        },
+        {
+          "title": "Consistent-hashing load balancing",
+          "slug": "consistent-hashing-load-balancing"
+        },
+        {
+          "title": "Event contracts",
+          "slug": "event-contracts"
+        },
+        {
+          "title": "Retries, timeouts, and idempotency",
+          "slug": "retries-timeouts-idempotency"
+        },
+        {
+          "title": "Batching",
+          "slug": "batching"
+        },
+        {
+          "title": "Backpressure",
+          "slug": "backpressure"
+        },
+        {
+          "title": "Tail latency",
+          "slug": "tail-latency"
+        },
+        {
+          "title": "Load shedding",
+          "slug": "load-shedding"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Data modeling and SQL",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Relational database design",
+          "slug": "relational-database-design"
+        },
+        {
+          "title": "Design: a key-value store on SQL",
+          "slug": "sql-backed-key-value-store"
+        },
+        {
+          "title": "Database indexing",
+          "slug": "database-indexing"
+        },
+        {
+          "title": "B-tree",
+          "slug": "b-tree"
+        },
+        {
+          "title": "Query planning",
+          "slug": "query-planning"
+        },
+        {
+          "title": "Database locking and isolation",
+          "slug": "database-locking-and-isolation"
+        },
+        {
+          "title": "MVCC",
+          "slug": "mvcc"
+        },
+        {
+          "title": "Database WAL and recovery",
+          "slug": "database-wal-and-recovery"
+        },
+        {
+          "title": "Database ticket servers",
+          "slug": "database-ticket-servers"
+        },
+        {
+          "title": "Relational database scaling",
+          "slug": "relational-database-scaling"
+        },
+        {
+          "title": "Online indexing",
+          "slug": "online-indexing"
+        },
+        {
+          "title": "Schema evolution",
+          "slug": "schema-evolution"
+        },
+        {
+          "title": "Soft delete",
+          "slug": "soft-delete"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "NoSQL, partitioning and IDs",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "NoSQL decision boundaries",
+          "slug": "nosql-decision-boundaries"
+        },
+        {
+          "title": "Document vs key-value stores",
+          "slug": "document-vs-key-value-stores"
+        },
+        {
+          "title": "Columnar vs wide-column stores",
+          "slug": "columnar-vs-wide-column-stores"
+        },
+        {
+          "title": "Graph database decision boundary",
+          "slug": "graph-database-decision-boundary"
+        },
+        {
+          "title": "Sharding and partitioning",
+          "slug": "sharding-and-partitioning"
+        },
+        {
+          "title": "Hot partitions",
+          "slug": "hot-partitions"
+        },
+        {
+          "title": "Consistent hashing",
+          "slug": "consistent-hashing"
+        },
+        {
+          "title": "Distributed ID generation",
+          "slug": "distributed-id-generation"
+        },
+        {
+          "title": "UUID, ObjectId, and Snowflake",
+          "slug": "uuid-objectid-and-snowflake"
+        },
+        {
+          "title": "Snowflake ID design",
+          "slug": "snowflake-id-design"
+        },
+        {
+          "title": "Clock skew and ID ordering",
+          "slug": "clock-skew-and-id-ordering"
+        },
+        {
+          "title": "Keyset pagination",
+          "slug": "keyset-pagination"
+        },
+        {
+          "title": "Bloom filters",
+          "slug": "bloom-filters"
+        },
+        {
+          "title": "Hot and cold storage, archival",
+          "slug": "hot-cold-storage-archival"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Caching and fast reads",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Caching layers",
+          "slug": "caching-layers"
+        },
+        {
+          "title": "Distributed cache design",
+          "slug": "distributed-cache-design"
+        },
+        {
+          "title": "Cache eviction policies",
+          "slug": "cache-eviction-policies"
+        },
+        {
+          "title": "TTL expiration and cache reapers",
+          "slug": "ttl-expiration-and-cache-reapers"
+        },
+        {
+          "title": "Cache concurrency control",
+          "slug": "cache-concurrency-control"
+        },
+        {
+          "title": "Cache availability and database fallback",
+          "slug": "cache-availability-and-database-fallback"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Distributed coordination",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Distributed systems foundations",
+          "slug": "distributed-systems-foundations"
+        },
+        {
+          "title": "Consistency models",
+          "slug": "consistency-models"
+        },
+        {
+          "title": "Replication",
+          "slug": "replication"
+        },
+        {
+          "title": "CAP and PACELC",
+          "slug": "cap-and-pacelc"
+        },
+        {
+          "title": "Clocks and ordering",
+          "slug": "clocks-and-ordering"
+        },
+        {
+          "title": "Consensus",
+          "slug": "consensus"
+        },
+        {
+          "title": "Leader election",
+          "slug": "leader-election"
+        },
+        {
+          "title": "Distributed locks and leases",
+          "slug": "distributed-locks-and-leases"
+        },
+        {
+          "title": "Redis Redlock and fencing tokens",
+          "slug": "redis-redlock-and-fencing-tokens"
+        },
+        {
+          "title": "Circuit breakers and timeouts",
+          "slug": "circuit-breakers-and-timeouts"
+        },
+        {
+          "title": "Gossip protocol",
+          "slug": "gossip-protocol"
+        },
+        {
+          "title": "Metadata service and node discovery",
+          "slug": "metadata-service-and-node-discovery"
+        },
+        {
+          "title": "Distributed hash tables",
+          "slug": "distributed-hash-tables"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Storage engines",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Storage engine design constraints",
+          "slug": "storage-engine-design-constraints"
+        },
+        {
+          "title": "Storage engine tradeoffs",
+          "slug": "storage-engine-tradeoffs"
+        },
+        {
+          "title": "A file-backed dictionary",
+          "slug": "file-backed-dictionary-storage-engine"
+        },
+        {
+          "title": "Custom binary file format",
+          "slug": "custom-binary-file-format"
+        },
+        {
+          "title": "Byte-range indexed object storage",
+          "slug": "byte-range-indexed-object-storage"
+        },
+        {
+          "title": "Immutable versioned data files",
+          "slug": "immutable-versioned-data-files"
+        },
+        {
+          "title": "Log-structured storage",
+          "slug": "log-structured-storage"
+        },
+        {
+          "title": "Bitcask storage engine",
+          "slug": "bitcask-storage-engine"
+        },
+        {
+          "title": "LSM-tree storage engine",
+          "slug": "lsm-tree-storage-engine"
+        },
+        {
+          "title": "Memtable, WAL, and SSTable",
+          "slug": "memtable-wal-and-sstable"
+        },
+        {
+          "title": "LSM read path: Bloom filters and sparse index",
+          "slug": "lsm-read-path-bloom-and-sparse-index"
+        },
+        {
+          "title": "Compaction and amplification",
+          "slug": "compaction-and-amplification"
+        },
+        {
+          "title": "Object storage vs database",
+          "slug": "object-storage-vs-database"
+        },
+        {
+          "title": "S3 object storage architecture",
+          "slug": "s3-object-storage-architecture"
+        },
+        {
+          "title": "Range partitioning vs consistent hashing for storage",
+          "slug": "range-partitioning-vs-consistent-hashing-storage"
+        },
+        {
+          "title": "Partition manager and map table",
+          "slug": "partition-manager-and-map-table"
+        },
+        {
+          "title": "Metadata database for object storage",
+          "slug": "metadata-db-for-object-storage"
+        },
+        {
+          "title": "Append-only stream layer",
+          "slug": "append-only-object-storage-stream-layer"
+        },
+        {
+          "title": "Durability and replication",
+          "slug": "object-storage-durability-and-replication"
+        },
+        {
+          "title": "End-to-end checksums",
+          "slug": "end-to-end-checksums"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Async work and streams",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Delegation and async work",
+          "slug": "delegation-and-async-work"
+        },
+        {
+          "title": "Task queue vs event stream",
+          "slug": "task-queue-vs-event-stream"
+        },
+        {
+          "title": "Event bus for product events",
+          "slug": "event-bus-for-product-events"
+        },
+        {
+          "title": "Queue lag",
+          "slug": "queue-lag"
+        },
+        {
+          "title": "Distributed task scheduler",
+          "slug": "distributed-task-scheduler"
+        },
+        {
+          "title": "Postgres SKIP LOCKED work queue",
+          "slug": "postgres-skip-locked-work-queue"
+        },
+        {
+          "title": "DAG workflow orchestration",
+          "slug": "dag-workflow-orchestration"
+        },
+        {
+          "title": "Rule engine and trigger framework",
+          "slug": "rule-engine-trigger-framework"
+        },
+        {
+          "title": "Fanout patterns",
+          "slug": "fanout-patterns"
+        },
+        {
+          "title": "Flash sale inventory locking",
+          "slug": "flash-sale-inventory-locking"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Search and retrieval",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Information retrieval system design",
+          "slug": "information-retrieval-system-design"
+        },
+        {
+          "title": "Inverted index and posting lists",
+          "slug": "inverted-index-and-posting-lists"
+        },
+        {
+          "title": "Boolean and tiered search",
+          "slug": "boolean-tiered-search"
+        },
+        {
+          "title": "TF-IDF relevance scoring",
+          "slug": "tf-idf-relevance-scoring"
+        },
+        {
+          "title": "BM25 production ranking",
+          "slug": "bm25-production-ranking"
+        },
+        {
+          "title": "Stop words and champion lists",
+          "slug": "stop-words-and-champion-lists"
+        },
+        {
+          "title": "Query understanding pipeline",
+          "slug": "query-understanding-pipeline"
+        },
+        {
+          "title": "Search feedback and relevance signals",
+          "slug": "search-feedback-and-relevance-signals"
+        },
+        {
+          "title": "Search evaluation metrics",
+          "slug": "search-evaluation-metrics"
+        },
+        {
+          "title": "Search index synchronization",
+          "slug": "search-index-synchronization"
+        },
+        {
+          "title": "Search index sharding",
+          "slug": "search-index-sharding"
+        },
+        {
+          "title": "Crawler and indexing pipeline",
+          "slug": "crawler-and-indexing-pipeline"
+        },
+        {
+          "title": "Vector search and hybrid retrieval",
+          "slug": "vector-search-and-hybrid-retrieval"
+        },
+        {
+          "title": "Design: autocomplete",
+          "slug": "autocomplete-system-design"
+        },
+        {
+          "title": "Design: did-you-mean and spell correction",
+          "slug": "did-you-mean-and-spell-correction"
+        },
+        {
+          "title": "Design: related searches",
+          "slug": "related-searches"
+        },
+        {
+          "title": "Design: recent searches",
+          "slug": "recent-searches-system-design"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Analytics and sketches",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Counting at scale",
+          "slug": "counting-at-scale"
+        },
+        {
+          "title": "View counting at scale",
+          "slug": "view-counting-at-scale"
+        },
+        {
+          "title": "Impression counting",
+          "slug": "impression-counting-system-design"
+        },
+        {
+          "title": "HyperLogLog cardinality estimation",
+          "slug": "hyperloglog-cardinality-estimation"
+        },
+        {
+          "title": "Mergeable sketches for analytics",
+          "slug": "mergeable-sketches-for-analytics"
+        },
+        {
+          "title": "Bucketed time-window aggregation",
+          "slug": "bucketed-time-window-aggregation"
+        },
+        {
+          "title": "Raw events vs derived analytics",
+          "slug": "raw-events-vs-derived-analytics"
+        },
+        {
+          "title": "Count-min sketch",
+          "slug": "count-min-sketch"
+        },
+        {
+          "title": "Top-k heavy hitters",
+          "slug": "top-k-heavy-hitters"
+        },
+        {
+          "title": "Reservoir sampling",
+          "slug": "reservoir-sampling"
+        },
+        {
+          "title": "t-digest quantile sketch",
+          "slug": "tdigest-quantile-sketch"
+        },
+        {
+          "title": "Streaming percentile analytics",
+          "slug": "streaming-percentile-analytics"
+        },
+        {
+          "title": "Design: live reactions at high throughput",
+          "slug": "live-reactions-high-throughput-design"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Realtime, social and feeds",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Realtime database and WebSocket scaling",
+          "slug": "realtime-database-and-websocket-scaling"
+        },
+        {
+          "title": "WebSockets vs SSE vs long polling",
+          "slug": "websockets-vs-sse-vs-long-polling"
+        },
+        {
+          "title": "Social network database modeling",
+          "slug": "social-network-database-modeling"
+        },
+        {
+          "title": "Social graph: follows and FlockDB",
+          "slug": "social-graph-follows-and-flockdb"
+        },
+        {
+          "title": "Feed generation: push, pull, hybrid",
+          "slug": "feed-generation-push-pull-hybrid"
+        },
+        {
+          "title": "Design: a newly-unread indicator",
+          "slug": "newly-unread-indicator"
+        },
+        {
+          "title": "Hashtag extraction and tag store",
+          "slug": "hashtag-extraction-and-tag-store"
+        },
+        {
+          "title": "Reaction modeling",
+          "slug": "reaction-modeling"
+        },
+        {
+          "title": "Design: photo tagging coordinates",
+          "slug": "photo-tagging-coordinate-model"
+        },
+        {
+          "title": "Design: live commentary",
+          "slug": "live-commentary-system-design"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Geo, matching and recs",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Nearby geospatial search",
+          "slug": "nearby-geospatial-search-system-design"
+        },
+        {
+          "title": "Geohash prefix spatial index",
+          "slug": "geohash-prefix-spatial-index"
+        },
+        {
+          "title": "Grid systems: H3, S2, geohash",
+          "slug": "geospatial-grid-systems-h3-s2-geohash"
+        },
+        {
+          "title": "Redis GEO hot path",
+          "slug": "redis-geo-spatial-hot-path"
+        },
+        {
+          "title": "Geofencing: point in polygon",
+          "slug": "geofencing-point-in-polygon"
+        },
+        {
+          "title": "Ray casting point in polygon",
+          "slug": "ray-casting-point-in-polygon"
+        },
+        {
+          "title": "Seen filtering: Bloom vs exact sets",
+          "slug": "seen-filtering-bloom-vs-exact-sets"
+        },
+        {
+          "title": "Matching and recommendation algorithms",
+          "slug": "matching-and-recommendation-algorithms"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Media, files and CDN",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Direct-to-object-storage upload",
+          "slug": "direct-to-object-storage-upload"
+        },
+        {
+          "title": "Image CDN and resizing",
+          "slug": "image-cdn-and-resizing"
+        },
+        {
+          "title": "An avatar service",
+          "slug": "gravatar-style-avatar-service"
+        },
+        {
+          "title": "Video upload: signed URLs and multipart",
+          "slug": "video-upload-signed-url-multipart"
+        },
+        {
+          "title": "Video transcoding pipeline",
+          "slug": "video-transcoding-pipeline"
+        },
+        {
+          "title": "Adaptive bitrate and the CDN decider",
+          "slug": "adaptive-bitrate-and-cdn-decider"
+        },
+        {
+          "title": "Signed URLs, DRM, and video security",
+          "slug": "signed-urls-drm-and-video-security"
+        },
+        {
+          "title": "Live streaming, WebRTC, and latency",
+          "slug": "live-streaming-webrtc-and-latency"
+        },
+        {
+          "title": "Remote file sync design",
+          "slug": "remote-file-sync-design"
+        },
+        {
+          "title": "Fixed-block chunking and content addressing",
+          "slug": "fixed-block-chunking-and-content-addressing"
+        },
+        {
+          "title": "Blocklist versioned file metadata",
+          "slug": "blocklist-versioned-file-metadata"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Reliability and operations",
+      "part": 1,
+      "lessons": [
+        {
+          "title": "Observability for distributed systems",
+          "slug": "observability-for-distributed-systems"
+        },
+        {
+          "title": "SLOs and error budgets",
+          "slug": "slos-and-error-budgets"
+        },
+        {
+          "title": "Incident response",
+          "slug": "incident-response"
+        },
+        {
+          "title": "Deployment and migration safety",
+          "slug": "deployment-and-migration-safety"
+        },
+        {
+          "title": "Database migration safety",
+          "slug": "database-migration-safety"
+        },
+        {
+          "title": "Parallel monolith read drain",
+          "slug": "parallel-monolith-read-drain"
+        },
+        {
+          "title": "Backups and restore",
+          "slug": "database-backups-and-restore"
+        },
+        {
+          "title": "Disaster recovery",
+          "slug": "disaster-recovery"
+        },
+        {
+          "title": "Data retention, deletion, and privacy",
+          "slug": "data-retention-and-deletion"
+        },
+        {
+          "title": "Security and abuse prevention",
+          "slug": "security-and-abuse-prevention"
+        },
+        {
+          "title": "Rate limiter placement and keys",
+          "slug": "rate-limiter-placement-and-keys"
+        },
+        {
+          "title": "Sliding window rate limiter",
+          "slug": "sliding-window-rate-limiter"
+        },
+        {
+          "title": "Multi-tenant design",
+          "slug": "multi-tenant-design"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Service and data designs",
+      "part": 2,
+      "lessons": [
+        {
+          "title": "Design: a URL shortener, one machine",
+          "slug": "url-shortener-system-design"
+        },
+        {
+          "title": "Design: rate limiting and abuse prevention",
+          "slug": "rate-limiting-and-abuse-prevention-case-study"
+        },
+        {
+          "title": "Design: a URL shortener at scale",
+          "slug": "url-shortener-at-scale"
+        },
+        {
+          "title": "Design: a product listing",
+          "slug": "ecommerce-product-listing-system-design"
+        },
+        {
+          "title": "Design: a collaborative editor",
+          "slug": "collaborative-editing-system-design"
+        },
+        {
+          "title": "Design: an object store (S3)",
+          "slug": "object-store-system-design"
+        },
+        {
+          "title": "Design: a Kafka-style log",
+          "slug": "partitioned-log-system-design"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Product designs",
+      "part": 2,
+      "lessons": [
+        {
+          "title": "Design: a notification system",
+          "slug": "notification-system-design"
+        },
+        {
+          "title": "Design: a ticket booking system",
+          "slug": "ticket-booking-system-design"
+        },
+        {
+          "title": "Design: a payment system",
+          "slug": "payment-system-design"
+        },
+        {
+          "title": "Design: a search service",
+          "slug": "search-engine-system-design"
+        },
+        {
+          "title": "Design: a recommendation system",
+          "slug": "recommendation-system-design"
+        },
+        {
+          "title": "Design: chat and messaging",
+          "slug": "chat-and-messaging-system-design"
+        },
+        {
+          "title": "Design: a social feed",
+          "slug": "social-feed-system-design-case-study"
+        },
+        {
+          "title": "Design: nearby search",
+          "slug": "geospatial-nearby-search-case-study"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Media and operations designs",
+      "part": 2,
+      "lessons": [
+        {
+          "title": "Design: ride matching",
+          "slug": "ride-matching-system-design"
+        },
+        {
+          "title": "Design: a video platform",
+          "slug": "video-platform-system-design"
+        },
+        {
+          "title": "Design: a file sync service",
+          "slug": "file-sync-system-design"
+        },
+        {
+          "title": "Design: observability and SLOs",
+          "slug": "observability-slo-case-study"
+        },
+        {
+          "title": "Design: a database migration",
+          "slug": "zero-downtime-database-migration-case-study"
+        },
+        {
+          "title": "Design: a photo-sharing interview",
+          "slug": "interview-design-instagram"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Engineering case studies",
+      "part": 3,
+      "lessons": [
+        {
+          "title": "Case: Instagram's first architecture",
+          "slug": "case-instagram-early-architecture"
+        },
+        {
+          "title": "Case: Stripe's idempotency keys",
+          "slug": "case-stripe-idempotency-keys"
+        },
+        {
+          "title": "Case: how Discord stores trillions of messages",
+          "slug": "case-discord-message-storage"
+        },
+        {
+          "title": "Case: Amazon Dynamo, the paper",
+          "slug": "case-amazon-dynamo"
+        },
+        {
+          "title": "Case: GitLab’s database incident",
+          "slug": "case-gitlab-database-incident"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="saga-title saga-desc">
+  <title id="saga-title">A saga with a compensation path</title>
+  <desc id="saga-desc">An order saga runs three local transactions in order: T1 reserve stock, T2 hold payment, T3 create shipment. If all succeed the order is confirmed. In the drawn failure, T3 fails, so the orchestrator runs compensations in reverse order: C2 release the payment hold, then C1 release the stock, and the order ends cancelled. The orchestrator saves its state after every step so it can resume after a crash. Other transactions can see the effects of T1 and T2 until the compensations finish.</desc>
+  <defs>
+    <marker id="saga-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">An order saga in which the third step fails</text>
+
+  <text x="40" y="88" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Forward steps: each is its own local transaction that commits</text>
+  <g stroke="#111111" stroke-width="1.5" fill="#f0f0f0">
+    <rect x="40" y="104" width="190" height="60"/>
+    <rect x="290" y="104" width="190" height="60"/>
+    <rect x="540" y="104" width="190" height="60" stroke-width="3"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="135" y="130" font-weight="bold">T1</text><text x="135" y="150">Reserve stock</text>
+    <text x="385" y="130" font-weight="bold">T2</text><text x="385" y="150">Hold payment</text>
+    <text x="635" y="130" font-weight="bold">T3 fails</text><text x="635" y="150">Create shipment</text>
+  </g>
+  <rect x="790" y="104" width="130" height="60" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="855" y="130">Order confirmed</text><text x="855" y="150">(if T3 had worked)</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M230 134H288" marker-end="url(#saga-arrow)"/>
+    <path d="M480 134H538" marker-end="url(#saga-arrow)"/>
+    <path d="M730 134H788" stroke-dasharray="6 4" marker-end="url(#saga-arrow)"/>
+    <path d="M635 164V298" stroke-width="2" marker-end="url(#saga-arrow)"/>
+  </g>
+  <text x="648" y="236" font-family="sans-serif" font-size="13" fill="#111111">orchestrator starts</text>
+  <text x="648" y="252" font-family="sans-serif" font-size="13" fill="#111111">compensation</text>
+
+  <rect x="40" y="196" width="470" height="62" fill="#ffffff" stroke="#111111" stroke-width="1" stroke-dasharray="3 4"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="54" y="220">Until C2 and C1 finish, other transactions</text>
+    <text x="54" y="238">can read the stock reservation and the hold.</text>
+  </g>
+
+  <text x="40" y="288" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Compensations: new transactions run in reverse order</text>
+  <g stroke="#111111" stroke-width="1.5" fill="#d9d9d9">
+    <rect x="540" y="304" width="190" height="60"/>
+    <rect x="290" y="304" width="190" height="60"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="635" y="330" font-weight="bold">C2</text><text x="635" y="350">Release payment hold</text>
+    <text x="385" y="330" font-weight="bold">C1</text><text x="385" y="350">Release stock</text>
+  </g>
+  <rect x="40" y="304" width="190" height="60" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="135" y="330" font-weight="bold">Order cancelled</text><text x="135" y="350">(semantic undo)</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M540 334H482" marker-end="url(#saga-arrow)"/>
+    <path d="M290 334H232" marker-end="url(#saga-arrow)"/>
+  </g>
+
+  <rect x="40" y="404" width="880" height="100" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="58" y="430" font-weight="bold">Orchestrator state, saved as the saga advances</text>
+    <text x="58" y="454">order 7: T1 done, T2 done, T3 failed, compensating, C2 sent</text>
+    <text x="58" y="476">After a crash it resumes from this record and may resend C2, so every step must be safe to repeat.</text>
+  </g>
+</svg>

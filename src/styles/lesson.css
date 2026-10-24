@@ -1,0 +1,105 @@
+.lesson-preview { padding-bottom: 45px; }
+.pilot-header { padding: 48px 0 30px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+.pilot-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; font: 10px var(--mono); color: var(--muted); }
+.pilot-badge { padding: 8px 10px; border: 1px solid var(--line); background: var(--accent-soft); border-radius: 5px; letter-spacing: .7px; color: var(--ink); }
+.pilot-header h1 { font: 580 clamp(36px, 4.8vw, 57px)/1.15 var(--sans); letter-spacing: -2px; margin-top: 22px; max-width: 900px; }
+.pilot-subtitle { font: 400 18px/1.65 var(--sans); color: var(--muted); margin-top: 13px; }
+.pilot-description { color: var(--muted); font-size: 14px; line-height: 1.8; margin-top: 20px; }
+.pilot-editorial-note { font-size: 11px; color: var(--muted); margin-top: 26px; line-height: 1.7; }
+.reading-layout { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 70px; align-items: start; }
+.lesson-prose { min-width: 0; font-size: 15px; line-height: 1.95; }
+.lesson-prose > p { margin-bottom: 20px; }
+.lesson-prose > p:first-child { font-size: 16px; line-height: 1.85; color: var(--ink); }
+.lesson-prose > ul, .lesson-prose > ol { padding-left: 24px; margin: 20px 0; }
+.lesson-prose > ul > li, .lesson-prose > ol > li { padding-left: 4px; margin: 8px 0; }
+.lesson-prose h2 { font: 580 25px/1.35 var(--sans); letter-spacing: -.6px; margin: 38px 0 18px; scroll-margin-top: 26px; }
+.lesson-prose h3 { font-size: 16px; font-weight: 600; margin: 28px 0 12px; scroll-margin-top: 26px; }
+.lesson-prose strong { font-weight: 650; }
+.lesson-prose a:not(.lesson-figure a) { color: var(--accent); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.lesson-prose a:hover { text-decoration-color: currentColor; }
+.lesson-prose sup { font: 10px var(--mono); margin-left: 2px; }
+.lesson-prose sup a { padding: 3px; border-radius: 3px; background: var(--accent-soft); text-decoration: none !important; }
+.lesson-prose code { padding: 2px 5px; background: var(--code-background); border-radius: 4px; font: .83em var(--mono); overflow-wrap: anywhere; }
+.lesson-prose pre { padding: 23px; margin: 22px 0; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font-size: 12px; line-height: 1.8; }
+.lesson-prose pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: normal; }
+.lesson-prose blockquote { margin: 28px 0; padding: 21px 25px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--hover); border-radius: 0 8px 8px 0; }
+.lesson-prose blockquote p { margin: 0; font-size: 13px; line-height: 1.85; }
+.lesson-prose blockquote p + p { margin-top: 9px; }
+.lesson-prose blockquote p:first-child strong { color: var(--ink); }
+.lesson-figure { margin: 30px 0; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+.lesson-figure:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.lesson-figure a { display: block; min-width: 600px; border-radius: 6px; }
+.lesson-figure img { display: block; width: 100%; height: auto; background: var(--paper); border-radius: 6px; }
+.lesson-figure figcaption { color: var(--muted); font-size: 11px; line-height: 1.8; padding: 13px 3px 2px; }
+.lesson-prose table { display: block; width: 100%; overflow-x: auto; border-spacing: 0; border: 1px solid var(--line); border-radius: 9px; margin: 26px 0; font-size: 12px; line-height: 1.75; background: var(--surface); }
+.lesson-prose th { background: var(--accent-soft); color: var(--ink); font-weight: 600; text-align: left; }
+.lesson-prose th, .lesson-prose td { padding: 14px; min-width: 150px; vertical-align: top; }
+.lesson-prose th:first-child, .lesson-prose td:first-child { min-width: 130px; font-weight: 550; }
+.lesson-prose tr + tr td { border-top: 1px solid var(--line); }
+.lesson-prose tbody tr:nth-child(even) { background: var(--paper); }
+.knowledge-check { border: 1px solid var(--line); border-radius: 8px; margin: 12px 0; background: var(--surface); }
+.knowledge-check summary { cursor: pointer; padding: 16px 20px; font-size: 13px; font-weight: 550; line-height: 1.7; }
+.knowledge-check summary::marker { color: var(--accent); font-size: 10px; }
+.knowledge-check[open] summary { background: var(--hover); border-bottom: 1px solid var(--line); }
+.knowledge-check p { margin: 0; padding: 16px 20px; font-size: 13px; }
+.knowledge-check + p { margin-top: 25px; }
+.footnotes { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 25px; font-size: 11px; line-height: 1.8; color: var(--muted); overflow-wrap: anywhere; }
+.lesson-prose .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.footnotes ol { padding-left: 22px; margin: 0; }
+.footnotes li { padding-left: 5px; margin-bottom: 17px; scroll-margin-top: 24px; }
+.footnotes p { margin: 0; }
+.footnotes .data-footnote-backref { white-space: nowrap; }
+.footnotes .book-reference-access { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 10px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.book-reference-access .reference-kind { font: 8px/1.8 var(--mono); color: var(--muted); letter-spacing: .7px; }
+.book-reference-access > a { font-size: 11px; }
+.book-reference-access > span:last-child { flex-basis: 100%; font-size: 10px; line-height: 1.8; }
+.reading-sidebar { position: sticky; top: 34px; }
+.reading-sidebar nav { border-left: 1px solid var(--line); padding-left: 20px; }
+.reading-sidebar .eyebrow { font-size: 9px; }
+.reading-sidebar ol { list-style: none; padding: 0; margin: 19px 0 0; }
+.reading-sidebar li { margin-bottom: 15px; font-size: 11px; line-height: 1.65; color: var(--muted); }
+.reading-sidebar a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.reading-note { margin-top: 32px; padding-left: 20px; }
+.reading-note > p:last-child { font-size: 11px; line-height: 1.85; color: var(--muted); margin-top: 10px; }
+.pilot-end { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); margin-top: 60px; padding-top: 25px; }
+.pilot-end p { font: 13px/1.6 var(--sans); color: var(--muted); }
+.pilot-end > a { font-size: 11px; margin-left: auto; }
+.pilot-end > a:hover { color: var(--accent); }
+.page-outline { margin-top: 30px; }
+.section-reading-nav a { display: flex; align-items: baseline; gap: 10px; margin-left: -10px; padding: 7px 10px; border-radius: 5px; }
+.section-reading-nav li { margin-bottom: 4px; }
+.section-reading-nav a > span { font: 10px var(--mono); color: var(--muted); }
+.section-reading-nav a[aria-current] { color: var(--accent); background: var(--accent-soft); font-weight: 550; }
+.section-pagination { margin-top: 45px; padding-bottom: 10px; }
+.notebook-page { max-width: 840px; min-height: calc(100vh - 200px); padding-bottom: 60px; }
+.notebook-header { padding: 65px 0 25px; }
+.notebook-header h1 { font: 580 44px/1.2 var(--sans); letter-spacing: -1.5px; margin-top: 17px; }
+.notebook-prose > p:first-child { font-size: 16px; }
+.notebook-prose > p { margin-top: 15px; }
+.notebook-back { margin-top: 40px; font-size: 12px; color: var(--muted); }
+.notebook-back.button { max-width: 100%; white-space: normal; }
+
+@media (max-width: 1000px) {
+  .reading-layout { grid-template-columns: minmax(0, 1fr) 165px; gap: 35px; }
+}
+@media (max-width: 760px) {
+  .reading-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .reading-sidebar { display: none; }
+  .pilot-header { padding-top: 45px; margin-bottom: 32px; }
+  .pilot-header h1 { font-size: 37px; letter-spacing: -1.3px; }
+  .pilot-subtitle { font-size: 16px; }
+  .pilot-description { font-size: 13px; }
+  .pilot-meta { font-size: 9px; gap: 12px; }
+  .lesson-prose { font-size: 14px; line-height: 1.9; }
+  .lesson-prose > p:first-child { font-size: 15px; }
+  .lesson-prose h2 { font-size: 23px; margin-top: 34px; }
+  .lesson-prose pre { padding: 16px; font-size: 11px; }
+  .lesson-prose blockquote { padding: 18px; }
+  .lesson-figure { padding: 10px; }
+  .lesson-figure figcaption::after { content: " Swipe sideways to explore the diagram."; color: var(--accent); }
+  .pilot-end { flex-wrap: wrap; }
+  .pilot-end p { font-size: 15px; flex: 1; }
+  .pilot-end > a { margin-left: 37px; width: 100%; }
+  .notebook-header { padding-top: 45px; }
+  .notebook-header h1 { font-size: 36px; }
+}

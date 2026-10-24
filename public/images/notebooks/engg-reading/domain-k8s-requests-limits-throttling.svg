@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="k8-title" aria-describedby="k8-desc">
+  <title id="k8-title">Which Kubernetes and Linux setting is read by which component</title>
+  <desc id="k8-desc">Left: a scheduler fits Pod requests against node allocatable; a CPU limit becomes a quota per period, and a trace shows a half-CPU quota spent in 12.5 milliseconds by four threads and then throttling until the period ends; a memory limit leads to an OOM kill by the kernel. Right: readiness gates traffic during a rolling update and a horizontal autoscaler computes desired replicas as current replicas times the ratio of current to target metric value (for utilization metrics, measured against requests), and acts after load has arrived.</desc>
+  <defs>
+    <marker id="k8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Requests place, limits throttle or kill, readiness gates, autoscalers lag</text>
+
+  <text x="40" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Scheduler reads requests</text>
+  <rect x="40" y="94" width="420" height="64" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="52" y="106" width="100" height="40" fill="#e0e0e0"/>
+    <rect x="154" y="106" width="80" height="40" fill="#e0e0e0"/>
+    <rect x="236" y="106" width="120" height="40" fill="#e0e0e0"/>
+    <rect x="358" y="106" width="90" height="40" fill="#ffffff" stroke-dasharray="6 4"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111111">
+    <text x="102" y="130">req A</text>
+    <text x="194" y="130">req B</text>
+    <text x="296" y="130">req C</text>
+    <text x="403" y="130">free</text>
+  </g>
+  <text x="40" y="178" font-family="sans-serif" font-size="12" fill="#111111">Pod requests must fit node allocatable, even if real use is low.</text>
+
+  <text x="40" y="212" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Kernel reads limits: CPU quota 50 ms per 100 ms period</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="226" width="40" height="24" fill="#e0e0e0"/>
+    <rect x="80" y="226" width="380" height="24" fill="#ffffff" stroke-dasharray="6 4"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="44" y="268">0 to 12.5 ms:</text>
+    <text x="124" y="268">4 threads spend the whole quota</text>
+    <text x="120" y="244">throttled until the period ends</text>
+      <text x="40" y="286">Average use is 0.5 CPU, but a request at t = 20 ms waits about 80 ms.</text>
+    <text x="40" y="304">Throttling can raise mean and tail latency; check nr_throttled.</text>
+  </g>
+  <text x="40" y="330" font-family="sans-serif" font-size="12" fill="#111111">(arithmetic from the lesson, not a measurement)</text>
+
+  <rect x="40" y="352" width="420" height="96" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="374" font-weight="bold">Memory: two ways to lose a Pod</text>
+    <text x="52" y="396">memory.max reached and not reducible: kernel OOM kill</text>
+    <text x="52" y="414">in the cgroup. Node low on memory: kubelet evicts by</text>
+    <text x="52" y="432">usage over requests and priority; not QoS class alone.</text>
+  </g>
+
+  <text x="500" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Readiness gates a rolling update</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="500" y="96" width="90" height="36" fill="#f2f2f2"/>
+    <rect x="604" y="96" width="90" height="36" fill="#f2f2f2"/>
+    <rect x="708" y="96" width="90" height="36" fill="#ffffff" stroke-dasharray="6 4"/>
+    <rect x="812" y="96" width="108" height="36" fill="#ffffff" stroke-dasharray="6 4"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111111">
+    <text x="545" y="119">old, ready</text>
+    <text x="649" y="119">old, ready</text>
+    <text x="753" y="119">new, starting</text>
+    <text x="866" y="119">new, not ready</text>
+  </g>
+  <text x="500" y="154" font-family="sans-serif" font-size="12" fill="#111111">A Pod receives traffic only when ready; maxUnavailable and</text>
+  <text x="500" y="172" font-family="sans-serif" font-size="12" fill="#111111">maxSurge bound how many may be down or extra.</text>
+
+  <text x="500" y="212" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Utilization autoscaling divides by requests and lags</text>
+  <rect x="500" y="226" width="420" height="96" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="512" y="248" font-family="monospace">desired = ceil(current x metric / target)</text>
+    <text x="512" y="272">Example: 4 replicas at 90% of request, target 60%:</text>
+    <text x="512" y="290" font-family="monospace">ceil(4 x 90 / 60) = 6</text>
+    <text x="512" y="310">Within a 0.1 tolerance of ratio 1.0, no change is made.</text>
+  </g>
+  <path d="M710 324 V348" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#k8-arrow)"/>
+  <rect x="500" y="352" width="420" height="96" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="512" y="374" font-weight="bold">Why six replicas is not 1.5 times the work</text>
+    <text x="512" y="396">Load arrives before new Pods are scheduled and ready.</text>
+    <text x="512" y="414">A shared database or pool limit does not scale with Pods.</text>
+    <text x="512" y="432">Utilization is only as meaningful as the request used.</text>
+  </g>
+
+  <text x="40" y="490" font-family="sans-serif" font-size="12" fill="#111111">Requests and limits are not perfect isolation: cache, memory bandwidth, disk and network</text>
+  <text x="40" y="508" font-family="sans-serif" font-size="12" fill="#111111">contention are outside the controls shown here, so noisy neighbours remain possible.</text>
+</svg>

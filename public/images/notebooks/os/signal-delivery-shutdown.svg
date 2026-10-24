@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sig-title sig-desc" font-family="sans-serif" font-size="14">
+  <title id="sig-title">Signal delivery and a graceful shutdown sequence</title>
+  <desc id="sig-desc">Top: a generated standard signal sets one pending flag, which stays pending while blocked and is coalesced if repeated, then is consumed by a handler, a default action, or a synchronous wait. Bottom: a shutdown sequence of receive termination request, stop accepting work, drain in-flight work within a deadline, and close resources and exit, with a dashed branch where a supervisor sends an uncatchable kill after the deadline.</desc>
+  <defs>
+    <marker id="sig-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">A signal is a notification, not a queued message.</text>
+
+  <text x="40" y="76" font-weight="bold" fill="#111111">Delivery</text>
+  <rect x="40" y="94" width="190" height="80" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="120" fill="#111111">Signal generated</text>
+  <text x="54" y="142" fill="#111111">kill, terminal, kernel</text>
+  <rect x="290" y="94" width="190" height="80" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="304" y="120" fill="#111111">Pending flag</text>
+  <text x="304" y="142" fill="#111111">one bit per signal</text>
+  <rect x="540" y="94" width="190" height="80" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="554" y="120" fill="#111111">Unblocked?</text>
+  <text x="554" y="142" fill="#111111">else it stays pending</text>
+  <rect x="780" y="76" width="140" height="44" fill="#ffffff" stroke="#111111"/>
+  <text x="792" y="103" fill="#111111">Handler runs</text>
+  <rect x="780" y="128" width="140" height="44" fill="#ffffff" stroke="#111111"/>
+  <text x="792" y="155" fill="#111111">Default action</text>
+  <rect x="780" y="180" width="140" height="44" fill="#ffffff" stroke="#111111"/>
+  <text x="792" y="207" fill="#111111">sigwait returns</text>
+  <line x1="230" y1="134" x2="288" y2="134" stroke="#111111" stroke-width="1.5" marker-end="url(#sig-arrow)"/>
+  <line x1="480" y1="134" x2="538" y2="134" stroke="#111111" stroke-width="1.5" marker-end="url(#sig-arrow)"/>
+  <line x1="730" y1="120" x2="778" y2="98" stroke="#111111" stroke-width="1.5" marker-end="url(#sig-arrow)"/>
+  <line x1="730" y1="140" x2="778" y2="150" stroke="#111111" stroke-width="1.5" marker-end="url(#sig-arrow)"/>
+  <line x1="730" y1="160" x2="778" y2="202" stroke="#111111" stroke-width="1.5" marker-end="url(#sig-arrow)"/>
+  <text x="290" y="200" fill="#111111">Three SIGTERMs sent while blocked</text>
+  <text x="290" y="220" fill="#111111">are delivered once.</text>
+
+  <text x="40" y="276" font-weight="bold" fill="#111111">Shutdown sequence</text>
+  <rect x="40" y="296" width="190" height="80" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="322" fill="#111111">1. Receive SIGTERM</text>
+  <text x="54" y="344" fill="#111111">in a waiting thread</text>
+  <rect x="270" y="296" width="190" height="80" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="284" y="322" fill="#111111">2. Stop accepting</text>
+  <text x="284" y="344" fill="#111111">new work</text>
+  <rect x="500" y="296" width="210" height="80" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="514" y="322" fill="#111111">3. Drain in-flight work</text>
+  <text x="514" y="344" fill="#111111">with a deadline</text>
+  <rect x="750" y="296" width="170" height="80" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="764" y="322" fill="#111111">4. Close, flush,</text>
+  <text x="764" y="344" fill="#111111">exit</text>
+  <line x1="230" y1="336" x2="268" y2="336" stroke="#111111" stroke-width="1.5" marker-end="url(#sig-arrow)"/>
+  <line x1="460" y1="336" x2="498" y2="336" stroke="#111111" stroke-width="1.5" marker-end="url(#sig-arrow)"/>
+  <line x1="710" y1="336" x2="748" y2="336" stroke="#111111" stroke-width="1.5" marker-end="url(#sig-arrow)"/>
+
+  <rect x="500" y="430" width="420" height="64" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="514" y="456" fill="#111111">Deadline passes: supervisor sends SIGKILL.</text>
+  <text x="514" y="478" fill="#111111">It cannot be caught, blocked, or ignored.</text>
+  <line x1="605" y1="376" x2="605" y2="428" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#sig-arrow)"/>
+  <text x="40" y="470" fill="#111111">Handlers should only set a flag or write to a descriptor.</text>
+  <text x="40" y="490" fill="#111111">Do the real shutdown work in ordinary code.</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="dns-title dns-desc">
+  <title id="dns-title">A DNS resolver cache keeps old answers until the TTL ends</title>
+  <desc id="dns-desc">Top: an application asks a recursive resolver, which keeps a cache and asks an authoritative server on a miss. Bottom: a timeline from 0 to 70 seconds. A positive answer fetched at 0 seconds with a 30 second TTL is still served after the record changes at 10 seconds, and is refreshed at 31 seconds. A negative answer for a name that did not exist at 0 seconds with a 60 second negative TTL is still served after the name is created at 20 seconds, and is refreshed at 61 seconds.</desc>
+  <defs>
+    <marker id="dns-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="m1 1 5 3-5 3" fill="none" stroke="#111111" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect width="900" height="440" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">A cached answer, positive or negative, lives until its own TTL</text>
+
+  <g stroke="#111111" stroke-width="1.3">
+    <rect x="40" y="56" width="170" height="64" fill="#ffffff"/>
+    <rect x="365" y="56" width="170" height="64" fill="#d9d9d9"/>
+    <rect x="690" y="56" width="170" height="64" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="84" font-weight="bold">Application</text>
+    <text x="52" y="104">asks for a name</text>
+    <text x="377" y="84" font-weight="bold">Recursive resolver</text>
+    <text x="377" y="104">cache, with expiry</text>
+    <text x="702" y="84" font-weight="bold">Authoritative</text>
+    <text x="702" y="104">source of the data</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.6">
+    <path d="M210 88H360" marker-end="url(#dns-arrow)"/>
+    <path d="M535 88H685" stroke-dasharray="6 4" marker-end="url(#dns-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="285" y="80">query</text>
+    <text x="610" y="80">only on a miss</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1" fill="none">
+    <path d="M110 330H820"/>
+    <path d="M110 322V338M180 322V338M250 322V338M320 322V338M390 322V338M460 322V338M530 322V338M600 322V338M670 322V338M740 322V338M810 322V338"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="110" y="356">0</text>
+    <text x="250" y="356">20</text>
+    <text x="390" y="356">40</text>
+    <text x="530" y="356">60</text>
+    <text x="670" y="356">80</text>
+    <text x="465" y="378">seconds on the resolver's clock (7 px per second)</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.3">
+    <rect x="110" y="160" width="210" height="34" fill="#d9d9d9"/>
+    <rect x="110" y="260" width="420" height="34" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="148" font-weight="bold">Positive answer, TTL 30 s</text>
+    <text x="120" y="182">192.0.2.10 served from cache</text>
+    <text x="40" y="248" font-weight="bold">Negative answer (NXDOMAIN), TTL 60 s</text>
+    <text x="120" y="282">NXDOMAIN served from cache</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.6" fill="none">
+    <path d="M180 194V216"/>
+    <path d="M250 294V316"/>
+    <path d="M327 160V194"/>
+    <path d="M537 260V294"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="187" y="214">t=10: server data changes</text>
+    <text x="257" y="314">t=20: name is created</text>
+    <text x="334" y="182">t=31: refetch</text>
+    <text x="544" y="282">t=61: refetch</text>
+  </g>
+
+  <text x="40" y="420" font-family="sans-serif" font-size="13" fill="#111111">TTL is a permission to reuse an answer. It is not a command that every cache will let go at once.</text>
+</svg>

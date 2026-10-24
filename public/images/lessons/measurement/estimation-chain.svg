@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="est-title est-desc">
+  <title id="est-title">Estimating traffic and storage step by step, with units on every step</title>
+  <desc id="est-desc">Two chains of assumed inputs and arithmetic for an illustrative library service. Traffic: 50,000 daily members times 6 reads gives 300,000 reads per day; dividing by 86,400 seconds gives 3.5 reads per second on average; assuming 40 percent of reads fall in a 3-hour window gives 11 reads per second at peak; times 20 KB per response gives about 222 KB per second, or 1.8 megabits per second. Storage: 10,000 reservations per day times 365 days times 3 years gives 10.95 million rows; times 68 bytes per row gives 745 MB; adding assumed index entries gives 1.40 GB; two copies with 30 percent free space gives about 4.0 GB, excluding write-ahead log and backups.</desc>
+  <defs>
+    <marker id="est-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+    <text x="30" y="32" font-size="17" font-weight="bold">Traffic: members → requests/s → bytes/s</text>
+    <text x="490" y="32" font-size="17" font-weight="bold">Storage: rows → bytes → capacity</text>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#e6e6e6">
+      <rect x="30" y="66" width="420" height="46"/><rect x="30" y="144" width="420" height="46"/><rect x="30" y="222" width="420" height="46"/>
+      <rect x="30" y="300" width="420" height="46"/><rect x="30" y="378" width="420" height="46"/>
+      <rect x="490" y="66" width="440" height="46"/><rect x="490" y="144" width="440" height="46"/><rect x="490" y="222" width="440" height="46"/>
+      <rect x="490" y="300" width="440" height="46"/><rect x="490" y="378" width="440" height="46"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" marker-end="url(#est-arrow)">
+      <line x1="50" y1="112" x2="50" y2="142"/><line x1="50" y1="190" x2="50" y2="220"/><line x1="50" y1="268" x2="50" y2="298"/><line x1="50" y1="346" x2="50" y2="376"/>
+      <line x1="510" y1="112" x2="510" y2="142"/><line x1="510" y1="190" x2="510" y2="220"/><line x1="510" y1="268" x2="510" y2="298"/><line x1="510" y1="346" x2="510" y2="376"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="42" y="94">50,000 daily active members (assumed)</text>
+      <text x="42" y="172">300,000 catalog reads per day</text>
+      <text x="42" y="250">average: 3.5 reads/s</text>
+      <text x="42" y="328">peak: 11 reads/s (3.2 × average)</text>
+      <text x="42" y="406">≈ 222 KB/s ≈ 1.8 Mbit/s at peak</text>
+      <text x="502" y="94">10,000 reservations/day (assumed)</text>
+      <text x="502" y="172">10.95 million rows</text>
+      <text x="502" y="250">745 MB of heap</text>
+      <text x="502" y="328">1.40 GB with indexes</text>
+      <text x="502" y="406">≈ 4.0 GB to provision</text>
+    </g>
+    <g font-size="12">
+      <text x="66" y="132">× 6 reads per member per day (assumed)</text>
+      <text x="66" y="210">÷ 86,400 seconds per day</text>
+      <text x="66" y="281">peak rule (assumed): 40% of reads in 3 hours:</text>
+      <text x="66" y="295" font-size="11">120,000 reads ÷ 10,800 s</text>
+      <text x="66" y="366">× 20 KB per response (assumed); × 8 bits per byte</text>
+      <text x="526" y="132">× 365 days × 3 years retained</text>
+      <text x="526" y="210">× 68 bytes per row (40 data + 24 header + 4 pointer)</text>
+      <text x="526" y="288">+ 60 bytes per row of index entries (assumed)</text>
+      <text x="526" y="366">× 2 copies, ÷ 0.7 to leave 30% free</text>
+    </g>
+
+    <rect x="30" y="440" width="900" height="84" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+    <g font-size="13">
+      <text x="44" y="462" font-weight="bold">Every input above is an assumption, not a measurement. Each step shows its unit so it can be checked.</text>
+      <text x="44" y="482">Not included: write-ahead log, backups, bursts above the peak rule, retries, and growth. Round only at the end.</text>
+      <text x="44" y="502">Replace each assumed number with a measured one as soon as one exists (for example the size reported by</text>
+      <text x="44" y="518">pg_total_relation_size on sample data), and recompute.</text>
+    </g>
+  </g>
+</svg>

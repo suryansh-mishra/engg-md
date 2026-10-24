@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ev-title ev-desc">
+  <title id="ev-title">Old and new clients and servers during a rolling upgrade</title>
+  <desc id="ev-desc">A two by two grid of client version against server version. Old client with old server and new client with new server work as designed. Old client with new server needs the new server to accept old requests and the old client to ignore unknown response fields. New client with old server needs the old server to ignore unknown request fields and the new client to accept responses missing new fields. A note says unknown-field tolerance does not allow changing what a field means.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="36" font-size="20" font-weight="bold">During a rollout, both versions run at once</text>
+
+    <g font-size="15" font-weight="bold" text-anchor="middle">
+      <text x="370" y="86">Old server</text>
+      <text x="760" y="86">New server</text>
+    </g>
+    <g font-size="15" font-weight="bold">
+      <text x="30" y="175">Old client</text>
+      <text x="30" y="325">New client</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="180" y="100" width="380" height="140"/>
+      <rect x="570" y="100" width="380" height="140" fill="#e6e6e6"/>
+      <rect x="180" y="250" width="380" height="140" fill="#e6e6e6"/>
+      <rect x="570" y="250" width="380" height="140"/>
+    </g>
+
+    <g font-size="13">
+      <text x="196" y="126" font-weight="bold">Both old: the original contract</text>
+      <text x="196" y="150">Nothing changes.</text>
+      <text x="196" y="200">Shaded cells are the mixed pairings that</text>
+      <text x="196" y="218">depend on compatibility rules.</text>
+
+      <text x="586" y="126" font-weight="bold">Old client, new server</text>
+      <text x="586" y="150">Request: new server reads old data.</text>
+      <text x="586" y="168">This is backward compatibility.</text>
+      <text x="586" y="192">Response: old client reads new data.</text>
+      <text x="586" y="210">This is forward compatibility.</text>
+
+      <text x="196" y="276" font-weight="bold">New client, old server</text>
+      <text x="196" y="300">Request: old server reads new data.</text>
+      <text x="196" y="318">This is forward compatibility.</text>
+      <text x="196" y="342">Response: new client reads old data.</text>
+      <text x="196" y="360">This is backward compatibility.</text>
+
+      <text x="586" y="276" font-weight="bold">Both new: the new contract</text>
+      <text x="586" y="300">New fields and behavior are usable.</text>
+    </g>
+
+    <g font-size="13">
+      <text x="30" y="424" font-weight="bold">Backward: newer code reads older data.  Forward: older code reads newer data.</text>
+      <text x="30" y="448">Unknown fields should be ignored or preserved, and new fields should be optional with defaults.</text>
+      <text x="30" y="476" font-weight="bold">A message that still parses can still be wrong.</text>
+      <text x="30" y="498">Tolerating unknown fields does not permit changing what an existing field means.</text>
+    </g>
+  </g>
+</svg>

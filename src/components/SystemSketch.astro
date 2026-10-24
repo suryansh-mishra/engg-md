@@ -1,0 +1,39 @@
+<figure class="system-sketch">
+  <div class="sketch-heading"><span class="sketch-dot"></span><span>FIG. 001 / THINK IN SYSTEMS</span><span class="sketch-cross" aria-hidden="true">+</span></div>
+  <svg class="sketch-diagram" viewBox="0 0 400 300" role="img" aria-labelledby="sketch-title sketch-description">
+    <title id="sketch-title">A small system, connected</title>
+    <desc id="sketch-description">A client sends a request to a service, which connects to a queue and a database.</desc>
+    <defs>
+      <pattern id="sketch-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="var(--line)" /></pattern>
+      <marker id="sketch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="m1 1 5 3-5 3" fill="none" stroke="var(--muted)" stroke-width="1.5" /></marker>
+    </defs>
+    <rect width="400" height="300" fill="url(#sketch-grid)" />
+    <g fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#sketch-arrow)">
+      <path d="M132 91h65" />
+      <path d="M263 121v80" />
+      <path d="M217 121v34a12 12 0 0 1-12 12h-92a12 12 0 0 0-12 12v22" />
+    </g>
+    <g class="sketch-label" fill="var(--muted)" font-size="9">
+      <text x="148" y="78">request</text>
+      <text x="276" y="163">persist</text>
+      <text x="112" y="155">decouple</text>
+    </g>
+    <rect x="28" y="61" width="104" height="60" rx="10" fill="var(--surface)" stroke="var(--line)" />
+    <g stroke="var(--accent)" fill="none" stroke-width="1.4"><rect x="43" y="80" width="17" height="12" rx="2" /><path d="M48 96h7m-3.5-4v4" /></g>
+    <text class="sketch-node-label" x="72" y="95" fill="var(--ink)">Client</text>
+    <rect x="197" y="61" width="132" height="60" rx="10" fill="var(--primary)" />
+    <g stroke="var(--primary-foreground)" fill="none" stroke-width="1.4"><path d="m215 84-4 7 4 7m10-14 4 7-4 7m-5-16-2 20" /></g>
+    <text class="sketch-node-label" x="241" y="95" fill="var(--primary-foreground)">Service</text>
+    <circle cx="315" cy="73" r="3" fill="var(--accent-soft)" />
+    <rect x="43" y="201" width="116" height="60" rx="10" fill="var(--surface)" stroke="var(--line)" />
+    <g stroke="var(--accent)" fill="none" stroke-width="1.4"><path d="M59 222h17m-17 5h17m-17 5h11" /></g>
+    <text class="sketch-node-label" x="88" y="234" fill="var(--ink)">Queue</text>
+    <rect x="205" y="201" width="124" height="60" rx="10" fill="var(--surface)" stroke="var(--line)" />
+    <g stroke="var(--accent)" fill="none" stroke-width="1.4"><ellipse cx="229" cy="222" rx="8" ry="3" /><path d="M221 222v14c0 4 16 4 16 0v-14m-16 7c0 4 16 4 16 0" /></g>
+    <text class="sketch-node-label" x="248" y="234" fill="var(--ink)">Database</text>
+    <g class="sketch-label" font-size="9" fill="var(--muted)"><text x="29" y="32">INPUT</text><text x="286" y="32">INTENTION</text><text x="43" y="287">EVERY BOX IS A DECISION.</text></g>
+    <circle cx="372" cy="167" r="16" fill="none" stroke="var(--line)" stroke-dasharray="2 4" />
+    <path d="M366 167h12m-6-6v12" stroke="var(--muted)" stroke-width="1.2" />
+  </svg>
+  <figcaption><span class="sketch-caption">Complexity, made legible.</span><span class="sketch-index">↳ field note 001</span></figcaption>
+</figure>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="tb-title tb-desc">
+  <title id="tb-title">What belongs inside a transaction boundary</title>
+  <desc id="tb-desc">A timeline for registering a person for a workshop. Inside a solid bracket labeled one transaction: BEGIN, insert registration, update seats_taken, COMMIT. A fork from the middle steps shows that an error leads to ROLLBACK, which undoes both writes. After COMMIT, outside the bracket and drawn with dashed outlines, are sending the confirmation email and calling an external service, which a rollback cannot undo.</desc>
+  <defs>
+    <marker id="tb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">The boundary covers writes that must succeed or fail together</text>
+
+  <rect x="40" y="90" width="640" height="150" fill="none" stroke="#111111" stroke-width="3"/>
+  <text x="56" y="116" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">One transaction</text>
+
+  <g stroke="#111111" stroke-width="2" fill="#f2f2f2">
+    <rect x="56" y="140" width="110" height="60"/>
+    <rect x="196" y="140" width="190" height="60"/>
+    <rect x="416" y="140" width="130" height="60"/>
+    <rect x="576" y="140" width="90" height="60" fill="#ffffff"/>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="111" y="176">BEGIN</text>
+    <text x="291" y="164">INSERT</text>
+    <text x="291" y="184">registration</text>
+    <text x="481" y="164">UPDATE</text>
+    <text x="481" y="184">seats_taken</text>
+    <text x="621" y="176">COMMIT</text>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="166" y1="170" x2="192" y2="170" marker-end="url(#tb-arrow)"/>
+    <line x1="386" y1="170" x2="412" y2="170" marker-end="url(#tb-arrow)"/>
+    <line x1="546" y1="170" x2="572" y2="170" marker-end="url(#tb-arrow)"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <path d="M481 200V270H291" stroke-dasharray="8 6" marker-end="url(#tb-arrow)"/>
+  </g>
+  <rect x="120" y="270" width="340" height="56" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="290" y="294" font-family="monospace">ROLLBACK</text>
+    <text x="290" y="314">both writes are undone</text>
+  </g>
+  <text x="500" y="262" font-family="sans-serif" font-size="13" fill="#111111">error or failed check</text>
+
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="680" y1="170" x2="740" y2="170" marker-end="url(#tb-arrow)"/>
+  </g>
+  <g stroke="#111111" stroke-width="2" stroke-dasharray="8 6" fill="#ffffff">
+    <rect x="740" y="120" width="180" height="100"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="830" y="150" font-weight="bold">After commit</text>
+    <text x="830" y="174">send email,</text>
+    <text x="830" y="194">call another service</text>
+  </g>
+  <text x="830" y="244" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Not undone by a rollback</text>
+
+  <line x1="40" y1="370" x2="920" y2="370" stroke="#111111" stroke-width="1"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="400" font-weight="bold">Keep inside</text>
+    <text x="40" y="424">Writes and the reads that decide them, when they share an invariant.</text>
+    <text x="40" y="460" font-weight="bold">Keep outside</text>
+    <text x="40" y="484">Waiting on a user, network calls to other systems, and long computation.</text>
+  </g>
+</svg>

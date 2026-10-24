@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sd-title" aria-describedby="sd-desc">
+  <title id="sd-title">Decision loop for adding anything to a design</title>
+  <desc id="sd-desc">A loop of five steps. First ask whether a requirement or objective is violated, judged by measurements. If not, keep the current design and keep measuring. If yes, find the bottleneck by measurement, list the cheapest changes that relieve it, compare each change's added failure modes, operating work, and cost, make one change, then re-measure with the same test. Return to the first question.</desc>
+  <defs>
+    <marker id="sd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+    <text x="40" y="30" font-size="18" font-weight="bold">Add a component only in answer to a measured failure</text>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="100" y="56" width="400" height="60" fill="#e6e6e6"/>
+      <rect x="100" y="150" width="400" height="60"/>
+      <rect x="100" y="244" width="400" height="60"/>
+      <rect x="100" y="338" width="400" height="60"/>
+      <rect x="100" y="432" width="400" height="60"/>
+      <rect x="600" y="56" width="320" height="60" stroke-dasharray="7 5"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#sd-arrow)">
+      <line x1="300" y1="116" x2="300" y2="148"/>
+      <line x1="300" y1="210" x2="300" y2="242"/>
+      <line x1="300" y1="304" x2="300" y2="336"/>
+      <line x1="300" y1="398" x2="300" y2="430"/>
+      <line x1="500" y1="86" x2="598" y2="86"/>
+      <polyline points="100,462 60,462 60,86 98,86"/>
+    </g>
+
+    <g font-size="15" font-weight="bold">
+      <text x="114" y="80">1. Is a requirement or SLO violated?</text>
+      <text x="114" y="174">2. Find the bottleneck by measurement</text>
+      <text x="114" y="268">3. List the cheapest changes that relieve it</text>
+      <text x="114" y="362">4. Compare added failure modes and cost</text>
+      <text x="114" y="456">5. Change one thing; re-measure the same way</text>
+      <text x="614" y="80">Keep the current design.</text>
+    </g>
+    <g font-size="13">
+      <text x="114" y="100">Judged against measurements, not guesses.</text>
+      <text x="114" y="194">Resource, pool, lock, or dependency that limits goodput.</text>
+      <text x="114" y="288">Query, index, setting, instance size, new component.</text>
+      <text x="114" y="382">What new thing can fail, who operates it, what it costs.</text>
+      <text x="114" y="476">Same test, same window, compare with step 1.</text>
+      <text x="614" y="100">Keep measuring; revisit when load or goals change.</text>
+      <text x="520" y="80" font-weight="bold">no</text>
+      <text x="310" y="136" font-weight="bold">yes</text>
+      <text x="22" y="270" font-weight="bold" transform="rotate(-90 22 270)">repeat</text>
+    </g>
+
+    <rect x="560" y="170" width="360" height="322" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+    <g font-size="14">
+      <text x="576" y="198" font-weight="bold">Questions for step 4</text>
+      <text x="576" y="224">• Does it fix the measured bottleneck?</text>
+      <text x="576" y="250">• What new failure mode does it add?</text>
+      <text x="576" y="276">• What state must now stay consistent?</text>
+      <text x="576" y="302">• Who deploys, monitors, and restores it?</text>
+      <text x="576" y="328">• What does it cost per month, in money</text>
+      <text x="576" y="348">  and in engineer time?</text>
+      <text x="576" y="374">• How will we know it worked?</text>
+      <text x="576" y="414" font-weight="bold">Stop when the objective is met.</text>
+      <text x="576" y="438" font-size="13">Reliability or speed beyond the objective</text>
+      <text x="576" y="456" font-size="13">adds cost users may not need.</text>
+    </g>
+  </g>
+</svg>

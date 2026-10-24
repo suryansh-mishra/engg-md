@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ReadingTools from '../../components/ReadingTools.astro';
+import Connections from '../../components/Connections.astro';
+import { notebookContent } from '../../data/lesson-content';
+import { publishedTerms } from '../../data/notebook-content';
+import '../../styles/lesson.css';
+
+export function getStaticPaths() {
+  return notebookContent.map((note) => ({
+    params: { slug: note.slug },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content, frontmatter } = note.document;
+const hasDeepDive = publishedTerms.some((term) => term.slug === note.slug && term.deepDive);
+---
+<Layout title={frontmatter.title} description={frontmatter.description} personalTools>
+  <div class="container notebook-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Notebook</a><span>/</span><span>Reference</span></nav>
+    <header class="notebook-header"><p class="eyebrow">QUICK REFERENCE</p><h1>{frontmatter.title}</h1></header>
+    <ReadingTools resource={`/terms/${note.slug}/`} title={frontmatter.title} />
+    <article class="lesson-prose notebook-prose" aria-label={`${frontmatter.title} reference`} data-reading-root><Content /></article>
+    {hasDeepDive && <><a class="button button-secondary notebook-back" href={`/terms/${note.slug}/#deep-dive`}>Go deeper into {frontmatter.title} <span aria-hidden="true">↗</span></a><br /></>}
+    <a class="text-link notebook-back" href="/system/#section-01">← Back to request to result</a>
+    <Connections resource={`/terms/${note.slug}/`} />
+  </div>
+</Layout>

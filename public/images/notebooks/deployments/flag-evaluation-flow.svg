@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dep-flag-title dep-flag-desc">
+  <title id="dep-flag-title">Feature flag evaluation and lifecycle</title>
+  <desc id="dep-flag-desc">The application asks a flag client for a value, passing a default and an evaluation context that includes a targeting key. The flag client asks a provider, which applies rules and a stable bucket computed from the flag key and the targeting key, and returns a value, a variant and a reason. If evaluation fails or the provider reports an error, the default is used; whether stale cached rules are served or replaced by the default is an explicit policy. Below, a lifecycle strip: create with an owner and expiry, ramp up, release fully, then delete the flag and the old code path. A note says turning a flag off hides behavior but does not undo data already written.</desc>
+  <defs>
+    <marker id="dep-flag-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">A flag is a runtime decision with a default, an owner, and an end date</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="70" width="200" height="100" fill="#ffffff"/>
+    <rect x="290" y="70" width="200" height="100" fill="#f0f0f0"/>
+    <rect x="550" y="70" width="380" height="100" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="130" y="98" font-size="15" font-weight="bold">Application</text>
+    <text x="130" y="122" font-size="12">asks: is "new-checkout" on?</text>
+    <text x="130" y="142" font-size="12">for this user</text>
+    <text x="390" y="98" font-size="15" font-weight="bold">Flag client</text>
+    <text x="390" y="122" font-size="12">sends the default value and</text>
+    <text x="390" y="142" font-size="12">a context with a targeting key</text>
+    <text x="740" y="98" font-size="15" font-weight="bold">Provider</text>
+    <text x="740" y="122" font-size="12">Applies targeting rules, then a stable bucket</text>
+    <text x="740" y="142" font-size="12">from hash(flag key + targeting key)</text>
+    <text x="740" y="160" font-size="12">Returns value, variant, and reason</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M230 105H286" marker-end="url(#dep-flag-arrow)"/>
+    <path d="M490 105H546" marker-end="url(#dep-flag-arrow)"/>
+    <path d="M546 145H494" stroke-dasharray="5 4" marker-end="url(#dep-flag-arrow)"/>
+  </g>
+
+  <rect x="290" y="200" width="640" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="306" y="224" font-size="13" font-weight="bold">On evaluation error or provider failure: use the default</text>
+    <text x="306" y="246" font-size="12">Stale cached rules are a policy choice: serve them or fall back. Choose safe defaults and monitor propagation delay.</text>
+  </g>
+  <path d="M390 170V196" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#dep-flag-arrow)"/>
+  <g font-family="sans-serif" fill="#111111" font-size="12">
+    <text x="30" y="224" font-weight="bold">Same user, same flag:</text>
+    <text x="30" y="242">same bucket every time,</text>
+    <text x="30" y="260">so a 5% ramp can grow to 25%</text>
+    <text x="30" y="278">without reshuffling users.</text>
+  </g>
+
+  <text x="30" y="318" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">Lifecycle</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="332" width="200" height="66" fill="#f0f0f0"/>
+    <rect x="260" y="332" width="200" height="66" fill="#f0f0f0"/>
+    <rect x="490" y="332" width="200" height="66" fill="#f0f0f0"/>
+    <rect x="720" y="332" width="210" height="66" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="130" y="358" font-size="13" font-weight="bold">1 Create</text>
+    <text x="130" y="378" font-size="12">owner, purpose, expiry</text>
+    <text x="360" y="358" font-size="13" font-weight="bold">2 Ramp</text>
+    <text x="360" y="378" font-size="12">watch metrics, keep a kill switch</text>
+    <text x="590" y="358" font-size="13" font-weight="bold">3 Full release</text>
+    <text x="590" y="378" font-size="12">all users on the new path</text>
+    <text x="825" y="358" font-size="13" font-weight="bold">4 Remove</text>
+    <text x="825" y="378" font-size="12">delete flag and old code path</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M230 365H256" marker-end="url(#dep-flag-arrow)"/>
+    <path d="M460 365H486" marker-end="url(#dep-flag-arrow)"/>
+    <path d="M690 365H716" marker-end="url(#dep-flag-arrow)"/>
+  </g>
+
+  <rect x="30" y="425" width="900" height="85" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="452" font-size="15" font-weight="bold">Off hides behavior; it does not undo history</text>
+    <text x="48" y="476" font-size="13">Records written while the flag was on stay in the database in the new format, so the old code path must still</text>
+    <text x="48" y="496" font-size="13">read them. Stale flags are risk: removal is part of the work, not optional cleanup.</text>
+  </g>
+</svg>

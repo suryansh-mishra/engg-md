@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ops-index-title ops-index-desc">
+  <title id="ops-index-title">Phases of a PostgreSQL concurrent index build</title>
+  <desc id="ops-index-desc">Five stages left to right. Register the index as invalid in one transaction. Wait for transactions that modified the table, then scan the table. Wait again, then scan a second time to pick up changes. Wait for transactions whose snapshots predate the second scan. Mark the index valid. Below, a note says normal reads and writes continue, the waits are where a long transaction can stall the build, and a failed build leaves an invalid index that is ignored by queries but still costs update work.</desc>
+  <defs>
+    <marker id="ops-index-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">A concurrent build trades table locks for waiting</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <rect x="30" y="90" width="168" height="130" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="114" y="118" font-size="15" font-weight="bold">1. Register</text>
+    <text x="114" y="150">Index entered in the</text>
+    <text x="114" y="172">catalog as invalid</text>
+    <text x="114" y="194">Queries ignore it</text>
+
+    <rect x="213" y="90" width="168" height="130" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="297" y="118" font-size="15" font-weight="bold">2. Scan one</text>
+    <text x="297" y="150">First wait for writers</text>
+    <text x="297" y="172">that modified the table</text>
+    <text x="297" y="194">Then scan the table</text>
+
+    <rect x="396" y="90" width="168" height="130" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="480" y="118" font-size="15" font-weight="bold">3. Scan two</text>
+    <text x="480" y="150">Wait again, then scan</text>
+    <text x="480" y="172">to pick up changes made</text>
+    <text x="480" y="194">during scan one</text>
+
+    <rect x="579" y="90" width="168" height="130" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+    <text x="663" y="118" font-size="15" font-weight="bold">4. Old snapshots</text>
+    <text x="663" y="150">Wait for transactions</text>
+    <text x="663" y="172">whose snapshot predates</text>
+    <text x="663" y="194">scan two</text>
+
+    <rect x="762" y="90" width="168" height="130" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="846" y="118" font-size="15" font-weight="bold">5. Valid</text>
+    <text x="846" y="150">Marked valid and ready</text>
+    <text x="846" y="172">Older transactions may</text>
+    <text x="846" y="194">still not use it</text>
+  </g>
+
+  <path d="M198 155H209" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-index-arrow)"/>
+  <path d="M381 155H392" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-index-arrow)"/>
+  <path d="M564 155H575" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-index-arrow)"/>
+  <path d="M747 155H758" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-index-arrow)"/>
+
+  <rect x="30" y="260" width="900" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="480" y="288" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Throughout: normal reads and writes continue, with extra CPU and I/O load</text>
+
+  <rect x="30" y="334" width="900" height="146" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="364" font-size="15" font-weight="bold">Where it goes wrong</text>
+    <text x="48" y="390" font-size="13">The waits: one long-open transaction can hold the build at a wait, and an old snapshot delays when the index is usable.</text>
+    <text x="48" y="412" font-size="13">A failed build leaves an invalid index. Queries ignore it, but writes still pay to maintain it.</text>
+    <text x="48" y="434" font-size="13">Recover by dropping it and retrying, or with a concurrent reindex.</text>
+    <text x="48" y="456" font-size="13">The command cannot run inside a transaction block.</text>
+  </g>
+</svg>

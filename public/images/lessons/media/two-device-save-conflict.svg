@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sc-title" aria-describedby="sc-desc">
+  <title id="sc-title">Two devices save from the same base version</title>
+  <desc id="sc-desc">Device A and device B both hold version 3. Device A saves with base version 3 and the server, whose head is version 3, accepts and moves the head to version 4. Device B, which edited offline, then saves with base version 3. The server's head is now version 4, so it rejects the save as a conflict. Device B chooses to keep both copies, merge, or save again on top of version 4. Three notes explain why an unconditional overwrite loses data, why the base version is compared instead of time, and why the check must be atomic on fresh metadata.</desc>
+  <defs>
+    <marker id="sc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="34" font-family="sans-serif" font-size="20" fill="#111111">A save names the version it was based on; the server compares</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="52" width="200" height="34" fill="#f2f2f2"/>
+    <rect x="380" y="52" width="200" height="34" fill="#f2f2f2"/>
+    <rect x="720" y="52" width="200" height="34" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="140" y="74">Device A (holds v3)</text>
+    <text x="480" y="74">Server: file head</text>
+    <text x="820" y="74">Device B (holds v3)</text>
+  </g>
+  <g stroke="#111111" stroke-width="1" stroke-dasharray="4 4" fill="none">
+    <path d="M140 86V384"/>
+    <path d="M480 86V384"/>
+    <path d="M820 86V384"/>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#sc-arrow)">
+    <path d="M142 122H478"/>
+    <path d="M478 190H142" stroke-dasharray="6 4"/>
+    <path d="M818 240H482"/>
+    <path d="M482 312H818" stroke-dasharray="6 4"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+    <text x="310" y="114">save(base v3, new manifest)</text>
+    <text x="310" y="182">ok: head is now v4</text>
+    <text x="650" y="232">save(base v3) after an offline edit</text>
+    <text x="650" y="304">conflict: head is v4</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="#e0e0e0">
+    <rect x="350" y="134" width="260" height="32"/>
+    <rect x="350" y="252" width="260" height="32"/>
+    <rect x="700" y="326" width="220" height="56" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="480" y="155">head v3 = base v3: head := v4</text>
+    <text x="480" y="273">head v4 ≠ base v3: reject</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="712" y="346">B chooses: keep both copies,</text>
+    <text x="712" y="362">merge, or save again on top</text>
+    <text x="712" y="376">of v4.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#f2f2f2">
+    <rect x="40" y="404" width="280" height="116"/>
+    <rect x="340" y="404" width="280" height="116"/>
+    <rect x="640" y="404" width="280" height="116"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="426" font-weight="bold">Unconditional overwrite</text>
+    <text x="52" y="446">If the server just stores B's save,</text>
+    <text x="52" y="464">A's edit vanishes with no error,</text>
+    <text x="52" y="482">even if B's clock says it was later.</text>
+    <text x="352" y="426" font-weight="bold">Compare versions, not clocks</text>
+    <text x="352" y="446">Concurrent means neither side saw</text>
+    <text x="352" y="464">the other's change. A timestamp</text>
+    <text x="352" y="482">cannot show that.</text>
+    <text x="652" y="426" font-weight="bold">Atomic check, fresh metadata</text>
+    <text x="652" y="446">Compare and update the head in one</text>
+    <text x="652" y="464">step on fresh metadata, for a ready</text>
+    <text x="652" y="482">version only. A retry with the same</text>
+    <text x="652" y="500">operation ID is not a conflict.</text>
+  </g>
+</svg>

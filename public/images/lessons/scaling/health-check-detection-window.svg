@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sc3-title sc3-desc">
+  <title id="sc3-title">Health checks and the detection window</title>
+  <desc id="sc3-desc">Top: a load balancer sends requests to three servers and also sends periodic health checks. Server 3 has failed. A timeline below shows a healthy check at time zero, the failure starting just after it, health checks at 10, 20, and 30 seconds each failing, and the server removed from rotation at 30 seconds, so requests sent to it between the failure and 30 seconds fail. Check results and routing updates are assumed instant. A note at the bottom shows what happens if every server fails the check: a naive balancer removes all, while a fail-open balancer keeps routing to all.</desc>
+  <defs>
+    <marker id="sc3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">A health check is a detector with a delay</text>
+
+  <rect x="40" y="90" width="110" height="60" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="95" y="116" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Load</text>
+  <text x="95" y="134" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">balancer</text>
+  <g stroke="#111111" stroke-width="2" fill="#ffffff">
+    <rect x="330" y="76" width="200" height="40"/>
+    <rect x="330" y="124" width="200" height="40"/>
+    <rect x="330" y="172" width="200" height="40" stroke-dasharray="6 4"/>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="430" y="101">server 1: passes</text>
+    <text x="430" y="149">server 2: passes</text>
+    <text x="430" y="197">server 3: FAILED</text>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="150" y1="110" x2="326" y2="96" marker-end="url(#sc3-arrow)"/>
+    <line x1="150" y1="120" x2="326" y2="144" marker-end="url(#sc3-arrow)"/>
+    <line x1="150" y1="130" x2="326" y2="192" stroke-dasharray="6 4" marker-end="url(#sc3-arrow)"/>
+  </g>
+  <text x="560" y="100" font-family="sans-serif" font-size="13" fill="#111111">Solid: real requests that succeed</text>
+  <text x="560" y="124" font-family="sans-serif" font-size="13" fill="#111111">Dashed: requests that fail on server 3</text>
+  <text x="560" y="148" font-family="sans-serif" font-size="13" fill="#111111">Checks run every 10 s (assumed setting)</text>
+  <text x="560" y="172" font-family="sans-serif" font-size="13" fill="#111111">Removed after 3 failed checks (assumed)</text>
+
+  <line x1="60" y1="290" x2="900" y2="290" stroke="#111111" stroke-width="2" marker-end="url(#sc3-arrow)"/>
+  <g stroke="#111111" stroke-width="2">
+    <line x1="100" y1="278" x2="100" y2="302"/>
+    <line x1="310" y1="278" x2="310" y2="302"/>
+    <line x1="520" y1="278" x2="520" y2="302"/>
+    <line x1="730" y1="278" x2="730" y2="302"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="100" y="324">0 s (healthy)</text>
+    <text x="310" y="324">10 s</text>
+    <text x="520" y="324">20 s</text>
+    <text x="730" y="324">30 s</text>
+    <text x="100" y="258">fails just after</text>
+    <text x="310" y="258">check 1 fails</text>
+    <text x="520" y="258">check 2 fails</text>
+    <text x="730" y="258">check 3 fails: removed</text>
+  </g>
+  <rect x="100" y="334" width="630" height="26" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="415" y="352" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">1 in 3 requests still routed to server 3: about 100 req/s x 30 s = 3,000 failures</text>
+
+  <line x1="40" y1="400" x2="920" y2="400" stroke="#111111" stroke-width="1"/>
+  <text x="40" y="430" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">If every server fails the same check at once</text>
+  <text x="40" y="456" font-family="sans-serif" font-size="14" fill="#111111">Naive balancer: removes all three servers, so the service is down.</text>
+  <text x="40" y="482" font-family="sans-serif" font-size="14" fill="#111111">Fail-open balancer: ignores the checks and keeps routing to all three.</text>
+  <text x="40" y="508" font-family="sans-serif" font-size="12" fill="#111111">Illustrative: 300 req/s, round-robin, every request to server 3 fails after the healthy 0 s check; results and routing updates instant.</text>
+</svg>

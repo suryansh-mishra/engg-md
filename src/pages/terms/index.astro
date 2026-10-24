@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CompletionToggle from '../../components/CompletionToggle.astro';
+import NotesButton from '../../components/NotesButton.astro';
+import ProgressSummary from '../../components/ProgressSummary.astro';
+import Icon from '../../components/Icon.astro';
+import { sectionIcon } from '../../data/icons';
+import { termGroups } from '../../data/notebooks';
+import { publishedTerms } from '../../data/notebook-content';
+import '../../styles/terms.css';
+const authored = new Set(publishedTerms.map((term) => term.slug));
+const deepDives = new Set(publishedTerms.filter((term) => term.deepDive).map((term) => term.slug));
+---
+<Layout title="Term Refreshers" description="Start with the definition. Go deeper with mechanisms, diagrams, code and failure cases." personalTools>
+  <div class="container curriculum-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Notebook</a><span>/</span><span aria-current="page">Term Refreshers</span></nav>
+    <header class="course-header">
+      <p class="eyebrow">REFERENCE / MECHANISMS / CODE</p>
+      <h1>Term Refreshers<span class="accent-text">.</span></h1>
+      <p class="intro-copy">The definition gets you oriented. The deep dive makes it click.<br />Trace the mechanism, run the code, understand where it breaks.</p>
+      <div class="course-header-bottom"><div class="stat-group"><span><strong>{authored.size}</strong> definitions</span><span><strong>{deepDives.size}</strong> deep dives</span></div></div>
+    </header>
+    <ProgressSummary resources={publishedTerms.map((term) => `/terms/${term.slug}/`)} />
+    <nav class="part-nav" aria-label="Term groups">{termGroups.map((group) => <a href={`#${group.slug}`}><Icon name={sectionIcon(group.slug)} size={16} />{group.title}</a>)}</nav>
+    <div class="module-list">
+      {termGroups.map((group, index) => <section class="term-group" id={group.slug} aria-labelledby={`${group.slug}-heading`}>
+        <div class="part-header term-group-header"><span class="section-icon"><Icon name={sectionIcon(group.slug)} size={21} /></span><div><p class="eyebrow">REFERENCE {String(index + 1).padStart(2, '0')}</p><h2 id={`${group.slug}-heading`}>{group.title}</h2></div></div>
+        <div class="section-tools"><NotesButton resource={`/terms/#${group.slug}`} title={group.title} /></div>
+        <div class="term-column-labels" aria-hidden="true"><span>TERM / DEFINITION</span><span>MECHANISM / CODE</span><span>READ</span></div>
+        <ul class="lesson-list term-list">{group.lessons.map((term) => <li class="term-row">{authored.has(term.slug)
+          ? <a class="term-title-link" href={`/terms/${term.slug}/#definition`}><span>{term.title}</span><Icon name="arrow" size={16} /></a>
+          : <div class="planned-lesson"><span>{term.title}</span><span class="detail-count">In preparation</span></div>}
+          {deepDives.has(term.slug) ? <a class="term-depth-link" href={`/terms/${term.slug}/#deep-dive`} aria-label={`Deep dive into ${term.title}`}><Icon name="code" size={15} /><span>Deep dive</span><Icon name="arrow" size={14} /></a> : <span class="small-muted term-depth-pending">In preparation</span>}
+          {authored.has(term.slug) && <CompletionToggle resource={`/terms/${term.slug}/`} title={term.title} />}
+        </li>)}</ul>
+      </section>)}
+    </div>
+    <aside class="source-note"><Icon name="book" size={17} /><p>Quick reference and deeper study, without a required reading order. Original explanations with sources in each entry.<br /><a href="/system/">System design</a> · <a href="/os/">Operating systems</a> · <a href="/networking/">Networking</a> · <a href="/deployments/">Deployments & Testing</a></p></aside>
+  </div>
+</Layout>

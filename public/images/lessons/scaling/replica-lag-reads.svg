@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sc5-title sc5-desc">
+  <title id="sc5-title">Three reads of one comment across lagging replicas</title>
+  <desc id="sc5-desc">A time axis with three lanes. The leader has the comment from the moment it is written. Follower A has it from a later time and follower B from a later time still. Read 1 goes to follower B just after the write and finds the comment missing. Read 2 goes to follower A and shows the comment. Read 3 goes to follower B and again finds it missing, so the user sees the comment appear and then disappear.</desc>
+  <defs>
+    <marker id="sc5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">One user, three reads, two replicas at different positions</text>
+
+  <text x="40" y="150" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Leader</text>
+  <text x="40" y="250" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Follower A</text>
+  <text x="40" y="350" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Follower B</text>
+
+  <rect x="160" y="125" width="740" height="40" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="200" y="125" width="700" height="40" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="550" y="150" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">comment present (written at t0)</text>
+
+  <rect x="160" y="225" width="740" height="40" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="440" y="225" width="460" height="40" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="670" y="250" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">comment present (from t2)</text>
+
+  <rect x="160" y="325" width="740" height="40" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="720" y="325" width="180" height="40" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="810" y="350" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">present (t4)</text>
+  <text x="340" y="350" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">comment absent</text>
+
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="280" y1="400" x2="280" y2="368" marker-end="url(#sc5-arrow)"/>
+    <line x1="520" y1="400" x2="520" y2="268" marker-end="url(#sc5-arrow)"/>
+    <line x1="620" y1="400" x2="620" y2="368" marker-end="url(#sc5-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="280" y="420">read 1 (t1)</text><text x="280" y="438">own comment missing</text>
+    <text x="520" y="420">read 2 (t3)</text><text x="520" y="438">comment shown</text>
+    <text x="620" y="420">read 3 (t3.5)</text><text x="620" y="438">comment gone again</text>
+  </g>
+  <line x1="160" y1="470" x2="900" y2="470" stroke="#111111" stroke-width="2" marker-end="url(#sc5-arrow)"/>
+  <text x="900" y="492" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="end">time</text>
+  <text x="40" y="518" font-family="sans-serif" font-size="13" fill="#111111">Read 1 breaks read-your-writes. Read 3 after read 2 breaks monotonic reads. Times are schematic.</text>
+</svg>

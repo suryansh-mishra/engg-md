@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="futex-title futex-desc">
+  <title id="futex-title">A futex compares the word at the moment of sleeping</title>
+  <desc id="futex-desc">Two timelines. In the first, a waiter reads the word as 0 and decides to sleep. Another thread sets the word to 1 and calls wake, which finds no sleepers. The waiter then calls FUTEX_WAIT expecting 0, and the kernel sees that the word is 1 and returns EAGAIN without sleeping. In the second, a token is set and two consumers are woken. One takes the token with compare-and-swap, and the other fails the swap and waits again until it times out.</desc>
+  <defs>
+    <marker id="futex-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">The kernel checks the word, and a wake grants nothing</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="50" width="900" height="162" fill="#ececec"/>
+      <rect x="150" y="84" width="170" height="44" fill="#ffffff"/>
+      <rect x="560" y="84" width="170" height="44" fill="#ffffff"/>
+      <rect x="755" y="84" width="160" height="44" fill="#cfcfcf"/>
+      <rect x="340" y="148" width="200" height="44" fill="#ffffff"/>
+
+      <rect x="30" y="228" width="900" height="162" fill="#ececec"/>
+      <rect x="150" y="262" width="200" height="44" fill="#ffffff"/>
+      <rect x="380" y="326" width="250" height="44" fill="#cfcfcf"/>
+      <rect x="660" y="326" width="255" height="44" fill="#ffffff"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="46" y="72">A. the wake comes before the wait</text>
+      <text x="46" y="250">B. two woken, one token</text>
+    </g>
+
+    <g font-size="13">
+      <text x="46" y="111">waiter</text>
+      <text x="46" y="175">other thread</text>
+      <text x="46" y="289">main</text>
+      <text x="46" y="353">consumers</text>
+    </g>
+
+    <g font-size="13" text-anchor="middle">
+      <text x="235" y="103">reads word = 0</text>
+      <text x="235" y="119">decides to sleep</text>
+      <text x="645" y="103">FUTEX_WAIT</text>
+      <text x="645" y="119">expected value 0</text>
+      <text x="835" y="103">word is 1, not 0:</text>
+      <text x="835" y="119">EAGAIN, no sleep</text>
+      <text x="440" y="167">word = 1, FUTEX_WAKE</text>
+      <text x="440" y="183">finds 0 sleepers</text>
+
+      <text x="250" y="281">token = 1</text>
+      <text x="250" y="297">FUTEX_WAKE for 2</text>
+      <text x="505" y="345">consumer 1: CAS 1 to 0 works</text>
+      <text x="505" y="361">it owns the token</text>
+      <text x="787" y="345">consumer 2: CAS fails</text>
+      <text x="787" y="361">waits again, then times out</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="322" y1="106" x2="557" y2="106" stroke-dasharray="6 4" marker-end="url(#futex-arrow)"/>
+      <line x1="732" y1="106" x2="752" y2="106" marker-end="url(#futex-arrow)"/>
+      <line x1="300" y1="308" x2="400" y2="323" marker-end="url(#futex-arrow)"/>
+      <line x1="350" y1="290" x2="780" y2="323" stroke-dasharray="6 4" marker-end="url(#futex-arrow)"/>
+    </g>
+    <text x="440" y="100" font-size="12" text-anchor="middle">the wake happens here</text>
+
+    <text x="30" y="420" font-size="13">Linux only. Waking is not owning: after any return, recheck the word and take the token with an atomic operation.</text>
+  </g>
+</svg>

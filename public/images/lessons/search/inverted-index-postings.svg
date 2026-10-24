@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="inv-title inv-desc">
+  <title id="inv-title">Four documents are analyzed into terms and stored as postings lists</title>
+  <desc id="inv-desc">Four short documents on the left are lowercased and split into terms. On the right, a term dictionary points to postings lists. The term red points to document 1 with frequency 1 at position 0 and document 3 with frequency 2 at positions 0 and 2. The term running points to documents 1, 2 and 4. The term shoes points to documents 1, 2 and 3. A note shows that in document 3 red at position 0 and shoes at position 1 are adjacent, while in document 1 shoes is at position 2.</desc>
+  <defs>
+    <marker id="inv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Documents become terms; terms point to postings</text>
+
+  <text x="40" y="84" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Documents (text field)</text>
+  <g font-family="monospace" font-size="15" fill="#111111" stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="100" width="240" height="48" fill="#ffffff"/>
+    <rect x="40" y="166" width="240" height="48" fill="#ffffff"/>
+    <rect x="40" y="232" width="240" height="48" fill="#ffffff"/>
+    <rect x="40" y="298" width="240" height="48" fill="#ffffff"/>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#111111">
+    <text x="52" y="129">d1 red running shoes</text>
+    <text x="52" y="195">d2 blue running shoes sale</text>
+    <text x="52" y="261">d3 red shoes red laces</text>
+    <text x="52" y="327">d4 trail running</text>
+  </g>
+
+  <line x1="288" y1="222" x2="388" y2="222" stroke="#111111" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#inv-arrow)"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="338" y="196">analyze</text>
+    <text x="338" y="214">lowercase, split</text>
+    <text x="338" y="248">record position</text>
+  </g>
+
+  <text x="400" y="84" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Term dictionary</text>
+  <text x="530" y="84" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Postings: document, frequency, positions</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="400" y="100" width="100" height="44" fill="#e6e6e6"/>
+    <rect x="400" y="166" width="100" height="44" fill="#e6e6e6"/>
+    <rect x="400" y="232" width="100" height="44" fill="#e6e6e6"/>
+    <rect x="400" y="298" width="100" height="44" fill="#e6e6e6"/>
+  </g>
+  <g font-family="monospace" font-size="15" fill="#111111" text-anchor="middle">
+    <text x="450" y="128">red</text>
+    <text x="450" y="194">running</text>
+    <text x="450" y="260">shoes</text>
+    <text x="450" y="326">blue</text>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <line x1="500" y1="122" x2="530" y2="122" marker-end="url(#inv-arrow)"/>
+    <line x1="500" y1="188" x2="530" y2="188" marker-end="url(#inv-arrow)"/>
+    <line x1="500" y1="254" x2="530" y2="254" marker-end="url(#inv-arrow)"/>
+    <line x1="500" y1="320" x2="530" y2="320" marker-end="url(#inv-arrow)"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="534" y="100" width="120" height="44"/>
+    <rect x="664" y="100" width="136" height="44"/>
+    <rect x="534" y="166" width="120" height="44"/>
+    <rect x="664" y="166" width="120" height="44"/>
+    <rect x="794" y="166" width="120" height="44"/>
+    <rect x="534" y="232" width="120" height="44"/>
+    <rect x="664" y="232" width="120" height="44"/>
+    <rect x="794" y="232" width="120" height="44"/>
+    <rect x="534" y="298" width="120" height="44"/>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="594" y="127">d1 f1 @0</text>
+    <text x="732" y="127">d3 f2 @0,2</text>
+    <text x="594" y="193">d1 f1 @1</text>
+    <text x="724" y="193">d2 f1 @1</text>
+    <text x="854" y="193">d4 f1 @1</text>
+    <text x="594" y="259">d1 f1 @2</text>
+    <text x="724" y="259">d2 f1 @2</text>
+    <text x="854" y="259">d3 f1 @1</text>
+    <text x="594" y="325">d2 f1 @0</text>
+  </g>
+  <text x="400" y="372" font-family="sans-serif" font-size="13" fill="#111111">Other terms (sale, laces, trail) follow the same pattern.</text>
+
+  <rect x="40" y="396" width="880" height="104" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="56" y="424">Key: dN = document, fN = term frequency in that document, @ = zero-based token positions.</text>
+    <text x="56" y="450">Phrase "red shoes": d1 and d3 contain both words (d2 has no red). Positions decide the match.</text>
+    <text x="56" y="474">d3: red@0, shoes@1 are adjacent, so d3 matches. d1: red@0, shoes@2 are not adjacent, so d1 does not.</text>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="fcw-title fcw-desc">
+  <title id="fcw-title">Two limits on how much a TCP sender may have in flight</title>
+  <desc id="fcw-desc">A sender on the left and a receiver on the right are joined by a path drawn as a pipe. The receiver advertises a receive window in its ACKs, which protects its own buffer. The sender keeps a congestion window, its own estimate of what the path can carry. Bytes in flight may not exceed the smaller of the two. The pipe is labeled with an example capacity: 100 megabits per second times 40 milliseconds round trip is 500,000 bytes.</desc>
+  <defs>
+    <marker id="fcw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="900" height="440" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">Flow control protects the receiver; congestion control protects the path</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="90" width="170" height="130" fill="#ffffff"/>
+    <rect x="690" y="90" width="170" height="150" fill="#ffffff"/>
+    <rect x="260" y="125" width="380" height="60" fill="#d9d9d9"/>
+    <rect x="705" y="185" width="140" height="40" fill="#ffffff"/>
+    <rect x="705" y="185" width="70" height="40" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="125" y="120" font-weight="bold">Sender</text>
+    <text x="125" y="148" font-size="12">send buffer</text>
+    <text x="125" y="170" font-size="12">congestion window</text>
+    <text x="125" y="188" font-size="12">(cwnd, its own guess)</text>
+    <text x="775" y="120" font-weight="bold">Receiver</text>
+    <text x="775" y="146" font-size="12">receive buffer</text>
+    <text x="740" y="210" font-size="12">unread</text>
+    <text x="810" y="210" font-size="12">free = rwnd</text>
+    <text x="450" y="150" font-size="13">data in flight, at most min(cwnd, rwnd)</text>
+    <text x="450" y="172" font-size="12">100 Mbit/s x 40 ms RTT = 500,000 B fills it</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#fcw-a)">
+    <path d="M212 155H256"/>
+    <path d="M644 155H686"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#fcw-a)">
+    <path d="M770 244V270H450"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="470" y="292">ACKs carry the acknowledged byte and the advertised window (rwnd)</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.3" fill="#ffffff">
+    <rect x="40" y="330" width="380" height="70"/>
+    <rect x="470" y="330" width="390" height="70"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="55" y="352" font-weight="bold">rwnd small, cwnd large</text>
+    <text x="55" y="373">The receiver application is slow. The sender is</text>
+    <text x="55" y="391">limited by rwnd, down to zero if the buffer fills.</text>
+    <text x="485" y="352" font-weight="bold">cwnd small, rwnd large</text>
+    <text x="485" y="373">Loss, ECN or a young connection. The sender is limited by</text>
+    <text x="485" y="391">cwnd while the receiver has plenty of free buffer.</text>
+  </g>
+</svg>

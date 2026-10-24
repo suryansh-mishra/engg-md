@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="deadlock-title deadlock-desc">
+  <title id="deadlock-title">A wait-for cycle and a global lock order</title>
+  <desc id="deadlock-desc">Left: thread 1 owns lock A and waits for lock B; thread 2 owns lock B and waits for lock A, which forms a cycle. The lock manager refuses thread 2's request, and thread 2 releases its own lock B so thread 1 can continue. Right: two threads name the locks in opposite orders, but both take the lower-addressed lock first, so one waits at the first lock and no cycle forms.</desc>
+  <defs>
+    <marker id="deadlock-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">A cycle ends only when a thread gives something up</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="50" width="450" height="330" fill="#ececec"/>
+      <rect x="495" y="50" width="435" height="330" fill="#ececec"/>
+
+      <rect x="50" y="92" width="140" height="52" fill="#ffffff"/>
+      <rect x="320" y="92" width="140" height="52" fill="#ffffff"/>
+      <rect x="60" y="210" width="120" height="44" fill="#cfcfcf"/>
+      <rect x="330" y="210" width="120" height="44" fill="#cfcfcf"/>
+      <rect x="45" y="290" width="420" height="76" fill="#ffffff"/>
+
+      <rect x="525" y="100" width="120" height="44" fill="#ffffff"/>
+      <rect x="780" y="100" width="120" height="44" fill="#ffffff"/>
+      <rect x="525" y="180" width="375" height="40" fill="#cfcfcf"/>
+      <rect x="525" y="236" width="375" height="40" fill="#cfcfcf"/>
+      <rect x="510" y="296" width="405" height="70" fill="#ffffff"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="45" y="74">Wait-for cycle</text>
+      <text x="510" y="74">One global lock order</text>
+    </g>
+
+    <g font-size="13" text-anchor="middle">
+      <text x="120" y="114">thread 1</text>
+      <text x="390" y="114">thread 2</text>
+      <text x="120" y="237">lock A</text>
+      <text x="390" y="237">lock B</text>
+      <text x="585" y="127">thread 1</text>
+      <text x="840" y="127">thread 2</text>
+      <text x="712" y="205">lock lower address first (A)</text>
+      <text x="712" y="261">then lock higher address (B)</text>
+    </g>
+
+    <g font-size="12" text-anchor="middle">
+      <text x="120" y="132">holds A, wants B</text>
+      <text x="390" y="132">holds B, wants A</text>
+      <text x="255" y="172">each thread waits for the</text>
+      <text x="255" y="190">lock the other one owns</text>
+      <text x="255" y="320">Manager sees the cycle and refuses T2.</text>
+      <text x="255" y="340">T2 releases its own B; T1 continues.</text>
+      <text x="255" y="358">A timeout cannot make an owner unlock.</text>
+      <text x="712" y="322">Callers name the locks in opposite</text>
+      <text x="712" y="340">orders; the helper sorts them, so one</text>
+      <text x="712" y="358">thread waits at A and no cycle forms.</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="120" y1="146" x2="120" y2="207" marker-end="url(#deadlock-arrow)"/>
+      <line x1="390" y1="146" x2="390" y2="207" marker-end="url(#deadlock-arrow)"/>
+      <line x1="182" y1="232" x2="327" y2="232" stroke-dasharray="6 4" marker-end="url(#deadlock-arrow)"/>
+      <line x1="328" y1="248" x2="183" y2="248" stroke-dasharray="6 4" marker-end="url(#deadlock-arrow)"/>
+      <line x1="585" y1="146" x2="585" y2="177" marker-end="url(#deadlock-arrow)"/>
+      <line x1="840" y1="146" x2="840" y2="177" marker-end="url(#deadlock-arrow)"/>
+      <line x1="712" y1="222" x2="712" y2="233" marker-end="url(#deadlock-arrow)"/>
+    </g>
+
+    <g font-size="11" text-anchor="middle">
+      <text x="255" y="224">T1 waits for B</text>
+      <text x="255" y="270">T2 waits for A</text>
+    </g>
+
+    <text x="30" y="420" font-size="13">Solid arrows: a thread takes or owns a lock. Dashed arrows: the owner of one lock waits for the other. The cycle needs hold-and-wait and circular wait.</text>
+  </g>
+</svg>

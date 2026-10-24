@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="pip-title pip-desc">
+  <title id="pip-title">Private means several things, and reusing a private range is only safe when routes can tell the sides apart</title>
+  <desc id="pip-desc">The left panel is a table of five addresses with two tests each. Membership in the RFC 1918 or RFC 4193 blocks and Python's is_private differ: 10.2.3.4 is yes and yes, 100.64.0.1 is no and no, 127.0.0.1 is no and yes, 192.0.2.7 is no and yes, and 8.8.8.8 is no and no. The right panel shows two overlap cases. In the nested case, 10.0.0.0/16 is local and 10.0.4.0/22 goes over a VPN, so the longest prefix chooses the route deterministically, but the /22 shadows the 1,024 local addresses it covers: hosts there cannot be reached while the route is in place. In the identical case, 10.0.0.0/16 exists both locally and at a peered site, so the destination 10.0.9.9 matches both routes equally and is ambiguous until one side is renumbered or translated. A footer says a private source address says nothing about who sent the packet.</desc>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">A private address is a number reserved for reuse, not a statement of trust</text>
+
+    <text x="250" y="64" font-size="15" font-weight="bold" text-anchor="middle">Which addresses are "private"? It depends on the test.</text>
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="76" width="170" height="32" fill="#e8e8e8"/>
+      <rect x="200" y="76" width="140" height="32" fill="#e8e8e8"/>
+      <rect x="340" y="76" width="130" height="32" fill="#e8e8e8"/>
+      <rect x="30" y="108" width="170" height="36" fill="#ffffff"/>
+      <rect x="200" y="108" width="140" height="36" fill="#ffffff"/>
+      <rect x="340" y="108" width="130" height="36" fill="#ffffff"/>
+      <rect x="30" y="144" width="170" height="36" fill="#ffffff"/>
+      <rect x="200" y="144" width="140" height="36" fill="#ffffff"/>
+      <rect x="340" y="144" width="130" height="36" fill="#ffffff"/>
+      <rect x="30" y="180" width="170" height="36" fill="#ffffff"/>
+      <rect x="200" y="180" width="140" height="36" fill="#e8e8e8"/>
+      <rect x="340" y="180" width="130" height="36" fill="#e8e8e8"/>
+      <rect x="30" y="216" width="170" height="36" fill="#ffffff"/>
+      <rect x="200" y="216" width="140" height="36" fill="#ffffff"/>
+      <rect x="340" y="216" width="130" height="36" fill="#e8e8e8"/>
+      <rect x="30" y="252" width="170" height="36" fill="#ffffff"/>
+      <rect x="200" y="252" width="140" height="36" fill="#ffffff"/>
+      <rect x="340" y="252" width="130" height="36" fill="#ffffff"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="115" y="97" font-weight="bold">address</text>
+      <text x="270" y="92" font-weight="bold">in RFC 1918</text>
+      <text x="270" y="105" font-weight="bold" font-size="11">or RFC 4193 block</text>
+      <text x="405" y="97" font-weight="bold">is_private</text>
+      <text x="115" y="131">10.2.3.4</text>
+      <text x="270" y="131">yes</text>
+      <text x="405" y="131">yes</text>
+      <text x="115" y="167">100.64.0.1 (shared)</text>
+      <text x="270" y="167">no</text>
+      <text x="405" y="167">no</text>
+      <text x="115" y="203">127.0.0.1 (loopback)</text>
+      <text x="270" y="203">no</text>
+      <text x="405" y="203">yes</text>
+      <text x="115" y="239">192.0.2.7 (doc range)</text>
+      <text x="270" y="239">no</text>
+      <text x="405" y="239">yes</text>
+      <text x="115" y="275">8.8.8.8</text>
+      <text x="270" y="275">no</text>
+      <text x="405" y="275">no</text>
+    </g>
+
+    <text x="715" y="64" font-size="15" font-weight="bold" text-anchor="middle">The same range on two sides</text>
+    <g stroke="#111111" stroke-width="2">
+      <rect x="500" y="76" width="430" height="100" fill="#ffffff"/>
+      <rect x="500" y="188" width="430" height="100" fill="#ffffff" stroke-dasharray="7 5"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="715" y="98" font-weight="bold">Nested: routable, not both reachable</text>
+      <text x="715" y="119">10.0.0.0/16 local   +   10.0.4.0/22 via VPN</text>
+      <text x="715" y="139">10.0.4.9 matches both; the longer prefix wins (VPN)</text>
+      <text x="715" y="159">local hosts at those 1024 addresses are shadowed</text>
+      <text x="715" y="210" font-weight="bold">Identical: ambiguous</text>
+      <text x="715" y="231">10.0.0.0/16 local   +   10.0.0.0/16 peered site</text>
+      <text x="715" y="251">10.0.9.9 matches both equally: a tie</text>
+      <text x="715" y="271">renumber one side, or translate (NAT) between them</text>
+    </g>
+
+    <text x="30" y="324" font-size="13">The program checks membership in the named blocks explicitly; is_private also covers loopback, link-local and documentation ranges.</text>
+    <text x="30" y="348" font-size="13">A request whose source "looks internal" may come from a peer, a VPN user, a proxy or the local machine, so authenticate the caller.</text>
+    <text x="30" y="372" font-size="13" font-style="italic">Python's is_private list follows the IANA special-purpose registries and can change between releases.</text>
+  </g>
+</svg>

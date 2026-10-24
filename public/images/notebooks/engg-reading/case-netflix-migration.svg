@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="nf-title" aria-describedby="nf-desc">
+  <title id="nf-title">From a three-day outage to a rebuilt architecture: the decision trace in the Netflix migration article</title>
+  <desc id="nf-desc">A timeline with three dated points: August 2008 database corruption, customer-facing services migrated before 2015, and the last streaming-service datacenter bits shut down in early January 2016. Below it, a four-step decision trace: a corrupted relational database stopped DVD shipments for three days; the diagnosis was vertically scaled single points of failure; the choice was to rebuild cloud-native instead of moving systems unchanged; the mechanism was a reported bundle of services, denormalized NoSQL data, continuous delivery, redundancy and graceful degradation, with no claim that any one alone prevents failure. Two notes list what the article reports and what it does not establish.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-family="sans-serif" font-size="20" fill="#111111">One failure scope, one decision: forklift or rebuild</text>
+
+  <line x1="60" y1="108" x2="900" y2="108" stroke="#111111" stroke-width="2"/>
+  <g fill="#ffffff" stroke="#111111" stroke-width="2">
+    <circle cx="120" cy="108" r="8"/>
+    <circle cx="480" cy="108" r="8"/>
+    <circle cx="840" cy="108" r="8"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="120" y="80" font-size="14" font-weight="bold">August 2008</text>
+    <text x="120" y="136" font-size="12">Major database corruption</text>
+    <text x="480" y="80" font-size="14" font-weight="bold">Before 2015</text>
+    <text x="480" y="136" font-size="12">Most systems, incl. all</text>
+    <text x="480" y="152" font-size="12">customer-facing services, moved</text>
+    <text x="840" y="80" font-size="14" font-weight="bold">Early January 2016</text>
+    <text x="840" y="136" font-size="12">Last streaming-service</text>
+    <text x="840" y="152" font-size="12">datacenter bits shut down</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="184" width="205" height="124" fill="#e0e0e0"/>
+    <rect x="265" y="184" width="205" height="124" fill="#ffffff"/>
+    <rect x="490" y="184" width="205" height="124" fill="#ffffff"/>
+    <rect x="715" y="184" width="205" height="124" fill="#f2f2f2"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="#111111">
+    <line x1="245" y1="246" x2="261" y2="246"/><polygon points="265,246 257,242 257,250"/>
+    <line x1="470" y1="246" x2="486" y2="246"/><polygon points="490,246 482,242 482,250"/>
+    <line x1="695" y1="246" x2="711" y2="246"/><polygon points="715,246 707,242 707,250"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="52" y="206" font-size="13" font-weight="bold">1. Failure</text>
+    <text x="52" y="228" font-size="12">Relational database in</text>
+    <text x="52" y="244" font-size="12">the datacenter corrupted;</text>
+    <text x="52" y="260" font-size="12">no DVD shipments for</text>
+    <text x="52" y="276" font-size="12">three days</text>
+    <text x="277" y="206" font-size="13" font-weight="bold">2. Diagnosis</text>
+    <text x="277" y="228" font-size="12">Vertically scaled single</text>
+    <text x="277" y="244" font-size="12">points of failure; need</text>
+    <text x="277" y="260" font-size="12">horizontally scalable,</text>
+    <text x="277" y="276" font-size="12">distributed systems</text>
+    <text x="502" y="206" font-size="13" font-weight="bold">3. Choice</text>
+    <text x="502" y="228" font-size="12">Forklift unchanged, or</text>
+    <text x="502" y="244" font-size="12">rebuild? Forklift would</text>
+    <text x="502" y="260" font-size="12">carry the datacenter's</text>
+    <text x="502" y="276" font-size="12">limits along. Rebuild.</text>
+    <text x="727" y="206" font-size="13" font-weight="bold">4. Reported bundle</text>
+    <text x="727" y="228" font-size="12">Services, denormalized NoSQL,</text>
+    <text x="727" y="244" font-size="12">continuous delivery, redundancy</text>
+    <text x="727" y="260" font-size="12">and degradation, reported as</text>
+    <text x="727" y="276" font-size="12">one set, not each alone</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="332" width="435" height="176" fill="#ffffff"/>
+    <rect x="485" y="332" width="435" height="176" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="54" y="356" font-size="13" font-weight="bold">The 2016 article reports</text>
+    <text x="54" y="380" font-size="12">Billing and customer and employee data took longest.</text>
+    <text x="54" y="398" font-size="12">Availability was "nearing" a four-nines goal.</text>
+    <text x="54" y="416" font-size="12">Cost per streaming start ended up lower: a side benefit.</text>
+    <text x="54" y="434" font-size="12">Video is delivered through Netflix Open Connect, its own</text>
+    <text x="54" y="450" font-size="12">content delivery network, not through the cloud provider.</text>
+    <text x="54" y="474" font-size="12">Scope of "complete": the streaming service's datacenter bits.</text>
+    <text x="499" y="356" font-size="13" font-weight="bold">The article does not establish</text>
+    <text x="499" y="380" font-size="12">That every Netflix workload ran in one cloud provider.</text>
+    <text x="499" y="398" font-size="12">That the monolith-to-services split alone caused the</text>
+    <text x="499" y="414" font-size="12">availability gain; no per-change measurements are given.</text>
+    <text x="499" y="432" font-size="12">Costs of the migration itself, or what failed along the way.</text>
+    <text x="499" y="450" font-size="12">That the same path suits a smaller or differently shaped</text>
+    <text x="499" y="466" font-size="12">company. It is one team's retrospective, written in 2016.</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+---
+import ReadingLayout from '../../../layouts/ReadingLayout.astro';
+import { publishedLessons } from '../../../data/lesson-content';
+
+export function getStaticPaths() {
+  return publishedLessons.map((lesson) => ({
+    params: { slug: lesson.slug },
+    props: { lesson },
+  }));
+}
+
+const { lesson } = Astro.props;
+const { Content } = lesson.document;
+---
+<ReadingLayout lesson={lesson}>
+  <Content />
+</ReadingLayout>

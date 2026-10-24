@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import '../styles/personal.css';
+import PersonalShell from '../components/PersonalShell.astro';
+import AccountControl from '../components/AccountControl.astro';
+interface Props {
+  title?: string;
+  description?: string;
+  personalTools?: boolean;
+}
+const {
+  title = 'An engineering notebook',
+  description = 'A quiet place to explore engineering fundamentals, one concept at a time.',
+  personalTools = false,
+} = Astro.props;
+const inSystem = Astro.url.pathname.startsWith('/system');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f9f5" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} — engg-md</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="engg-md home">
+          <svg class="brand-mark" viewBox="0 0 24 28" aria-hidden="true"><g fill="currentColor" transform="rotate(-8 12 14)"><rect x="2" y="3" width="8" height="9" rx="1.5" /><rect x="14" y="3" width="8" height="9" rx="1.5" opacity=".45" /><rect x="2" y="16" width="8" height="9" rx="1.5" /><rect x="14" y="16" width="8" height="9" rx="1.5" opacity=".45" /></g></svg>
+          engg<span class="brand-suffix">-md</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
+          <a href="/system/" aria-current={inSystem ? 'true' : undefined}>System design <span aria-hidden="true">↗</span></a>
+          <a href="/resources/" aria-current={Astro.url.pathname === '/resources/' ? 'page' : undefined}>Resources</a>
+          <a href="/graph/" aria-current={Astro.url.pathname === '/graph/' ? 'page' : undefined}>Graph</a>
+          <a href="/self/" aria-current={Astro.url.pathname === '/self/' ? 'page' : undefined}>Self</a>
+        </nav>
+        <AccountControl />
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    {personalTools && <PersonalShell />}
+    <footer class="site-footer">
+      <a class="footer-brand" href="/">engg-md</a>
+      <span>A notebook, not a finish line.</span>
+      <span class="footer-note">Stay curious. Build thoughtfully.</span>
+    </footer>
+  </body>
+</html>

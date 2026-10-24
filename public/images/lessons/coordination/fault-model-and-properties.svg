@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="fmp-title fmp-desc">
+  <title id="fmp-title">A guarantee is stated relative to a fault model</title>
+  <desc id="fmp-desc">Three assumption boxes about the network, timing, and node faults feed an algorithm, here Raft leader election. The algorithm is claimed to provide a safety property, at most one leader per term, and a liveness property, a leader is eventually elected. A note says the claims hold only inside the assumptions.</desc>
+  <defs>
+    <marker id="fmp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">A guarantee is stated relative to a fault model</text>
+
+  <text x="30" y="76" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Assumptions (the model)</text>
+  <rect x="30" y="88" width="300" height="316" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="44" y="100" width="272" height="88" fill="#f0f0f0" stroke="#111111"/>
+    <text x="56" y="122" font-weight="bold">Network</text>
+    <text x="56" y="142">Messages can be lost, delayed,</text>
+    <text x="56" y="160">duplicated, or reordered.</text>
+
+    <rect x="44" y="200" width="272" height="88" fill="#f0f0f0" stroke="#111111"/>
+    <text x="56" y="222" font-weight="bold">Timing</text>
+    <text x="56" y="242">Bounds on delay, pauses, and</text>
+    <text x="56" y="260">clock error: absent, or sometimes met.</text>
+
+    <rect x="44" y="300" width="272" height="92" fill="#f0f0f0" stroke="#111111"/>
+    <text x="56" y="322" font-weight="bold">Nodes</text>
+    <text x="56" y="342">Crash and stay down, crash and</text>
+    <text x="56" y="360">recover, run slowly, or lie.</text>
+    <text x="56" y="380">Say which one you assume.</text>
+  </g>
+
+  <path d="M330 246H386" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#fmp-arrow)"/>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="390" y="186" width="180" height="120" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="480" y="228" text-anchor="middle" font-weight="bold">Algorithm</text>
+    <text x="480" y="250" text-anchor="middle">Example:</text>
+    <text x="480" y="268" text-anchor="middle">Raft leader election</text>
+  </g>
+
+  <path d="M570 246H600V158H626" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#fmp-arrow)"/>
+  <path d="M570 246H600V330H626" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#fmp-arrow)"/>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="630" y="88" width="300" height="140" fill="#d9d9d9" stroke="#111111"/>
+    <text x="642" y="110" font-weight="bold">Safety: nothing bad happens</text>
+    <text x="642" y="132">At most one leader per term.</text>
+    <text x="642" y="154">If violated, you can point to the</text>
+    <text x="642" y="172">moment, and it cannot be undone.</text>
+    <text x="642" y="198">Must not depend on timing.</text>
+
+    <rect x="630" y="252" width="300" height="152" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="642" y="274" font-weight="bold">Liveness: something good happens</text>
+    <text x="642" y="296">Some leader is eventually elected.</text>
+    <text x="642" y="318">Never "violated" at one moment:</text>
+    <text x="642" y="336">it may just not have happened yet.</text>
+    <text x="642" y="362">Needs a majority reachable and</text>
+    <text x="642" y="380">timing that holds long enough.</text>
+  </g>
+
+  <rect x="30" y="434" width="900" height="64" fill="#ffffff" stroke="#111111"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="48" y="460">The claims hold only inside the assumptions. If a node loses its stored vote, or a pause</text>
+    <text x="48" y="482">outlasts a bound the algorithm relied on, the algorithm promises nothing.</text>
+  </g>
+</svg>

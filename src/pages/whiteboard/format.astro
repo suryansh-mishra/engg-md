@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="Board format & agent workflow" description="Exchange structured diagrams between your notebook, Excalidraw, and an agent without exposing account credentials.">
+  <div class="container privacy-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/self/">Self</a><span>/</span><a href="/whiteboard/">Whiteboard</a><span>/</span><span aria-current="page">Board format</span></nav>
+    <header class="workspace-header"><div><p class="eyebrow">DRAWINGS AS DATA</p><h1>One board. Two ways to think<span class="accent-text">.</span></h1></div></header>
+    <section class="privacy-copy">
+      <h2>Draw by hand. Edit as structured data.</h2>
+      <p>Excalidraw provides the canvas, shapes, arrows, text, grouping, and undo. engg-md adds a private library, ordered steps, explanations, and account-aware saves. Each step is a native Excalidraw scene, not a screenshot.</p>
+      <h2>Give an agent an editable artifact</h2>
+      <p>Use <strong>Export board</strong> to download a complete sequence as <code>.engg-board.json</code>, or <strong>Export step</strong> for a native <code>.excalidraw</code> file. Ask an agent to revise the JSON or create a new file. Import the result, inspect the drawing and explanations, then save it. <strong>Edit JSON</strong> offers the same review workflow directly in the workspace.</p>
+      <p>An agent with access to your local files can write these artifacts; it cannot access your signed-in notebook just because it knows the file format. Never share Google cookies, database passwords, or authentication secrets. Imported boards become new drafts; existing saved boards are not silently replaced.</p>
+      <h2>Sequence format, version 1</h2>
+      <pre><code>{`{
+  "format": "engg-md-board",
+  "version": 1,
+  "title": "An architecture walkthrough",
+  "pages": [{
+    "id": "request-boundary",
+    "title": "01 / Request boundary",
+    "explanation": "State the invariant or failure boundary.",
+    "scene": {
+      "type": "excalidraw",
+      "version": 2,
+      "source": "engg-md",
+      "elements": [],
+      "appState": { "viewBackgroundColor": "#ffffff" },
+      "files": {}
+    }
+  }]
+}`}</code></pre>
+      <p>Element IDs must be unique within each scene. Preserve IDs and bindings when revising a drawing. Use Excalidraw’s <a href="https://docs.excalidraw.com/docs/@excalidraw/excalidraw/integration#nextjs">convertToExcalidrawElements helper</a> to generate native elements from shape skeletons, then <a href="https://docs.excalidraw.com/docs/@excalidraw/excalidraw/api/utils#serializeasjson">serializeAsJSON</a> to produce a scene. Do not invent incomplete element fields or flatten arrows and labels into an image.</p>
+      <h2>A useful prompt</h2>
+      <p>“Create an engg-md board with three ordered steps: the normal path, a concrete failure, and the recovery. Give every step a short explanation of its invariant. Use native labeled shapes and arrows, readable spacing, neutral colors, and stable IDs. Return editable JSON, not an image. Do not invent system guarantees.”</p>
+      <h2>Storage and limits</h2>
+      <p>Boards use the same browser-local or signed-in cloud interface as your notes. Saves are explicit. Switching accounts or leaving with unsaved edits triggers protection; conflicting revisions do not overwrite a newer save. Self’s full personal-data backup includes your boards.</p>
+      <p>A board supports up to 12 steps, 2,000 elements per step, and 2 MB of stored page data. Small PNG, JPEG, WebP, or GIF images can be embedded; image data counts toward the limit. SVG image imports and embedded websites are not supported. Use native vector shapes for architecture diagrams. Split larger sequences into separate boards.</p>
+      <p><strong>Export SVG</strong> produces a portable image of the current step. Keep the JSON as the editable source. No diagram data is sent to Excalidraw’s hosted collaboration service; fonts are served by this site. External links you deliberately follow leave the notebook.</p>
+      <p><a class="personal-button" href="/whiteboard/">Open your whiteboard →</a></p>
+    </section>
+  </div>
+</Layout>

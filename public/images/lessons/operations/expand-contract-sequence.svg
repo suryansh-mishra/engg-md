@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ops-migrate-title ops-migrate-desc">
+  <title id="ops-migrate-title">Expand and contract migration sequence</title>
+  <desc id="ops-migrate-desc">Five steps left to right: expand by adding the new column or table without rewriting; dual write so new code writes both representations in one transaction; drain so no old-only writer remains; reconcile every row where the new value is missing or differs from the old, guarded by the current source row; then switch reads and retire old versions before dropping the old form. A bracket below the first four steps shows both representations are kept current through the rollback window. A note explains that after an old writer changes only the old form, a backfill of null rows alone would skip the stale non-null new value, and that rolling back to an old-only writer makes the new form untrustworthy again.</desc>
+  <defs>
+    <marker id="ops-migrate-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Expand, move, then contract, in an order that can stop</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <rect x="30" y="90" width="168" height="130" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="114" y="118" font-size="15" font-weight="bold">1. Expand</text>
+    <text x="114" y="150">Add new column or table</text>
+    <text x="114" y="172">Nullable, no rewrite</text>
+    <text x="114" y="194">Old code unaffected</text>
+
+    <rect x="213" y="90" width="168" height="130" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="297" y="118" font-size="15" font-weight="bold">2. Dual write</text>
+    <text x="297" y="150">New code writes both</text>
+    <text x="297" y="172">forms in one transaction</text>
+    <text x="297" y="194">Reads still use old</text>
+
+    <rect x="396" y="90" width="168" height="130" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="480" y="118" font-size="15" font-weight="bold">3. Drain</text>
+    <text x="480" y="150">No old-only writer left</text>
+    <text x="480" y="172">Check versions in use</text>
+    <text x="480" y="194">and queued messages</text>
+
+    <rect x="579" y="90" width="168" height="130" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+    <text x="663" y="118" font-size="15" font-weight="bold">4. Reconcile</text>
+    <text x="663" y="150">Fix rows missing or</text>
+    <text x="663" y="172">differing; guard on the</text>
+    <text x="663" y="194">current source row</text>
+
+    <rect x="762" y="90" width="168" height="130" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="846" y="118" font-size="15" font-weight="bold">5. Switch, contract</text>
+    <text x="846" y="150">Read the new form</text>
+    <text x="846" y="172">Retire old versions</text>
+    <text x="846" y="194">Then drop the old form</text>
+  </g>
+
+  <path d="M198 155H209" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-migrate-arrow)"/>
+  <path d="M381 155H392" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-migrate-arrow)"/>
+  <path d="M564 155H575" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-migrate-arrow)"/>
+  <path d="M747 155H758" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-migrate-arrow)"/>
+
+  <path d="M30 262V282H747V262" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="388" y="306" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Rollback window: keep old and new representations both usable and current</text>
+
+  <rect x="30" y="350" width="900" height="130" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="380" font-size="15" font-weight="bold">Why drain is not enough on its own</text>
+    <text x="48" y="404" font-size="13">New code writes A/A. An old writer then changes only the old form: B/A. After the drain, a backfill of NULL rows only</text>
+    <text x="48" y="422" font-size="13">skips it, because the new form is non-null but stale. Reconcile every mismatch with a write guarded by the current source.</text>
+    <text x="48" y="440" font-size="13">Rolling back to an old-only writer makes the new form untrustworthy again: set a rollback floor or a trigger bridge,</text>
+    <text x="48" y="458" font-size="13">or drain and reconcile again before the next switch.</text>
+  </g>
+</svg>

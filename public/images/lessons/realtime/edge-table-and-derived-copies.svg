@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="eg-title eg-desc">
+  <title id="eg-title">One edge table, two lookup directions, and derived copies</title>
+  <desc id="eg-desc">An edge table holds one row per directed follow with follower, followee, created time, and state. Two indexes serve the two questions: who does a user follow, used by pull feeds, and who follows an author, used by push fanout. A dashed box below shows derived copies such as feed caches, search indexes, and analytics tables that also hold edge facts, so unfollow, block, and delete must reach them or be filtered at read time.</desc>
+  <defs>
+    <marker id="eg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Store each edge once, index it for both questions, track every copy</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="40" y="130" width="300" height="130" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="190" y="162" font-weight="bold">Edge rows, one per follow</text>
+    <text x="190" y="190" font-family="monospace" font-size="13">follower_id, followee_id</text>
+    <text x="190" y="212" font-family="monospace" font-size="13">created_at, state</text>
+    <text x="190" y="240">unique on (follower, followee)</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="410" y="90" width="230" height="80" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="525" y="124" font-weight="bold">Index A: by follower</text>
+    <text x="525" y="148">who does user U follow?</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="410" y="220" width="230" height="80" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="525" y="254" font-weight="bold">Index B: by followee</text>
+    <text x="525" y="278">who follows author X?</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="710" y="90" width="210" height="80" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="815" y="124" font-weight="bold">Pull feed</text>
+    <text x="815" y="148">read the accounts I follow</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="710" y="220" width="210" height="80" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="815" y="254" font-weight="bold">Push fanout</text>
+    <text x="815" y="278">read an author's followers</text>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="340" y1="170" x2="406" y2="136" marker-end="url(#eg-arrow)"/>
+    <line x1="340" y1="220" x2="406" y2="254" marker-end="url(#eg-arrow)"/>
+    <line x1="640" y1="130" x2="706" y2="130" marker-end="url(#eg-arrow)"/>
+    <line x1="640" y1="260" x2="706" y2="260" marker-end="url(#eg-arrow)"/>
+    <line x1="190" y1="260" x2="190" y2="366" stroke-dasharray="8 6" marker-end="url(#eg-arrow)"/>
+  </g>
+  <text x="200" y="318" font-family="sans-serif" font-size="13" fill="#111111">copied into</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="40" y="370" width="880" height="140" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="480" y="402" font-weight="bold">Derived copies that also hold edge facts</text>
+    <text x="480" y="430">feed caches, search indexes, analytics tables, logs and backups</text>
+    <text x="480" y="466">After an unfollow, block, or account deletion, update these or filter them at read time.</text>
+    <text x="480" y="490">Check the current edge on every read, not only when the copy was made.</text>
+  </g>
+</svg>

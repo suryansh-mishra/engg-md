@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="mtu-title mtu-desc">
+  <title id="mtu-title">A path is only as large as its smallest link MTU</title>
+  <desc id="mtu-desc">A sender connects to a receiver through two routers. The first and last links have an MTU of 1500 bytes and the middle link has an MTU of 1400 bytes. A 1500-byte packet with the Don't Fragment flag set is dropped at the first router, which sends an ICMP message reporting the 1400-byte limit back to the sender. If that message is filtered, the sender never learns the limit.</desc>
+  <defs>
+    <marker id="mtu-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="m1 1 5 3-5 3" fill="none" stroke="#111111" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect width="900" height="400" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">Path MTU is the smallest link MTU on the path</text>
+
+  <g stroke="#111111" stroke-width="1.3">
+    <rect x="30" y="100" width="120" height="60" fill="#d9d9d9"/>
+    <rect x="290" y="100" width="120" height="60" fill="#ffffff"/>
+    <rect x="490" y="100" width="120" height="60" fill="#ffffff"/>
+    <rect x="750" y="100" width="120" height="60" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="42" y="135" font-weight="bold">Sender</text>
+    <text x="302" y="135" font-weight="bold">Router A</text>
+    <text x="502" y="135" font-weight="bold">Router B</text>
+    <text x="762" y="135" font-weight="bold">Receiver</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.6">
+    <path d="M150 130H288"/>
+    <path d="M410 130H488" stroke-width="3"/>
+    <path d="M610 130H748"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="220" y="118">MTU 1500</text>
+    <text x="450" y="118">MTU 1400</text>
+    <text x="680" y="118">MTU 1500</text>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.6">
+    <path d="M90 170V210H340V166" marker-end="url(#mtu-arrow)"/>
+    <path d="M360 166V260H100V176" stroke-dasharray="6 4" marker-end="url(#mtu-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="380" y="208">1500-byte IPv4 packet, DF set: dropped at Router A</text>
+    <text x="380" y="256">ICMP "too big, limit 1400" back to the sender</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.3" fill="#ffffff">
+    <rect x="40" y="290" width="820" height="84"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="56" y="322" font-weight="bold">ICMP arrives:</text>
+    <text x="170" y="322">the sender lowers its packet size and the transfer continues.</text>
+    <text x="56" y="352" font-weight="bold">ICMP filtered:</text>
+    <text x="170" y="352">small packets (handshake, ACKs) work while large data packets vanish: a black hole for classic PMTUD.</text>
+  </g>
+</svg>

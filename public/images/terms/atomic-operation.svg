@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="atomic-title atomic-desc">
+  <title id="atomic-title">Atomic steps do not make a multi-step rule atomic</title>
+  <desc id="atomic-desc">Three columns, each with two threads. In the first, both threads atomically load a counter as 0 and then atomically store 1, so the result is 1 and one increment is lost. In the second, both threads call fetch-add once and the result is 2. In the third, both threads atomically check that a balance of 10 is at least 10 and then atomically subtract 10, so the balance ends at minus 10 although no data race occurred.</desc>
+  <defs>
+    <marker id="atomic-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">One atomic step is not an atomic rule</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="50" width="290" height="330" fill="#ececec"/>
+      <rect x="335" y="50" width="290" height="330" fill="#ececec"/>
+      <rect x="640" y="50" width="290" height="330" fill="#ececec"/>
+
+      <rect x="42" y="112" width="118" height="40" fill="#ffffff"/>
+      <rect x="172" y="112" width="118" height="40" fill="#ffffff"/>
+      <rect x="42" y="172" width="118" height="40" fill="#ffffff"/>
+      <rect x="172" y="172" width="118" height="40" fill="#ffffff"/>
+      <rect x="42" y="240" width="248" height="56" fill="#cfcfcf"/>
+
+      <rect x="347" y="112" width="118" height="40" fill="#ffffff"/>
+      <rect x="477" y="112" width="118" height="40" fill="#ffffff"/>
+      <rect x="347" y="240" width="248" height="56" fill="#ffffff"/>
+
+      <rect x="652" y="112" width="118" height="40" fill="#ffffff"/>
+      <rect x="782" y="112" width="118" height="40" fill="#ffffff"/>
+      <rect x="652" y="172" width="118" height="40" fill="#ffffff"/>
+      <rect x="782" y="172" width="118" height="40" fill="#ffffff"/>
+      <rect x="652" y="240" width="248" height="56" fill="#cfcfcf"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="42" y="74">1. load, then store</text>
+      <text x="347" y="74">2. fetch_add</text>
+      <text x="652" y="74">3. check, then subtract</text>
+    </g>
+
+    <g font-size="12" text-anchor="middle">
+      <text x="101" y="104">thread 1</text>
+      <text x="231" y="104">thread 2</text>
+      <text x="406" y="104">thread 1</text>
+      <text x="536" y="104">thread 2</text>
+      <text x="711" y="104">thread 1</text>
+      <text x="841" y="104">thread 2</text>
+    </g>
+
+    <g font-size="13" text-anchor="middle">
+      <text x="101" y="136">load: sees 0</text>
+      <text x="231" y="136">load: sees 0</text>
+      <text x="101" y="196">store 1</text>
+      <text x="231" y="196">store 1</text>
+      <text x="166" y="265">counter = 1</text>
+      <text x="166" y="283">one increment lost</text>
+
+      <text x="406" y="136">fetch_add(1)</text>
+      <text x="536" y="136">fetch_add(1)</text>
+      <text x="471" y="192">each is one indivisible step</text>
+      <text x="471" y="265">counter = 2</text>
+      <text x="471" y="283">nothing lost</text>
+
+      <text x="711" y="136">balance 10 >= 10</text>
+      <text x="841" y="136">balance 10 >= 10</text>
+      <text x="711" y="196">subtract 10</text>
+      <text x="841" y="196">subtract 10</text>
+      <text x="776" y="265">balance = -10</text>
+      <text x="776" y="283">rule broken, no data race</text>
+    </g>
+
+    <g font-size="12" text-anchor="middle">
+      <text x="175" y="324">Every access is atomic.</text>
+      <text x="175" y="342">Load, add, store is three steps.</text>
+      <text x="480" y="324">A read-modify-write is one step,</text>
+      <text x="480" y="342">so no thread sees a stale value.</text>
+      <text x="785" y="324">The check and the update must be</text>
+      <text x="785" y="342">one step: a CAS loop or a mutex.</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="101" y1="154" x2="101" y2="169" marker-end="url(#atomic-arrow)"/>
+      <line x1="231" y1="154" x2="231" y2="169" marker-end="url(#atomic-arrow)"/>
+      <line x1="711" y1="154" x2="711" y2="169" marker-end="url(#atomic-arrow)"/>
+      <line x1="841" y1="154" x2="841" y2="169" marker-end="url(#atomic-arrow)"/>
+    </g>
+
+    <text x="30" y="420" font-size="13">Atomic means no thread sees half of one operation. It does not make two operations, or a decision and its update, one.</text>
+  </g>
+</svg>

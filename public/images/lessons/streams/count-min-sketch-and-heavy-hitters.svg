@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="cm-title cm-desc">
+  <title id="cm-title">Count-min grid and the need for a candidate set</title>
+  <desc id="cm-desc">A grid of counters with three rows and eight columns. A key hashes to column 1 in row 1, column 5 in row 2, and column 3 in row 3, where the cells hold 9, 4, and 7 because other keys collide. The estimate is the minimum, 4, which is never below the true count when every current count is non-negative. Below, two boxes contrast what the sketch does, which is answer counts for named keys, with what a separate candidate set does, which is hold the keys to compare against a heavy-hitter threshold. The grid values are illustrative.</desc>
+  <defs>
+    <marker id="cm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Take the minimum across rows; keep keys somewhere else</text>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="130" y="104">0</text><text x="190" y="104">1</text><text x="250" y="104">2</text><text x="310" y="104">3</text>
+    <text x="370" y="104">4</text><text x="430" y="104">5</text><text x="490" y="104">6</text><text x="550" y="104">7</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="30" y="144">Row 1 (h1)</text><text x="30" y="194">Row 2 (h2)</text><text x="30" y="244">Row 3 (h3)</text>
+  </g>
+  <g font-family="monospace" font-size="15" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="100" y="120" width="60" height="40" fill="#ffffff"/><rect x="160" y="120" width="60" height="40" fill="#f2f2f2" stroke-width="3"/><rect x="220" y="120" width="60" height="40" fill="#ffffff"/><rect x="280" y="120" width="60" height="40" fill="#ffffff"/><rect x="340" y="120" width="60" height="40" fill="#ffffff"/><rect x="400" y="120" width="60" height="40" fill="#ffffff"/><rect x="460" y="120" width="60" height="40" fill="#ffffff"/><rect x="520" y="120" width="60" height="40" fill="#ffffff"/>
+    <rect x="100" y="170" width="60" height="40" fill="#ffffff"/><rect x="160" y="170" width="60" height="40" fill="#ffffff"/><rect x="220" y="170" width="60" height="40" fill="#ffffff"/><rect x="280" y="170" width="60" height="40" fill="#ffffff"/><rect x="340" y="170" width="60" height="40" fill="#ffffff"/><rect x="400" y="170" width="60" height="40" fill="#f2f2f2" stroke-width="3"/><rect x="460" y="170" width="60" height="40" fill="#ffffff"/><rect x="520" y="170" width="60" height="40" fill="#ffffff"/>
+    <rect x="100" y="220" width="60" height="40" fill="#ffffff"/><rect x="160" y="220" width="60" height="40" fill="#ffffff"/><rect x="220" y="220" width="60" height="40" fill="#ffffff"/><rect x="280" y="220" width="60" height="40" fill="#f2f2f2" stroke-width="3"/><rect x="340" y="220" width="60" height="40" fill="#ffffff"/><rect x="400" y="220" width="60" height="40" fill="#ffffff"/><rect x="460" y="220" width="60" height="40" fill="#ffffff"/><rect x="520" y="220" width="60" height="40" fill="#ffffff"/>
+  </g>
+  <g font-family="monospace" font-size="15" fill="#111111" text-anchor="middle">
+    <text x="130" y="146">3</text><text x="190" y="146" font-weight="bold">9</text><text x="250" y="146">2</text><text x="310" y="146">5</text><text x="370" y="146">1</text><text x="430" y="146">0</text><text x="490" y="146">6</text><text x="550" y="146">2</text>
+    <text x="130" y="196">2</text><text x="190" y="196">1</text><text x="250" y="196">7</text><text x="310" y="196">4</text><text x="370" y="196">3</text><text x="430" y="196" font-weight="bold">4</text><text x="490" y="196">2</text><text x="550" y="196">8</text>
+    <text x="130" y="246">5</text><text x="190" y="246">0</text><text x="250" y="246">2</text><text x="310" y="246" font-weight="bold">7</text><text x="370" y="246">3</text><text x="430" y="246">6</text><text x="490" y="246">1</text><text x="550" y="246">4</text>
+  </g>
+  <text x="100" y="284" font-family="sans-serif" font-size="12" fill="#111111">Thick gray cells are where key k lands. Other keys collide there and add to the counts.</text>
+
+  <line x1="584" y1="140" x2="646" y2="180" stroke="#111111" stroke-width="2" marker-end="url(#cm-arrow)"/>
+  <line x1="584" y1="190" x2="646" y2="190" stroke="#111111" stroke-width="2" marker-end="url(#cm-arrow)"/>
+  <line x1="584" y1="240" x2="646" y2="200" stroke="#111111" stroke-width="2" marker-end="url(#cm-arrow)"/>
+  <rect x="650" y="148" width="280" height="84" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="790" y="174" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">Estimate for k = min(9, 4, 7) = 4</text>
+  <text x="790" y="196" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">Never below the true count</text>
+  <text x="790" y="214" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">if every current count is ≥ 0.</text>
+
+  <line x1="30" y1="306" x2="930" y2="306" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+  <rect x="40" y="328" width="410" height="92" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="245" y="354" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">The sketch</text>
+  <text x="245" y="380" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Answers "how many for this key?"</text>
+  <text x="245" y="402" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Stores no key names.</text>
+  <rect x="500" y="328" width="420" height="92" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="710" y="354" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Candidate set (heap or Frequent Items)</text>
+  <text x="710" y="380" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Holds the keys. Compare each estimate</text>
+  <text x="710" y="402" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">with the threshold φ × N to name heavy hitters.</text>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="452">Guarantee: estimate ≤ true + ε × N, N = sum of current counts, with probability ≥ 1 − δ per query (all counts ≥ 0).</text>
+    <text x="40" y="474">With ε = 0.01 and δ = 0.01 the grid is 5 rows by 272 columns. This 3 by 8 grid only illustrates the mechanism.</text>
+    <text x="40" y="496">Deletions are fine while counts stay ≥ 0. A negative count needs the median estimator; the heap is insert-only.</text>
+  </g>
+</svg>

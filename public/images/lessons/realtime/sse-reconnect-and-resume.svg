@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sr-title sr-desc">
+  <title id="sr-title">Resuming a server-sent event stream after a dropped connection</title>
+  <desc id="sr-desc">A sequence between a client, a server, and a retained event log. The server appends event 42 to the log and pushes it; the client handles it. The server appends event 43 and pushes it, but the connection drops and the push is lost. The client reconnects and sends Last-Event-ID 42. The server reads events after 42 from the log and replays event 43. A separate dashed box says that if the first needed id, the step 5 id plus one, is no longer retained, the server must signal a resync instead of replaying.</desc>
+  <defs>
+    <marker id="sr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="38" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">An id is only useful if the server kept the events after it</text>
+
+  <g>
+    <rect data-box="" x="50" y="58" width="180" height="40" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="140" y="84" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">Client</text>
+  </g>
+  <g>
+    <rect data-box="" x="390" y="58" width="180" height="40" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="480" y="84" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">Server</text>
+  </g>
+  <g>
+    <rect data-box="" x="710" y="58" width="180" height="40" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="800" y="84" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">Retained event log</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" stroke-dasharray="4 6">
+    <line x1="140" y1="98" x2="140" y2="420"/>
+    <line x1="480" y1="98" x2="480" y2="420"/>
+    <line x1="800" y1="98" x2="800" y2="420"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="640" y="138" text-anchor="middle">1. append id 42</text>
+    <text x="310" y="188" text-anchor="middle">2. push id: 42, client handles it</text>
+    <text x="640" y="238" text-anchor="middle">3. append id 43</text>
+    <text x="310" y="280" text-anchor="middle">4. push id: 43, lost: connection drops</text>
+    <text x="310" y="338" text-anchor="middle">5. reconnect, Last-Event-ID: 42</text>
+    <text x="640" y="368" text-anchor="middle">6. read ids after 42</text>
+    <text x="310" y="398" text-anchor="middle">7. replay 43, then live, no gap</text>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="480" y1="148" x2="796" y2="148" marker-end="url(#sr-arrow)"/>
+    <line x1="480" y1="198" x2="144" y2="198" marker-end="url(#sr-arrow)"/>
+    <line x1="480" y1="248" x2="796" y2="248" marker-end="url(#sr-arrow)"/>
+    <line x1="480" y1="298" x2="260" y2="298" stroke-dasharray="8 6"/>
+    <line x1="144" y1="348" x2="476" y2="348" marker-end="url(#sr-arrow)"/>
+    <line x1="480" y1="378" x2="796" y2="378" marker-end="url(#sr-arrow)"/>
+    <line x1="480" y1="408" x2="144" y2="408" marker-end="url(#sr-arrow)"/>
+  </g>
+  <text x="248" y="306" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="end" fill="#111111">X</text>
+
+  <g>
+    <rect data-box="" x="50" y="440" width="860" height="70" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="480" y="468" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#111111">If the first needed id (step 5 id + 1) is no longer retained</text>
+    <text x="480" y="492" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111111">Replay would silently skip events. The server signals a resync; the client reloads a snapshot.</text>
+  </g>
+</svg>

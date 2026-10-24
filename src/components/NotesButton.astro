@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { resource: string; title: string; includeHighlights?: boolean; }
+const { resource, title, includeHighlights = false } = Astro.props;
+---
+<button type="button" class="personal-button" data-note-resource={resource} data-note-title={title} aria-label={`Notes for ${title}`} disabled><Icon name="book" size={15} /><span>{includeHighlights ? 'Notes & highlights' : 'Notes'}</span><span data-note-count hidden></span></button>

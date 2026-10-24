@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="gp-title" aria-describedby="gp-desc">
+  <title id="gp-title">A 43-second connectivity loss and a 24-hour-11-minute recovery, with the failback decision</title>
+  <desc id="gp-desc">Eight dated steps from GitHub's October 2018 post-incident analysis, a scale bar showing that the 43-second interruption is a tiny part of the 24 hours 11 minutes of degradation, and a decision trace explaining why a blind failback was unsafe without reconciliation: both data centers held writes the other lacked, and failing forward from the West branch left East Coast applications writing across the country. A note flags that the post's "nearly 40 minutes" does not match its own timestamps.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="38" font-family="sans-serif" font-size="20" fill="#111111">Short interruption, long recovery: the company's account</text>
+  <text x="40" y="60" font-family="sans-serif" font-size="12" fill="#111111">Times are UTC, 21 to 22 October 2018, summarized from GitHub's post of 30 October 2018. Cards are in order, not to scale.</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="72" width="212" height="66" fill="#f2f2f2"/>
+    <rect x="262" y="72" width="212" height="66" fill="#ffffff"/>
+    <rect x="484" y="72" width="212" height="66" fill="#ffffff"/>
+    <rect x="706" y="72" width="214" height="66" fill="#ffffff"/>
+    <rect x="40" y="146" width="212" height="66" fill="#ffffff"/>
+    <rect x="262" y="146" width="212" height="66" fill="#ffffff"/>
+    <rect x="484" y="146" width="212" height="66" fill="#ffffff"/>
+    <rect x="706" y="146" width="214" height="66" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="50" y="90" font-weight="bold">22:52  link lost for 43 s</text>
+    <text x="50" y="108">East hub to East data center,</text>
+    <text x="50" y="124">during optical maintenance</text>
+    <text x="272" y="90" font-weight="bold">22:52+  automated failover</text>
+    <text x="272" y="108">West DC and East cloud nodes</text>
+    <text x="272" y="124">form quorum; West primaries</text>
+    <text x="494" y="90" font-weight="bold">23:13  fail-forward decision</text>
+    <text x="494" y="108">new writes in West (post's ~40 min</text>
+    <text x="494" y="124">is approximate); seconds only in East</text>
+    <text x="716" y="90" font-weight="bold">23:19  pause webhooks, Pages</text>
+    <text x="716" y="108">data integrity chosen over</text>
+    <text x="716" y="124">availability and recovery time</text>
+    <text x="50" y="164" font-weight="bold">00:05  restore from backups</text>
+    <text x="50" y="182">backups every 4 h; restoring</text>
+    <text x="50" y="198">multi-terabyte data took hours</text>
+    <text x="272" y="164" font-weight="bold">11:12  primaries back East</text>
+    <text x="272" y="182">read replicas still hours behind,</text>
+    <text x="272" y="198">so users saw inconsistent data</text>
+    <text x="494" y="164" font-weight="bold">16:24  original topology</text>
+    <text x="494" y="182">status kept red; backlog of 5M+</text>
+    <text x="494" y="198">hook events, 80K Pages builds</text>
+    <text x="716" y="164" font-weight="bold">23:03  status green</text>
+    <text x="716" y="182">24 h 11 min after the 22:52 loss</text>
+    <text x="716" y="198">write reconciliation still open</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="244" width="880" height="14" fill="#e0e0e0"/>
+    <rect x="40" y="240" width="2" height="22" fill="#111111"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="40" y="236">Scale: the full bar is 24 h 11 min of degradation. The 43-second loss is the dark mark at the left, drawn wider than true scale.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="278" width="540" height="234" fill="#ffffff"/>
+    <rect x="600" y="278" width="320" height="234" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="300" font-size="13" font-weight="bold">Decision trace at 23:13</text>
+    <text x="52" y="322">State: both sites hold writes the other lacks.</text>
+    <text x="52" y="338">   East: a few seconds of writes never replicated West.</text>
+    <text x="52" y="354">   West: new writes from the app tier (duration approximate).</text>
+    <text x="52" y="376">Option A, fail back to East blindly: the post says the East</text>
+    <text x="52" y="392">   writes blocked replication back; no safe merge without</text>
+    <text x="52" y="408">   reconciliation or domain rules.</text>
+    <text x="52" y="430">Option B, fail forward (chosen): keep the West branch, rebuild</text>
+    <text x="52" y="446">   East from backups and replication. East writes were kept in</text>
+    <text x="52" y="462">   binlogs for later reconciliation. East apps write across the</text>
+    <text x="52" y="478">   country, so the site is slow or unusable for many users.</text>
+    <text x="52" y="496">The post accepts extended degradation to protect data consistency.</text>
+    <text x="612" y="300" font-size="13" font-weight="bold">What the account does not settle</text>
+    <text x="612" y="322">It is GitHub's own account, written about a</text>
+    <text x="612" y="338">week later, with data analysis still ongoing.</text>
+    <text x="612" y="360">Its "nearly 40 minutes" does not match its own</text>
+    <text x="612" y="376">22:52 to 23:13 times (21 min); not reconciled.</text>
+    <text x="612" y="398">It says the failover tool behaved as configured:</text>
+    <text x="612" y="414">local correctness did not imply safety for apps.</text>
+    <text x="612" y="436">"No user data lost" is GitHub's statement, with</text>
+    <text x="612" y="452">reconciliation pending; no root cause for the</text>
+    <text x="612" y="468">optical fault is given. Later changes are outside.</text>
+  </g>
+</svg>

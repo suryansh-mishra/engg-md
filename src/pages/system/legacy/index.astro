@@ -1,0 +1,88 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
+import LinkButton from '../../../components/LinkButton.astro';
+import { parts, modules, lessons, pad, moduleId, lessonPath } from '../../../data/course';
+const descriptions: Record<number, string> = {
+  1: 'The building blocks. From requirements and data models to distributed systems and reliable operations.',
+  2: 'Put the pieces together. Explore complete designs for services, products, and platforms.',
+  3: 'Learn from the decisions, architectures, and incidents of real engineering teams.',
+};
+---
+<Layout title="Original title inventory" description="The original 18-module, 200-title reference inventory. These lesson pages are unwritten.">
+  <div class="container curriculum-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Notebook</a><span>/</span><a href="/system/">System design</a><span>/</span><span aria-current="page">Original inventory</span></nav>
+    <header class="course-header">
+      <p class="eyebrow"><span class="status-dot"></span> VOLUME 01 / SYSTEMS & ARCHITECTURE</p>
+      <h1>Original inventory<span class="accent-text">.</span></h1>
+      <p class="intro-copy">The original title map, preserved for reference.<br />These are unwritten pages, not the published learning path.</p>
+      <div class="course-header-bottom">
+        <div class="stat-group"><span><strong>{parts.length}</strong> parts</span><span><strong>{modules.length}</strong> modules</span><span><strong>{lessons.length}</strong> lessons</span></div>
+        <LinkButton href="/system/">Read the new curriculum</LinkButton>
+      </div>
+    </header>
+
+    <section class="curriculum-map" aria-labelledby="map-heading">
+      <div class="section-label"><h2 id="map-heading" class="eyebrow">CURRICULUM STRUCTURE</h2><span class="small-muted">A map, not a race</span></div>
+      <div class="module-grid">
+        {modules.map((module) => (
+          <a class="module-card" href={`#${moduleId(module.number)}`}>
+            <span class="module-number">{pad(module.number)}</span>
+            <span class="module-card-copy"><span class="module-card-title">{module.title}</span><span class="module-count">{module.lessons.length} LESSONS</span></span>
+            <Icon name="arrow" size={18} />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <div class="lesson-section-header"><h2 class="eyebrow">THE FULL CURRICULUM</h2><span class="small-muted">Choose a module to see its lessons</span></div>
+    <nav class="part-nav" aria-label="Curriculum parts">{parts.map((part) => <a href={`#part-${part.number}`}><span>{pad(part.number)}</span>{part.title}</a>)}</nav>
+
+    <div class="curriculum-parts">
+      {parts.map((part) => (
+        <section class="curriculum-part" id={`part-${part.number}`} aria-labelledby={`part-title-${part.number}`}>
+          <header class="part-header">
+            <p class="eyebrow">PART {pad(part.number)}</p>
+            <h2 id={`part-title-${part.number}`}>{part.title}</h2>
+            <p>{descriptions[part.number]}</p>
+          </header>
+          <div class="module-list">
+            {modules.filter((module) => module.part === part.number).map((module) => (
+              <details class="module-detail" id={moduleId(module.number)} open={module.number === 1}>
+                <summary>
+                  <span class="module-number">{pad(module.number)}</span>
+                  <h3>{module.title}</h3>
+                  <span class="detail-count">{module.lessons.length} lessons</span>
+                  <span class="expand-icon"><Icon name="plus" size={18} /></span>
+                </summary>
+                <ol class="lesson-list">
+                  {module.lessons.map((lesson, index) => (
+                    <li><a href={lessonPath(lesson.slug)}>
+                      <span class="lesson-number">{pad(module.number)}.{pad(index + 1)}</span>
+                      <span>{lesson.title}</span><Icon name="arrow" size={16} />
+                    </a></li>
+                  ))}
+                </ol>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+    <aside class="source-note"><Icon name="book" size={17} /><p>A curriculum to grow into. Lesson pages are intentionally empty for now.<br />Curriculum titles and ordering reference <a href="https://fanout.sh/system/overview" target="_blank" rel="noopener noreferrer">Fanout's system design curriculum ↗</a>.</p></aside>
+  </div>
+</Layout>
+<script>
+  function openLinkedModule() {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  openLinkedModule();
+  window.addEventListener('hashchange', openLinkedModule);
+  document.querySelectorAll<HTMLAnchorElement>('.module-card').forEach((link) => {
+    link.addEventListener('click', () => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    });
+  });
+</script>

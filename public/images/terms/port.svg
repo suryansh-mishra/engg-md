@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="port-title port-desc">
+  <title id="port-title">A port number is looked up inside a protocol, an address and a network namespace, and says nothing about service health</title>
+  <desc id="port-desc">On the left, one network namespace contains a TCP port table and a UDP port table. The TCP table holds a listening socket on 127.0.0.1 port P; a second TCP bind to the same address and port fails with EADDRINUSE, and a wildcard bind to 0.0.0.0 port P also failed on macOS, observed but not asserted. The UDP table holds a separate socket on 127.0.0.1 port P, which coexists with the TCP one. On the right, three cases show what a client finds when it connects to a port. With no listener, the connect is explicitly refused at once, which commonly means no listener at that destination. With a listener that never calls accept, connect and send succeed and recv times out. With a listener whose application accepts and replies, a request gets an answer, which is evidence for that application's stated semantics, not a generic commit. A bottom note says another network namespace has its own tables, and that Kubernetes documentation says containers in a Pod share one namespace, so overlapping binds collide unless reuse is deliberate; neither was run.</desc>
+  <defs>
+    <marker id="port-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="28" font-size="20" font-weight="bold">The number only means something inside a protocol, an address and a namespace</text>
+
+    <g font-size="13" font-weight="bold">
+      <text x="30" y="54">Binding: who owns port P</text>
+      <text x="520" y="54">Connecting: what the client finds on port P</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="60" width="450" height="258" fill="#e8e8e8"/>
+      <rect x="46" y="96" width="418" height="132" fill="#ffffff"/>
+      <rect x="46" y="240" width="418" height="62" fill="#ffffff"/>
+      <rect x="520" y="60" width="410" height="78" fill="#ffffff"/>
+      <rect x="520" y="152" width="410" height="78" fill="#ffffff"/>
+      <rect x="520" y="244" width="410" height="74" fill="#e8e8e8"/>
+    </g>
+
+    <g font-size="13" font-weight="bold">
+      <text x="46" y="84">One network namespace</text>
+      <text x="60" y="118">TCP port table</text>
+      <text x="60" y="260">UDP port table</text>
+    </g>
+    <g font-size="12">
+      <text x="60" y="140" font-family="monospace">127.0.0.1:P   socket A, LISTEN</text>
+      <text x="60" y="164">second TCP bind to 127.0.0.1:P: EADDRINUSE</text>
+      <text x="60" y="184">wildcard 0.0.0.0:P overlaps the specific address:</text>
+      <text x="60" y="200">EADDRINUSE on macOS (observed, not asserted)</text>
+      <text x="60" y="218">accepted connections share P; the peer differs</text>
+      <text x="60" y="282" font-family="monospace">127.0.0.1:P   socket B</text>
+      <text x="330" y="282">coexists with A</text>
+    </g>
+
+    <g font-size="13" font-weight="bold">
+      <text x="534" y="82">1. No listener on P</text>
+      <text x="534" y="174">2. Listener, nobody calls accept()</text>
+      <text x="534" y="266">3. Listener, application accepts and replies</text>
+    </g>
+    <g font-size="12">
+      <text x="534" y="102">connect() explicitly refused at once:</text>
+      <text x="534" y="120">ConnectionRefusedError after 0.000 s on loopback</text>
+      <text x="534" y="194">connect() and send() both succeed</text>
+      <text x="534" y="212">recv() times out: the kernel took the connection; no reply</text>
+      <text x="534" y="286">a reply is evidence for that request's semantics,</text>
+      <text x="534" y="304">not a generic commit (not run in port.py).</text>
+    </g>
+
+    <text x="30" y="346" font-size="13">Another network namespace has its own tables, so the same number can be bound again there. Kubernetes docs say a Pod's</text>
+    <text x="30" y="364" font-size="13">containers share one namespace, so overlapping binds of P collide unless reuse is deliberate. Not run here; macOS only.</text>
+    <text x="30" y="396" font-size="13" font-style="italic">Order: bind claims the (protocol, address, port) key; connect then meets whatever state sits behind that key.</text>
+    <text x="30" y="416" font-size="13" font-style="italic">Everything above is loopback; no external network is used.</text>
+  </g>
+</svg>

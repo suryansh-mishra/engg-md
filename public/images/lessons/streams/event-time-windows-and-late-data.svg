@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="et-title et-desc">
+  <title id="et-title">Event-time axis with a window, a watermark, and a late event</title>
+  <desc id="et-desc">A horizontal event-time axis from 12:00 to 12:07. A five-minute window covers 12:00 to 12:05. The newest event seen has timestamp 12:06:00. With a 30-second bound, the watermark sits at 12:05:30, which is already past the window end. An event stamped 12:04:40 that arrives now is behind the watermark and is late. Three policies for late events are listed: drop and count, allowed lateness with updated results, and side output or correction. All times are illustrative.</desc>
+  <defs>
+    <marker id="et-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">A watermark is an estimate, so some events arrive behind it</text>
+
+  <rect x="100" y="96" width="500" height="60" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="350" y="122" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Window 12:00 to 12:05</text>
+  <text x="350" y="142" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">events grouped by their own timestamps</text>
+
+  <line x1="650" y1="86" x2="650" y2="300" stroke="#111111" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="662" y="104" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Watermark 12:05:30</text>
+  <text x="662" y="124" font-family="sans-serif" font-size="12" fill="#111111">newest time minus 30 s bound</text>
+  <text x="662" y="142" font-family="sans-serif" font-size="12" fill="#111111">(about 1 ms lower in Flink)</text>
+
+  <g fill="#111111">
+    <circle cx="130" cy="250" r="5"/><circle cx="210" cy="250" r="5"/><circle cx="300" cy="250" r="5"/>
+    <circle cx="420" cy="250" r="5"/><circle cx="490" cy="250" r="5"/>
+  </g>
+  <circle cx="567" cy="250" r="6" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+  <text x="567" y="274" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">late: 12:04:40</text>
+  <circle cx="700" cy="250" r="5" fill="#111111"/>
+  <text x="725" y="274" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">newest: 12:06:00</text>
+
+  <line x1="656" y1="212" x2="694" y2="212" stroke="#111111" stroke-width="1.5" marker-start="url(#et-arrow)" marker-end="url(#et-arrow)"/>
+  <text x="675" y="204" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">bound</text>
+
+  <line x1="100" y1="300" x2="880" y2="300" stroke="#111111" stroke-width="2" marker-end="url(#et-arrow)"/>
+  <g stroke="#111111" stroke-width="2">
+    <line x1="100" y1="294" x2="100" y2="306"/><line x1="200" y1="294" x2="200" y2="306"/>
+    <line x1="300" y1="294" x2="300" y2="306"/><line x1="400" y1="294" x2="400" y2="306"/>
+    <line x1="500" y1="294" x2="500" y2="306"/><line x1="600" y1="294" x2="600" y2="306"/>
+    <line x1="700" y1="294" x2="700" y2="306"/><line x1="800" y1="294" x2="800" y2="306"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="100" y="324">12:00</text><text x="200" y="324">12:01</text><text x="300" y="324">12:02</text>
+    <text x="400" y="324">12:03</text><text x="500" y="324">12:04</text><text x="600" y="324">12:05</text>
+    <text x="700" y="324">12:06</text><text x="800" y="324">12:07</text>
+  </g>
+  <text x="900" y="304" font-family="sans-serif" font-size="12" fill="#111111">event time</text>
+
+  <line x1="30" y1="346" x2="930" y2="346" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="376" font-weight="bold">Late-data policy: choose one and state it</text>
+    <text x="40" y="402">Drop and count: results stay final; watch the dropped-event metric.</text>
+    <text x="40" y="426">Allowed lateness (window setting): state is kept, so a late event can fire it again; readers replace.</text>
+    <text x="40" y="450">Side output or correction: keep late events apart and publish a fix or retraction.</text>
+    <text x="40" y="484" font-size="12">Dots are events placed by event time. The hollow dot is the event that arrives behind the watermark.</text>
+  </g>
+</svg>

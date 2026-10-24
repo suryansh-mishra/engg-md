@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" width="840" height="320" role="img" aria-labelledby="cva-title cva-desc">
+  <title id="cva-title">Four separate moments in one write</title>
+  <desc id="cva-desc">Timeline of a reservation insert: 1 the INSERT executes inside a transaction, 2 COMMIT completes when the write-ahead log record is flushed, 3 the application learns the commit succeeded and sends 200 OK, 4 the client receives the reply. A bracket from moment 2 onward marks that the reservation exists even if either reply is lost.</desc>
+  <rect width="840" height="320" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-family="sans-serif" font-size="16" fill="#111111">A write has four separate moments</text>
+
+  <line x1="60" y1="130" x2="780" y2="130" stroke="#111111" stroke-width="2"/>
+
+  <g font-family="sans-serif" font-size="12" text-anchor="middle">
+    <circle cx="140" cy="130" r="8" fill="#111111"/>
+    <text x="140" y="92" fill="#111111">1 INSERT runs</text>
+    <text x="140" y="164" font-size="11" fill="#333333">inside a transaction,</text>
+    <text x="140" y="180" font-size="11" fill="#333333">not yet committed</text>
+
+    <circle cx="330" cy="130" r="8" fill="#111111"/>
+    <text x="330" y="92" fill="#111111">2 COMMIT completes</text>
+    <text x="330" y="164" font-size="11" fill="#333333">WAL record flushed;</text>
+    <text x="330" y="180" font-size="11" fill="#333333">durable on this host*</text>
+
+    <circle cx="530" cy="130" r="8" fill="#111111"/>
+    <text x="530" y="76" fill="#111111">3 application is told</text>
+    <text x="530" y="92" fill="#111111">and sends 200 OK</text>
+    <text x="530" y="164" font-size="11" fill="#333333">API acknowledgment</text>
+
+    <circle cx="720" cy="130" r="8" fill="#111111"/>
+    <text x="720" y="76" fill="#111111">4 client receives</text>
+    <text x="720" y="92" fill="#111111">the reply</text>
+    <text x="720" y="164" font-size="11" fill="#333333">the caller now knows</text>
+  </g>
+
+  <path d="M330 206v10h390v-10" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="525" y="238" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">From moment 2 on, the reservation exists even if the reply to the application</text>
+  <text x="525" y="256" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">(2 to 3) or the reply to the client (3 to 4) is lost or delayed.</text>
+
+  <rect x="24" y="272" width="792" height="1" fill="#111111"/>
+  <text x="24" y="292" font-family="sans-serif" font-size="11" fill="#333333">* Assumes fsync on, synchronous_commit on, no synchronous standbys, and storage that honors flushes. Moments 2 and 4 are not the same event.</text>
+</svg>

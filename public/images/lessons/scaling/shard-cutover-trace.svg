@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="scl-title" aria-describedby="scl-desc">
+  <title id="scl-title">Moving one shard: copy, cutover and settled</title>
+  <desc id="scl-desc">Three stages for moving shard s4 from an old owner, node A, to a new owner, node B. While data is copied, node A keeps serving reads and writes and the routing map still points to A. At cutover, node B has taken over and the map points to B, but requests sent to A may still be in flight and some routers may still hold the old map. When settled, routers agree that s4 lives on B and A's old copy can be removed later, which can be slow. A panel lists the questions every cutover has to answer: who decides placement without split brain, how routers learn of the change, and what happens to requests still in flight to the old node.</desc>
+  <defs>
+    <marker id="scl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="38" font-family="sans-serif" font-size="20" fill="#111111">A shard move has a copy phase and a cutover, and routers lag</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">
+    <text x="40" y="72">1. Copy</text>
+    <text x="340" y="72">2. Cutover</text>
+    <text x="640" y="72">3. Settled</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="84" width="280" height="160" fill="#ffffff"/>
+    <rect x="340" y="84" width="280" height="160" fill="#ffffff"/>
+    <rect x="640" y="84" width="280" height="160" fill="#ffffff"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="54" y="98" width="112" height="76" fill="#f2f2f2"/>
+    <rect x="194" y="98" width="112" height="76" fill="#f2f2f2"/>
+    <rect x="354" y="98" width="112" height="76" fill="#f2f2f2"/>
+    <rect x="494" y="98" width="112" height="76" fill="#f2f2f2"/>
+    <rect x="654" y="98" width="112" height="76" fill="#f2f2f2"/>
+    <rect x="794" y="98" width="112" height="76" fill="#f2f2f2"/>
+    <rect x="70" y="136" width="80" height="28" fill="#d9d9d9"/>
+    <rect x="210" y="136" width="80" height="28" fill="#ffffff" stroke-dasharray="5 4"/>
+    <rect x="370" y="136" width="80" height="28" fill="#ffffff" stroke-dasharray="5 4"/>
+    <rect x="510" y="136" width="80" height="28" fill="#d9d9d9"/>
+    <rect x="810" y="136" width="80" height="28" fill="#d9d9d9"/>
+    <rect x="54" y="194" width="252" height="34" fill="#ffffff"/>
+    <rect x="354" y="194" width="252" height="34" fill="#ffffff"/>
+    <rect x="654" y="194" width="252" height="34" fill="#ffffff"/>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M166 136H190" marker-end="url(#scl-arrow)"/>
+    <path d="M324 136H336" marker-end="url(#scl-arrow)"/>
+    <path d="M624 136H636" marker-end="url(#scl-arrow)"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="62" y="118" font-weight="bold">Node A</text>
+    <text x="62" y="132" font-size="11">old owner</text>
+    <text x="202" y="118" font-weight="bold">Node B</text>
+    <text x="202" y="132" font-size="11">new owner</text>
+    <text x="362" y="118" font-weight="bold">Node A</text>
+    <text x="362" y="132" font-size="11">old owner</text>
+    <text x="502" y="118" font-weight="bold">Node B</text>
+    <text x="502" y="132" font-size="11">new owner</text>
+    <text x="662" y="118" font-weight="bold">Node A</text>
+    <text x="662" y="132" font-size="11">old owner</text>
+    <text x="802" y="118" font-weight="bold">Node B</text>
+    <text x="802" y="132" font-size="11">new owner</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="110" y="155">s4 serving</text>
+    <text x="250" y="155">s4 copying</text>
+    <text x="410" y="155">s4 old copy</text>
+    <text x="550" y="155">s4 serving</text>
+    <text x="850" y="155">s4 serving</text>
+    <text x="180" y="216">Routing map: s4 to A</text>
+    <text x="480" y="216">Routing map: s4 to B</text>
+    <text x="780" y="216">Routing map: s4 to B</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="40" y="266">Node A keeps serving reads and</text>
+    <text x="40" y="282">writes while data is copied, and</text>
+    <text x="40" y="298">traffic keeps arriving.</text>
+    <text x="340" y="266">Node B has taken over s4, but</text>
+    <text x="340" y="282">requests to A may be in flight</text>
+    <text x="340" y="298">and some routers may still hold</text>
+    <text x="340" y="314">the old map.</text>
+    <text x="640" y="266">Routers agree that s4 lives on B.</text>
+    <text x="640" y="282">A no longer owns s4, and its old</text>
+    <text x="640" y="298">copy can be removed afterwards.</text>
+  </g>
+
+  <rect x="40" y="346" width="880" height="164" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="56" y="372" font-size="13" font-weight="bold">Questions every cutover has to answer</text>
+    <text x="56" y="396" font-size="12">1. Who decides placement, and how does that decider stay fault-tolerant without split brain?</text>
+    <text x="56" y="416" font-size="12">2. How do routers learn that s4 moved: clients that contact any node, a routing tier, or clients that know the map?</text>
+    <text x="56" y="436" font-size="12">3. What happens to a request still in flight to node A after node B has taken over?</text>
+    <text x="56" y="466" font-size="12" font-style="italic">The lesson names these questions without prescribing one protocol, so the figure does not show how each system answers them.</text>
+    <text x="56" y="486" font-size="12" font-style="italic">Node and shard names are illustrative; s4 is one of the 12 shards in the lesson's first example.</text>
+  </g>
+</svg>

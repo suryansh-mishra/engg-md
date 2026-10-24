@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" width="840" height="380" role="img" aria-labelledby="rpo-title rpo-desc">
+  <title id="rpo-title">Three roles in one book lookup</title>
+  <desc id="rpo-desc">The client connects to the application, which queries the database, and a reply returns through the same two hops. Name resolution and the secure connection happen before step 1.</desc>
+  <rect width="840" height="380" rx="12" fill="#ffffff"/>
+  <text x="24" y="32" font-family="sans-serif" font-size="16" fill="#111111">GET /books/42: who does the work</text>
+
+  <g font-family="sans-serif" font-size="13" text-anchor="middle">
+    <rect x="60" y="54" width="140" height="44" rx="8" fill="#ffffff" stroke="#111111"/>
+    <text x="130" y="81" fill="#111111">Client</text>
+    <rect x="370" y="54" width="160" height="44" rx="8" fill="#d9d9d9"/>
+    <text x="450" y="81" fill="#111111">Application</text>
+    <rect x="670" y="54" width="150" height="44" rx="8" fill="#ffffff" stroke="#111111"/>
+    <text x="745" y="81" fill="#111111">Database</text>
+  </g>
+
+  <g stroke="#111111" stroke-dasharray="3 5">
+    <line x1="130" y1="98" x2="130" y2="330"/>
+    <line x1="450" y1="98" x2="450" y2="330"/>
+    <line x1="745" y1="98" x2="745" y2="330"/>
+  </g>
+
+  <rect x="110" y="110" width="340" height="28" rx="6" fill="#f0f0f0"/>
+  <text x="280" y="129" font-family="monospace" font-size="11" fill="#333333" text-anchor="middle">0 connect: name lookup, then a secure channel</text>
+
+  <defs>
+    <marker id="rpo-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="m1 1 5 3-5 3" fill="none" stroke="#111111" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <g fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#rpo-arrow)">
+    <path d="M130 170h320"/>
+    <path d="M450 212h295"/>
+  </g>
+  <g fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#rpo-arrow)">
+    <path d="M745 254H455"/>
+    <path d="M450 296H135"/>
+  </g>
+
+  <g font-family="monospace" font-size="11" fill="#111111">
+    <text x="150" y="163">1 GET /books/42</text>
+    <text x="462" y="205">2 SELECT ... FROM books WHERE id = 42</text>
+    <text x="474" y="247">3 one row, from a cached page or disk</text>
+    <text x="155" y="289">4 200 OK, JSON body (success path)</text>
+  </g>
+
+  <rect x="565" y="264" width="255" height="40" rx="6" fill="#ffffff" stroke="#111111"/>
+  <text x="692" y="279" font-family="sans-serif" font-size="11" fill="#333333" text-anchor="middle">A page-cache hit still crosses this</text>
+  <text x="692" y="293" font-family="sans-serif" font-size="11" fill="#333333" text-anchor="middle">arrow: the database is still a dependency.</text>
+
+  <rect x="24" y="342" width="792" height="1" fill="#111111"/>
+  <text x="24" y="364" font-family="sans-serif" font-size="11" fill="#333333">Step 0 covers DNS, TCP, and TLS; see the protocol notes. Arrows are logical exchanges, not individual packets.</text>
+</svg>

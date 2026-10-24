@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dpl-title dpl-desc">
+  <title id="dpl-title">Partition replicas after the same writes under two configurations</title>
+  <desc id="dpl-desc">Two panels show three replicas of one partition, leader B1 in epoch 7. In panel A, min.insync.replicas is 2 and election is clean. B1 and B2 hold offsets 100 to 102 and B3 left the in-sync set holding only 100 and 101. Offset 102 was acknowledged after B1 and B2 both had it, so if B1 fails B2 is elected in epoch 8 and keeps 102; if both fail the partition goes offline, unavailable but not lost. In panel B, min.insync.replicas is 1 and the in-sync set shrank to B1 alone, which holds 100 to 103 and acknowledged 102 and 103; B2 and B3 end at 101. If B1 crashes with its disk intact the partition is offline and nobody stale is promoted. Only if B1's disk is lost and an operator allows unclean election does B3 lead from log end 101, new records get offsets 102 and 103, and the acknowledged records are gone. A note in panel A says a replica rejoins the in-sync set only after commits are frozen, it catches up to the frozen prefix, and the set change is accepted by compare-and-set.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <rect x="20" y="14" width="920" height="244" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="34" y="38" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111111">A: replication factor 3, acks=all, min.insync.replicas=2, unclean election off</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="34" y="78">B1 leader, epoch 7</text>
+    <text x="34" y="112">B2 follower, in ISR</text>
+    <text x="34" y="146">B3 follower, left ISR</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.2">
+    <rect x="200" y="58" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="258" y="58" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="316" y="58" width="54" height="28" fill="#d9d9d9" stroke-width="3"/>
+    <rect x="200" y="92" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="258" y="92" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="316" y="92" width="54" height="28" fill="#d9d9d9" stroke-width="3"/>
+    <rect x="200" y="126" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="258" y="126" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="316" y="126" width="54" height="28" fill="#ffffff" stroke-dasharray="4 3" stroke="#737373"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="227" y="77">100</text><text x="285" y="77">101</text><text x="343" y="77">102</text>
+    <text x="227" y="111">100</text><text x="285" y="111">101</text><text x="343" y="111">102</text>
+    <text x="227" y="145">100</text><text x="285" y="145">101</text><text x="343" y="145">-</text>
+  </g>
+  <text x="34" y="182" font-family="sans-serif" font-size="12.5" fill="#111111">Thick border: acknowledged to the producer. Dashed: replica is behind.</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="470" y="68">ISR = {B1, B2}. B3 lagged past the limit; its log ends at 101.</text>
+    <text x="470" y="92">Offset 102 was acked only after B1 and B2 both had it.</text>
+    <text x="470" y="116">B1 fails: B2 is elected from the ISR in epoch 8. 102 survives.</text>
+    <text x="470" y="140">B1 and B2 both fail: ISR has no live member, partition goes</text>
+    <text x="470" y="158">offline and writes fail. Unavailable, not lost. B3 is not promoted.</text>
+    <text x="470" y="190">Loss needs both replicas that held it to lose it before a</text>
+    <text x="470" y="208">copy exists elsewhere: in any order, or one rack losing power.</text>
+    <text x="470" y="236">So the replicas must sit in independent failure domains.</text>
+  </g>
+  <text x="34" y="212" font-family="sans-serif" font-size="12.5" fill="#111111">B3 rejoins only by a pause: freeze commits, catch it</text>
+  <text x="34" y="230" font-family="sans-serif" font-size="12.5" fill="#111111">up through the frozen prefix, then one CAS on the ISR.</text>
+
+  <rect x="20" y="272" width="920" height="254" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="34" y="296" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111111">B: min.insync.replicas=1, then B1 is lost for good and an operator allows unclean election</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="34" y="336">B1 leader, epoch 7</text>
+    <text x="34" y="370">B2 follower, left ISR</text>
+    <text x="34" y="404">B3 follower, left ISR</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.2">
+    <rect x="200" y="316" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="258" y="316" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="316" y="316" width="54" height="28" fill="#d9d9d9" stroke-width="3"/>
+    <rect x="374" y="316" width="54" height="28" fill="#d9d9d9" stroke-width="3"/>
+    <rect x="200" y="350" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="258" y="350" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="316" y="350" width="54" height="28" fill="#ffffff" stroke-dasharray="4 3" stroke="#737373"/>
+    <rect x="374" y="350" width="54" height="28" fill="#ffffff" stroke-dasharray="4 3" stroke="#737373"/>
+    <rect x="200" y="384" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="258" y="384" width="54" height="28" fill="#d9d9d9"/>
+    <rect x="316" y="384" width="54" height="28" fill="#ffffff" stroke-dasharray="4 3" stroke="#737373"/>
+    <rect x="374" y="384" width="54" height="28" fill="#ffffff" stroke-dasharray="4 3" stroke="#737373"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="227" y="335">100</text><text x="285" y="335">101</text><text x="343" y="335">102</text><text x="401" y="335">103</text>
+    <text x="227" y="369">100</text><text x="285" y="369">101</text><text x="343" y="369">-</text><text x="401" y="369">-</text>
+    <text x="227" y="403">100</text><text x="285" y="403">101</text><text x="343" y="403">-</text><text x="401" y="403">-</text>
+  </g>
+  <text x="34" y="440" font-family="sans-serif" font-size="12.5" fill="#111111">Leader alone is the ISR, so acks=all</text>
+  <text x="34" y="458" font-family="sans-serif" font-size="12.5" fill="#111111">means one machine: 102 and 103 are acked.</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="470" y="326">ISR shrank to {B1}. A minimum of 1 still accepts writes.</text>
+    <text x="470" y="350">B1 process crashes, disk intact: no live ISR member, so clean</text>
+    <text x="470" y="368">election promotes nobody. B2 and B3 (log end 101) are stale.</text>
+    <text x="470" y="386">Partition offline, nothing lost. B1 resumes when it returns.</text>
+    <text x="470" y="410">B1 disk lost for good: only an explicit unclean election helps.</text>
+    <text x="470" y="428">B3 leads in epoch 8 from log end 101, so new records get</text>
+    <text x="470" y="446">offsets 102 and 103. They are not the acknowledged records.</text>
+    <text x="470" y="472">Told success once, truthfully. After this failover the</text>
+    <text x="470" y="490">acked records are not in the new history.</text>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dep-contract-title dep-contract-desc">
+  <title id="dep-contract-title">Contract tests between a consumer and a provider</title>
+  <desc id="dep-contract-desc">A consumer service on the left and a provider service on the right, with a shared contract document between them. Step one: the consumer's tests run against a stand-in for the provider and record the requests and responses it relies on into the contract. Step two: the provider is verified by replaying those recorded requests against its real code. When the recorded contract is verified against the provider, in its build or a pre-deployment gate, an incompatible change fails there. A note says that a new consumer can record a new contract and pass its own build before the provider has verified it, and that the contract covers one interface only, not a whole business flow.</desc>
+  <defs>
+    <marker id="dep-contract-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Each side is tested alone against the same recorded examples</text>
+
+  <rect x="30" y="90" width="260" height="210" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="350" y="120" width="260" height="150" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <rect x="670" y="90" width="260" height="210" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="160" y="120" font-size="16" font-weight="bold">Consumer</text>
+    <text x="160" y="150" font-size="13">Calls the provider's API</text>
+    <rect x="55" y="175" width="210" height="95" fill="#f0f0f0" stroke="#111111" stroke-width="1.2"/>
+    <text x="160" y="205" font-size="13" font-weight="bold">Test with a stand-in</text>
+    <text x="160" y="228" font-size="13">The stand-in answers what</text>
+    <text x="160" y="248" font-size="13">the consumer expects</text>
+
+    <text x="480" y="150" font-size="16" font-weight="bold">Contract</text>
+    <text x="480" y="178" font-size="13">Concrete examples:</text>
+    <text x="480" y="200" font-size="13">request in, response out</text>
+    <text x="480" y="228" font-size="13">Only fields the consumer</text>
+    <text x="480" y="248" font-size="13">actually uses</text>
+
+    <text x="800" y="120" font-size="16" font-weight="bold">Provider</text>
+    <text x="800" y="150" font-size="13">Serves the API</text>
+    <rect x="695" y="175" width="210" height="95" fill="#f0f0f0" stroke="#111111" stroke-width="1.2"/>
+    <text x="800" y="205" font-size="13" font-weight="bold">Verify with real code</text>
+    <text x="800" y="228" font-size="13">Replay each recorded request</text>
+    <text x="800" y="248" font-size="13">and compare the response</text>
+  </g>
+
+  <path d="M290 195H346" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#dep-contract-arrow)"/>
+  <path d="M610 195H666" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#dep-contract-arrow)"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="318" y="180">1 record</text>
+    <text x="638" y="180">2 replay</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="30" y="328" font-weight="bold">If the consumer starts to rely on a new field</text>
+    <text x="30" y="348">The consumer passes its own build. The provider fails only when it verifies the new contract.</text>
+    <text x="30" y="376" font-weight="bold">If the provider renames a field</text>
+    <text x="30" y="396">Verification of the recorded contract fails wherever it runs: provider build or deploy gate.</text>
+  </g>
+
+  <rect x="30" y="420" width="900" height="95" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="446" font-size="15" font-weight="bold">What this does not cover</text>
+    <text x="48" y="470" font-size="13">It blocks an incompatible version pair only if verification and a deploy gate run. It covers one interface,</text>
+    <text x="48" y="490" font-size="13">not a whole business flow, so a few end-to-end checks are still needed.</text>
+  </g>
+</svg>

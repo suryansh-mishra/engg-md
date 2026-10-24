@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="lag-title lag-desc">
+  <title id="lag-title">Backlog grows while arrivals exceed capacity, then drains slowly</title>
+  <desc id="lag-desc">An illustrative line chart of queue backlog over 900 seconds. For the first 600 seconds, 120 messages per second arrive and workers finish 100 per second, so the backlog rises by 20 per second to 12,000. After that, arrivals fall to 60 per second, so the backlog falls by 40 per second and reaches zero at 900 seconds. At the peak, a new message waits about 120 seconds. The numbers are illustrative, not measured.</desc>
+  <defs>
+    <marker id="lag-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Backlog = arrivals minus completions, accumulated over time</text>
+  <text x="40" y="68" font-family="sans-serif" font-size="14" fill="#111111">Illustrative numbers, not a measurement. Workers finish 100 messages/s throughout.</text>
+
+  <polygon points="100,400 607,120 860,400" fill="#f2f2f2" stroke="none"/>
+  <line x1="100" y1="400" x2="880" y2="400" stroke="#111111" stroke-width="2" marker-end="url(#lag-arrow)"/>
+  <line x1="100" y1="400" x2="100" y2="104" stroke="#111111" stroke-width="2" marker-end="url(#lag-arrow)"/>
+  <polyline points="100,400 607,120 860,400" fill="none" stroke="#111111" stroke-width="3"/>
+  <line x1="607" y1="120" x2="607" y2="400" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+  <line x1="100" y1="120" x2="607" y2="120" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="92" y="404" text-anchor="end">0</text>
+    <text x="92" y="124" text-anchor="end">12,000</text>
+    <text x="40" y="262" text-anchor="middle" transform="rotate(-90 40 262)">messages waiting</text>
+    <text x="100" y="424" text-anchor="middle">0 s</text>
+    <text x="607" y="424" text-anchor="middle">600 s</text>
+    <text x="860" y="424" text-anchor="middle">900 s</text>
+    <text x="480" y="448" text-anchor="middle">time</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="190" y="290" text-anchor="middle" transform="rotate(-29 190 290)">120/s in, 100/s out: +20/s</text>
+    <text x="800" y="262" text-anchor="start">60/s in,</text>
+    <text x="800" y="280" text-anchor="start">100/s out:</text>
+    <text x="800" y="298" text-anchor="start">-40/s</text>
+    <text x="620" y="108" font-weight="bold">Peak: 12,000 waiting</text>
+    <text x="650" y="144">newest message waits</text>
+    <text x="650" y="162">12,000 / 100 = 120 s</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="484">Drain time = backlog / (capacity - arrival rate) = 12,000 / (100 - 60) = 300 s.</text>
+    <text x="40" y="508">If arrivals stay above capacity, the backlog never drains: add capacity, shed load, or slow the producers.</text>
+  </g>
+</svg>

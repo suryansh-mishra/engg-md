@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="te-title te-desc">
+  <title id="te-title">Three cache entries on one time axis</title>
+  <desc id="te-desc">A timeline in seconds from 0 to 80 with a dashed vertical line where the source data changes at second 20. Entry 1 is stored at 0 with a 60 second time to live, so it expires at 60 and is stale for 40 seconds after the change. Entry 2 is stored at 0 but evicted at second 35 because memory is full, before its time to live would end at 60. Entry 3 starts a database read at 0 and is written to the cache at 5, so its 60 second time to live ends at 65 and the data is 65 seconds old at expiry.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="34" y="36" font-size="20" font-weight="bold">Expiry limits age. Eviction removes entries early.</text>
+
+    <line x1="200" y1="110" x2="200" y2="400" stroke="#111111" stroke-width="1"/>
+    <line x1="200" y1="400" x2="880" y2="400" stroke="#111111" stroke-width="2"/>
+    <g stroke="#111111" stroke-width="2">
+      <line x1="200" y1="400" x2="200" y2="408"/>
+      <line x1="360" y1="400" x2="360" y2="408"/>
+      <line x1="520" y1="400" x2="520" y2="408"/>
+      <line x1="680" y1="400" x2="680" y2="408"/>
+      <line x1="840" y1="400" x2="840" y2="408"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="200" y="426">0</text>
+      <text x="360" y="426">20</text>
+      <text x="520" y="426">40</text>
+      <text x="680" y="426">60</text>
+      <text x="840" y="426">80</text>
+      <text x="520" y="448">time in seconds</text>
+    </g>
+
+    <line x1="360" y1="110" x2="360" y2="400" stroke="#111111" stroke-width="2" stroke-dasharray="8 5"/>
+    <text x="368" y="124" font-size="13">source data changes (t = 20)</text>
+
+    <g font-size="14" font-weight="bold">
+      <text x="34" y="176">Entry 1</text>
+      <text x="34" y="266">Entry 2</text>
+      <text x="34" y="356">Entry 3</text>
+    </g>
+    <g font-size="12">
+      <text x="34" y="194">TTL 60 s</text>
+      <text x="34" y="284">evicted early</text>
+      <text x="34" y="374">slow fill</text>
+    </g>
+
+    <rect x="200" y="160" width="480" height="28" fill="#e8e8e8" stroke="#111111" stroke-width="2"/>
+    <text x="690" y="179" font-size="13">expires at 60</text>
+    <line x1="360" y1="198" x2="680" y2="198" stroke="#111111" stroke-width="2"/>
+    <text x="520" y="216" font-size="13" text-anchor="middle">stale for 40 s</text>
+
+    <rect x="200" y="250" width="280" height="28" fill="#e8e8e8" stroke="#111111" stroke-width="2"/>
+    <line x1="470" y1="250" x2="490" y2="278" stroke="#111111" stroke-width="3"/>
+    <line x1="490" y1="250" x2="470" y2="278" stroke="#111111" stroke-width="3"/>
+    <text x="500" y="269" font-size="13">evicted at 35: memory full</text>
+    <rect x="480" y="288" width="200" height="10" fill="#ffffff" stroke="#111111" stroke-width="1" stroke-dasharray="6 4"/>
+    <text x="690" y="298" font-size="12">TTL would have ended at 60</text>
+
+    <rect x="200" y="340" width="40" height="28" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <rect x="240" y="340" width="480" height="28" fill="#e8e8e8" stroke="#111111" stroke-width="2"/>
+    <text x="730" y="359" font-size="13">expires at 65</text>
+    <text x="200" y="334" font-size="12">read 0 to 5 s</text>
+    <text x="480" y="384" font-size="12" text-anchor="middle">TTL starts at the cache write (t = 5)</text>
+
+    <text x="34" y="480" font-size="13">Gray bar: entry in cache. White bar: database read in flight. Dashed bar: time the TTL would have allowed.</text>
+    <text x="34" y="504" font-size="13">Entry 3 is 65 s old when it expires: the TTL counts from the cache write, not the database read. Illustrative.</text>
+  </g>
+</svg>

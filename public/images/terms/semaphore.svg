@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="semaphore-title semaphore-desc">
+  <title id="semaphore-title">A semaphore count has no owner</title>
+  <desc id="semaphore-desc">A semaphore starts with a count of 1. Thread T1 waits and the count becomes 0. A stray thread that never waited posts and the count becomes 1. Thread T2 waits successfully and the count becomes 0 again, with two threads inside. When T1 and T2 both post, the count is 2.</desc>
+  <defs>
+    <marker id="semaphore-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">A semaphore that starts at 1 lets two threads in</text>
+
+    <text x="30" y="66" font-size="13" font-weight="bold">COUNT OF PERMITS OVER TIME</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="80" width="150" height="64" fill="#ffffff"/>
+      <rect x="210" y="80" width="150" height="64" fill="#ffffff"/>
+      <rect x="390" y="80" width="150" height="64" fill="#ffffff"/>
+      <rect x="570" y="80" width="150" height="64" fill="#cfcfcf"/>
+      <rect x="750" y="80" width="180" height="64" fill="#ffffff"/>
+
+      <rect x="210" y="200" width="150" height="56" fill="#ececec"/>
+      <rect x="390" y="200" width="150" height="56" fill="#ececec"/>
+      <rect x="570" y="200" width="150" height="56" fill="#ececec"/>
+      <rect x="750" y="200" width="180" height="56" fill="#ececec"/>
+
+      <rect x="30" y="296" width="900" height="90" fill="#ececec"/>
+    </g>
+
+    <g font-size="22" font-weight="bold" text-anchor="middle">
+      <text x="105" y="110">1</text>
+      <text x="285" y="110">0</text>
+      <text x="465" y="110">1</text>
+      <text x="645" y="110">0</text>
+      <text x="840" y="110">2</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="105" y="132">initial</text>
+      <text x="285" y="132">T1 is inside</text>
+      <text x="465" y="132">a permit appears</text>
+      <text x="645" y="132">two threads inside</text>
+      <text x="840" y="132">both have posted</text>
+
+      <text x="285" y="224">T1</text>
+      <text x="285" y="242">sem_wait</text>
+      <text x="465" y="224">stray thread</text>
+      <text x="465" y="242">sem_post, never waited</text>
+      <text x="645" y="224">T2</text>
+      <text x="645" y="242">sem_trywait succeeds</text>
+      <text x="840" y="224">T1 and T2</text>
+      <text x="840" y="242">sem_post each</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="182" y1="112" x2="207" y2="112" marker-end="url(#semaphore-arrow)"/>
+      <line x1="362" y1="112" x2="387" y2="112" marker-end="url(#semaphore-arrow)"/>
+      <line x1="542" y1="112" x2="567" y2="112" marker-end="url(#semaphore-arrow)"/>
+      <line x1="722" y1="112" x2="747" y2="112" marker-end="url(#semaphore-arrow)"/>
+      <line x1="285" y1="198" x2="285" y2="148" stroke-dasharray="6 4" marker-end="url(#semaphore-arrow)"/>
+      <line x1="465" y1="198" x2="465" y2="148" stroke-dasharray="6 4" marker-end="url(#semaphore-arrow)"/>
+      <line x1="645" y1="198" x2="645" y2="148" stroke-dasharray="6 4" marker-end="url(#semaphore-arrow)"/>
+      <line x1="840" y1="198" x2="840" y2="148" stroke-dasharray="6 4" marker-end="url(#semaphore-arrow)"/>
+    </g>
+
+    <g font-size="14" text-anchor="start">
+      <text x="46" y="324" font-weight="bold">What the count cannot tell you</text>
+      <text x="46" y="348">Nothing records who took a permit, so a post from a thread that never waited is accepted.</text>
+      <text x="46" y="368">An error-checking mutex rejects an unlock from a non-owner (EPERM). The semaphore just counts: it ends at 2.</text>
+    </g>
+
+    <text x="30" y="420" font-size="13">A semaphore limits how many are inside at once, not how fast they arrive.</text>
+  </g>
+</svg>

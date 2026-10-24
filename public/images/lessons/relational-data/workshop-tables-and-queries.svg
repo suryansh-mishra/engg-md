@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="wtq-title wtq-desc">
+  <title id="wtq-title">Three tables and the queries that touch them</title>
+  <desc id="wtq-desc">Three tables for a workshop registration app. The people table and the workshops table are linked by workshops.host_id. The registrations table is a join table with one row per person-and-workshop pairing, linked to both people and workshops. Under each table is a list of which of three read queries use it.</desc>
+  <defs>
+    <marker id="wtq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Each fact is stored once; relationships are keys</text>
+
+  <g font-family="monospace" font-size="15" fill="#111111" stroke="#111111" stroke-width="2">
+    <rect x="40" y="100" width="240" height="130" fill="#f2f2f2"/>
+    <rect x="360" y="100" width="240" height="130" fill="#f2f2f2"/>
+    <rect x="680" y="100" width="240" height="130" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="16" fill="#111111" font-weight="bold">
+    <text x="56" y="126">people</text>
+    <text x="376" y="126">registrations</text>
+    <text x="696" y="126">workshops</text>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#111111">
+    <text x="56" y="154">id (primary key)</text>
+    <text x="56" y="178">display_name</text>
+    <text x="376" y="154">workshop_id  (FK)</text>
+    <text x="376" y="178">person_id    (FK)</text>
+    <text x="376" y="202">registered_at</text>
+    <text x="696" y="154">id (primary key)</text>
+    <text x="696" y="178">host_id (FK to people)</text>
+    <text x="696" y="202">title, starts_at, capacity</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="360" y1="166" x2="284" y2="166" marker-end="url(#wtq-arrow)"/>
+    <line x1="600" y1="166" x2="676" y2="166" marker-end="url(#wtq-arrow)"/>
+    <path d="M800 230V290H160V234" stroke-dasharray="8 6" marker-end="url(#wtq-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="322" y="154">person_id</text>
+    <text x="638" y="154">workshop_id</text>
+    <text x="480" y="312">workshops.host_id points at people.id (dashed)</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="352" font-weight="bold">Queries and the tables they touch</text>
+    <line x1="40" y1="362" x2="920" y2="362" stroke="#111111" stroke-width="1"/>
+    <text x="40" y="392">R1  Workshop page: title, start time, host name</text>
+    <text x="620" y="392" font-family="monospace">workshops + people</text>
+    <text x="40" y="426">R2  My registrations, soonest first</text>
+    <text x="620" y="426" font-family="monospace">registrations + workshops</text>
+    <text x="40" y="460">R3  Attendee list for one workshop</text>
+    <text x="620" y="460" font-family="monospace">registrations + people</text>
+    <line x1="40" y1="478" x2="920" y2="478" stroke="#111111" stroke-width="1"/>
+    <text x="40" y="504" font-size="13">Illustrative schema. A join table holds one row per person-and-workshop pairing, so the many-to-many link is stored once.</text>
+  </g>
+</svg>

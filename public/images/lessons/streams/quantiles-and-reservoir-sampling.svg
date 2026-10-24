@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="q-title q-desc">
+  <title id="q-title">Rank bands versus value ranges, and weighted reservoir merging</title>
+  <desc id="q-desc">Top: a sorted value axis. A narrow rank band from 0.49 to 0.51 around the median covers a short value interval, about 19.6 to 20.8. A rank band from 0.98 to 0.995 in the tail covers a long interval, about 238 to 448. Bottom: partition A saw 900 items and partition B saw 100 items. A naive merge takes half from each, so A is 0.50 of the sample. A merge weighted by items seen takes about 0.90 from A. Values are from an illustrative simulation.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Rank error is not value error; merges need weights</text>
+
+  <text x="40" y="86" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Sorted values, rank 0 to 1 (illustrative lognormal data, no heavy ties)</text>
+  <line x1="60" y1="150" x2="900" y2="150" stroke="#111111" stroke-width="2"/>
+  <g stroke="#111111" stroke-width="2">
+    <line x1="60" y1="142" x2="60" y2="158"/><line x1="480" y1="142" x2="480" y2="158"/><line x1="900" y1="142" x2="900" y2="158"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="60" y="176">rank 0</text><text x="440" y="176">rank 0.5</text><text x="900" y="176">rank 1</text>
+  </g>
+  <rect x="468" y="132" width="24" height="36" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <rect x="830" y="132" width="56" height="36" fill="#f2f2f2" stroke="#111111" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="480" y="124" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">rank 0.49 to 0.51</text>
+  <text x="858" y="124" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">rank 0.98 to 0.995</text>
+
+  <rect x="340" y="200" width="280" height="64" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="480" y="226" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">Median band</text>
+  <text x="480" y="248" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">values 19.6 to 20.8 (narrow)</text>
+  <rect x="640" y="200" width="290" height="64" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="785" y="226" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">Tail band</text>
+  <text x="785" y="248" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">values 238.0 to 447.7 (wide)</text>
+  <line x1="480" y1="170" x2="480" y2="198" stroke="#111111" stroke-width="1.5"/>
+  <line x1="858" y1="170" x2="858" y2="198" stroke="#111111" stroke-width="1.5"/>
+  <text x="40" y="224" font-family="sans-serif" font-size="12" fill="#111111">Solid box and dashed box mark</text>
+  <text x="40" y="242" font-family="sans-serif" font-size="12" fill="#111111">different bands, as labelled.</text>
+
+  <line x1="30" y1="290" x2="930" y2="290" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+  <text x="40" y="318" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Merging two reservoirs of 10 items (A saw 900 items, B saw 100)</text>
+
+  <rect x="40" y="338" width="200" height="60" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="140" y="364" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Reservoir A</text>
+  <text x="140" y="384" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">10 kept of 900 seen</text>
+  <rect x="40" y="410" width="200" height="60" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="140" y="436" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Reservoir B</text>
+  <text x="140" y="456" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">10 kept of 100 seen</text>
+
+  <rect x="320" y="338" width="280" height="132" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="460" y="366" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">Naive: 5 from each</text>
+  <text x="460" y="392" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Share from A: 0.500</text>
+  <text x="460" y="414" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">True share of A: 0.9</text>
+  <text x="460" y="446" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">B is over-represented.</text>
+
+  <rect x="650" y="338" width="280" height="132" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="790" y="366" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">Weighted by items seen</text>
+  <text x="790" y="392" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Share from A: 0.901</text>
+  <text x="790" y="414" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">True share of A: 0.9</text>
+  <text x="790" y="446" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">Needs each population count.</text>
+  <line x1="244" y1="368" x2="316" y2="396" stroke="#111111" stroke-width="1.5"/>
+  <line x1="244" y1="440" x2="316" y2="416" stroke="#111111" stroke-width="1.5"/>
+  <text x="40" y="504" font-family="sans-serif" font-size="12" fill="#111111">Both merge rules start from reservoirs A and B. Numbers come from an illustrative simulation, not a benchmark.</text>
+</svg>

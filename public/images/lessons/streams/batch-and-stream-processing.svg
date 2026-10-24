@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="bs-title bs-desc">
+  <title id="bs-title">Batch and stream timelines for the same click</title>
+  <desc id="bs-desc">A shared time axis from 12:00 to 14:00. In the batch lane, events collect in a chunk from 12:00 to 13:00, an hourly job runs from 13:00 to 13:20, and the output containing a 12:10 click is visible at 13:20. In the stream lane, each event updates a running result within seconds, and the result for an open window can still change later. The numbers are illustrative.</desc>
+  <defs>
+    <marker id="bs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Same click at 12:10, two different waits (illustrative)</text>
+
+  <text x="40" y="100" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Batch (hourly job)</text>
+  <rect x="100" y="116" width="320" height="56" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="260" y="140" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Chunk 12:00 to 13:00</text>
+  <text x="260" y="160" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">events accumulate; nothing is computed</text>
+  <circle cx="153" cy="188" r="5" fill="#111111"/>
+  <text x="165" y="196" font-family="sans-serif" font-size="12" fill="#111111">click 12:10</text>
+  <rect x="420" y="116" width="107" height="56" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="473" y="140" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Job runs</text>
+  <text x="473" y="160" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">20 min</text>
+  <rect x="527" y="116" width="213" height="56" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="633" y="140" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Output appears at 13:20</text>
+  <text x="633" y="160" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">70 min after the click</text>
+
+  <text x="40" y="250" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Stream (continuous)</text>
+  <g fill="#111111">
+    <circle cx="153" cy="276" r="5"/><circle cx="215" cy="276" r="5"/><circle cx="290" cy="276" r="5"/>
+    <circle cx="370" cy="276" r="5"/><circle cx="455" cy="276" r="5"/><circle cx="560" cy="276" r="5"/>
+    <circle cx="660" cy="276" r="5"/><circle cx="720" cy="276" r="5"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" marker-end="url(#bs-arrow)">
+    <line x1="153" y1="284" x2="153" y2="314"/><line x1="215" y1="284" x2="215" y2="314"/>
+    <line x1="290" y1="284" x2="290" y2="314"/><line x1="370" y1="284" x2="370" y2="314"/>
+    <line x1="455" y1="284" x2="455" y2="314"/><line x1="560" y1="284" x2="560" y2="314"/>
+    <line x1="660" y1="284" x2="660" y2="314"/><line x1="720" y1="284" x2="720" y2="314"/>
+  </g>
+  <rect x="100" y="318" width="640" height="50" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="420" y="340" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Running result, updated per event (visible in seconds)</text>
+  <text x="420" y="358" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">an open window can still change when late events arrive</text>
+
+  <line x1="100" y1="420" x2="740" y2="420" stroke="#111111" stroke-width="2"/>
+  <g stroke="#111111" stroke-width="2">
+    <line x1="100" y1="414" x2="100" y2="426"/><line x1="420" y1="414" x2="420" y2="426"/>
+    <line x1="527" y1="414" x2="527" y2="426"/><line x1="740" y1="414" x2="740" y2="426"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="100" y="446">12:00</text><text x="420" y="446">13:00</text>
+    <text x="527" y="446">13:20</text><text x="740" y="446">14:00</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="486">dashed border: the first output a reader can see in the batch lane. Dots are click events.</text>
+    <text x="40" y="508">Batch waits for a closed input. A stream answers sooner and must decide when a window is final.</text>
+  </g>
+</svg>

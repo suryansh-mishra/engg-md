@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dpl-title dpl-desc">
+  <title id="dpl-title">One charge is posted to the ledger once, as balanced integer entries</title>
+  <desc id="dpl-desc">Two reports of the same charge, the API response and the webhook, both lead to one database transaction that locks the operation, verifies the PSP result against it, inserts a ledger transaction keyed by the charge and its entries, checks that debits equal credits per currency, and marks the payment succeeded with a guarded update. A unique key on the source means a second post conflicts, writes nothing, and compares the existing posting with the charge. Below, a table shows two entries for one transaction: a debit to receivable from the provider and a credit to sales payable, each 4999 USD in minor units. A note shows that a refund is a new transaction with opposite sides. A box explains that a sum is not a row-level check, so balance and non-empty are enforced where all entries are written, balanced transfer rows can compose fees in one atomic group, the PSP result is verified before posting, and the ledger is append-only.</desc>
+  <defs>
+    <marker id="dpl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Post a charge once: unique source, balanced entries, one transaction</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Illustrative accounts and amounts. Amounts are integers in minor units.</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="86" width="260" height="44" fill="#ffffff"/>
+    <rect x="30" y="156" width="260" height="44" fill="#ffffff"/>
+    <rect x="330" y="86" width="250" height="130" fill="#d9d9d9"/>
+    <rect x="640" y="86" width="290" height="130" fill="#ffffff"/>
+    <rect x="30" y="232" width="285" height="130" fill="#ffffff"/>
+    <rect x="345" y="232" width="585" height="130" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="42" y="112">API response: charge ch_1 succeeded</text>
+    <text x="42" y="182">Webhook: charge ch_1 succeeded</text>
+    <text x="342" y="106" font-weight="bold">One database transaction</text>
+    <text x="342" y="126">1. lock operation, verify PSP result</text>
+    <text x="342" y="144">2. insert transaction keyed by</text>
+    <text x="342" y="160">    (psp_charge, ch_1)</text>
+    <text x="342" y="178">3. insert entries, check balance</text>
+    <text x="342" y="196">4. mark succeeded (guarded update)</text>
+    <text x="652" y="108" font-weight="bold">Unique (source_type, source_id)</text>
+    <text x="652" y="132">The second report conflicts:</text>
+    <text x="652" y="152">no entries are written, and</text>
+    <text x="652" y="172">the existing posting is</text>
+    <text x="652" y="192">compared with this charge.</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dpl-arrow)">
+    <line x1="290" y1="108" x2="328" y2="130"/>
+    <line x1="290" y1="178" x2="328" y2="156"/>
+    <line x1="580" y1="143" x2="638" y2="143"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="42" y="254" font-weight="bold">Refund of 1000: new transaction</text>
+    <text x="42" y="278">Dr sales_payable        1000</text>
+    <text x="42" y="298">Cr receivable_from_psp  1000</text>
+    <text x="42" y="326">Entries are never edited.</text>
+    <text x="42" y="346">Fees and sent messages stay.</text>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="360" y="256" font-weight="bold">txn   account              dir  amount_minor  currency</text>
+    <text x="360" y="288">t-17  receivable_from_psp  Dr   4999          USD</text>
+    <text x="360" y="312">t-17  sales_payable        Cr   4999          USD</text>
+    <text x="360" y="344" font-family="sans-serif">Per transaction and per currency: debits equal credits.</text>
+  </g>
+
+  <rect x="30" y="388" width="900" height="132" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="412">A sum across rows is not a row-level CHECK: one row cannot see the others.</text>
+    <text x="46" y="436">Enforce balance and non-empty where all entries are written: a posting function, or a constraint trigger deferred to commit.</text>
+    <text x="46" y="458">Balanced transfer rows, such as one for the charge and one for a fee, compose in one atomic group. The ledger is append-only.</text>
+    <text x="46" y="486">Before posting, check the PSP result's operation, provider ID, amount, and currency against the row; a mismatch goes to review.</text>
+    <text x="46" y="508">The unique source is what prevents posting one provider charge twice.</text>
+  </g>
+</svg>

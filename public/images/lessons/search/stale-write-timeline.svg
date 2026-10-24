@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sy-title sy-desc">
+  <title id="sy-title">A dual-write race leaves the search index stale; a version check rejects the late write</title>
+  <desc id="sy-desc">Two four-step tables. On the left, two clients write the database and then the index. Client 1 sets price 10 and client 2 sets price 12 in the database, so the database ends at 12. The index writes arrive in the opposite order, so the index ends at 10 and the two stores disagree with no error. On the right, each database change carries a version. The index applies version 2 with price 12, then receives the late version 1 event and rejects it as a version conflict, so the index stays at 12.</desc>
+  <defs>
+    <marker id="sy-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">The same two updates, with and without a version check</text>
+
+  <text x="40" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">A. Two independent writes (no version)</text>
+  <text x="500" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">B. Changes carry the database version</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#d9d9d9">
+    <rect x="40" y="94" width="420" height="32"/>
+    <rect x="500" y="94" width="420" height="32"/>
+  </g>
+  <g stroke="#111111" stroke-width="1" fill="#ffffff">
+    <rect x="40" y="126" width="420" height="40"/><rect x="40" y="166" width="420" height="40"/><rect x="40" y="206" width="420" height="40"/><rect x="40" y="246" width="420" height="40"/>
+    <rect x="500" y="126" width="420" height="40"/><rect x="500" y="166" width="420" height="40"/><rect x="500" y="206" width="420" height="40"/><rect x="500" y="246" width="420" height="40"/>
+  </g>
+  <g stroke="#111111" stroke-width="1" fill="none">
+    <line x1="74" y1="94" x2="74" y2="286"/><line x1="280" y1="94" x2="280" y2="286"/><line x1="370" y1="94" x2="370" y2="286"/>
+    <line x1="534" y1="94" x2="534" y2="286"/><line x1="740" y1="94" x2="740" y2="286"/><line x1="830" y1="94" x2="830" y2="286"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">
+    <text x="48" y="115">t</text><text x="82" y="115">Event</text><text x="288" y="115">Database</text><text x="378" y="115">Index</text>
+    <text x="508" y="115">t</text><text x="542" y="115">Event</text><text x="748" y="115">Database</text><text x="838" y="115">Index</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="48" y="151">1</text><text x="82" y="151">Client 1 sets price 10 (DB)</text><text x="288" y="151">10</text><text x="378" y="151">none</text>
+    <text x="48" y="191">2</text><text x="82" y="191">Client 2 sets price 12 (DB)</text><text x="288" y="191">12</text><text x="378" y="191">none</text>
+    <text x="48" y="231">3</text><text x="82" y="231">Client 2 writes index: 12</text><text x="288" y="231">12</text><text x="378" y="231">12</text>
+    <text x="48" y="271">4</text><text x="82" y="271">Client 1 writes index: 10</text><text x="288" y="271">12</text><text x="378" y="271" font-weight="bold">10 (stale)</text>
+    <text x="508" y="151">1</text><text x="542" y="151">DB commits v1: price 10</text><text x="748" y="151">10 (v1)</text><text x="838" y="151">none</text>
+    <text x="508" y="191">2</text><text x="542" y="191">DB commits v2: price 12</text><text x="748" y="191">12 (v2)</text><text x="838" y="191">none</text>
+    <text x="508" y="231">3</text><text x="542" y="231">Index applies event v2</text><text x="748" y="231">12 (v2)</text><text x="838" y="231">12 (v2)</text>
+    <text x="508" y="271">4</text><text x="542" y="271">Late v1 event: rejected (409)</text><text x="748" y="271">12 (v2)</text><text x="838" y="271" font-weight="bold">12 (v2)</text>
+  </g>
+
+  <rect x="40" y="316" width="420" height="72" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="340">Both writes succeeded and no error is raised, yet</text>
+    <text x="52" y="360">the database says 12 and the index says 10.</text>
+    <text x="52" y="380">The disagreement stays until a later write fixes it.</text>
+  </g>
+  <rect x="500" y="316" width="420" height="72" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="512" y="340">The index keeps the highest version it has seen for the</text>
+    <text x="512" y="360">document, so arrival order no longer decides the result.</text>
+    <text x="512" y="380">The version comes from the source of truth, not the index.</text>
+  </g>
+
+  <rect x="40" y="412" width="880" height="96" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="56" y="438" font-weight="bold">Deletes need the same care</text>
+    <text x="56" y="462">A delete is a change with a version. If the index forgets a deleted document's version (Elasticsearch keeps it for index.gc_deletes,</text>
+    <text x="56" y="482">60 s by default), a late older write could recreate the document. Delete events must also be ordered per key.</text>
+  </g>
+</svg>

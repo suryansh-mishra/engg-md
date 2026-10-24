@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="kernel-title kernel-desc">
+  <title id="kernel-title">Three ways control enters the kernel</title>
+  <desc id="kernel-desc">A user-mode layer holds two processes. A system call arrow, which the program asks for, and a fault arrow, caused by an instruction, go down into a kernel-mode layer. An interrupt arrow from the hardware layer below goes up into the kernel without being requested by any program. The kernel layer contains a scheduler, memory management, file systems and drivers, and checks on user pointers.</desc>
+  <defs>
+    <marker id="kernel-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">The kernel runs when something enters it, not alongside your code</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="56" width="900" height="100" fill="#ececec"/>
+      <rect x="50" y="92" width="260" height="50" fill="#ffffff"/>
+      <rect x="340" y="92" width="260" height="50" fill="#ffffff"/>
+      <rect x="30" y="216" width="900" height="100" fill="#cfcfcf"/>
+      <rect x="50" y="250" width="180" height="54" fill="#ffffff"/>
+      <rect x="250" y="250" width="180" height="54" fill="#ffffff"/>
+      <rect x="450" y="250" width="180" height="54" fill="#ffffff"/>
+      <rect x="650" y="250" width="180" height="54" fill="#ffffff"/>
+      <rect x="30" y="352" width="900" height="44" fill="#ffffff"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="46" y="78">USER MODE: privileged instructions are off</text>
+      <text x="46" y="238">KERNEL MODE: one shared kernel, full privilege</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="180" y="122">process A: your code</text>
+      <text x="470" y="122">process B: another program</text>
+      <text x="140" y="282">scheduler</text>
+      <text x="340" y="282">memory management</text>
+      <text x="540" y="282">files and drivers</text>
+      <text x="740" y="282">checks user pointers</text>
+      <text x="480" y="379">hardware: CPU timer, disk, network card, memory-management unit</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#kernel-arrow)">
+      <line x1="130" y1="156" x2="130" y2="214"/>
+      <line x1="400" y1="156" x2="400" y2="214"/>
+      <line x1="640" y1="350" x2="640" y2="318"/>
+    </g>
+    <g font-size="13">
+      <text x="142" y="190">system call: the program asks</text>
+      <text x="412" y="190">fault: bad or missing page</text>
+      <text x="652" y="338">interrupt: device or timer</text>
+    </g>
+    <text x="30" y="424" font-size="13">User code is never inside the kernel. It waits in user mode until a call, a fault or an interrupt enters it.</text>
+  </g>
+</svg>

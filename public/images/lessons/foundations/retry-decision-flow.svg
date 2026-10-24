@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 570" width="840" height="570" role="img" aria-labelledby="rd-title rd-desc">
+  <title id="rd-title">Retry decision flow after a timeout</title>
+  <desc id="rd-desc">Flowchart. After a timeout, ask whether the operation is covered by a server-enforced idempotency contract. If not, do not retry blindly and report the outcome as unknown. If yes, ask whether attempts and deadline remain. If not, stop and report the outcome as unknown. If yes, wait with backoff and jitter, retry with the same idempotency key, and ask whether a definitive result arrived. If yes, the outcome is known. If no, including a 202, a 5xx, or an in-progress reply that is not a final result, loop back to the attempts and deadline check.</desc>
+  <rect width="840" height="570" rx="12" fill="#ffffff"/>
+  <text x="24" y="32" font-family="sans-serif" font-size="16" fill="#111111">Deciding whether to retry after a timeout</text>
+
+  <defs>
+    <marker id="rd-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="m1 1 5 3-5 3" fill="none" stroke="#111111" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111111">
+    <rect x="290" y="54" width="260" height="44" rx="4" fill="#d9d9d9" stroke="#111111"/>
+    <text x="420" y="81">Timeout: no reply yet</text>
+
+    <rect x="290" y="134" width="260" height="56" rx="4" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
+    <text x="420" y="157">Is the operation covered by a</text>
+    <text x="420" y="174">server-enforced idempotency contract?</text>
+
+    <rect x="40" y="136" width="210" height="52" rx="4" fill="#f0f0f0" stroke="#111111" stroke-dasharray="5 3"/>
+    <text x="145" y="157">Do not retry blindly.</text>
+    <text x="145" y="174">Report: outcome unknown.</text>
+
+    <rect x="290" y="228" width="260" height="44" rx="4" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
+    <text x="420" y="255">Attempts and deadline remain?</text>
+
+    <rect x="590" y="224" width="210" height="52" rx="4" fill="#f0f0f0" stroke="#111111" stroke-dasharray="5 3"/>
+    <text x="695" y="245">Stop. Report: outcome</text>
+    <text x="695" y="262">unknown, not "failed".</text>
+
+    <rect x="290" y="312" width="260" height="44" rx="4" fill="#f0f0f0" stroke="#111111"/>
+    <text x="420" y="339">Wait: backoff plus jitter</text>
+
+    <rect x="290" y="394" width="260" height="44" rx="4" fill="#f0f0f0" stroke="#111111"/>
+    <text x="420" y="421">Retry with the same idempotency key</text>
+
+    <rect x="290" y="476" width="260" height="44" rx="4" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
+    <text x="420" y="503">Definitive result received?</text>
+
+    <rect x="590" y="476" width="210" height="44" rx="4" fill="#d9d9d9" stroke="#111111"/>
+    <text x="695" y="494">Done: result known</text>
+    <text x="695" y="510">(success or final failure)</text>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#rd-arrow)">
+    <path d="M420 98V134"/>
+    <path d="M290 162H250"/>
+    <path d="M420 190V228"/>
+    <path d="M550 250H590"/>
+    <path d="M420 272V312"/>
+    <path d="M420 356V394"/>
+    <path d="M420 438V476"/>
+    <path d="M550 498H590"/>
+    <path d="M290 498H262V250H290" stroke-dasharray="6 4"/>
+  </g>
+
+  <g font-family="monospace" font-size="12" fill="#111111">
+    <text x="258" y="154">no</text>
+    <text x="430" y="213">yes</text>
+    <text x="558" y="242">no</text>
+    <text x="430" y="297">yes</text>
+    <text x="558" y="490">yes</text>
+    <text x="254" y="400" text-anchor="end">no / not final: loop back</text>
+  </g>
+
+  <rect x="24" y="538" width="792" height="1" fill="#111111"/>
+  <text x="24" y="558" font-family="sans-serif" font-size="11" fill="#333333">A 202, a 5xx, or an in-progress reply is not a final result. Running out of attempts leaves the outcome unknown, not failed.</text>
+</svg>

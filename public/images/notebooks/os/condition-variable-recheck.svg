@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="cv-title cv-desc" font-family="sans-serif" font-size="14">
+  <title id="cv-title">Why a condition wait must re-check its predicate</title>
+  <desc id="cv-desc">Three lanes over time. Consumer A locks, finds the queue empty, and waits, releasing the mutex and sleeping. The producer locks, pushes one item, signals, and unlocks; the signal makes A runnable but not running. Consumer B then locks, sees one item, pops it, and unlocks. A wakes, reacquires the mutex, re-checks the predicate, finds the queue empty again, and waits again. Notes say that wait releases the mutex and sleeps as one step, that the state can change between signal and return, and that a signal is not remembered if no one is waiting.</desc>
+  <defs>
+    <marker id="cv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">A wakeup is a hint. The predicate must be re-checked under the lock.</text>
+  <text x="40" y="74" fill="#111111">Time flows left to right.</text>
+
+  <text x="40" y="128" fill="#111111">Consumer A</text>
+  <text x="40" y="238" fill="#111111">Producer</text>
+  <text x="40" y="348" fill="#111111">Consumer B</text>
+
+  <rect x="140" y="90" width="150" height="64" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="152" y="114" fill="#111111">lock, queue empty</text>
+  <text x="152" y="134" fill="#111111">wait: unlock + sleep</text>
+  <line x1="290" y1="122" x2="648" y2="122" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="304" y="112" fill="#111111">asleep</text>
+
+  <rect x="310" y="200" width="150" height="64" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="322" y="224" fill="#111111">lock, push 1 item</text>
+  <text x="322" y="244" fill="#111111">signal, unlock</text>
+  <line x1="385" y1="200" x2="385" y2="124" stroke="#111111" stroke-width="1.5" marker-end="url(#cv-arrow)"/>
+  <text x="397" y="176" fill="#111111">A is now runnable, not running</text>
+
+  <rect x="480" y="310" width="150" height="64" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="492" y="334" fill="#111111">lock, count is 1</text>
+  <text x="492" y="354" fill="#111111">pop it, unlock</text>
+
+  <rect x="650" y="90" width="270" height="64" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="662" y="114" fill="#111111">wakes, reacquires the lock, re-checks:</text>
+  <text x="662" y="134" fill="#111111">queue empty again, so it waits again</text>
+
+  <line x1="40" y1="410" x2="920" y2="410" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="40" y="438" fill="#111111">wait releases the mutex and sleeps as one step, and reacquires the mutex before it returns.</text>
+  <text x="40" y="464" fill="#111111">State can change between the signal and A's return, so the test is a while loop, not an if.</text>
+  <text x="40" y="490" fill="#111111">A signal with no waiter is not stored. The shared state, such as the count, is what carries the information.</text>
+</svg>

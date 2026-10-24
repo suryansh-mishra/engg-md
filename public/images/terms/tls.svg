@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="tls-title tls-desc">
+  <title id="tls-title">TLS checks the named peer before it protects the records</title>
+  <desc id="tls-desc">A client that trusts certain root certificates and expects the name pay.demo.test sends a ClientHello to a server. The server replies with its certificate chain, a signature proving it holds the certified key, and a Finished message. The client runs three checks in order: the certificate chain leads to a trusted root and is valid, the certificate covers the expected name, and the signature proves possession of the key. If any check fails the client aborts before sending ordinary application data. If all pass, application data travels in authenticated encrypted records. This is a full certificate-authenticated handshake; a resumed PSK handshake need not repeat the certificate exchange, and 0-RTT early data is sent before the handshake completes. A footer notes that TLS does not decide whether the authenticated caller is allowed to perform an action.</desc>
+  <defs>
+    <marker id="tls-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">Encryption is only as good as the check on who holds the key</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="60" width="230" height="100" fill="#e8e8e8"/>
+      <rect x="700" y="60" width="230" height="100" fill="#ffffff"/>
+    </g>
+    <g font-size="15" font-weight="bold" text-anchor="middle">
+      <text x="145" y="86">Client</text>
+      <text x="815" y="86">Server</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="145" y="110">trusts a set of root CAs</text>
+      <text x="145" y="130">meant to reach pay.demo.test</text>
+      <text x="815" y="110">holds a private key and</text>
+      <text x="815" y="130">a certificate chain</text>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="262" y1="92" x2="696" y2="92" marker-end="url(#tls-arrow)"/>
+      <line x1="698" y1="136" x2="264" y2="136" marker-end="url(#tls-arrow)"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="480" y="84">ClientHello: offers key shares and cipher suites</text>
+      <text x="480" y="128">Certificate chain + CertificateVerify signature + Finished</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="200" width="290" height="96" fill="#ffffff"/>
+      <rect x="335" y="200" width="290" height="96" fill="#ffffff"/>
+      <rect x="640" y="200" width="290" height="96" fill="#ffffff"/>
+    </g>
+    <g font-size="14" font-weight="bold" text-anchor="middle">
+      <text x="175" y="224">1. Chain</text>
+      <text x="480" y="224">2. Name</text>
+      <text x="785" y="224">3. Possession</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="175" y="246">leads to a trusted root,</text>
+      <text x="175" y="266">signatures and dates valid</text>
+      <text x="480" y="246">certificate covers the name</text>
+      <text x="480" y="266">the client meant to reach</text>
+      <text x="785" y="246">signature proves the sender</text>
+      <text x="785" y="266">holds the certified key</text>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="320" y1="248" x2="331" y2="248" marker-end="url(#tls-arrow)"/>
+      <line x1="625" y1="248" x2="636" y2="248" marker-end="url(#tls-arrow)"/>
+      <line x1="145" y1="160" x2="145" y2="196" marker-end="url(#tls-arrow)"/>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none" stroke-dasharray="7 5">
+      <path d="M175 296 L175 330 L250 330"/>
+      <line x1="250" y1="330" x2="254" y2="330" marker-end="url(#tls-arrow)"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <path d="M785 296 L785 330 L700 330"/>
+      <line x1="700" y1="330" x2="696" y2="330" marker-end="url(#tls-arrow)"/>
+    </g>
+    <g stroke="#111111" stroke-width="2">
+      <rect x="256" y="314" width="210" height="64" fill="#ffffff" stroke-dasharray="7 5"/>
+      <rect x="494" y="314" width="204" height="64" fill="#e8e8e8"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="361" y="340" font-weight="bold">any check fails</text>
+      <text x="361" y="360">abort; no ordinary app data</text>
+      <text x="596" y="340" font-weight="bold">all pass</text>
+      <text x="596" y="360">AEAD records hide and verify</text>
+    </g>
+    <text x="30" y="398" font-size="13">Pictured: a full certificate-authenticated handshake. A resumed PSK handshake need not repeat it; 0-RTT data goes earlier.</text>
+    <text x="30" y="418" font-size="13" font-style="italic">TLS says which key holder you reached and keeps the bytes private and unaltered. Who may do what is a separate, application-level decision.</text>
+  </g>
+</svg>

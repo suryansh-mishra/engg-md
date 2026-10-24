@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dus-title dus-desc">
+  <title id="dus-title">Two creates race for one slug and the unique index decides</title>
+  <desc id="dus-desc">A sequence between creator A, creator B, and a links table with a unique index on the slug. Both creators generate the same random slug and send an insert. The table admits one row for creator A and reports a conflict with zero rows for creator B. Creator B generates a new random slug, inserts again, and succeeds. A box below describes the redirect path: look in the cache, otherwise read the database, answer with a temporary redirect. Disabling a link updates the database first and then drops the cache key. Each cached entry carries a valid-until time set from when the database was read, so a delayed refill after a disable is ignored; stale redirects end within the entry lifetime plus clock skew. Redirect responses are sent with a no-store cache directive.</desc>
+  <defs>
+    <marker id="dus-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Two creates generate the same slug: the unique index decides</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Illustrative sequence. The random generator makes collisions rare; only the index makes them impossible.</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="50" y="80" width="140" height="40" fill="#d9d9d9"/><text x="120" y="105" stroke="none">Creator A</text>
+    <rect x="390" y="80" width="140" height="40" fill="#d9d9d9"/><text x="460" y="105" stroke="none">Creator B</text>
+    <rect x="680" y="80" width="240" height="40" fill="#d9d9d9"/><text x="800" y="105" stroke="none">links, unique index on slug</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1" stroke-dasharray="3 4">
+    <line x1="120" y1="120" x2="120" y2="390"/>
+    <line x1="460" y1="120" x2="460" y2="390"/>
+    <line x1="800" y1="120" x2="800" y2="390"/>
+  </g>
+
+  <g font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="630" y="158">A: INSERT k3Fq9Zp</text>
+    <text x="630" y="198">B: INSERT k3Fq9Zp</text>
+    <text x="300" y="238">1 row inserted</text>
+    <text x="630" y="278">0 rows: conflict</text>
+    <text x="630" y="318">B retries: INSERT k3Fq9Zr</text>
+    <text x="630" y="358">1 row inserted</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dus-arrow)">
+    <line x1="120" y1="165" x2="798" y2="165"/>
+    <line x1="460" y1="205" x2="798" y2="205"/>
+    <line x1="800" y1="245" x2="122" y2="245"/>
+    <line x1="800" y1="285" x2="462" y2="285"/>
+    <line x1="460" y1="325" x2="798" y2="325"/>
+    <line x1="800" y1="365" x2="462" y2="365"/>
+  </g>
+
+  <rect x="30" y="398" width="900" height="126" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="420">Redirect: cache by slug; on a miss read the database. Answer 302 with Cache-Control: no-store.</text>
+    <text x="46" y="442">Cache entry = target + valid_until, where valid_until = when the database read began + T (not when the cache was written).</text>
+    <text x="46" y="464">A reader that stalls and refills after a disable writes an entry whose valid_until has passed; servers treat it as a miss.</text>
+    <text x="46" y="486">Disable: update the row, then delete the key. Redirects from earlier reads end by disable time + T, plus clock skew.</text>
+    <text x="46" y="508">A 301 or 308 stored by a browser cannot be recalled by the server at all.</text>
+  </g>
+</svg>

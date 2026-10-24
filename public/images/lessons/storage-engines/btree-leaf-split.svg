@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="bt-title" aria-describedby="bt-desc">
+  <title id="bt-title">A leaf split in three steps with a lagging parent</title>
+  <desc id="bt-desc">Three panels. First: a full leaf holding keys 10 20 30 40 and a right sibling holding 50 60 70, with a parent separator at 50. Second: inserting key 25 splits the full leaf into a left page with 10 20 25 and a new page with 30 40. The new page is reachable by a right-link but has no downlink in the parent yet, and a search for 35 reaches it by following the right-link because 35 is above the left page's high key of 30. Third: the parent receives separator 30 and gets a downlink to the new page. The parent may itself be full and split.</desc>
+  <defs>
+    <marker id="bt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">A split is several small steps, each leaving the tree searchable</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">
+    <text x="40" y="92">1. Before: leaf is full</text>
+    <text x="340" y="92">2. Split done, parent lagging</text>
+    <text x="640" y="92">3. Parent gets new separator</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#e0e0e0">
+    <rect x="110" y="120" width="140" height="34"/>
+    <rect x="410" y="120" width="140" height="34"/>
+    <rect x="710" y="120" width="140" height="34"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="180" y="142">separator 50</text>
+    <text x="480" y="142">separator 50</text>
+    <text x="780" y="142">separators 30, 50</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#f2f2f2">
+    <rect x="40" y="230" width="130" height="40"/>
+    <rect x="190" y="230" width="130" height="40"/>
+    <rect x="340" y="230" width="78" height="40"/>
+    <rect x="438" y="230" width="78" height="40"/>
+    <rect x="536" y="230" width="78" height="40"/>
+    <rect x="640" y="230" width="78" height="40"/>
+    <rect x="738" y="230" width="78" height="40"/>
+    <rect x="836" y="230" width="78" height="40"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="105" y="255">10 20 30 40</text>
+    <text x="255" y="255">50 60 70</text>
+    <text x="379" y="255">10 20 25</text>
+    <text x="477" y="255">30 40</text>
+    <text x="575" y="255">50 60 70</text>
+    <text x="679" y="255">10 20 25</text>
+    <text x="777" y="255">30 40</text>
+    <text x="875" y="255">50 60 70</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="105" y="288">L (full)</text>
+    <text x="255" y="288">R</text>
+    <text x="379" y="288">L</text>
+    <text x="477" y="288">L' (new)</text>
+    <text x="575" y="288">R</text>
+    <text x="679" y="288">L</text>
+    <text x="777" y="288">L'</text>
+    <text x="875" y="288">R</text>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#bt-arrow)">
+    <path d="M150 154 L105 228"/>
+    <path d="M210 154 L255 228"/>
+    <path d="M450 154 L379 228"/>
+    <path d="M510 154 L575 228"/>
+    <path d="M740 154 L679 228"/>
+    <path d="M780 154 L777 228"/>
+    <path d="M820 154 L875 228"/>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#bt-arrow)">
+    <path d="M170 250 H188"/>
+    <path d="M418 250 H436"/>
+    <path d="M516 250 H534"/>
+    <path d="M718 250 H736"/>
+    <path d="M816 250 H834"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="330">Insert 25 into [10 20 30 40]:</text>
+    <text x="40" y="350">no room, so the page must split.</text>
+    <text x="40" y="370">Keys below 50 are found in L.</text>
+
+    <text x="340" y="330">L keeps 10 20 25; L' gets 30 40.</text>
+    <text x="340" y="350">Search for 35: parent says L, but</text>
+    <text x="340" y="370">35 &gt; L's high key 30, so follow the</text>
+    <text x="340" y="390">right-link to L'. The key is found.</text>
+
+    <text x="640" y="330">Separator 30 is added to the parent.</text>
+    <text x="640" y="350">Keys 30 to 49 now reach L' directly.</text>
+    <text x="640" y="370">If the parent is full, it splits too,</text>
+    <text x="640" y="390">and so on up to the root.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="452">In a Lehman-Yao style tree such as PostgreSQL's nbtree, steps 2 and 3 are separate atomic actions.</text>
+    <text x="40" y="476">Long arrows from the parent: downlinks. Short horizontal arrows between leaves: right-links to the next sibling page.</text>
+    <text x="40" y="500">Pages show keys only. Search safety here depends on the right-link and high-key rules, not on one atomic multi-page write.</text>
+  </g>
+</svg>

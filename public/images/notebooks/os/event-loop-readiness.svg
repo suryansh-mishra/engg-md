@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ev-title ev-desc" font-family="sans-serif" font-size="14">
+  <title id="ev-title">An event loop and the cost of a blocking handler</title>
+  <desc id="ev-desc">Left: a loop of four steps. Wait for readiness, receive a list of ready descriptors, run a short handler that performs a nonblocking read or write and stops on EAGAIN, then return to waiting. Right: two timelines of the same loop. In the first, one handler blocks for 200 milliseconds and heartbeats and other connections wait. In the second, the same work is split into 20 millisecond slices and heartbeats continue. Bottom: three notes on readiness versus completion, level versus edge triggering, and regular files.</desc>
+  <defs>
+    <marker id="ev-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">One thread, many sockets: readiness drives the loop, and handlers must stay short.</text>
+
+  <text x="40" y="72" font-weight="bold" fill="#111111">The loop</text>
+  <rect x="40" y="86" width="190" height="44" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="52" y="113" fill="#111111">1. wait for readiness</text>
+  <rect x="250" y="86" width="190" height="44" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="262" y="113" fill="#111111">2. get ready fds</text>
+  <rect x="250" y="176" width="190" height="44" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="262" y="203" fill="#111111">3. short handler</text>
+  <rect x="40" y="176" width="190" height="44" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="52" y="203" fill="#111111">4. keep unsent bytes</text>
+  <line x1="230" y1="108" x2="248" y2="108" stroke="#111111" stroke-width="1.5" marker-end="url(#ev-arrow)"/>
+  <line x1="345" y1="130" x2="345" y2="174" stroke="#111111" stroke-width="1.5" marker-end="url(#ev-arrow)"/>
+  <line x1="248" y1="198" x2="232" y2="198" stroke="#111111" stroke-width="1.5" marker-end="url(#ev-arrow)"/>
+  <line x1="135" y1="174" x2="135" y2="132" stroke="#111111" stroke-width="1.5" marker-end="url(#ev-arrow)"/>
+  <text x="40" y="246" fill="#111111">Read or write until EAGAIN or the budget ends; never wait in a handler.</text>
+
+  <text x="500" y="72" font-weight="bold" fill="#111111">Same work, two handlers (time runs left to right)</text>
+  <text x="500" y="102" fill="#111111">One blocking handler</text>
+  <rect x="500" y="112" width="60" height="26" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="560" y="112" width="240" height="26" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <rect x="800" y="112" width="60" height="26" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="572" y="130" fill="#111111">200 ms: all else waits</text>
+  <text x="500" y="168" fill="#111111">Sliced into 20 ms steps</text>
+  <rect x="500" y="178" width="60" height="26" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="560" y="178" width="24" height="26" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <rect x="584" y="178" width="24" height="26" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="608" y="178" width="24" height="26" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <rect x="632" y="178" width="24" height="26" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="656" y="178" width="24" height="26" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <rect x="680" y="178" width="24" height="26" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="704" y="178" width="24" height="26" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <rect x="728" y="178" width="24" height="26" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="752" y="178" width="24" height="26" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <rect x="776" y="178" width="24" height="26" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="800" y="178" width="60" height="26" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="500" y="234" fill="#111111">White: other events and heartbeats. Gray: the slow job.</text>
+
+  <line x1="40" y1="268" x2="920" y2="268" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <rect x="40" y="288" width="280" height="190" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="316" font-weight="bold" fill="#111111">Readiness, not completion</text>
+  <text x="54" y="344" fill="#111111">Ready means the next call will</text>
+  <text x="54" y="366" fill="#111111">not block. It does not mean the</text>
+  <text x="54" y="388" fill="#111111">whole message arrived or the</text>
+  <text x="54" y="410" fill="#111111">whole buffer will be accepted.</text>
+  <text x="54" y="432" fill="#111111">Partial reads and writes are normal.</text>
+  <rect x="340" y="288" width="280" height="190" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="354" y="316" font-weight="bold" fill="#111111">Level and edge triggering</text>
+  <text x="354" y="344" fill="#111111">Level: reported while data remains.</text>
+  <text x="354" y="366" fill="#111111">Edge (EPOLLET): reported on change.</text>
+  <text x="354" y="388" fill="#111111">Drain to EAGAIN within a budget; if</text>
+  <text x="354" y="410" fill="#111111">cut off, keep the fd on a ready list</text>
+  <text x="354" y="432" fill="#111111">or data waits with no further event.</text>
+  <rect x="640" y="288" width="280" height="190" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="654" y="316" font-weight="bold" fill="#111111">Limits of readiness APIs</text>
+  <text x="654" y="344" fill="#111111">Linux epoll rejects regular files</text>
+  <text x="654" y="366" fill="#111111">and directories (EPERM). File I/O</text>
+  <text x="654" y="388" fill="#111111">may still block in a handler. Use a</text>
+  <text x="654" y="410" fill="#111111">thread pool or asynchronous file</text>
+  <text x="654" y="432" fill="#111111">I/O for disk work.</text>
+</svg>

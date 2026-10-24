@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="cidr-title cidr-desc">
+  <title id="cidr-title">A CIDR prefix splits an address into fixed and free bits, and routers pick the longest match</title>
+  <desc id="cidr-desc">The address 10.1.4.0/22 is shown as 32 bits in four octets: 00001010, 00000001, 00000100 and 00000000. The first 22 bits are the fixed network part and the last 10 bits are host bits that vary, giving 2 to the power 10, or 1024, addresses from 10.1.4.0 to 10.1.7.255. A check below shows 10.1.5.0/22 is not a valid block start because its host bits contain a 1; the block containing it starts at 10.1.4.0. A second panel shows four routes, 0.0.0.0/0, 10.0.0.0/8, 10.1.0.0/16 and 10.1.4.0/22. The destination 10.1.5.9 matches all four and the longest prefix, the /22, wins. The destination 10.1.9.9 matches the first three and the /16 wins.</desc>
+  <defs>
+    <marker id="cidr-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">10.1.4.0/22: 22 bits are fixed, 10 bits vary</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="56" width="210" height="46" fill="#ffffff"/>
+      <rect x="255" y="56" width="210" height="46" fill="#ffffff"/>
+      <rect x="480" y="56" width="157.5" height="46" fill="#ffffff"/>
+      <rect x="637.5" y="56" width="52.5" height="46" fill="#e8e8e8"/>
+      <rect x="705" y="56" width="210" height="46" fill="#e8e8e8"/>
+    </g>
+    <g font-family="monospace" font-size="20" text-anchor="middle">
+      <text x="135" y="86">00001010</text>
+      <text x="360" y="86">00000001</text>
+      <text x="558" y="86">000001</text>
+      <text x="664" y="86">00</text>
+      <text x="810" y="86">00000000</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="135" y="120">10</text>
+      <text x="360" y="120">1</text>
+      <text x="585" y="120">4</text>
+      <text x="810" y="120">0</text>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <path d="M30 132 L30 140 L637 140 L637 132"/>
+      <path d="M640 132 L640 140 L915 140 L915 132" stroke-dasharray="7 5"/>
+    </g>
+    <g font-size="14" font-weight="bold" text-anchor="middle">
+      <text x="334" y="160">22 network bits: same for every address in the block</text>
+      <text x="778" y="160">10 host bits: 2^10 = 1,024 addresses</text>
+    </g>
+    <text x="30" y="182" font-size="13">First address 10.1.4.0, last address 10.1.7.255. Mask 255.255.252.0. A larger prefix number means a smaller block.</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="206" width="420" height="150" fill="#ffffff"/>
+      <rect x="480" y="206" width="450" height="150" fill="#ffffff"/>
+    </g>
+    <text x="240" y="230" font-size="14" font-weight="bold" text-anchor="middle">Is 10.1.5.0/22 a valid block start?</text>
+    <g font-size="13" text-anchor="middle">
+      <text x="240" y="256" font-family="monospace" font-size="15">third octet 5 = 00000101</text>
+      <text x="240" y="278" font-family="monospace" font-size="15">network 000001 | host 01</text>
+      <text x="240" y="304">host bits are not all zero, so no</text>
+      <text x="240" y="324">the block holding it starts at 10.1.4.0/22</text>
+    </g>
+
+    <text x="705" y="230" font-size="14" font-weight="bold" text-anchor="middle">Routes overlap; the longest matching prefix wins</text>
+    <g font-size="13">
+      <text x="498" y="256" font-family="monospace">0.0.0.0/0     default gateway</text>
+      <text x="498" y="276" font-family="monospace">10.0.0.0/8    corp core</text>
+      <text x="498" y="296" font-family="monospace">10.1.0.0/16   site 1</text>
+      <text x="498" y="316" font-family="monospace">10.1.4.0/22   lab VLAN</text>
+      <text x="498" y="340">10.1.5.9 matches all four: lab VLAN. 10.1.9.9 matches three: site 1.</text>
+    </g>
+
+    <text x="30" y="392" font-size="13">The notation says nothing about who may talk to whom, and cloud platforms may reserve some addresses of a block.</text>
+    <text x="30" y="414" font-size="13" font-style="italic">Arithmetic in the example program, cidr.c; no packets are sent.</text>
+  </g>
+</svg>

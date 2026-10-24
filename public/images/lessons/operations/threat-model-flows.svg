@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ops-threat-title ops-threat-desc">
+  <title id="ops-threat-title">A small data flow diagram with a trust boundary</title>
+  <desc id="ops-threat-desc">A client outside a dashed trust boundary sends requests (flow 1) to an API inside it. The API calls a service (flow 2). The service reads and writes a database (flow 3) and reads credentials from a secrets store (flow 4). A panel lists a defensive question for each numbered flow about identity and abuse limits, tenant checks, least privilege, and secret handling.</desc>
+  <defs>
+    <marker id="ops-threat-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Draw the flows, mark the boundary, ask what can go wrong</text>
+
+  <rect x="270" y="70" width="660" height="250" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="284" y="92" font-family="sans-serif" font-size="13" fill="#111111">Trust boundary: components your team operates</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle" font-weight="bold">
+    <rect x="30" y="150" width="180" height="70" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+    <text x="120" y="190">Client</text>
+    <rect x="310" y="150" width="140" height="70" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="380" y="190">API</text>
+    <rect x="520" y="150" width="140" height="70" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="590" y="190">Service</text>
+    <rect x="730" y="150" width="170" height="70" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="815" y="190">Database</text>
+    <rect x="520" y="255" width="140" height="50" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="590" y="285">Secrets store</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none">
+    <path d="M210 185H306" marker-end="url(#ops-threat-arrow)"/>
+    <path d="M450 185H516" marker-end="url(#ops-threat-arrow)"/>
+    <path d="M660 185H726" marker-end="url(#ops-threat-arrow)"/>
+    <path d="M590 220V251" marker-end="url(#ops-threat-arrow)"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle" font-weight="bold">
+    <text x="258" y="176">1</text>
+    <text x="483" y="176">2</text>
+    <text x="693" y="176">3</text>
+    <text x="606" y="242" text-anchor="start">4</text>
+  </g>
+
+  <rect x="30" y="350" width="900" height="155" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="376" font-size="15" font-weight="bold">At each flow ask: what can go wrong, what will we do about it, and did that work?</text>
+    <text x="48" y="402" font-size="13">1  Identity and abuse: who is calling, and how much may they ask for?</text>
+    <text x="48" y="424" font-size="13">2  Tenant checks and budgets: is this caller allowed this record, and within its own capacity share?</text>
+    <text x="48" y="446" font-size="13">3  Least privilege: does the service account hold only the access it needs?</text>
+    <text x="48" y="468" font-size="13">4  Secrets: who can read them, how are they rotated, and how is use detected?</text>
+  </g>
+</svg>

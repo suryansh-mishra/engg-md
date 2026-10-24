@@ -1,0 +1,8 @@
+---
+interface Props { resource: string; title: string; }
+const { resource, title } = Astro.props;
+---
+<label class="completion-control" title={`Mark ${title} as read`}>
+  <input type="checkbox" data-completion-resource={resource} aria-label={`Mark ${title} as read`} disabled />
+  <span class="visually-hidden">Read</span>
+</label>

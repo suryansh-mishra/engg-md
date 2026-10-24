@@ -1,0 +1,67 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ReadingTools from '../../components/ReadingTools.astro';
+import Connections from '../../components/Connections.astro';
+import Icon from '../../components/Icon.astro';
+import { sectionIcon } from '../../data/icons';
+import { publishedTerms } from '../../data/notebook-content';
+import '../../styles/lesson.css';
+import '../../styles/terms.css';
+
+export function getStaticPaths() {
+  return publishedTerms.map((note) => ({ params: { slug: note.slug }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content, frontmatter } = note.document;
+const DeepContent = note.deepDive?.Content;
+const outline = note.deepDive?.getHeadings().filter((heading) => heading.depth === 2 && heading.text !== 'Footnotes') ?? [];
+const index = publishedTerms.findIndex((term) => term.slug === note.slug);
+const previous = publishedTerms[index - 1];
+const next = publishedTerms[index + 1];
+---
+<Layout title={frontmatter.title} description={frontmatter.description} personalTools>
+  <div class="container term-reader">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Notebook</a><span>/</span><a href="/terms/">Term Refreshers</a><span>/</span><span aria-current="page">{note.groupTitle}</span></nav>
+    <header class="notebook-header term-header">
+      <p class="eyebrow"><Icon name={sectionIcon(note.groupSlug)} size={16} /> TERM REFRESHER / {note.groupTitle.toUpperCase()}</p>
+      <h1>{frontmatter.title}</h1>
+      <p class="intro-copy">{note.deepDive?.frontmatter.description ?? frontmatter.description}</p>
+    </header>
+    <ReadingTools resource={`/terms/${note.slug}/`} title={frontmatter.title} />
+    <nav class="term-depth-nav" aria-label="Reference depth">
+      <a href="#definition"><Icon name="book" size={16} /><span>01</span>Definition</a>
+      {DeepContent && <a href="#deep-dive"><Icon name="code" size={16} /><span>02</span>Deep dive</a>}
+      {note.deepDive && <span class="term-reading-time">{note.deepDive.frontmatter.readingTime} read</span>}
+    </nav>
+    <div class="reading-layout term-reading-layout">
+      <div class="term-main" data-reading-root>
+        <section id="definition" class="term-definition-card" aria-labelledby="definition-heading">
+          <h2 id="definition-heading" class="eyebrow">01 / THE DEFINITION</h2>
+          <article class="lesson-prose notebook-prose" aria-label={`${frontmatter.title} reference`}><Content /></article>
+        </section>
+        {DeepContent && <section id="deep-dive" class="term-deep-section" aria-labelledby="deep-dive-heading">
+          <div class="term-deep-heading"><p class="eyebrow">02 / UNDER THE SURFACE</p><h2 id="deep-dive-heading">Deep dive</h2></div>
+          <article class="lesson-prose term-deep-dive" aria-label={`${frontmatter.title} deep dive`}><DeepContent /></article>
+        </section>}
+      </div>
+      <aside class="reading-sidebar term-sidebar">
+        <nav aria-label="On this page"><p class="eyebrow">INSIDE THIS TERM</p><ol>
+          <li><a href="#definition">The definition</a></li>
+          {DeepContent && <li><a href="#deep-dive">The deep dive</a></li>}
+          {outline.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+        </ol></nav>
+        <div class="reading-note"><p>Read the code. Trace the diagram. Follow the references.</p></div>
+      </aside>
+    </div>
+    <Connections resource={`/terms/${note.slug}/`} />
+    <nav class="lesson-pagination term-pagination" aria-label="Term navigation">
+      {previous
+        ? <a class="pagination-link" href={`/terms/${previous.slug}/`} rel="prev"><span class="eyebrow">← PREVIOUS TERM</span><span>{previous.document.frontmatter.title}</span></a>
+        : <a class="pagination-link" href="/terms/"><span class="eyebrow">← ALL TERMS</span><span>Term Refreshers</span></a>}
+      {next
+        ? <a class="pagination-link next" href={`/terms/${next.slug}/`} rel="next"><span class="eyebrow">NEXT TERM →</span><span>{next.document.frontmatter.title}</span></a>
+        : <a class="pagination-link next" href="/terms/"><span class="eyebrow">ALL TERMS ↗</span><span>Term Refreshers</span></a>}
+    </nav>
+  </div>
+</Layout>

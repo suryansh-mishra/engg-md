@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="840" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">A response can spend more time waiting than computing</title>
+  <desc id="desc">Invented, sequential timing intervals add to 50 milliseconds: outbound network 10, application handling 4, database round trip 24, JSON encoding 2, and return network 10. The application's own CPU work is 6 milliseconds.</desc>
+  <defs><clipPath id="bar"><rect x="40" y="108" width="760" height="46" rx="7"/></clipPath></defs>
+  <rect width="840" height="310" rx="8" fill="#f5f6ed"/>
+  <text x="28" y="33" font-family="Georgia,serif" font-size="22" fill="#28392e">One response, five sequential intervals.</text>
+  <text x="29" y="59" font-family="monospace" font-size="10" fill="#687363">03 / ILLUSTRATIVE VALUES · WARM CONNECTIONS · NO BROWSER RENDERING</text>
+  <g clip-path="url(#bar)">
+    <rect x="40" y="108" width="152" height="46" fill="#dde4cf"/>
+    <rect x="192" y="108" width="60.8" height="46" fill="#234737"/>
+    <rect x="252.8" y="108" width="364.8" height="46" fill="#aabf8a"/>
+    <rect x="617.6" y="108" width="30.4" height="46" fill="#234737"/>
+    <rect x="648" y="108" width="152" height="46" fill="#dde4cf"/>
+  </g>
+  <g text-anchor="middle" font-family="monospace" font-size="12">
+    <text x="116" y="136" fill="#36533b">10 ms</text><text x="222.4" y="136" fill="#f5f7ed">4</text>
+    <text x="435.2" y="136" fill="#28392e">24 ms</text><text x="632.8" y="136" fill="#f5f7ed">2</text><text x="724" y="136" fill="#36533b">10 ms</text>
+  </g>
+  <path d="M40 161v6m152-6v6m60.8-6v6m364.8-6v6m30.4-6v6m152-6v6" stroke="#879777"/>
+  <g font-family="monospace" font-size="9" fill="#687363" text-anchor="middle">
+    <text x="40" y="185">0</text><text x="192" y="185">10</text><text x="252.8" y="185">14</text><text x="617.6" y="185">38</text><text x="648" y="185">40</text><text x="800" y="185" text-anchor="end">50 ms</text>
+  </g>
+  <g font-family="sans-serif" font-size="11" fill="#4f6349">
+    <rect x="40" y="220" width="9" height="9" rx="2" fill="#dde4cf" stroke="#c2ccb2"/><text x="58" y="228">Outbound network · 10 ms</text>
+    <rect x="300" y="220" width="9" height="9" rx="2" fill="#234737"/><text x="318" y="228">Application CPU · 4 ms</text>
+    <rect x="560" y="220" width="9" height="9" rx="2" fill="#aabf8a"/><text x="578" y="228">Database round trip · 24 ms</text>
+    <rect x="40" y="247" width="9" height="9" rx="2" fill="#234737"/><text x="58" y="255">JSON encoding CPU · 2 ms</text>
+    <rect x="300" y="247" width="9" height="9" rx="2" fill="#dde4cf" stroke="#c2ccb2"/><text x="318" y="255">Return network · 10 ms</text>
+  </g>
+  <text x="40" y="289" font-family="monospace" font-size="10" fill="#36533b">TOTAL RESPONSE LATENCY: 50 ms</text>
+  <text x="800" y="289" text-anchor="end" font-family="monospace" font-size="10" fill="#36533b">APPLICATION CPU: 4 + 2 = 6 ms</text>
+</svg>

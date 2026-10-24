@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="pt-title pt-desc" font-family="sans-serif" font-size="14">
+  <title id="pt-title">Triage by resource: signal, confirmation, and a common confusion</title>
+  <desc id="pt-desc">A symptom box at the top, slow responses or low throughput, with arrows to three columns for CPU, memory, and I/O. Each column lists a signal to look for, a way to confirm it, and a common confusion. CPU: runnable threads and throttling, confirm with pressure-stall or cgroup throttle counters, confusion is that low average utilization can hide a quota cap. Memory: major faults, swap, reclaim, and OOM events, confirm with fault and reclaim counters, confusion is that free memory and process size are not the same as pressure. I/O: blocked tasks and device queue time, confirm with pressure-stall and device statistics, confusion is that a high wait percentage does not by itself prove a disk problem. A bottom band says to read host and per-cgroup views, compare to a baseline, and change one thing at a time.</desc>
+  <defs>
+    <marker id="pt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">Start from the symptom, then ask each resource the same three questions</text>
+
+  <rect x="280" y="56" width="400" height="44" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="300" y="83" fill="#111111">Symptom: slow responses or low throughput</text>
+  <line x1="400" y1="100" x2="170" y2="130" stroke="#111111" stroke-width="1.5" marker-end="url(#pt-arrow)"/>
+  <line x1="480" y1="100" x2="480" y2="130" stroke="#111111" stroke-width="1.5" marker-end="url(#pt-arrow)"/>
+  <line x1="560" y1="100" x2="790" y2="130" stroke="#111111" stroke-width="1.5" marker-end="url(#pt-arrow)"/>
+
+  <rect x="40" y="132" width="280" height="270" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="56" y="160" font-weight="bold" fill="#111111">CPU</text>
+  <text x="56" y="188" font-weight="bold" fill="#111111">Signal</text>
+  <text x="56" y="208" fill="#111111">More runnable threads than CPUs;</text>
+  <text x="56" y="228" fill="#111111">cgroup throttling.</text>
+  <text x="56" y="256" font-weight="bold" fill="#111111">Confirm</text>
+  <text x="56" y="276" fill="#111111">CPU pressure; throttled counters;</text>
+  <text x="56" y="296" fill="#111111">run-queue delay per thread.</text>
+  <text x="56" y="324" font-weight="bold" fill="#111111">Common confusion</text>
+  <text x="56" y="344" fill="#111111">Low average use can hide a quota</text>
+  <text x="56" y="364" fill="#111111">cap that stalls in bursts.</text>
+
+  <rect x="340" y="132" width="280" height="270" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="356" y="160" font-weight="bold" fill="#111111">Memory</text>
+  <text x="356" y="188" font-weight="bold" fill="#111111">Signal</text>
+  <text x="356" y="208" fill="#111111">Major faults, swap-in, reclaim,</text>
+  <text x="356" y="228" fill="#111111">limit or OOM events.</text>
+  <text x="356" y="256" font-weight="bold" fill="#111111">Confirm</text>
+  <text x="356" y="276" fill="#111111">Memory pressure; fault and reclaim</text>
+  <text x="356" y="296" fill="#111111">counters; cgroup memory events.</text>
+  <text x="356" y="324" font-weight="bold" fill="#111111">Common confusion</text>
+  <text x="356" y="344" fill="#111111">Process size and free memory are</text>
+  <text x="356" y="364" fill="#111111">not pressure. Minor faults are cheap.</text>
+
+  <rect x="640" y="132" width="280" height="270" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="656" y="160" font-weight="bold" fill="#111111">I/O</text>
+  <text x="656" y="188" font-weight="bold" fill="#111111">Signal</text>
+  <text x="656" y="208" fill="#111111">Tasks blocked in uninterruptible</text>
+  <text x="656" y="228" fill="#111111">sleep; long device queue times.</text>
+  <text x="656" y="256" font-weight="bold" fill="#111111">Confirm</text>
+  <text x="656" y="276" fill="#111111">I/O pressure; per-device latency</text>
+  <text x="656" y="296" fill="#111111">and queue statistics.</text>
+  <text x="656" y="324" font-weight="bold" fill="#111111">Common confusion</text>
+  <text x="656" y="344" fill="#111111">Idle-wait percentages are not a</text>
+  <text x="656" y="364" fill="#111111">reliable proof of a slow disk.</text>
+
+  <rect x="40" y="428" width="880" height="80" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="56" y="456" font-weight="bold" fill="#111111">Discipline</text>
+  <text x="56" y="480" fill="#111111">Read host and per-cgroup views, compare with a baseline, form one hypothesis, change one thing, and</text>
+  <text x="56" y="500" fill="#111111">measure again. A counter that moved is evidence of a mechanism, not yet of the cause.</text>
+</svg>

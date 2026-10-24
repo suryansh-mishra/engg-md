@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ops-signals-title ops-signals-desc">
+  <title id="ops-signals-title">Three signals describe one request in different ways</title>
+  <desc id="ops-signals-desc">A request passing through a frontend, an API, and a database is described by three signals. Metrics are aggregated counts and histograms that show whether and how widely something is wrong. Logs are structured events that show what happened in one case. Traces are spans linked by a trace id that show where time went across services. Shared identifiers such as trace id and request id join the three.</desc>
+  <defs>
+    <marker id="ops-signals-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Three signals describe one request in different ways</text>
+
+  <rect x="30" y="62" width="900" height="44" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="480" y="90" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#111111">One request: frontend, then API, then database</text>
+
+  <path d="M170 106V136" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-signals-arrow)"/>
+  <path d="M480 106V136" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-signals-arrow)"/>
+  <path d="M790 106V136" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-signals-arrow)"/>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="30" y="140" width="280" height="250" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="46" y="170" font-size="16" font-weight="bold">Metrics</text>
+    <text x="46" y="204" font-weight="bold">Answers</text>
+    <text x="46" y="224">Is it broken, and how widely?</text>
+    <text x="46" y="256" font-weight="bold">Shape</text>
+    <text x="46" y="276">Counts and histograms by label</text>
+    <text x="46" y="308" font-weight="bold">Cost grows with</text>
+    <text x="46" y="328">Distinct label combinations</text>
+    <text x="46" y="360" font-weight="bold">Blind spot</text>
+    <text x="46" y="380">Which request, and why</text>
+
+    <rect x="340" y="140" width="280" height="250" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="356" y="170" font-size="16" font-weight="bold">Logs</text>
+    <text x="356" y="204" font-weight="bold">Answers</text>
+    <text x="356" y="224">What happened in this case?</text>
+    <text x="356" y="256" font-weight="bold">Shape</text>
+    <text x="356" y="276">Structured event per work unit</text>
+    <text x="356" y="308" font-weight="bold">Cost grows with</text>
+    <text x="356" y="328">Volume and number of fields</text>
+    <text x="356" y="360" font-weight="bold">Blind spot</text>
+    <text x="356" y="380">Cross-service order without an id</text>
+
+    <rect x="650" y="140" width="280" height="250" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="666" y="170" font-size="16" font-weight="bold">Traces</text>
+    <text x="666" y="204" font-weight="bold">Answers</text>
+    <text x="666" y="224">Where did the time go?</text>
+    <text x="666" y="256" font-weight="bold">Shape</text>
+    <text x="666" y="276">Spans linked by a trace id</text>
+    <text x="666" y="308" font-weight="bold">Cost grows with</text>
+    <text x="666" y="328">Number of traces kept</text>
+    <text x="666" y="360" font-weight="bold">Blind spot</text>
+    <text x="666" y="380">Requests that were not sampled</text>
+  </g>
+
+  <path d="M170 390V424" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M480 390V424" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M790 390V424" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="30" y="424" width="900" height="72" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <text x="480" y="452" font-size="15" font-weight="bold">Shared identifiers join them</text>
+    <text x="480" y="476" font-size="13">trace id, request id, service name, deploy version</text>
+  </g>
+</svg>

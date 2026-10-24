@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ele-title ele-desc">
+  <title id="ele-title">Raft election states and a stale leader</title>
+  <desc id="ele-desc">Left: a follower becomes a candidate when its election timeout expires, a candidate becomes leader with votes from a majority, a candidate returns to follower if it sees a current leader or a higher term, and a leader returns to follower if it sees a higher term. Right: server S1 is leader in term 3 and then pauses. S2 times out, becomes candidate in term 4, gets a vote from S3, and becomes leader. S1 resumes and still believes it leads in term 3, sends a message to S3, and S3 rejects it with term 4, so S1 becomes a follower.</desc>
+  <defs>
+    <marker id="ele-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Raft election: three roles, numbered terms</text>
+
+  <rect x="30" y="60" width="440" height="460" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="490" y="60" width="440" height="460" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <text x="46" y="86" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">Role changes on one server</text>
+  <text x="506" y="86" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">A paused leader is replaced</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="60" y="170" width="120" height="50" fill="#f0f0f0"/><text x="120" y="201" stroke="none">Follower</text>
+    <rect x="310" y="170" width="120" height="50" fill="#d9d9d9"/><text x="370" y="201" stroke="none">Candidate</text>
+    <rect x="185" y="340" width="120" height="50" fill="#f0f0f0"/><text x="245" y="371" stroke="none">Leader</text>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M180 195H310" marker-end="url(#ele-arrow)"/>
+    <path d="M370 220L270 340" marker-end="url(#ele-arrow)"/>
+    <path d="M370 170V122H120V170" marker-end="url(#ele-arrow)"/>
+    <path d="M185 365H120V220" marker-end="url(#ele-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="245" y="176" text-anchor="middle">election timeout</text>
+    <text x="245" y="214" text-anchor="middle">(no heartbeat)</text>
+    <text x="330" y="270">votes from a</text>
+    <text x="330" y="286">majority</text>
+    <text x="245" y="114" text-anchor="middle">sees a current leader or a higher term</text>
+    <text x="112" y="290" text-anchor="end">sees a</text>
+    <text x="112" y="306" text-anchor="end">higher term</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="430">Each server votes for at most one candidate per term.</text>
+    <text x="46" y="452">Split vote: no majority, so timeouts fire again and a</text>
+    <text x="46" y="470">new term starts. Random timeouts make that rare.</text>
+    <text x="46" y="492">Leaders send heartbeats; followers reset their timers.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">
+    <text x="506" y="186">S1</text>
+    <text x="506" y="266">S3</text>
+    <text x="506" y="346">S2</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="540" y="158" width="100" height="44" fill="#f0f0f0"/>
+    <text x="590" y="177" stroke="none">leader,</text><text x="590" y="192" stroke="none">term 3</text>
+    <rect x="640" y="158" width="100" height="44" fill="#ffffff" stroke-dasharray="5 4"/>
+    <text x="690" y="185" stroke="none">paused</text>
+    <rect x="740" y="158" width="100" height="44" fill="#d9d9d9"/>
+    <text x="790" y="177" stroke="none">still thinks it</text><text x="790" y="192" stroke="none">leads, term 3</text>
+    <rect x="840" y="158" width="80" height="44" fill="#f0f0f0"/>
+    <text x="880" y="177" stroke="none">follower,</text><text x="880" y="192" stroke="none">term 4</text>
+
+    <rect x="540" y="238" width="380" height="44" fill="#ffffff"/>
+    <text x="730" y="265" stroke="none">follower (votes once in term 4)</text>
+
+    <rect x="540" y="318" width="110" height="44" fill="#f0f0f0"/>
+    <text x="595" y="345" stroke="none">follower</text>
+    <rect x="650" y="318" width="90" height="44" fill="#d9d9d9"/>
+    <text x="695" y="337" stroke="none">candidate,</text><text x="695" y="352" stroke="none">term 4</text>
+    <rect x="740" y="318" width="180" height="44" fill="#f0f0f0"/>
+    <text x="830" y="345" stroke="none">leader, term 4</text>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M695 282V318" marker-end="url(#ele-arrow)"/>
+    <path d="M775 202V238" marker-end="url(#ele-arrow)"/>
+    <path d="M850 238V202" marker-end="url(#ele-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="11" fill="#111111">
+    <text x="705" y="304">vote for S2</text>
+    <text x="767" y="224" text-anchor="end">AppendEntries, term 3</text>
+    <text x="858" y="218">rejected:</text>
+    <text x="858" y="231">term 4</text>
+  </g>
+
+  <rect x="506" y="392" width="408" height="112" fill="#ffffff" stroke="#111111"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="518" y="414">Raft's own messages from S1 are rejected once</text>
+    <text x="518" y="432">a higher term is seen. But between resuming and</text>
+    <text x="518" y="450">hearing about term 4, S1 still believes it leads.</text>
+    <text x="518" y="472">Anything it does outside Raft, such as a write to</text>
+    <text x="518" y="490">a shared store, is not stopped by terms.</text>
+  </g>
+</svg>

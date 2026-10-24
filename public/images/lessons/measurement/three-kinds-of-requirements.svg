@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="tkr-title tkr-desc">
+  <title id="tkr-title">Feature, safety invariant, and operational target compared</title>
+  <desc id="tkr-desc">A three-column table for a library reservation service. Columns are feature, safety invariant, and operational target. Rows give an example, what a violation looks like, and how each is checked.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111" stroke="none">
+    <g stroke="#111111" stroke-width="1.5">
+      <rect x="40" y="30" width="280" height="50" fill="#e6e6e6"/>
+      <rect x="340" y="30" width="280" height="50" fill="#e6e6e6"/>
+      <rect x="640" y="30" width="280" height="50" fill="#e6e6e6"/>
+      <rect x="40" y="90" width="280" height="120" fill="#ffffff"/>
+      <rect x="340" y="90" width="280" height="120" fill="#ffffff"/>
+      <rect x="640" y="90" width="280" height="120" fill="#ffffff"/>
+      <rect x="40" y="220" width="280" height="140" fill="#ffffff"/>
+      <rect x="340" y="220" width="280" height="140" fill="#ffffff"/>
+      <rect x="640" y="220" width="280" height="140" fill="#ffffff"/>
+      <rect x="40" y="370" width="280" height="140" fill="#ffffff"/>
+      <rect x="340" y="370" width="280" height="140" fill="#ffffff"/>
+      <rect x="640" y="370" width="280" height="140" fill="#ffffff"/>
+    </g>
+
+    <g font-size="18" font-weight="bold" text-anchor="middle">
+      <text x="180" y="62">Feature</text>
+      <text x="480" y="62">Safety invariant</text>
+      <text x="780" y="62">Operational target</text>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="54" y="112">Example</text>
+      <text x="354" y="112">Example</text>
+      <text x="654" y="112">Example</text>
+      <text x="54" y="242">Looks violated when</text>
+      <text x="354" y="242">Looks violated when</text>
+      <text x="654" y="242">Looks violated when</text>
+      <text x="54" y="392">Checked by</text>
+      <text x="354" y="392">Checked by</text>
+      <text x="654" y="392">Checked by</text>
+    </g>
+
+    <g font-size="15">
+      <text x="54" y="140">Reserve a copy of a book.</text>
+      <text x="54" y="162">Cancel a reservation.</text>
+
+      <text x="354" y="140">A physical copy has at most</text>
+      <text x="354" y="162">one active reservation.</text>
+
+      <text x="654" y="140">99% of catalog reads finish in</text>
+      <text x="654" y="162">under 300 ms over 28 days</text>
+      <text x="654" y="184">(example value).</text>
+
+      <text x="54" y="270">The action cannot be done, or</text>
+      <text x="54" y="292">it gives the wrong result.</text>
+
+      <text x="354" y="270">Any reachable state makes it</text>
+      <text x="354" y="292">false, even briefly, even</text>
+      <text x="354" y="314">after a retry or a crash.</text>
+
+      <text x="654" y="270">The measured ratio is below</text>
+      <text x="654" y="292">the target for the stated</text>
+      <text x="654" y="314">population and window.</text>
+
+      <text x="54" y="420">A scenario test of the</text>
+      <text x="54" y="442">workflow.</text>
+
+      <text x="354" y="420">A rule enforced where</text>
+      <text x="354" y="442">concurrent changes meet,</text>
+      <text x="354" y="464">plus tests with races and</text>
+      <text x="354" y="486">retries.</text>
+
+      <text x="654" y="420">Measurement with a defined</text>
+      <text x="654" y="442">numerator, denominator,</text>
+      <text x="654" y="464">and window.</text>
+    </g>
+  </g>
+</svg>

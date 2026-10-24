@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dcn-title dcn-desc">
+  <title id="dcn-title">Nearby search: a conservative cover proposes candidates, the exact filter decides</title>
+  <desc id="dcn-desc">On the left, seven hexagonal cells. A query point Q sits in cell A near the edge shared with cell B. A dashed circle of radius R around Q reaches into B, and a solid polygon contains the circle. Six cells that overlap the polygon are shaded gray and one cell that does not is white. Place X in B is inside the circle. Place Y in B is outside the circle. Place Z is in the white cell and outside the circle, so its cell is not read. On the right, five steps: build a conservative cover of cells overlapping a polygon that contains the circle, or fall back to a PostGIS ST_DWithin query; read the place ids in those cells; re-read the authoritative rows and check status, report freshness and generation; apply an exact distance test in meters so X stays and Y is removed; sort nearest first and cut to 50. A note says a cover that can skip a needed cell is a bug no later step can fix, so query PostGIS directly if the cover cannot be proven, and that hard accuracy bounds add rather than take a maximum.</desc>
+  <defs>
+    <marker id="dcn-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-size="20" font-family="sans-serif" fill="#111111">A cover must be conservative; exact meters decide</text>
+  <text x="30" y="60" font-size="14" font-family="sans-serif" fill="#111111">Illustrative cells drawn flat. Real cell sizes differ by position, and there are pentagons.</text>
+
+  <rect x="30" y="80" width="390" height="376" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g stroke="#666666" stroke-width="1.5" fill="#d9d9d9">
+    <polygon points="210,240 261.96,270 261.96,330 210,360 158.04,330 158.04,270"/>
+    <polygon points="313.92,240 365.88,270 365.88,330 313.92,360 261.96,330 261.96,270"/>
+    <polygon points="261.96,150 313.92,180 313.92,240 261.96,270 210,240 210,180"/>
+    <polygon points="158.04,150 210,180 210,240 158.04,270 106.08,240 106.08,180"/>
+    <polygon points="106.08,240 158.04,270 158.04,330 106.08,360 54.12,330 54.12,270" fill="#ffffff"/>
+    <polygon points="158.04,330 210,360 210,420 158.04,450 106.08,420 106.08,360"/>
+    <polygon points="261.96,330 313.92,360 313.92,420 261.96,450 210,420 210,360"/>
+  </g>
+  <polygon points="315,329 274,370 216,370 175,329 175,271 216,230 274,230 315,271" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="245" cy="300" r="70" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <circle cx="245" cy="300" r="4" fill="#111111"/>
+  <circle cx="292" cy="282" r="5" fill="#111111"/>
+  <circle cx="345" cy="345" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="110" cy="300" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="104" font-weight="bold">One query on a cell grid</text>
+    <text x="206" y="346" font-weight="bold">A</text>
+    <text x="226" y="318" font-weight="bold">Q</text>
+    <text x="318" y="262" font-weight="bold">B</text>
+    <text x="300" y="286">X</text>
+    <text x="354" y="349">Y</text>
+    <text x="120" y="304">Z</text>
+    <text x="40" y="128" font-size="12">Circle: radius R. Solid polygon contains it.</text>
+    <text x="40" y="146" font-size="12">Gray cells overlap it. Y and Z lie outside R.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="450" y="84" width="480" height="58" fill="#ffffff"/>
+    <rect x="450" y="156" width="480" height="58" fill="#ffffff"/>
+    <rect x="450" y="228" width="480" height="58" fill="#ffffff"/>
+    <rect x="450" y="300" width="480" height="58" fill="#d9d9d9"/>
+    <rect x="450" y="372" width="480" height="58" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="462" y="106" font-weight="bold">1  Conservative cover</text>
+    <text x="462" y="127">cells overlapping a polygon that contains the circle, or fall back to ST_DWithin</text>
+    <text x="462" y="178" font-weight="bold">2  Read candidates</text>
+    <text x="462" y="199">place ids in those cells: X and Y both appear</text>
+    <text x="462" y="250" font-weight="bold">3  Re-read the rows</text>
+    <text x="462" y="271">status active, fresh report, current generation</text>
+    <text x="462" y="322" font-weight="bold">4  Exact filter</text>
+    <text x="462" y="343">geography distance in meters, at most R: X stays, Y is removed</text>
+    <text x="462" y="394" font-weight="bold">5  Sort and cut</text>
+    <text x="462" y="415">nearest first, at most 50, with distance and age shown</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dcn-arrow)">
+    <line x1="690" y1="142" x2="690" y2="154"/>
+    <line x1="690" y1="214" x2="690" y2="226"/>
+    <line x1="690" y1="286" x2="690" y2="298"/>
+    <line x1="690" y1="358" x2="690" y2="370"/>
+  </g>
+
+  <rect x="30" y="470" width="900" height="58" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="42" y="492">A cover that can skip a needed cell is a bug no later step can fix. If the cover cannot be proven, query PostGIS directly.</text>
+    <text x="42" y="512">Hard accuracy bounds add, not max. Location age and GPS error are data in the response.</text>
+  </g>
+</svg>

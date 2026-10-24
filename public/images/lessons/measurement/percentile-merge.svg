@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="pm-title pm-desc">
+  <title id="pm-title">Combining latency histograms instead of averaging percentiles</title>
+  <desc id="pm-desc">Illustrative latency histograms for two service instances. Instance A has 900 requests with its 95th percentile in the 100 ms bucket. Instance B has 100 requests with its 95th percentile in the 1000 ms bucket. Adding the bucket counts gives 1000 requests whose 95th percentile is in the 100 ms bucket. Averaging the two instance percentiles gives 550 ms, and a request-weighted average gives 190 ms; both are wrong.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+    <text x="40" y="30" font-size="18" font-weight="bold">Count of requests per latency bucket (illustrative); each cell shows count, then cumulative count</text>
+
+    <g stroke="#111111" stroke-width="1.5">
+      <rect x="230" y="46" width="80" height="34" fill="#e6e6e6"/>
+      <rect x="310" y="46" width="80" height="34" fill="#e6e6e6"/>
+      <rect x="390" y="46" width="80" height="34" fill="#e6e6e6"/>
+      <rect x="470" y="46" width="80" height="34" fill="#e6e6e6"/>
+      <rect x="550" y="46" width="80" height="34" fill="#e6e6e6"/>
+      <rect x="630" y="46" width="80" height="34" fill="#e6e6e6"/>
+      <rect x="720" y="46" width="200" height="34" fill="#e6e6e6"/>
+    </g>
+    <g font-size="14" font-weight="bold" text-anchor="middle">
+      <text x="270" y="68">≤ 25 ms</text><text x="350" y="68">≤ 50 ms</text><text x="430" y="68">≤ 100 ms</text>
+      <text x="510" y="68">≤ 250 ms</text><text x="590" y="68">≤ 1000 ms</text><text x="670" y="68">&gt; 1000 ms</text>
+      <text x="820" y="68">95th percentile</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="40" y="90" width="180" height="62"/>
+      <rect x="230" y="90" width="80" height="62"/><rect x="310" y="90" width="80" height="62"/>
+      <rect x="390" y="90" width="80" height="62" fill="#e6e6e6" stroke-width="4"/>
+      <rect x="470" y="90" width="80" height="62"/><rect x="550" y="90" width="80" height="62"/><rect x="630" y="90" width="80" height="62"/>
+      <rect x="720" y="90" width="200" height="62"/>
+
+      <rect x="40" y="160" width="180" height="62"/>
+      <rect x="230" y="160" width="80" height="62"/><rect x="310" y="160" width="80" height="62"/><rect x="390" y="160" width="80" height="62"/>
+      <rect x="470" y="160" width="80" height="62"/>
+      <rect x="550" y="160" width="80" height="62" fill="#e6e6e6" stroke-width="4"/>
+      <rect x="630" y="160" width="80" height="62"/>
+      <rect x="720" y="160" width="200" height="62"/>
+
+      <rect x="40" y="290" width="180" height="62"/>
+      <rect x="230" y="290" width="80" height="62"/><rect x="310" y="290" width="80" height="62"/>
+      <rect x="390" y="290" width="80" height="62" fill="#e6e6e6" stroke-width="4"/>
+      <rect x="470" y="290" width="80" height="62"/><rect x="550" y="290" width="80" height="62"/><rect x="630" y="290" width="80" height="62"/>
+      <rect x="720" y="290" width="200" height="62"/>
+    </g>
+
+    <g font-size="15" font-weight="bold">
+      <text x="52" y="118">Instance A</text>
+      <text x="52" y="188">Instance B</text>
+      <text x="52" y="318">All instances</text>
+    </g>
+    <g font-size="13">
+      <text x="52" y="138">900 requests</text>
+      <text x="52" y="208">100 requests</text>
+      <text x="52" y="338">1000 requests</text>
+    </g>
+
+    <g font-size="16" font-weight="bold" text-anchor="middle">
+      <text x="270" y="118">500</text><text x="350" y="118">340</text><text x="430" y="118">40</text><text x="510" y="118">15</text><text x="590" y="118">5</text><text x="670" y="118">0</text>
+      <text x="270" y="188">30</text><text x="350" y="188">30</text><text x="430" y="188">20</text><text x="510" y="188">10</text><text x="590" y="188">8</text><text x="670" y="188">2</text>
+      <text x="270" y="318">530</text><text x="350" y="318">370</text><text x="430" y="318">60</text><text x="510" y="318">25</text><text x="590" y="318">13</text><text x="670" y="318">2</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="270" y="140">cum 500</text><text x="350" y="140">cum 840</text><text x="430" y="140">cum 880</text><text x="510" y="140">cum 895</text><text x="590" y="140">cum 900</text><text x="670" y="140">cum 900</text>
+      <text x="270" y="210">cum 30</text><text x="350" y="210">cum 60</text><text x="430" y="210">cum 80</text><text x="510" y="210">cum 90</text><text x="590" y="210">cum 98</text><text x="670" y="210">cum 100</text>
+      <text x="270" y="340">cum 530</text><text x="350" y="340">cum 900</text><text x="430" y="340">cum 960</text><text x="510" y="340">cum 985</text><text x="590" y="340">cum 998</text><text x="670" y="340">cum 1000</text>
+    </g>
+    <g font-size="13">
+      <text x="730" y="112">rank 855 of 900: first</text>
+      <text x="730" y="132">cum ≥ 855 is ≤ 100 ms</text>
+      <text x="730" y="182">rank 95 of 100: first</text>
+      <text x="730" y="202">cum ≥ 95 is ≤ 1000 ms</text>
+      <text x="730" y="312">rank 950 of 1000: first</text>
+      <text x="730" y="332">cum ≥ 950 is ≤ 100 ms</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="#111111">
+      <line x1="130" y1="228" x2="130" y2="278" fill="none"/>
+      <polygon points="130,286 124,274 136,274"/>
+    </g>
+    <text x="146" y="262" font-size="14" font-weight="bold">add counts bucket by bucket, then read the percentile</text>
+
+    <rect x="40" y="376" width="880" height="140" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+    <g font-size="15">
+      <text x="56" y="404" font-weight="bold">Wrong: average the two 95th percentiles: (100 + 1000) / 2 = 550 ms.</text>
+      <text x="56" y="432" font-weight="bold">Also wrong: weight them by request count: (900 x 100 + 100 x 1000) / 1000 = 190 ms.</text>
+      <text x="56" y="460" font-weight="bold">Right: merge the histograms. The combined 95th percentile is in the ≤ 100 ms bucket.</text>
+      <text x="56" y="490" font-size="13">Heavy-bordered cell = the bucket holding the 95th percentile. A percentile read from a histogram is a bucket, not an exact value.</text>
+    </g>
+  </g>
+</svg>

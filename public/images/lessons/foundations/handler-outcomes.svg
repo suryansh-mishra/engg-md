@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" width="840" height="540" role="img" aria-labelledby="ho-title ho-desc">
+  <title id="ho-title">Response outcomes for one book lookup handler</title>
+  <desc id="ho-desc">Flowchart: validate the path id as a positive integer, returning 400 if not. Otherwise query the database. Return 503 on a database error, 404 when the query succeeds with no matching row, or 200 with JSON when a row is found.</desc>
+  <rect width="840" height="540" rx="12" fill="#ffffff"/>
+  <text x="24" y="32" font-family="sans-serif" font-size="16" fill="#111111">Four outcomes, not one success path</text>
+
+  <defs>
+    <marker id="ho-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="m1 1 5 3-5 3" fill="none" stroke="#333333" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <g font-family="sans-serif" font-size="13" text-anchor="middle">
+    <rect x="340" y="56" width="160" height="46" rx="8" fill="#d9d9d9"/>
+    <text x="420" y="84" fill="#111111">id is a positive integer?</text>
+
+    <rect x="80" y="150" width="150" height="46" rx="8" fill="#ffffff" stroke="#111111"/>
+    <text x="155" y="178" fill="#111111">400 Bad Request</text>
+
+    <rect x="340" y="150" width="160" height="46" rx="8" fill="#ffffff" stroke="#111111"/>
+    <text x="420" y="178" fill="#111111">Query the database</text>
+
+    <rect x="340" y="244" width="160" height="46" rx="8" fill="#d9d9d9"/>
+    <text x="420" y="267" fill="#111111">Query</text>
+    <text x="420" y="282" fill="#111111">completed?</text>
+
+    <rect x="590" y="244" width="170" height="46" rx="8" fill="#ffffff" stroke="#111111"/>
+    <text x="675" y="272" fill="#111111">503 Service Unavailable</text>
+
+    <rect x="340" y="338" width="160" height="46" rx="8" fill="#d9d9d9"/>
+    <text x="420" y="361" fill="#111111">Row</text>
+    <text x="420" y="376" fill="#111111">found?</text>
+
+    <rect x="130" y="432" width="150" height="46" rx="8" fill="#ffffff" stroke="#111111"/>
+    <text x="205" y="460" fill="#111111">404 Not Found</text>
+
+    <rect x="560" y="432" width="150" height="46" rx="8" fill="#ffffff" stroke="#111111"/>
+    <text x="635" y="460" fill="#111111">200 OK + JSON</text>
+  </g>
+
+  <g fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#ho-arrow)">
+    <path d="M420 102v48"/>
+    <path d="M340 79H155V150"/>
+    <path d="M420 196v48"/>
+    <path d="M500 267h90"/>
+    <path d="M420 290v48"/>
+    <path d="M375 384 205 432"/>
+    <path d="M465 384 635 432"/>
+  </g>
+
+  <g font-family="monospace" font-size="11" fill="#111111">
+    <text x="240" y="72">no</text>
+    <text x="434" y="130">yes</text>
+    <text x="560" y="260">no</text>
+    <text x="434" y="224">yes</text>
+    <text x="285" y="396">no</text>
+    <text x="520" y="424">yes</text>
+  </g>
+
+  <rect x="24" y="500" width="792" height="1" fill="#111111"/>
+  <text x="24" y="522" font-family="sans-serif" font-size="11" fill="#333333">A failed query is a dependency outage, not evidence the book does not exist; the two map to different status codes.</text>
+</svg>

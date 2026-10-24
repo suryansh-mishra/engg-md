@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="gdw-title" aria-describedby="gdw-desc">
+  <title id="gdw-title">How a 43-second link loss left two sites with different write histories</title>
+  <desc id="gdw-desc">Three stages for one database cluster. Before 22:52 UTC the East Coast primary takes writes and the West Coast replicates them, so both hold the same history. During the 43-second connectivity loss the East primary holds a few seconds of writes not yet replicated West, and the West Coast promotes a primary after an Orchestrator quorum of West Coast and East Coast public cloud nodes deselects the old leader. After connectivity returns the application tier writes to the West primary, so the East holds East-only writes and the West holds new West writes, and neither site can simply replace the other. A panel notes that failing forward from the West branch preserved the West writes, while the East writes were captured in binary logs for reconciliation. The post's duration for the West writes is not used because it conflicts with its own timestamps.</desc>
+  <defs>
+    <marker id="gdw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="38" font-family="sans-serif" font-size="20" fill="#111111">Each side held writes the other lacked</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">
+    <text x="40" y="72">1. Before 22:52 UTC</text>
+    <text x="350" y="72">2. Link lost for 43 seconds</text>
+    <text x="660" y="72">3. After connectivity returns</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="84" width="260" height="120" fill="#ffffff"/>
+    <rect x="350" y="84" width="260" height="120" fill="#ffffff"/>
+    <rect x="660" y="84" width="260" height="120" fill="#ffffff"/>
+    <rect x="40" y="272" width="260" height="120" fill="#f2f2f2"/>
+    <rect x="350" y="272" width="260" height="120" fill="#f2f2f2"/>
+    <rect x="660" y="272" width="260" height="120" fill="#f2f2f2"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="54" y="148" width="112" height="40" fill="#e0e0e0"/>
+    <rect x="364" y="148" width="112" height="40" fill="#e0e0e0"/>
+    <rect x="484" y="148" width="112" height="40" fill="#ffffff" stroke-dasharray="5 4"/>
+    <rect x="674" y="148" width="112" height="40" fill="#e0e0e0"/>
+    <rect x="794" y="148" width="112" height="40" fill="#ffffff" stroke-dasharray="5 4"/>
+    <rect x="54" y="336" width="112" height="40" fill="#e0e0e0"/>
+    <rect x="364" y="336" width="112" height="40" fill="#e0e0e0"/>
+    <rect x="674" y="336" width="112" height="40" fill="#e0e0e0"/>
+    <rect x="794" y="336" width="112" height="40" fill="#d0d0d0"/>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M170 208V268" marker-end="url(#gdw-arrow)"/>
+    <path d="M480 208V268" stroke-dasharray="4 5"/>
+    <path d="M790 208V268" stroke-dasharray="4 5"/>
+    <path d="M304 138H346" marker-end="url(#gdw-arrow)"/>
+    <path d="M614 138H656" marker-end="url(#gdw-arrow)"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="54" y="106" font-size="13" font-weight="bold">East Coast primary</text>
+    <text x="54" y="124">Takes the writes</text>
+    <text x="54" y="290" font-size="13" font-weight="bold">West Coast</text>
+    <text x="54" y="308">Replicas follow the East</text>
+    <text x="364" y="106" font-size="13" font-weight="bold">East Coast primary</text>
+    <text x="364" y="124">Cut off from the West</text>
+    <text x="364" y="290" font-size="13" font-weight="bold">West Coast primary</text>
+    <text x="364" y="308">Promoted after a quorum vote</text>
+    <text x="674" y="106" font-size="13" font-weight="bold">East Coast databases</text>
+    <text x="674" y="124">Still hold the East-only writes</text>
+    <text x="674" y="290" font-size="13" font-weight="bold">West Coast primary</text>
+    <text x="674" y="308">Application tier writes here</text>
+    <text x="182" y="242">replicating</text>
+    <text x="492" y="242">link lost</text>
+    <text x="802" y="236">link restored;</text>
+    <text x="802" y="252">histories differ</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="110" y="172">shared history</text>
+    <text x="110" y="360">shared history</text>
+    <text x="420" y="172">shared history</text>
+    <text x="540" y="164">East-only</text>
+    <text x="540" y="180">writes</text>
+    <text x="420" y="360">shared history</text>
+    <text x="730" y="172">shared history</text>
+    <text x="850" y="164">East-only</text>
+    <text x="850" y="180">writes</text>
+    <text x="730" y="360">shared history</text>
+    <text x="850" y="352">new West</text>
+    <text x="850" y="368">writes</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="412" width="880" height="100" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="56" y="436" font-size="13" font-weight="bold">Why failing back was not a simple switch</text>
+    <text x="56" y="458" font-size="12">Replacing the West branch with the East would drop the new West writes; replacing the East with the West drops the East-only writes.</text>
+    <text x="56" y="476" font-size="12">GitHub failed forward from the West branch and captured the East-only writes in binary logs for reconciliation, which was still pending.</text>
+    <text x="56" y="498" font-size="12" font-style="italic">Simplified: the post's "nearly 40 minutes" of West writes conflicts with its own timestamps, so no duration is shown.</text>
+  </g>
+</svg>

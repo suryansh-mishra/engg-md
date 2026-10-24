@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dpf-title dpf-desc">
+  <title id="dpf-title">Two devices commit from the same base version and the second gets a conflict</title>
+  <desc id="dpf-desc">A sequence between a laptop, the metadata service that holds file F, and a phone that edited offline. Both devices start at version 7. The laptop commits with base 7 and commit id c1. The server locks the file row, has not seen c1, and moves the head to 8, recording the version, chunk reference counts, commit row, and feed row in one transaction. The phone later uploads its changed chunk in a resumable session, then commits with base 7 and commit id c2. The server locks the file row, has not seen c2, and finds the head is 8, so it returns a conflict. The phone saves its content as a conflicted copy with a new file id that reuses the already uploaded chunk. Boxes below separate file id, path, and chunk hash, explain that a retry, even a concurrent one, waits for the file row lock and then looks up the commit id, and state the policy for a delete that races with an edit.</desc>
+  <defs>
+    <marker id="dpf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="34" font-family="sans-serif" font-size="20" fill="#111111">Commit names its base version; a stale base becomes a conflict</text>
+  <text x="30" y="56" font-family="sans-serif" font-size="14" fill="#111111">Illustrative sequence for one file. File F, chunks h1 h2 h3 at version 7 on both devices.</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="60" y="72" width="140" height="34" fill="#d9d9d9"/><text x="130" y="94" stroke="none">Laptop (online)</text>
+    <rect x="390" y="72" width="180" height="34" fill="#d9d9d9"/><text x="480" y="94" stroke="none">Metadata + block store</text>
+    <rect x="760" y="72" width="140" height="34" fill="#d9d9d9"/><text x="830" y="94" stroke="none">Phone (was offline)</text>
+  </g>
+
+  <g stroke="#737373" stroke-width="1" stroke-dasharray="3 4">
+    <line x1="130" y1="106" x2="130" y2="370"/>
+    <line x1="480" y1="106" x2="480" y2="370"/>
+    <line x1="830" y1="106" x2="830" y2="370"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dpf-arrow)">
+    <line x1="130" y1="134" x2="478" y2="134"/>
+    <line x1="480" y1="200" x2="132" y2="200"/>
+    <line x1="830" y1="226" x2="482" y2="226"/>
+    <line x1="830" y1="262" x2="482" y2="262"/>
+    <line x1="480" y1="296" x2="828" y2="296"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12.5" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+    <text x="305" y="128">1 commit base=7, [h1 h2' h3], commit_id c1</text>
+    <text x="305" y="194">3 ok: head=8, c1 recorded</text>
+    <text x="655" y="220">4 upload chunk h3' in a resumable session</text>
+    <text x="655" y="256">5 commit base=7, [h1 h2 h3'], commit_id c2</text>
+    <text x="655" y="290">6 lock, c2 unseen, head 8: conflict</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="12.5" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.2">
+    <rect x="290" y="144" width="380" height="34" fill="#ffffff"/><text x="480" y="159" stroke="none">2 lock file row; c1 unseen; head==7; one txn:</text><text x="480" y="173" stroke="none">v8, chunk ref counts, commit row, feed row</text>
+    <rect x="610" y="310" width="330" height="48" fill="#ffffff"/><text x="775" y="328" stroke="none">7 save as F' (new file_id) with [h1 h2 h3']</text><text x="775" y="347" stroke="none">h3' is already stored: no re-upload</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" stroke="#111111" stroke-width="1.2">
+    <rect x="30" y="388" width="290" height="132" fill="#d9d9d9"/>
+    <rect x="335" y="388" width="290" height="132" fill="#ffffff"/>
+    <rect x="640" y="388" width="290" height="132" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" stroke="none">
+    <text x="44" y="410" font-weight="bold">Three identities</text>
+    <text x="44" y="432">file_id: which file; never changes</text>
+    <text x="44" y="452">path: where it shows; rename edits</text>
+    <text x="44" y="472">this field, same file_id</text>
+    <text x="44" y="492">chunk hash: which bytes; not a file,</text>
+    <text x="44" y="510">not a permission</text>
+    <text x="349" y="410" font-weight="bold">Retry, even a concurrent one</text>
+    <text x="349" y="430">Lock the file row, THEN look up</text>
+    <text x="349" y="448">(file, commit_id): same fingerprint</text>
+    <text x="349" y="466">returns stored v8; a different one is</text>
+    <text x="349" y="484">rejected. A retry waits for the lock,</text>
+    <text x="349" y="502">so it is never a false conflict.</text>
+    <text x="654" y="410" font-weight="bold">Delete versus edit</text>
+    <text x="654" y="430">Delete, rename, move are versions</text>
+    <text x="654" y="448">with a base too. An edit on base=7</text>
+    <text x="654" y="466">fails like any stale base. Policy:</text>
+    <text x="654" y="484">an edit is never dropped; restore</text>
+    <text x="654" y="502">it on v8 or keep a conflicted copy.</text>
+  </g>
+</svg>

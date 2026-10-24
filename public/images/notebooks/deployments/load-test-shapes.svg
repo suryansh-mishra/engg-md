@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dep-load-title dep-load-desc">
+  <title id="dep-load-title">Shapes of load over time</title>
+  <desc id="dep-load-desc">Six small charts of load over time. Smoke: a low flat line for a short time. Average load: a flat line at the expected production level. Stress: a flat line above the expected level. Soak: a flat line at the expected level for a long time, with resource trends compared against stated bounds. Spike: a sudden narrow peak above a steady level. Breakpoint: a steadily rising line that stops where the system fails. A note says each shape answers a different question and that names and ranges vary between tools.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">Choose the shape from the question being asked</text>
+
+  <g fill="none" stroke="#111111" stroke-width="1.2">
+    <path d="M40 195V75M40 195H300"/>
+    <path d="M350 195V75M350 195H610"/>
+    <path d="M660 195V75M660 195H920"/>
+    <path d="M40 395V275M40 395H300"/>
+    <path d="M350 395V275M350 395H610"/>
+    <path d="M660 395V275M660 395H920"/>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="3">
+    <path d="M40 180H100"/>
+    <path d="M350 140H610"/>
+    <path d="M660 100H920"/>
+    <path d="M40 340H160M180 340H300"/>
+    <path d="M350 355H440L450 280L460 355H610"/>
+    <path d="M660 385L850 280"/>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="3">
+    <path d="M844 274L856 286M856 274L844 286"/>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.2">
+    <path d="M164 345L170 335M174 345L180 335"/>
+  </g>
+
+  <g font-family="sans-serif" fill="#111111">
+    <text x="40" y="64" font-size="15" font-weight="bold">Smoke</text>
+    <text x="40" y="218" font-size="12">Minimal load, short. Does it work at all?</text>
+    <text x="350" y="64" font-size="15" font-weight="bold">Average load</text>
+    <text x="350" y="218" font-size="12">Expected demand. Does it meet targets?</text>
+    <text x="660" y="64" font-size="15" font-weight="bold">Stress</text>
+    <text x="660" y="218" font-size="12">Above expected. How does it degrade?</text>
+    <text x="40" y="264" font-size="15" font-weight="bold">Soak</text>
+    <text x="40" y="418" font-size="12">Expected load, hours. Any drift past bounds?</text>
+    <text x="350" y="264" font-size="15" font-weight="bold">Spike</text>
+    <text x="350" y="418" font-size="12">Sudden surge. Does it recover?</text>
+    <text x="660" y="264" font-size="15" font-weight="bold">Breakpoint</text>
+    <text x="660" y="418" font-size="12">Rising load. Where does it fail first?</text>
+    <text x="244" y="190" font-size="11">time</text>
+    <text x="554" y="190" font-size="11">time</text>
+    <text x="864" y="190" font-size="11">time</text>
+    <text x="244" y="390" font-size="11">time</text>
+    <text x="554" y="390" font-size="11">time</text>
+    <text x="864" y="390" font-size="11">time</text>
+    <text x="48" y="88" font-size="11">load</text>
+    <text x="358" y="88" font-size="11">load</text>
+    <text x="668" y="88" font-size="11">load</text>
+    <text x="48" y="288" font-size="11">load</text>
+    <text x="358" y="288" font-size="11">load</text>
+    <text x="668" y="288" font-size="11">load</text>
+  </g>
+
+  <rect x="30" y="440" width="900" height="80" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="468" font-size="14" font-weight="bold">Before any of them: a target, a pass criterion, an approved isolated environment, and an automatic stop.</text>
+    <text x="48" y="492" font-size="13">Names and ranges vary between tools and teams, so write down what each test means in your own plan.</text>
+  </g>
+</svg>

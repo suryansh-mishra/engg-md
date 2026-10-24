@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="aq-title" aria-describedby="aq-desc">
+  <title id="aq-title">Six storage copies, an AZ loss, one more node loss, and the durable log point</title>
+  <desc id="aq-desc">One protection group has six segment copies, two in each of three availability zones, with a write quorum of four and a read quorum of three. In the worked trace, one zone is lost and one node in another zone fails, leaving three copies: a read quorum is still met but a write quorum is not. A second panel shows a log complete to LSN 1007 with consistency points at 900, 1000 and 1100, so the volume is durable only to 1000.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="38" font-family="sans-serif" font-size="20" fill="#111111">Why 4 of 6 writes and 3 of 6 reads, and what a failure leaves</text>
+  <text x="40" y="60" font-family="sans-serif" font-size="12" fill="#111111">Storage-tier quorum for one protection group, as described in the SIGMOD 2017 paper. Failure sequence is a worked example.</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="76" width="520" height="190" fill="#f2f2f2"/>
+    <rect x="56" y="108" width="152" height="86" fill="#ffffff"/>
+    <rect x="224" y="108" width="152" height="86" fill="#ffffff"/>
+    <rect x="392" y="108" width="152" height="86" fill="#ffffff"/>
+    <rect x="66" y="132" width="60" height="40" fill="#e0e0e0"/>
+    <rect x="138" y="132" width="60" height="40" fill="#e0e0e0"/>
+    <rect x="234" y="132" width="60" height="40" fill="#f2f2f2" stroke-dasharray="4 3"/>
+    <rect x="306" y="132" width="60" height="40" fill="#f2f2f2" stroke-dasharray="4 3"/>
+    <rect x="402" y="132" width="60" height="40" fill="#e0e0e0"/>
+    <rect x="474" y="132" width="60" height="40" fill="#f2f2f2" stroke-dasharray="4 3"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="96" font-weight="bold">One protection group: six 10 GB segment copies</text>
+    <text x="64" y="124" font-weight="bold">Zone A</text>
+    <text x="232" y="124" font-weight="bold">Zone B (lost)</text>
+    <text x="400" y="124" font-weight="bold">Zone C</text>
+    <g text-anchor="middle">
+      <text x="96" y="156">S1</text><text x="168" y="156">S2</text>
+      <text x="264" y="156">S3 down</text><text x="336" y="156">S4 down</text>
+      <text x="432" y="156">S5</text><text x="504" y="156">S6 down</text>
+    </g>
+    <text x="64" y="214">Dashed copies are unavailable. S6 is the extra node failure.</text>
+    <text x="64" y="232">Live = 3 of 6.  Read quorum needs 3: met.  Write quorum needs 4: not met.</text>
+    <text x="64" y="250">Each 4-copy-acked write has a holder among the 3; writes wait for repair.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="580" y="76" width="340" height="190" fill="#ffffff"/>
+    <line x1="600" y1="182" x2="900" y2="182"/>
+    <line x1="640" y1="176" x2="640" y2="188"/><line x1="720" y1="176" x2="720" y2="188"/><line x1="800" y1="176" x2="800" y2="188"/><line x1="880" y1="176" x2="880" y2="188"/>
+    <rect x="600" y="194" width="120" height="14" fill="#e0e0e0"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="592" y="96" font-weight="bold">Complete is not durable</text>
+    <text x="592" y="114">Records are complete to LSN 1007.</text>
+    <text x="592" y="130">The engine marked only 900, 1000, 1100</text>
+    <text x="592" y="146">as consistency points (CPLs).</text>
+    <g text-anchor="middle"><text x="640" y="170">900</text><text x="720" y="170">1000</text><text x="800" y="170">1007</text><text x="880" y="170">1100</text></g>
+    <text x="592" y="226">Highest CPL at or below 1007 is 1000, so</text>
+    <text x="592" y="242">recovery truncates above 1000. The shaded</text>
+    <text x="592" y="258">bar is the durable range.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="282" width="880" height="230" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="304" font-size="13" font-weight="bold">Worked trace</text>
+    <text x="52" y="326">1. Normal: redo records go to all six copies; a batch reaches the write quorum once 4 of 6 acknowledge (a storage ack,</text>
+    <text x="52" y="342">    not yet a SQL COMMIT ack). A page read normally goes to one copy known to be complete, not to a quorum.</text>
+    <text x="52" y="362">2. Zone B is lost: 4 copies remain, which still meets the write quorum. Writes continue; repair starts.</text>
+    <text x="52" y="382">3. Before repair finishes, S6 fails: 3 copies remain. For EACH write acked by 4 copies, the 3 survivors include at</text>
+    <text x="52" y="398">    least one holder (3 + 4 &gt; 6); no one survivor need hold every write. Recovery unions and fills gaps. 3 &lt; 4: no new ack.</text>
+    <text x="52" y="418">4. Repair re-creates copies on healthy nodes; at 4 live copies writes resume. Vw = 4 &gt; 6 / 2 also stops two</text>
+    <text x="52" y="434">    disjoint sets of copies from both accepting writes. Records above the VDL are truncated; no COMMIT was acked there.</text>
+    <text x="52" y="460" font-weight="bold">Not established here</text>
+    <text x="52" y="478">Overlap is not a full linearizability or writer-fencing proof. The proof covers storage copies; the single writer, the</text>
+    <text x="52" y="494">path to it and software bugs are separate. The paper's 2017 benchmarks are vendor-reported and are not shown.</text>
+  </g>
+</svg>

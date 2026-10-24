@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="Sign in" description="Save your engg-md progress, notes and highlights to your private account. Reading stays public.">
+  <div class="container login-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Notebook</a><span>/</span><span aria-current="page">Sign in</span></nav>
+    <section class="login-card" aria-labelledby="login-heading">
+      <p class="eyebrow">YOUR NOTEBOOK, ACROSS DEVICES</p>
+      <h1 id="login-heading">Keep your place<span class="accent-text">.</span></h1>
+      <p>Sign in with Google to save reading progress, notes, highlights and Self pages online. All lessons and curated resources remain free to read without an account.</p>
+      <button type="button" class="button button-primary" id="google-sign-in" disabled>Continue with Google <span aria-hidden="true">↗</span></button>
+      <p id="login-status" class="personal-status" role="status">Checking cloud availability…</p>
+      <p class="login-privacy">Existing browser notes are not uploaded automatically. After signing in, you can explicitly import them from Self. <a href="/privacy/">Storage & privacy ↗</a></p>
+      <a class="text-link" href="/self/">Continue with browser-local writing →</a>
+    </section>
+  </div>
+</Layout>
+<script>
+  import { getAccountState } from '../../lib/account';
+  import { required, showError, showStatus } from '../../lib/personal-ui';
+  const button = required<HTMLButtonElement>(document, '#google-sign-in');
+  const status = required<HTMLElement>(document, '#login-status');
+  const parameter = new URLSearchParams(location.search).get('returnTo') || '/self/';
+  const returnTo = parameter.startsWith('/') && !parameter.startsWith('//') && !parameter.includes('\\')
+    ? new URL(parameter, location.origin).href : `${location.origin}/self/`;
+  void getAccountState().then(({ enabled, user }) => {
+    if (user) { location.replace(returnTo); return; }
+    button.disabled = !enabled;
+    showStatus(status, enabled ? 'Reading is public. Google login enables private cloud storage.' : 'Cloud login is not configured yet. Browser-local progress and writing remain available.');
+    if (new URLSearchParams(location.search).has('error')) showError(status, new Error('Google sign-in did not complete. Please try again.'));
+  }).catch((error: unknown) => showError(status, error));
+  button.addEventListener('click', () => {
+    button.disabled = true;
+    void import('better-auth/client').then(async ({ createAuthClient }) => {
+      const result = await createAuthClient().signIn.social({
+        provider: 'google', callbackURL: returnTo, errorCallbackURL: `${location.origin}/login/?error=sign-in`,
+      });
+      if (result.error) throw new Error(result.error.message || 'Google sign-in could not start.');
+    }).catch((error: unknown) => { button.disabled = false; showError(status, error); });
+  });
+</script>

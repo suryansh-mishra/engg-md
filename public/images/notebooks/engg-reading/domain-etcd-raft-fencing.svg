@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="et-title" aria-describedby="et-desc">
+  <title id="et-title">Majority quorum under a partition, and a fencing token rejecting a stale lock holder</title>
+  <desc id="et-desc">Left: five members split by a network partition. Three members on one side form a majority and can elect a leader and commit. Two members on the other side cannot reach a majority and cannot commit. Right: a lease service grants token 1 to client A, then after the lease lapses grants token 2 to client B. B writes to storage with token 2 and the storage accepts it. A wakes from a pause and writes with token 1, and the storage rejects it because it has already accepted token 2.</desc>
+  <defs>
+    <marker id="et-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Agreement needs a majority; exclusion needs a check at the resource</text>
+
+  <text x="40" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Five members, partitioned 3 + 2</text>
+  <rect x="40" y="96" width="250" height="150" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <text x="52" y="116" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">Majority side: quorum is 3</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <circle cx="90" cy="168" r="22" fill="#e0e0e0"/>
+    <circle cx="165" cy="168" r="22" fill="#ffffff"/>
+    <circle cx="240" cy="168" r="22" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111111">
+    <text x="90" y="172">leader</text>
+    <text x="165" y="172">m2</text>
+    <text x="240" y="172">m3</text>
+  </g>
+  <text x="52" y="222" font-family="sans-serif" font-size="12" fill="#111111">Can elect, commit, and answer</text>
+  <text x="52" y="238" font-family="sans-serif" font-size="12" fill="#111111">linearizable reads.</text>
+
+  <path d="M300 96 V246" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="306" y="262" font-family="sans-serif" font-size="12" fill="#111111">partition</text>
+
+  <rect x="330" y="96" width="140" height="150" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="340" y="116" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">Minority side</text>
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <circle cx="372" cy="168" r="22"/>
+    <circle cx="430" cy="168" r="22"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#111111">
+    <text x="372" y="172">m4</text>
+    <text x="430" y="172">m5</text>
+  </g>
+  <text x="340" y="222" font-family="sans-serif" font-size="12" fill="#111111">Only 2 of 5: cannot</text>
+  <text x="340" y="238" font-family="sans-serif" font-size="12" fill="#111111">commit new writes.</text>
+
+  <rect x="40" y="292" width="430" height="150" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="314" font-weight="bold">Why this works</text>
+    <text x="52" y="336">Any two majorities of five share at least one member,</text>
+    <text x="52" y="354">so a later decision always meets an earlier one.</text>
+    <text x="52" y="380" font-weight="bold">Replication is not sharding</text>
+    <text x="52" y="402">Every member holds the whole keyspace; more members</text>
+    <text x="52" y="420">add fault tolerance (up to a point), not capacity.</text>
+  </g>
+
+  <text x="500" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Lease expiry versus fencing</text>
+  <rect x="500" y="96" width="420" height="52" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <text x="512" y="118" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">Lease service</text>
+  <text x="512" y="136" font-family="monospace" font-size="12" fill="#111111">grant A: token 1 (ttl 10)   then B: token 2</text>
+
+  <rect x="500" y="170" width="190" height="78" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="512" y="192" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">Client A</text>
+  <text x="512" y="212" font-family="sans-serif" font-size="12" fill="#111111">holds token 1, then pauses;</text>
+  <text x="512" y="230" font-family="sans-serif" font-size="12" fill="#111111">lease lapses; wakes later</text>
+  <rect x="730" y="170" width="190" height="78" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="742" y="192" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">Client B</text>
+  <text x="742" y="212" font-family="sans-serif" font-size="12" fill="#111111">granted token 2 after the</text>
+  <text x="742" y="230" font-family="sans-serif" font-size="12" fill="#111111">lease lapsed; writes first</text>
+
+  <rect x="500" y="304" width="420" height="88" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <text x="512" y="326" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">Storage (the resource) remembers highest token = 2</text>
+  <text x="512" y="350" font-family="monospace" font-size="12" fill="#111111">accept B token=2</text>
+  <text x="512" y="372" font-family="monospace" font-size="12" fill="#111111">reject A token=1 (highest=2)</text>
+
+  <path d="M825 250 V302" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#et-arrow)"/>
+  <path d="M595 250 V302" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#et-arrow)"/>
+  <text x="838" y="282" font-family="sans-serif" font-size="12" fill="#111111">1st write</text>
+  <text x="607" y="282" font-family="sans-serif" font-size="12" fill="#111111">late write</text>
+
+  <text x="500" y="420" font-family="sans-serif" font-size="12" fill="#111111">The lease service cannot stop A's late write; the resource can,</text>
+  <text x="500" y="438" font-family="sans-serif" font-size="12" fill="#111111">once it has registered token 2 (checked atomically).</text>
+  <text x="40" y="486" font-family="sans-serif" font-size="12" fill="#111111">Simulation: domain-etcd-fencing.py, logical ticks, not an etcd measurement.</text>
+</svg>

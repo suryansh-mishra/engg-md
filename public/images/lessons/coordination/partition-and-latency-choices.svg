@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="cap-title cap-desc">
+  <title id="cap-title">Two choices: during a partition and without one</title>
+  <desc id="cap-desc">Left panel: while a network partition separates the West and East regions, a write sent to West can be rejected or delayed to keep consistency, or accepted so the regions diverge, which keeps availability. Right panel: with no partition, a replicated write can wait for the far region, giving consistency with higher latency, or reply after the local write, giving low latency with possibly stale reads elsewhere.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">CAP applies during a partition. PACELC adds the case with no partition.</text>
+
+  <rect x="30" y="64" width="430" height="450" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="500" y="64" width="430" height="450" fill="none" stroke="#111111" stroke-width="1.5"/>
+
+  <g font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">
+    <text x="46" y="92">Partition (P): choose availability or consistency</text>
+    <text x="516" y="92">Else (E): choose latency or consistency</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <rect x="60" y="120" width="130" height="60" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="125" y="146">West region</text>
+    <text x="125" y="164">replica of seat 14A</text>
+    <rect x="300" y="120" width="130" height="60" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="365" y="146">East region</text>
+    <text x="365" y="164">replica of seat 14A</text>
+    <path d="M190 150H300" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="245" y="140" font-size="12">link down</text>
+    <path d="M232 156 258 176M258 156 232 176" fill="none" stroke="#111111" stroke-width="2"/>
+  </g>
+  <text x="46" y="214" font-family="sans-serif" font-size="13" fill="#111111">A client in West tries to sell seat 14A.</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="46" y="232" width="398" height="124" fill="#d9d9d9" stroke="#111111"/>
+    <text x="58" y="254" font-weight="bold">Choose consistency</text>
+    <text x="58" y="276">West cannot confirm with East, so it rejects</text>
+    <text x="58" y="294">or waits. The client gets an error or a delay.</text>
+    <text x="58" y="316">No double sale, but this client is not served.</text>
+    <text x="58" y="338">(CAP: not "available".)</text>
+
+    <rect x="46" y="370" width="398" height="124" fill="#ffffff" stroke="#111111"/>
+    <text x="58" y="392" font-weight="bold">Choose availability</text>
+    <text x="58" y="414">West accepts the sale. East may accept one too.</text>
+    <text x="58" y="432">The client is served, but the replicas diverge and</text>
+    <text x="58" y="450">the system must reconcile after the link returns.</text>
+    <text x="58" y="472">(CAP: not linearizable.)</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <rect x="530" y="120" width="130" height="60" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="595" y="146">West region</text>
+    <text x="595" y="164">replica of seat 14A</text>
+    <rect x="770" y="120" width="130" height="60" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="835" y="146">East region</text>
+    <text x="835" y="164">replica of seat 14A</text>
+    <path d="M660 150H770" fill="none" stroke="#111111" stroke-width="1.5"/>
+    <text x="715" y="140" font-size="12">link up</text>
+  </g>
+  <text x="516" y="214" font-family="sans-serif" font-size="13" fill="#111111">A client in West writes seat 14A. Nothing is broken.</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="516" y="232" width="398" height="124" fill="#d9d9d9" stroke="#111111"/>
+    <text x="528" y="254" font-weight="bold">Choose consistency</text>
+    <text x="528" y="276">Reply only after East has the write too.</text>
+    <text x="528" y="294">Every reader sees it, but each write pays a</text>
+    <text x="528" y="316">cross-region round trip: higher latency.</text>
+
+    <rect x="516" y="370" width="398" height="124" fill="#ffffff" stroke="#111111"/>
+    <text x="528" y="392" font-weight="bold">Choose low latency</text>
+    <text x="528" y="414">Reply after the local write; copy to East later.</text>
+    <text x="528" y="432">Fast, but a read served from East can return the</text>
+    <text x="528" y="450">old value until the copy arrives.</text>
+  </g>
+</svg>

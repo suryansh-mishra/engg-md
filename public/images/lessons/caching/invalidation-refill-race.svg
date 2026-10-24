@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ir-title ir-desc">
+  <title id="ir-title">A stale refill after an invalidation</title>
+  <desc id="ir-desc">Sequence between reader A, writer B, the cache, and the database, in five numbered steps. Reader A gets a miss from the cache. Reader A selects the row from the database and receives version 1. Writer B updates the row to version 2 and commits. Writer B deletes the cache key. Reader A then sets the cache key to version 1. The result box says the cache now holds version 1 while the database holds version 2, until the entry expires or is deleted again.</desc>
+  <defs>
+    <marker id="ir-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="34" y="36" font-size="20" font-weight="bold">Invalidation and refill can cross</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="50" y="56" width="160" height="40" fill="#ffffff"/>
+      <rect x="270" y="56" width="160" height="40" fill="#ffffff"/>
+      <rect x="510" y="56" width="160" height="40" fill="#e8e8e8"/>
+      <rect x="740" y="56" width="160" height="40" fill="#ffffff"/>
+    </g>
+    <g font-size="15" font-weight="bold" text-anchor="middle">
+      <text x="130" y="82">Reader A</text>
+      <text x="350" y="82">Writer B</text>
+      <text x="590" y="82">Cache</text>
+      <text x="820" y="82">Database</text>
+    </g>
+    <g stroke="#111111" stroke-width="1">
+      <line x1="130" y1="96" x2="130" y2="372"/>
+      <line x1="350" y1="96" x2="350" y2="372"/>
+      <line x1="590" y1="96" x2="590" y2="372"/>
+      <line x1="820" y1="96" x2="820" y2="372"/>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="130" y1="140" x2="586" y2="140" marker-end="url(#ir-arrow)"/>
+      <line x1="130" y1="190" x2="816" y2="190" marker-end="url(#ir-arrow)"/>
+      <line x1="350" y1="240" x2="816" y2="240" marker-end="url(#ir-arrow)"/>
+      <line x1="350" y1="290" x2="586" y2="290" marker-end="url(#ir-arrow)"/>
+      <line x1="130" y1="340" x2="586" y2="340" marker-end="url(#ir-arrow)"/>
+    </g>
+
+    <g font-size="13">
+      <text x="145" y="132">1  GET key: miss</text>
+      <text x="610" y="182">2  SELECT: reads version 1</text>
+      <text x="610" y="232">3  UPDATE to version 2, COMMIT</text>
+      <text x="365" y="282">4  DEL key</text>
+      <text x="145" y="332">5  SET key = version 1</text>
+    </g>
+
+    <rect x="130" y="404" width="700" height="70" fill="#e8e8e8" stroke="#111111" stroke-width="2"/>
+    <g font-size="14" text-anchor="middle">
+      <text x="480" y="430" font-weight="bold">Result: cache holds version 1, database holds version 2.</text>
+      <text x="480" y="454">The entry stays until it expires or is deleted again.</text>
+    </g>
+
+    <text x="34" y="510" font-size="13">Steps are numbered in time order. Reader A read before the commit and wrote after the delete. Illustrative.</text>
+  </g>
+</svg>

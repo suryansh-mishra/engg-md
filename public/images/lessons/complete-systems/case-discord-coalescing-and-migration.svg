@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dc-title dc-desc">
+  <title id="dc-title">Read coalescing in a data service, and a dual-write migration to a new cluster</title>
+  <desc id="dc-desc">Panel A: three concurrent reads of the same row go from an API monolith to one data service instance chosen by channel identifier. The first read starts a worker, the other reads subscribe to it, and the database receives one query. Panel B: writers send new data to both an old cluster and a new cluster. A range migrator reads token ranges from the old cluster, records checkpoints locally, and writes to the new cluster. A sample of reads is compared between clusters, and then the new cluster becomes the primary.</desc>
+  <defs>
+    <marker id="dc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Two mechanisms from the 2023 report</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Original topology drawn for this lesson; it shows structure only, not sizes or latencies.</text>
+
+  <text x="30" y="96" font-family="sans-serif" font-size="15" fill="#111111">A. Read path: identical concurrent reads share one database query</text>
+  <text x="30" y="294" font-family="sans-serif" font-size="15" fill="#111111">B. Migration: dual writes, a range copy, checked reads, then cutover</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="112" width="150" height="110" fill="#ffffff"/>
+    <text x="105" y="160" stroke="none">API monolith</text>
+    <text x="105" y="180" stroke="none" font-size="12">3 reads of row R</text>
+
+    <rect x="310" y="112" width="270" height="110" fill="#d9d9d9"/>
+    <text x="445" y="140" stroke="none">Data service instance</text>
+    <text x="445" y="162" stroke="none" font-size="12">picked by channel ID (consistent hashing)</text>
+    <text x="445" y="182" stroke="none" font-size="12">first read starts a worker task;</text>
+    <text x="445" y="200" stroke="none" font-size="12">the other reads subscribe to it</text>
+
+    <rect x="710" y="127" width="220" height="80" fill="#ffffff"/>
+    <text x="820" y="162" stroke="none">Message database</text>
+    <text x="820" y="182" stroke="none" font-size="12">one query for row R</text>
+
+    <rect x="30" y="340" width="170" height="64" fill="#ffffff"/>
+    <text x="115" y="368" stroke="none">Writers</text>
+    <text x="115" y="388" stroke="none" font-size="12">new writes go to both</text>
+
+    <rect x="250" y="305" width="170" height="56" fill="#ffffff"/>
+    <text x="335" y="330" stroke="none">Old cluster</text>
+    <text x="335" y="348" stroke="none" font-size="12">holds all history</text>
+
+    <rect x="250" y="395" width="170" height="56" fill="#d9d9d9"/>
+    <text x="335" y="420" stroke="none">New cluster</text>
+    <text x="335" y="438" stroke="none" font-size="12">receives copy + new writes</text>
+
+    <rect x="480" y="350" width="200" height="64" fill="#ffffff"/>
+    <text x="580" y="378" stroke="none">Range migrator</text>
+    <text x="580" y="398" stroke="none" font-size="12">token ranges, local checkpoints</text>
+
+    <rect x="720" y="305" width="210" height="56" fill="#ffffff"/>
+    <text x="825" y="330" stroke="none">Read comparison</text>
+    <text x="825" y="348" stroke="none" font-size="12">a sample of reads sent to both</text>
+
+    <rect x="720" y="395" width="210" height="56" fill="#ffffff"/>
+    <text x="825" y="420" stroke="none">Cutover</text>
+    <text x="825" y="438" stroke="none" font-size="12">new cluster becomes primary</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dc-arrow)">
+    <line x1="180" y1="140" x2="308" y2="140"/>
+    <line x1="180" y1="167" x2="308" y2="167"/>
+    <line x1="180" y1="194" x2="308" y2="194"/>
+    <line x1="580" y1="167" x2="708" y2="167"/>
+    <line x1="200" y1="355" x2="248" y2="335"/>
+    <line x1="200" y1="390" x2="248" y2="418"/>
+    <line x1="420" y1="340" x2="478" y2="368"/>
+    <line x1="478" y1="398" x2="422" y2="422"/>
+    <line x1="825" y1="361" x2="825" y2="393"/>
+  </g>
+
+  <text x="30" y="500" font-family="sans-serif" font-size="12" fill="#111111">Reads for one channel reach one instance so identical reads can meet there. Coalescing shares reads; it does not reduce writes to a hot partition.</text>
+</svg>

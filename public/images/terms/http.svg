@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="http-title http-desc">
+  <title id="http-title">Idempotent PUT does not protect two writers from each other</title>
+  <desc id="http-desc">Two panels run the same sequence in order. In both, clients A and B read the same resource with entity tag v1. In the left panel both send an unconditional PUT: A's PUT returns 200 and sets entity tag v2, then B's PUT returns 200 and sets v3, so A's edit is silently overwritten. In the right panel both PUTs carry If-Match v1: A's PUT returns 200 and changes the tag to v2, and B's PUT returns 412 Precondition Failed, so the stored resource is unchanged and B must re-read, merge and retry. A footer says that repeating the same PUT is safe, but that is a different property from protecting concurrent writers.</desc>
+  <defs>
+    <marker id="http-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">Same request twice is safe; two writers racing is not</text>
+
+    <text x="245" y="66" font-size="15" font-weight="bold" text-anchor="middle">Unconditional PUT</text>
+    <text x="715" y="66" font-size="15" font-weight="bold" text-anchor="middle">PUT with If-Match</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="78" width="430" height="52" fill="#ffffff"/>
+      <rect x="30" y="152" width="430" height="52" fill="#ffffff"/>
+      <rect x="30" y="226" width="430" height="52" fill="#ffffff"/>
+      <rect x="30" y="300" width="430" height="62" fill="#e8e8e8"/>
+      <rect x="500" y="78" width="430" height="52" fill="#ffffff"/>
+      <rect x="500" y="152" width="430" height="52" fill="#ffffff"/>
+      <rect x="500" y="226" width="430" height="52" fill="#ffffff"/>
+      <rect x="500" y="300" width="430" height="62" fill="#e8e8e8"/>
+    </g>
+
+    <g font-size="13" text-anchor="middle">
+      <text x="245" y="100"><tspan font-weight="bold">1</tspan>  A and B both GET the resource</text>
+      <text x="245" y="118">response carries ETag v1</text>
+      <text x="245" y="174"><tspan font-weight="bold">2</tspan>  A: PUT body-A</text>
+      <text x="245" y="192">200 OK, stored state is A, ETag v2</text>
+      <text x="245" y="248"><tspan font-weight="bold">3</tspan>  B: PUT body-B</text>
+      <text x="245" y="266">200 OK, stored state is B, ETag v3</text>
+      <text x="245" y="326" font-weight="bold">A's edit is gone</text>
+      <text x="245" y="346">no error was reported to anyone</text>
+
+      <text x="715" y="100"><tspan font-weight="bold">1</tspan>  A and B both GET the resource</text>
+      <text x="715" y="118">response carries ETag v1</text>
+      <text x="715" y="174"><tspan font-weight="bold">2</tspan>  A: PUT body-A, If-Match v1</text>
+      <text x="715" y="192">200 OK, stored state is A, ETag v2</text>
+      <text x="715" y="248"><tspan font-weight="bold">3</tspan>  B: PUT body-B, If-Match v1</text>
+      <text x="715" y="266">412 Precondition Failed, state still A</text>
+      <text x="715" y="326" font-weight="bold">B must re-read, merge, then retry</text>
+      <text x="715" y="346">the lost update is turned into an error</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="245" y1="130" x2="245" y2="148" marker-end="url(#http-arrow)"/>
+      <line x1="245" y1="204" x2="245" y2="222" marker-end="url(#http-arrow)"/>
+      <line x1="245" y1="278" x2="245" y2="296" marker-end="url(#http-arrow)"/>
+      <line x1="715" y1="130" x2="715" y2="148" marker-end="url(#http-arrow)"/>
+      <line x1="715" y1="204" x2="715" y2="222" marker-end="url(#http-arrow)"/>
+      <line x1="715" y1="278" x2="715" y2="296" marker-end="url(#http-arrow)"/>
+    </g>
+    <line x1="480" y1="70" x2="480" y2="362" stroke="#777777" stroke-width="1" stroke-dasharray="4 4"/>
+
+    <text x="30" y="396" font-size="13">Idempotent means repeating one identical request has the same intended effect as sending it once. It says nothing about a different writer in between.</text>
+    <text x="30" y="418" font-size="13" font-style="italic">Illustration of the order of events in the example program, not a protocol trace.</text>
+  </g>
+</svg>

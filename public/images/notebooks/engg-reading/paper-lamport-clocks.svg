@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="pl-title pl-desc">
+  <title id="pl-title">Logical clock values on three processes, and why a smaller value does not prove causality</title>
+  <desc id="pl-desc">Three processes P, Q and R run left to right. P has event p1 with clock 1 and a send event p2 with clock 2. Q has event q1 with clock 1 and a receive event q2 with clock 3, because Q sets its clock above the message timestamp 2. R has event r1 with clock 1 and event r2 with clock 2. A solid arrow carries the message from p2 to q2. A dashed line marks p2 and q1 as concurrent even though q1 has the smaller clock. A second dashed line marks p2 and r2 as concurrent with equal clocks, so only a process-order tie-break places p2 before r2. The sorted total order is p1, q1, r1, p2, r2, q2.</desc>
+  <defs>
+    <marker id="pl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Logical clocks: causality implies an order, not the reverse</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Each clock starts at 0. C is the value assigned to an event. Time runs left to right.</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none">
+    <line x1="100" y1="140" x2="620" y2="140"/>
+    <line x1="100" y1="230" x2="620" y2="230"/>
+    <line x1="100" y1="320" x2="620" y2="320"/>
+  </g>
+  <g font-family="sans-serif" font-size="16" fill="#111111" text-anchor="middle">
+    <text x="60" y="146">P</text>
+    <text x="60" y="236">Q</text>
+    <text x="60" y="326">R</text>
+  </g>
+
+  <g fill="#111111">
+    <circle cx="200" cy="140" r="7"/>
+    <circle cx="360" cy="140" r="7"/>
+    <circle cx="240" cy="230" r="7"/>
+    <circle cx="480" cy="230" r="7"/>
+    <circle cx="200" cy="320" r="7"/>
+    <circle cx="360" cy="320" r="7"/>
+  </g>
+
+  <g font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="200" y="116">p1  C=1</text>
+    <text x="360" y="116">p2  C=2</text>
+    <text x="240" y="256">q1  C=1</text>
+    <text x="480" y="256">q2  C=3</text>
+    <text x="200" y="346">r1  C=1</text>
+    <text x="360" y="346">r2  C=2</text>
+  </g>
+
+  <line x1="367" y1="145" x2="474" y2="226" stroke="#111111" stroke-width="1.5" marker-end="url(#pl-arrow)"/>
+  <text x="456" y="176" font-family="sans-serif" font-size="12" fill="#111111">message, Tm=2</text>
+  <text x="456" y="192" font-family="sans-serif" font-size="12" fill="#111111">q2 takes max(1,2)+1</text>
+
+  <g stroke="#111111" stroke-width="1.5" stroke-dasharray="6 5" fill="none">
+    <line x1="246" y1="225" x2="354" y2="145"/>
+    <line x1="360" y1="150" x2="360" y2="310"/>
+  </g>
+  <text x="282" y="172" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="end">concurrent,</text>
+  <text x="282" y="188" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="end">yet 1 &lt; 2</text>
+  <text x="370" y="290" font-family="sans-serif" font-size="12" fill="#111111">concurrent, tied at 2</text>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <line x1="100" y1="392" x2="140" y2="392" stroke="#111111" stroke-width="1.5" marker-end="url(#pl-arrow)"/>
+    <text x="150" y="396">message: a causal link</text>
+    <line x1="330" y1="392" x2="370" y2="392" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="380" y="396">pair with no causal path in either direction</text>
+  </g>
+
+  <rect x="660" y="90" width="270" height="270" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="675" y="115" font-family="sans-serif" font-size="14" fill="#111111">Total order: sort by (C, process)</text>
+  <text x="675" y="135" font-family="sans-serif" font-size="12" fill="#111111">tie-break chosen here: P before Q before R</text>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="675" y="168">1. p1  (1, P)</text>
+    <text x="675" y="190">2. q1  (1, Q)</text>
+    <text x="675" y="212">3. r1  (1, R)</text>
+    <text x="675" y="234">4. p2  (2, P)</text>
+    <text x="675" y="256">5. r2  (2, R)</text>
+    <text x="675" y="278">6. q2  (3, Q)</text>
+  </g>
+  <text x="675" y="310" font-family="sans-serif" font-size="12" fill="#111111">Every causal pair keeps its order. Other</text>
+  <text x="675" y="326" font-family="sans-serif" font-size="12" fill="#111111">pairs, such as q1 and p2, are ordered</text>
+  <text x="675" y="342" font-family="sans-serif" font-size="12" fill="#111111">only by the convention.</text>
+
+  <rect x="30" y="430" width="900" height="86" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="46" y="454" font-family="sans-serif" font-size="13" fill="#111111">Guaranteed: if a happened before b, then C(a) &lt; C(b). A send always has a smaller value than its receive.</text>
+  <text x="46" y="476" font-family="sans-serif" font-size="13" fill="#111111">Not guaranteed: if C(a) &lt; C(b), then a happened before b. Here C(q1) &lt; C(p2), but q1 could not have influenced p2.</text>
+  <text x="46" y="498" font-family="sans-serif" font-size="13" fill="#111111">To detect concurrency from the values, a scalar clock is not enough. Dynamo's vector clocks keep one counter per node.</text>
+</svg>

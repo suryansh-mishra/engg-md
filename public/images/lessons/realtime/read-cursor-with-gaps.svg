@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="rc-title rc-desc">
+  <title id="rc-title">A read cursor over a stream with gaps</title>
+  <desc id="rc-desc">A stream has positions 101 to 110. Positions 101, 102, 105, 106, and 110 hold visible messages; positions 103, 104, 107, 108, and 109 are gaps from deleted or hidden messages, drawn with dashed outlines. The read cursor sits after 102. Three messages, at 105, 106, and 110, are unread, but subtracting the cursor from the last position gives 8. A second box shows that when a phone sends position 120 and a laptop sends a delayed 118, the stored cursor takes the maximum, 120, and never moves back.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="34" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">A read cursor is a position, and positions can have gaps</text>
+  <text x="60" y="78" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">One stream, stable positions 101 to 110</text>
+
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <g><rect data-box="" x="60" y="150" width="84" height="70" fill="#f2f2f2" stroke="#111111" stroke-width="2"/><text x="102" y="180" font-size="15" font-weight="bold">101</text><text x="102" y="204" font-size="13">message</text></g>
+    <g><rect data-box="" x="144" y="150" width="84" height="70" fill="#f2f2f2" stroke="#111111" stroke-width="2"/><text x="186" y="180" font-size="15" font-weight="bold">102</text><text x="186" y="204" font-size="13">message</text></g>
+    <g><rect data-box="" x="228" y="150" width="84" height="70" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/><text x="270" y="180" font-size="15" font-weight="bold">103</text><text x="270" y="204" font-size="13">gap</text></g>
+    <g><rect data-box="" x="312" y="150" width="84" height="70" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/><text x="354" y="180" font-size="15" font-weight="bold">104</text><text x="354" y="204" font-size="13">gap</text></g>
+    <g><rect data-box="" x="396" y="150" width="84" height="70" fill="#f2f2f2" stroke="#111111" stroke-width="2"/><text x="438" y="180" font-size="15" font-weight="bold">105</text><text x="438" y="204" font-size="13">message</text></g>
+    <g><rect data-box="" x="480" y="150" width="84" height="70" fill="#f2f2f2" stroke="#111111" stroke-width="2"/><text x="522" y="180" font-size="15" font-weight="bold">106</text><text x="522" y="204" font-size="13">message</text></g>
+    <g><rect data-box="" x="564" y="150" width="84" height="70" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/><text x="606" y="180" font-size="15" font-weight="bold">107</text><text x="606" y="204" font-size="13">gap</text></g>
+    <g><rect data-box="" x="648" y="150" width="84" height="70" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/><text x="690" y="180" font-size="15" font-weight="bold">108</text><text x="690" y="204" font-size="13">gap</text></g>
+    <g><rect data-box="" x="732" y="150" width="84" height="70" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/><text x="774" y="180" font-size="15" font-weight="bold">109</text><text x="774" y="204" font-size="13">gap</text></g>
+    <g><rect data-box="" x="816" y="150" width="84" height="70" fill="#f2f2f2" stroke="#111111" stroke-width="2"/><text x="858" y="180" font-size="15" font-weight="bold">110</text><text x="858" y="204" font-size="13">message</text></g>
+  </g>
+
+  <line x1="228" y1="116" x2="228" y2="236" stroke="#111111" stroke-width="4"/>
+  <text x="222" y="108" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#111111">read cursor = 102</text>
+  <g stroke="#111111" stroke-width="4">
+    <line x1="400" y1="232" x2="560" y2="232"/>
+    <line x1="820" y1="232" x2="896" y2="232"/>
+  </g>
+  <text x="480" y="254" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111111">unread</text>
+  <text x="858" y="254" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#111111">unread</text>
+  <text x="60" y="292" font-family="sans-serif" font-size="13" fill="#111111">Solid gray: a message visible to this user. Dashed: a position that was deleted, hidden, or never used.</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="60" y="312" width="840" height="64" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="480" y="340">Last position minus cursor: 110 - 102 = 8. Visible messages after the cursor: 105, 106, 110 = 3.</text>
+    <text x="480" y="362">Position arithmetic is not an exact unread count. Count the visible messages, or cap the display.</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="60" y="396" width="840" height="116" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="480" y="426" font-weight="bold">Two devices mark the same stream as read</text>
+    <text x="480" y="452">The phone sends position 120. The laptop's delayed request sends 118.</text>
+    <text x="480" y="476">New cursor = max(stored, sent). It stays 120 and never moves backward.</text>
+    <text x="480" y="500">The update is safe to repeat and safe to reorder.</text>
+  </g>
+</svg>

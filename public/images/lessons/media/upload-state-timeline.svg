@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="up-title" aria-describedby="up-desc">
+  <title id="up-title">Direct upload: signed URL, parts, finalize, and publish</title>
+  <desc id="up-desc">The client asks the application server to upload. The server records a pending row and returns a signed URL. The client uploads parts to object storage and sends a complete request. The client then calls finalize. The server moves the row to finalizing with a compare-and-set, reads and verifies one pinned object version, then moves the row to published pointing at that version. Three boxes show what is left behind if the process stops after the parts, after storage completion, or at verification.</desc>
+  <defs>
+    <marker id="up-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="34" font-family="sans-serif" font-size="20" fill="#111111">Storage completion is not publication</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="52" width="200" height="34" fill="#f2f2f2"/>
+    <rect x="380" y="52" width="200" height="34" fill="#f2f2f2"/>
+    <rect x="720" y="52" width="200" height="34" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="140" y="74">Client</text>
+    <text x="480" y="74">Application + metadata</text>
+    <text x="820" y="74">Object storage</text>
+  </g>
+  <g stroke="#111111" stroke-width="1" stroke-dasharray="4 4" fill="none">
+    <path d="M140 86V414"/>
+    <path d="M480 86V414"/>
+    <path d="M820 86V414"/>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#up-arrow)">
+    <path d="M140 124H478"/>
+    <path d="M478 164H142" stroke-dasharray="6 4"/>
+    <path d="M142 204H818"/>
+    <path d="M142 244H818"/>
+    <path d="M142 284H478"/>
+    <path d="M482 324H818"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+    <text x="310" y="116">1 request upload (name, size)</text>
+    <text x="310" y="156">2 signed URL, one key; row = pending</text>
+    <text x="480" y="196">3 PUT each part (retry any part alone)</text>
+    <text x="480" y="236">4 complete: part numbers + ETags</text>
+    <text x="310" y="276">5 finalize: pending → finalizing (CAS)</text>
+    <text x="650" y="316">6 GET pinned version V: verify</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="340" y="362" width="280" height="34" fill="#e0e0e0"/>
+  </g>
+  <text x="480" y="384" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">7 CAS to published, pointing at V</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#f2f2f2">
+    <rect x="40" y="438" width="280" height="84"/>
+    <rect x="340" y="438" width="280" height="84"/>
+    <rect x="640" y="438" width="280" height="84"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="458" font-weight="bold">Stops after 3, before 4</text>
+    <text x="52" y="478">Parts stored and billed, no object.</text>
+    <text x="52" y="496">Abort, then re-check after the in-flight</text>
+    <text x="52" y="512">bound. Scoped lifecycle rule backs up.</text>
+    <text x="352" y="458" font-weight="bold">Stops after 4, before 7</text>
+    <text x="352" y="478">Object exists, row not published.</text>
+    <text x="352" y="496">Finalize is repeatable; sweeper CASes</text>
+    <text x="352" y="512">old pending rows to expired.</text>
+    <text x="652" y="458" font-weight="bold">Fails at 6 or 7</text>
+    <text x="652" y="478">Wrong size, checksum, or content.</text>
+    <text x="652" y="496">Reject; never publish first. A later</text>
+    <text x="652" y="512">write cannot change pinned version V.</text>
+  </g>
+</svg>

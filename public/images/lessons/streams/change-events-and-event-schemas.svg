@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ce-title ce-desc">
+  <title id="ce-title">Change events: log order, partitions, and a snapshot position</title>
+  <desc id="ce-desc">A database log lists four changes at positions 101 to 104. A dashed line marks a snapshot taken at position 102, so streaming resumes at 103. A connector writes the changes for key A at positions 101 and 103 to partition 0 and the changes for key B at positions 102 and 104 to partition 1. Order is kept within each partition, and no order is defined between partitions. The consumer must process each key one event at a time.</desc>
+  <defs>
+    <marker id="ce-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Order is per partition, and a snapshot needs a position</text>
+
+  <rect x="30" y="90" width="270" height="170" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="165" y="114" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Database log (positions)</text>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="50" y="146">101  A  status=new</text>
+    <text x="50" y="172">102  B  status=new</text>
+    <text x="50" y="206">103  A  status=paid</text>
+    <text x="50" y="232">104  B  status=paid</text>
+  </g>
+  <line x1="30" y1="187" x2="300" y2="187" stroke="#111111" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <line x1="300" y1="175" x2="346" y2="175" stroke="#111111" stroke-width="2" marker-end="url(#ce-arrow)"/>
+  <rect x="350" y="140" width="130" height="70" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="415" y="170" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Connector</text>
+  <text x="415" y="190" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">key = row id</text>
+
+  <line x1="480" y1="165" x2="556" y2="135" stroke="#111111" stroke-width="2" marker-end="url(#ce-arrow)"/>
+  <line x1="480" y1="185" x2="556" y2="225" stroke="#111111" stroke-width="2" marker-end="url(#ce-arrow)"/>
+
+  <rect x="560" y="95" width="370" height="76" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="575" y="116" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Partition 0 (key A)</text>
+  <rect x="575" y="126" width="150" height="34" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <text x="650" y="148" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">101 new</text>
+  <rect x="735" y="126" width="150" height="34" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <text x="810" y="148" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">103 paid</text>
+
+  <rect x="560" y="190" width="370" height="76" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="575" y="211" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Partition 1 (key B)</text>
+  <rect x="575" y="221" width="150" height="34" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <text x="650" y="243" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">102 new</text>
+  <rect x="735" y="221" width="150" height="34" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <text x="810" y="243" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">104 paid</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="292">Dashed line: a snapshot taken at position 102 is consistent only with that position,</text>
+    <text x="40" y="312">so streaming resumes at 103.</text>
+    <text x="560" y="292">Within a partition: 101 before 103.</text>
+    <text x="560" y="312">Between partitions: no order is defined.</text>
+  </g>
+
+  <line x1="30" y1="340" x2="930" y2="340" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="372" font-weight="bold">Consumer rules</text>
+    <text x="40" y="398">1. Process events of one key one at a time, in partition order. Parallel workers split by key, not by event.</text>
+    <text x="40" y="422">2. Use source.ts_ms for when the change was made. The gap to connector ts_ms is lag plus clock difference.</text>
+    <text x="40" y="446">3. Treat column names and types in events as a public contract, and change them with versions.</text>
+    <text x="40" y="478" font-size="12">Positions, keys, and statuses are illustrative.</text>
+  </g>
+</svg>

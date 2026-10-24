@@ -1,0 +1,29 @@
+---
+import NotebookCurriculum from '../components/NotebookCurriculum.astro';
+import NotebookReadingLayout from '../layouts/NotebookReadingLayout.astro';
+import { notebooks, type Notebook } from '../data/notebooks';
+import { publishedNotebookLessons } from '../data/notebook-content';
+
+type Props =
+  | { kind: 'curriculum'; notebook: Notebook }
+  | { kind: 'lesson'; lesson: (typeof publishedNotebookLessons)[number] };
+
+export function getStaticPaths() {
+  return [
+    ...notebooks.map((notebook) => ({
+      params: { path: notebook.path.slice(1, -1) },
+      props: { kind: 'curriculum' as const, notebook },
+    })),
+    ...publishedNotebookLessons.map((lesson) => ({
+      params: { path: lesson.path.slice(1, -1) },
+      props: { kind: 'lesson' as const, lesson },
+    })),
+  ];
+}
+
+const props = Astro.props;
+const Content = props.kind === 'lesson' ? props.lesson.document.Content : undefined;
+---
+{props.kind === 'curriculum'
+  ? <NotebookCurriculum notebook={props.notebook} />
+  : <NotebookReadingLayout lesson={props.lesson}>{Content && <Content />}</NotebookReadingLayout>}

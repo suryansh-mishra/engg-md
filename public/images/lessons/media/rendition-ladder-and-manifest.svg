@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="rl-title" aria-describedby="rl-desc">
+  <title id="rl-title">Renditions, manifest, segments, and a player choosing bitrate</title>
+  <desc id="rl-desc">An uploaded video is split into chunks and encoded by workers into three renditions at different bitrates. The renditions' segments and a manifest are stored as files. A CDN serves whichever file is requested. The player fetches the manifest, measures speed and buffer, picks a rendition, and switches between segments. Three notes define codec and container, segment and manifest, and an example of switching down.</desc>
+  <defs>
+    <marker id="rl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="34" font-family="sans-serif" font-size="20" fill="#111111">The pipeline makes files; the player picks which file to fetch</text>
+
+  <rect x="40" y="90" width="190" height="52" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="40" y="184" width="190" height="90" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="112" font-weight="bold">Original upload</text>
+    <text x="52" y="130">one container, one codec</text>
+    <text x="52" y="206" font-weight="bold">Encode workers</text>
+    <text x="52" y="226">cut at closed key frames,</text>
+    <text x="52" y="244">encode in parallel; write each</text>
+    <text x="52" y="262">segment to a stable key</text>
+  </g>
+
+  <rect x="290" y="56" width="270" height="330" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="302" y="76" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Object storage: static files</text>
+  <g stroke="#111111" stroke-width="1.5" fill="#e0e0e0">
+    <rect x="302" y="90" width="246" height="52"/>
+    <rect x="302" y="152" width="246" height="52"/>
+    <rect x="302" y="214" width="246" height="52"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="#f2f2f2">
+    <rect x="302" y="282" width="246" height="92"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="314" y="110" font-weight="bold">high: 1080p, 5 Mbps</text>
+    <text x="314" y="130" font-size="12">H.264 · init, s1 s2 s3 …</text>
+    <text x="314" y="172" font-weight="bold">mid: 720p, 3 Mbps</text>
+    <text x="314" y="192" font-size="12">H.264 · init, s1 s2 s3 …</text>
+    <text x="314" y="234" font-weight="bold">low: 240p, 0.4 Mbps</text>
+    <text x="314" y="254" font-size="12">H.264 · init, s1 s2 s3 …</text>
+    <text x="314" y="302" font-weight="bold">Manifest</text>
+    <text x="314" y="322" font-size="12">lists renditions: bandwidth, codecs,</text>
+    <text x="314" y="338" font-size="12">init and segment URLs. Publish it</text>
+    <text x="314" y="354" font-size="12">only after all of them exist.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="630" y="70" width="290" height="190" fill="#ffffff"/>
+    <rect x="630" y="290" width="290" height="84" fill="#e0e0e0"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="642" y="92" font-weight="bold">Player (makes the choice)</text>
+    <text x="642" y="120">1 fetch the manifest</text>
+    <text x="642" y="144">2 pick a rendition from measured</text>
+    <text x="642" y="162">   download speed and buffer</text>
+    <text x="642" y="186">3 fetch the next segment</text>
+    <text x="642" y="210">4 re-measure, maybe switch rendition</text>
+    <text x="642" y="228">   at the next segment boundary</text>
+    <text x="642" y="314" font-weight="bold">CDN (serves files)</text>
+    <text x="642" y="334">returns whichever segment URL is</text>
+    <text x="642" y="352">requested. No rendition routing.</text>
+  </g>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#rl-arrow)">
+    <path d="M135 144V182"/>
+    <path d="M232 214L300 116"/>
+    <path d="M232 229L300 178"/>
+    <path d="M232 244L300 240"/>
+    <path d="M775 262V288"/>
+    <path d="M628 332H562"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#f2f2f2">
+    <rect x="40" y="410" width="280" height="112"/>
+    <rect x="340" y="410" width="280" height="112"/>
+    <rect x="640" y="410" width="280" height="112"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="432" font-weight="bold">Codec vs container</text>
+    <text x="52" y="452">Codec: how frames are compressed</text>
+    <text x="52" y="470">(H.264, VP9). Container: the file that</text>
+    <text x="52" y="488">holds video, audio, metadata (.mp4).</text>
+    <text x="52" y="506">An .mp4 name does not name the codec.</text>
+    <text x="352" y="432" font-weight="bold">Segment vs manifest</text>
+    <text x="352" y="452">Segment: a seconds-long file of one</text>
+    <text x="352" y="470">rendition, cut at a key frame, same</text>
+    <text x="352" y="488">cut points in every rendition.</text>
+    <text x="352" y="506">Manifest: lists them all (+ init).</text>
+    <text x="652" y="432" font-weight="bold">Hypothetical switch down</text>
+    <text x="652" y="452">Buffer falls and measured speed is</text>
+    <text x="652" y="470">about 4 Mbps. At the next segment</text>
+    <text x="652" y="488">the player requests mid-rendition</text>
+    <text x="652" y="506">URLs instead of high. Numbers invented.</text>
+  </g>
+</svg>

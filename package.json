@@ -1,0 +1,49 @@
+{
+  "name": "engg-md",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.2.10",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "dev": "bun run assets:whiteboard && bun --bun astro dev --host 127.0.0.1",
+    "build": "bun run assets:whiteboard && bun --bun astro build",
+    "assets:whiteboard": "bun scripts/copy-whiteboard-assets.ts",
+    "preview": "bun --bun astro preview --host 127.0.0.1",
+    "check": "bun --bun astro check",
+    "test": "playwright test",
+    "test:server": "bun test server-tests",
+    "import:curriculum": "bun scripts/import-curriculum.ts"
+  },
+  "dependencies": {
+    "@astrojs/node": "9",
+    "@astrojs/vercel": "8",
+    "@astrojs/react": "^4.4.2",
+    "@excalidraw/excalidraw": "0.18.1",
+    "@better-auth/mongo-adapter": "^1.7.12",
+    "@fontsource/ibm-plex-mono": "5",
+    "@fontsource/ibm-plex-sans": "5",
+    "astro": "5",
+    "better-auth": "^1.7.12",
+    "clsx": "^2.1.1",
+    "mongodb": "6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@tiptap/core": "3",
+    "@tiptap/starter-kit": "3",
+    "@tiptap/extension-image": "3",
+    "@tiptap/extension-table": "3",
+    "@tiptap/markdown": "3",
+    "force-graph": "1",
+    "mdast-util-from-markdown": "2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.64.1",
+    "@types/bun": "^1.4.4",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "mongodb-memory-server": "^10",
+    "typescript": "5"
+  }
+}

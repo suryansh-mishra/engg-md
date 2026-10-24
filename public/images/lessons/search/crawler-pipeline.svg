@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="cr-title cr-desc">
+  <title id="cr-title">Crawling and indexing pipeline with two loops</title>
+  <desc id="cr-desc">Seed URLs enter a URL frontier with priority and per-host queues. A fetcher checks cached robots.txt and uses a DNS cache. A parser extracts text and links. Page content goes through a content-seen check using a hash, then into a content store and an indexer that analyzes text and builds postings. Discovered links go through a link extractor, a URL filter and a URL-seen check, then back into the frontier. A note says robots.txt is a request, not authorization.</desc>
+  <defs>
+    <marker id="cr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Crawl pipeline: content goes to the index, links go back to the frontier</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="80" width="170" height="64" fill="#ffffff"/>
+    <rect x="270" y="80" width="170" height="64" fill="#d9d9d9"/>
+    <rect x="500" y="80" width="170" height="64" fill="#ffffff"/>
+    <rect x="730" y="80" width="170" height="64" fill="#ffffff"/>
+    <rect x="730" y="220" width="170" height="64" fill="#ffffff"/>
+    <rect x="500" y="220" width="170" height="64" fill="#ffffff"/>
+    <rect x="270" y="220" width="170" height="64" fill="#d9d9d9"/>
+    <rect x="730" y="360" width="170" height="64" fill="#ffffff"/>
+    <rect x="500" y="360" width="170" height="64" fill="#ffffff"/>
+    <rect x="270" y="360" width="170" height="64" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="125" y="108">Seed URLs</text>
+    <text x="355" y="108">URL frontier</text>
+    <text x="585" y="108">Fetcher</text>
+    <text x="815" y="108">Parser</text>
+    <text x="815" y="248">Content seen?</text>
+    <text x="585" y="248">Content store</text>
+    <text x="355" y="248">Indexer</text>
+    <text x="815" y="388">Link extractor</text>
+    <text x="585" y="388">URL filter</text>
+    <text x="355" y="388">URL seen?</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="125" y="128">starting points</text>
+    <text x="355" y="128">priority, per-host queues</text>
+    <text x="585" y="128">robots.txt, DNS cache</text>
+    <text x="815" y="128">extract text and links</text>
+    <text x="815" y="268">hash of page content</text>
+    <text x="585" y="268">keep fetched pages</text>
+    <text x="355" y="268">analyze, build postings</text>
+    <text x="815" y="408">URLs found in pages</text>
+    <text x="585" y="408">scheme, length, rules</text>
+    <text x="355" y="408">hash set or Bloom filter</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="210" y1="104" x2="266" y2="104" marker-end="url(#cr-arrow)"/>
+    <line x1="440" y1="112" x2="496" y2="112" marker-end="url(#cr-arrow)"/>
+    <line x1="670" y1="112" x2="726" y2="112" marker-end="url(#cr-arrow)"/>
+    <line x1="815" y1="144" x2="815" y2="216" marker-end="url(#cr-arrow)"/>
+    <line x1="730" y1="252" x2="674" y2="252" marker-end="url(#cr-arrow)"/>
+    <line x1="500" y1="252" x2="444" y2="252" marker-end="url(#cr-arrow)"/>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="none" stroke-dasharray="8 5">
+    <path d="M900 112 L936 112 L936 392 L904 392" marker-end="url(#cr-arrow)"/>
+    <line x1="730" y1="392" x2="674" y2="392" marker-end="url(#cr-arrow)"/>
+    <line x1="500" y1="392" x2="444" y2="392" marker-end="url(#cr-arrow)"/>
+    <path d="M270 392 L240 392 L240 132 L266 132" marker-end="url(#cr-arrow)"/>
+  </g>
+
+  <rect x="40" y="454" width="880" height="62" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="56" y="476">Solid arrows: page content. Dashed arrows: discovered links. Fetch only when robots.txt rules and the host delay allow it.</text>
+    <text x="56" y="498">robots.txt is a request to crawlers, not access control and not permission to copy or reuse content.</text>
+  </g>
+</svg>

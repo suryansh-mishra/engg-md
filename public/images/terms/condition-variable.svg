@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="condvar-title condvar-desc">
+  <title id="condvar-title">A condition variable remembers sleepers, not signals</title>
+  <desc id="condvar-desc">Two timelines. In the broken one, the waiter checks the flag outside the mutex and sees false. The notifier sets the flag and signals while nobody is waiting, so the signal is lost. The waiter then sleeps even though the flag is already true. In the correct one, the waiter holds the mutex and calls cond_wait, which releases the mutex and sleeps in one step. The notifier can lock only after the waiter has released the mutex and is registered as waiting, sets the flag, and signals. The waiter wakes holding the mutex and re-tests the predicate in a while loop.</desc>
+  <defs>
+    <marker id="condvar-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">Test, release, and sleep must happen under one mutex</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="50" width="900" height="162" fill="#ececec"/>
+      <rect x="150" y="84" width="200" height="44" fill="#ffffff"/>
+      <rect x="640" y="84" width="270" height="44" fill="#cfcfcf"/>
+      <rect x="380" y="148" width="220" height="44" fill="#ffffff"/>
+
+      <rect x="30" y="228" width="900" height="162" fill="#ececec"/>
+      <rect x="150" y="262" width="350" height="44" fill="#ffffff"/>
+      <rect x="640" y="262" width="270" height="44" fill="#ffffff"/>
+      <rect x="380" y="326" width="260" height="44" fill="#ffffff"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="46" y="72">A. predicate checked outside the mutex</text>
+      <text x="46" y="250">B. predicate tested under the mutex, in a loop</text>
+    </g>
+
+    <g font-size="13">
+      <text x="46" y="111">waiter</text>
+      <text x="46" y="175">notifier</text>
+      <text x="46" y="289">waiter</text>
+      <text x="46" y="353">notifier</text>
+    </g>
+
+    <g font-size="13" text-anchor="middle">
+      <text x="250" y="103">reads flag: false</text>
+      <text x="250" y="119">no mutex held</text>
+      <text x="775" y="103">cond_wait: sleeps, though</text>
+      <text x="775" y="119">the flag is already true</text>
+      <text x="490" y="167">flag = true, signal</text>
+      <text x="490" y="183">nobody waiting: lost</text>
+
+      <text x="325" y="281">lock m; while (!ready) cond_wait</text>
+      <text x="325" y="297">releases m and sleeps in one step</text>
+      <text x="775" y="281">wakes holding m, re-tests ready</text>
+      <text x="775" y="297">leaves the loop only if true</text>
+      <text x="510" y="345">lock m succeeds after the waiter sleeps</text>
+      <text x="510" y="361">ready = true, signal, unlock</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="352" y1="106" x2="637" y2="106" stroke-dasharray="6 4" marker-end="url(#condvar-arrow)"/>
+      <line x1="502" y1="284" x2="637" y2="284" marker-end="url(#condvar-arrow)"/>
+      <line x1="642" y1="348" x2="720" y2="309" marker-end="url(#condvar-arrow)"/>
+    </g>
+    <text x="496" y="100" font-size="12" text-anchor="middle">later</text>
+
+    <text x="30" y="420" font-size="13">A signal reaches only threads already waiting, so the fact must live in a variable that the mutex guards.</text>
+  </g>
+</svg>

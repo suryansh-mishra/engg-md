@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="tr-title tr-desc">
+  <title id="tr-title">A prefix trie with cached top suggestions at each node</title>
+  <desc id="tr-desc">A trie holds the queries tea 50, team 30, tear 8, ten 12 and tent 20. The path root, t, te, ten, tent is shaded. The node te caches its top three suggestions: tea 50, team 30 and tent 20. If tent rises from 20 to 45, the nodes tent, ten, te, t and the root must be updated, and te then lists tea 50, tent 45 and team 30. A note says a typo such as teh has no node, so correcting it needs a dictionary and edit distance.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Prefix completion: walk to the prefix node, read its cached top-k</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none">
+    <line x1="270" y1="112" x2="270" y2="152"/>
+    <line x1="270" y1="186" x2="270" y2="222"/>
+    <line x1="270" y1="256" x2="150" y2="302"/>
+    <line x1="270" y1="256" x2="390" y2="302"/>
+    <line x1="150" y1="336" x2="90" y2="392"/>
+    <line x1="150" y1="336" x2="230" y2="392"/>
+    <line x1="390" y1="336" x2="390" y2="392"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="225" y="78" width="90" height="34" fill="#d9d9d9"/>
+    <rect x="225" y="152" width="90" height="34" fill="#d9d9d9"/>
+    <rect x="225" y="222" width="90" height="34" fill="#d9d9d9"/>
+    <rect x="105" y="302" width="90" height="34" fill="#ffffff"/>
+    <rect x="345" y="302" width="90" height="34" fill="#d9d9d9"/>
+    <rect x="45" y="392" width="90" height="34" fill="#ffffff"/>
+    <rect x="185" y="392" width="90" height="34" fill="#ffffff"/>
+    <rect x="345" y="392" width="90" height="34" fill="#d9d9d9"/>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="270" y="100">(root)</text>
+    <text x="270" y="174">t</text>
+    <text x="270" y="244">te</text>
+    <text x="150" y="324">tea 50</text>
+    <text x="390" y="324">ten 12</text>
+    <text x="90" y="414">team 30</text>
+    <text x="230" y="414">tear 8</text>
+    <text x="390" y="414">tent 20</text>
+  </g>
+  <text x="326" y="244" font-family="sans-serif" font-size="12" fill="#111111">caches [tea 50, team 30, tent 20]</text>
+
+  <rect x="560" y="78" width="360" height="270" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="574" y="104" font-weight="bold">Cache top-3 at each node (k = 3, illustrative)</text>
+    <text x="574" y="130" font-family="monospace">te  : tea 50, team 30, tent 20</text>
+    <text x="574" y="152" font-family="monospace">ten : tent 20, ten 12</text>
+    <text x="574" y="174" font-family="monospace">tea : tea 50, team 30, tear 8</text>
+    <text x="574" y="208" font-weight="bold">Update: tent goes from 20 to 45</text>
+    <text x="574" y="230">Changed: tent, ten, te, t, and the root,</text>
+    <text x="574" y="250">because each ancestor caches its children.</text>
+    <text x="574" y="278" font-family="monospace">te  : tea 50, tent 45, team 30</text>
+    <text x="574" y="306">The shaded path is the set of nodes rewritten.</text>
+    <text x="574" y="328">Rebuilding the whole trie on a schedule avoids this.</text>
+  </g>
+
+  <rect x="40" y="456" width="880" height="60" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="56" y="480">Typed "teh": there is no node for it, so prefix lookup returns nothing. Spelling correction needs a dictionary and edit distance,</text>
+    <text x="56" y="500">a different mechanism from walking a trie.</text>
+  </g>
+</svg>

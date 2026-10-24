@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="socket-title socket-desc">
+  <title id="socket-title">A listening socket produces one connected socket per connection, and descriptors are references to them</title>
+  <desc id="socket-desc">Two client sockets connect to a server's listening socket on port P. The listening socket queues connection requests and never carries data. The accept call creates a separate connected socket for each connection: accepted socket 1 with peer port C1 and accepted socket 2 with peer port C2. All of them have the same local port P and are told apart by the four values local address, local port, peer address and peer port. A table on the right shows the process descriptor table: descriptor 3 refers to the listening socket, 4 to accepted socket 1 and 5 to accepted socket 2. After dup of descriptor 4, descriptor 6 refers to the same accepted socket 1. Closing descriptor 4 leaves the connection open, shutdown for writing through descriptor 6 gives the peer end of file, and closing the last descriptor starts teardown, and TCP state may outlive it. A note says that ports are scoped by protocol, address and network namespace, and that Kubernetes documentation says containers in a Pod share a network namespace; this was not run.</desc>
+  <defs>
+    <marker id="socket-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="28" font-size="20" font-weight="bold">One listener, one new socket per connection, descriptors as references</text>
+
+    <g font-size="13" font-weight="bold">
+      <text x="30" y="132">Clients</text>
+      <text x="300" y="54">Server process: kernel sockets</text>
+      <text x="660" y="54">Server process: descriptor table</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="156" width="180" height="56" fill="#ffffff"/>
+      <rect x="30" y="236" width="180" height="56" fill="#ffffff"/>
+      <rect x="300" y="60" width="300" height="56" fill="#e8e8e8"/>
+      <rect x="300" y="156" width="300" height="56" fill="#ffffff"/>
+      <rect x="300" y="236" width="300" height="56" fill="#ffffff"/>
+      <rect x="660" y="60" width="270" height="232" fill="#ffffff"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#socket-arrow)" marker-start="url(#socket-arrow)">
+      <path d="M214,184 L296,184"/>
+      <path d="M214,264 L296,264"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#socket-arrow)">
+      <path d="M450,118 L450,152"/>
+    </g>
+
+    <g font-size="13" text-anchor="middle">
+      <text x="120" y="178" font-weight="bold">client 1</text>
+      <text x="120" y="196">local 127.0.0.1:C1</text>
+      <text x="120" y="258" font-weight="bold">client 2</text>
+      <text x="120" y="276">local 127.0.0.1:C2</text>
+      <text x="450" y="80" font-weight="bold">listening socket 127.0.0.1:P</text>
+      <text x="450" y="98">queues connection requests; carries no data</text>
+      <text x="450" y="178" font-weight="bold">accepted socket 1</text>
+      <text x="450" y="196">local :P   peer :C1</text>
+      <text x="450" y="258" font-weight="bold">accepted socket 2</text>
+      <text x="450" y="276">local :P   peer :C2</text>
+    </g>
+    <g font-size="12">
+      <text x="460" y="140">accept() creates one per connection</text>
+      <text x="224" y="176" text-anchor="start" font-size="11">bytes</text>
+      <text x="224" y="256" text-anchor="start" font-size="11">bytes</text>
+    </g>
+
+    <g font-family="monospace" font-size="12">
+      <text x="674" y="84" font-family="sans-serif" font-weight="bold" font-size="13">fds before and after dup()</text>
+      <text x="674" y="108">fd 3  -> listening socket</text>
+      <text x="674" y="128">fd 4  -> accepted socket 1</text>
+      <text x="674" y="148">fd 5  -> accepted socket 2</text>
+      <text x="674" y="176">dup(4) gives:</text>
+      <text x="674" y="196">fd 6  -> accepted socket 1 (same)</text>
+      <text x="674" y="224">close(4): connection stays open</text>
+      <text x="674" y="244">shutdown(6, WR): peer reads EOF</text>
+      <text x="674" y="264">close(6): last ref, starts teardown</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="314" width="900" height="84" fill="#e8e8e8"/>
+    </g>
+    <g font-size="13">
+      <text x="44" y="338">Every socket above uses local port P, so the connection is the four values: local address, local port, peer address, peer port.</text>
+      <text x="44" y="360">Data written by client 1 appears only on accepted socket 1. Reading the listening socket fails, as socket.c shows.</text>
+      <text x="44" y="382">Ports are scoped by protocol, address and network namespace; Kubernetes docs say a Pod's containers share one (not run here).</text>
+    </g>
+    <text x="30" y="422" font-size="13" font-style="italic">Order: connect, accept, then bytes flow per connection. Observed in socket.c on macOS; Linux behaviour is from man pages.</text>
+  </g>
+</svg>

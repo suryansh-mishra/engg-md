@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="bl-title" aria-describedby="bl-desc">
+  <title id="bl-title">A 16-bit Bloom filter with two inserted keys and two lookups</title>
+  <desc id="bl-desc">A row of sixteen bits numbered 0 to 15. Key1 hashes to positions 3, 5, and 10 and key2 hashes to 5, 8, and 14, so bits 3, 5, 8, 10, and 14 are set to 1. A lookup of key3 probes bits 3, 10, and 14, finds all three set, and returns maybe present, which is a false positive because key3 was never added. A lookup of key4 probes bits 5, 9, and 15, finds bits 9 and 15 clear, and returns definitely absent.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Bloom filter: set bits on insert, test the same bits on lookup</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="78">Insert key1: its 3 hashes give positions 3, 5, 10, so those bits become 1.</text>
+    <text x="40" y="98">Insert key2: positions 5, 8, 14. Bit 5 was already 1 and stays 1.</text>
+  </g>
+
+  <g font-family="monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="134.5" y="126">0</text><text x="183.5" y="126">1</text><text x="232.5" y="126">2</text><text x="281.5" y="126">3</text>
+    <text x="330.5" y="126">4</text><text x="379.5" y="126">5</text><text x="428.5" y="126">6</text><text x="477.5" y="126">7</text>
+    <text x="526.5" y="126">8</text><text x="575.5" y="126">9</text><text x="624.5" y="126">10</text><text x="673.5" y="126">11</text>
+    <text x="722.5" y="126">12</text><text x="771.5" y="126">13</text><text x="820.5" y="126">14</text><text x="869.5" y="126">15</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="110" y="134" width="49" height="40" fill="#ffffff"/>
+    <rect x="159" y="134" width="49" height="40" fill="#ffffff"/>
+    <rect x="208" y="134" width="49" height="40" fill="#ffffff"/>
+    <rect x="257" y="134" width="49" height="40" fill="#e0e0e0"/>
+    <rect x="306" y="134" width="49" height="40" fill="#ffffff"/>
+    <rect x="355" y="134" width="49" height="40" fill="#e0e0e0"/>
+    <rect x="404" y="134" width="49" height="40" fill="#ffffff"/>
+    <rect x="453" y="134" width="49" height="40" fill="#ffffff"/>
+    <rect x="502" y="134" width="49" height="40" fill="#e0e0e0"/>
+    <rect x="551" y="134" width="49" height="40" fill="#ffffff"/>
+    <rect x="600" y="134" width="49" height="40" fill="#e0e0e0"/>
+    <rect x="649" y="134" width="49" height="40" fill="#ffffff"/>
+    <rect x="698" y="134" width="49" height="40" fill="#ffffff"/>
+    <rect x="747" y="134" width="49" height="40" fill="#ffffff"/>
+    <rect x="796" y="134" width="49" height="40" fill="#e0e0e0"/>
+    <rect x="845" y="134" width="49" height="40" fill="#ffffff"/>
+  </g>
+  <g font-family="monospace" font-size="16" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="134.5" y="160">0</text><text x="183.5" y="160">0</text><text x="232.5" y="160">0</text><text x="281.5" y="160">1</text>
+    <text x="330.5" y="160">0</text><text x="379.5" y="160">1</text><text x="428.5" y="160">0</text><text x="477.5" y="160">0</text>
+    <text x="526.5" y="160">1</text><text x="575.5" y="160">0</text><text x="624.5" y="160">1</text><text x="673.5" y="160">0</text>
+    <text x="722.5" y="160">0</text><text x="771.5" y="160">0</text><text x="820.5" y="160">1</text><text x="869.5" y="160">0</text>
+  </g>
+  <text x="40" y="160" font-family="sans-serif" font-size="13" fill="#111111">bits</text>
+
+  <text x="40" y="226" font-family="sans-serif" font-size="13" fill="#111111">key3</text>
+  <text x="40" y="266" font-family="sans-serif" font-size="13" fill="#111111">key4</text>
+  <g stroke="#111111" stroke-width="2">
+    <circle cx="281.5" cy="220" r="8" fill="#111111"/>
+    <circle cx="624.5" cy="220" r="8" fill="#111111"/>
+    <circle cx="820.5" cy="220" r="8" fill="#111111"/>
+    <circle cx="379.5" cy="260" r="8" fill="#111111"/>
+    <circle cx="575.5" cy="260" r="8" fill="#ffffff"/>
+    <circle cx="869.5" cy="260" r="8" fill="#ffffff"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="312">key3 probes bits 3, 10, 14: all are 1, so the answer is "maybe present". It was never added: a false positive.</text>
+    <text x="40" y="334">key4 probes bits 5, 9, 15: bits 9 and 15 are 0, so the answer is "definitely absent". The file is skipped.</text>
+    <text x="40" y="358">Filled circle: the probed bit is 1. Open circle: the probed bit is 0. One 0 is enough to rule a key out.</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="386" width="880" height="110" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="410">Approximate false-positive rate, assuming independent uniform hashes: p = (1 - e^(-k n / m))^k</text>
+    <text x="52" y="432">Here m = 16, n = 2, k = 3 gives about 3%. With 5 of 16 bits set, (5/16)^3 is also about 3%.</text>
+    <text x="52" y="454">A rule of thumb is about 10 bits per key for about 1%, and ten times fewer for each 5 more bits per key.</text>
+    <text x="52" y="476">Bit positions are numbered from 0 here. Real filters hold many more keys and bits.</text>
+  </g>
+</svg>

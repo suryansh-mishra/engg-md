@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="slo-title" aria-describedby="slo-desc">
+  <title id="slo-title">Classifying each request as excluded, bad, or good, then computing the error budget</title>
+  <desc id="slo-desc">Flow chart. A request arrives at the load balancer. If it is not a valid event (malformed or unauthenticated), it is excluded and counted in neither total. If it is valid and ends in a server error, a timeout, or the service's own rejection, it is bad. Otherwise it is good, including a business conflict response. The SLI is good divided by valid. For a 99.9 percent objective over 28 days and 5,000,000 valid requests, the budget is 5,000 bad requests. A 10-minute outage at about 10 requests per second causes 6,000 bad requests, which is 120 percent of the request budget.</desc>
+  <defs>
+    <marker id="slo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+    <text x="40" y="30" font-size="18" font-weight="bold">Decide per request, in advance, whether it counts (example policy)</text>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="40" y="50" width="380" height="44"/>
+      <rect x="40" y="130" width="380" height="64" fill="#e6e6e6"/>
+      <rect x="40" y="232" width="380" height="64" fill="#e6e6e6"/>
+      <rect x="40" y="334" width="380" height="64"/>
+      <rect x="520" y="130" width="400" height="64" stroke-dasharray="7 5"/>
+      <rect x="520" y="232" width="400" height="64" stroke-width="3"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" marker-end="url(#slo-arrow)">
+      <line x1="230" y1="94" x2="230" y2="128"/>
+      <line x1="230" y1="194" x2="230" y2="230"/>
+      <line x1="230" y1="296" x2="230" y2="332"/>
+      <line x1="420" y1="162" x2="518" y2="162"/>
+      <line x1="420" y1="264" x2="518" y2="264"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="54" y="77">Request arrives at the load balancer</text>
+      <text x="54" y="156">Is it a valid event?</text>
+      <text x="54" y="256">Server error (5xx), timeout, or the</text>
+      <text x="54" y="276">service's own rejection (429)?</text>
+      <text x="54" y="372">GOOD: counts in the numerator</text>
+      <text x="534" y="156">EXCLUDED (not valid)</text>
+      <text x="534" y="262">BAD: counts against the error budget</text>
+    </g>
+    <g font-size="13">
+      <text x="54" y="176">Well-formed and authenticated.</text>
+      <text x="54" y="390" font-size="12">Includes success and a 409 business conflict.</text>
+      <text x="534" y="176" font-size="12">e.g. 400, 401, 403 (client fault).</text>
+      <text x="534" y="190" font-size="12">In neither the numerator nor the denominator.</text>
+      <text x="534" y="280" font-size="12">Also counted in the denominator (valid).</text>
+    </g>
+    <g font-size="13" font-weight="bold">
+      <text x="240" y="217">yes</text>
+      <text x="240" y="319">no</text>
+      <text x="446" y="155">no</text>
+      <text x="446" y="257">yes</text>
+    </g>
+
+    <rect x="40" y="420" width="880" height="104" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+    <g font-size="14">
+      <text x="56" y="444" font-weight="bold">SLI = good ÷ valid, where valid = good + bad.   Budget = (1 − SLO) × valid.</text>
+      <text x="56" y="468">99.9% over 28 days, 5,000,000 valid requests (assumed): budget = 0.001 × 5,000,000 = 5,000 bad requests.</text>
+      <text x="56" y="492">Outage of 10 minutes at about 10 requests per second: 6,000 bad requests = 120% of the budget.</text>
+      <text x="56" y="514" font-size="13">The same 10 minutes is 24.8% of a 40.32-minute time-based budget: the two views differ when traffic is uneven.</text>
+    </g>
+  </g>
+</svg>

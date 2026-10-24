@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ap-title" aria-describedby="ap-desc">
+  <title id="ap-title">An append-only log with an in-memory keydir, in the style of Bitcask</title>
+  <desc id="ap-desc">Two data files. File f1 is closed and immutable and holds entry 1 (k1 equals v1), entry 2 (k2 equals v2), and entry 3 (k1 equals v3). File f2 is the active file and holds entry 4 (delete k2) and entry 5 (k3 equals v4), with further appends continuing after entry 5. An in-memory keydir points k1 to entry 3 in f1 and k3 to entry 5 in f2, and has no live entry for k2. Entries 1 and 2 are superseded and drawn with dashed borders. A side panel describes merging: closed files are rewritten keeping only live records plus a hint file of positions and sizes.</desc>
+  <defs>
+    <marker id="ap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Appends are sequential; a hash index in memory finds the latest record</text>
+
+  <rect x="560" y="100" width="360" height="150" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="574" y="122" font-weight="bold">Keydir (in memory)</text>
+    <text x="574" y="140">key &#8594; file, offset, size of latest record</text>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="574" y="172">k1 &#8594; f1, entry 3</text>
+    <text x="574" y="196">k3 &#8594; f2, entry 5</text>
+    <text x="574" y="220">k2: no live entry</text>
+  </g>
+
+  <text x="40" y="280" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">f1 (closed, immutable)</text>
+  <g stroke="#111111" stroke-width="1.5" fill="#f2f2f2">
+    <rect x="40" y="290" width="130" height="44" stroke-dasharray="6 4"/>
+    <rect x="190" y="290" width="130" height="44" stroke-dasharray="6 4"/>
+    <rect x="340" y="290" width="130" height="44"/>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="52" y="317">1  k1 = v1</text>
+    <text x="202" y="317">2  k2 = v2</text>
+    <text x="352" y="317">3  k1 = v3</text>
+  </g>
+
+  <text x="40" y="380" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">f2 (active, appended to)</text>
+  <g stroke="#111111" stroke-width="1.5" fill="#f2f2f2">
+    <rect x="40" y="390" width="130" height="44"/>
+    <rect x="190" y="390" width="130" height="44"/>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="52" y="417">4  delete k2</text>
+    <text x="202" y="417">5  k3 = v4</text>
+  </g>
+  <text x="40" y="456" font-family="sans-serif" font-size="13" fill="#111111">Dashed border: no longer referenced by the keydir. Appends continue after entry 5.</text>
+
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ap-arrow)">
+    <path d="M558 168 H500 V312 H472"/>
+    <path d="M558 192 H520 V412 H322"/>
+  </g>
+
+  <rect x="560" y="290" width="360" height="150" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="574" y="312" font-weight="bold">Merge (compaction), closed files only</text>
+    <text x="574" y="334">Writes only records that are still live</text>
+    <text x="574" y="352">into new files, plus a hint file holding</text>
+    <text x="574" y="370">each record's position and size.</text>
+    <text x="574" y="392">Entries 1 and 2 are not copied.</text>
+    <text x="574" y="410">Start-up scans hint files when present.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="484">Write: append to the active file, then update the keydir. Read: look up the keydir, then read at that position.</text>
+    <text x="40" y="508">Restart rebuilds the keydir by scanning files; it must fit in memory. Keys are unordered, so no range scans.</text>
+  </g>
+</svg>

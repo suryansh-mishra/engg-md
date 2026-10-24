@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="Storage & privacy" description="How browser-local and signed-in notebook data is stored.">
+  <div class="container privacy-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Notebook</a><span>/</span><span aria-current="page">Storage & privacy</span></nav>
+    <header class="workspace-header"><div><p class="eyebrow">YOUR DATA</p><h1>Storage & privacy<span class="accent-text">.</span></h1></div></header>
+    <section class="privacy-copy">
+      <h2>Reading is public</h2><p>Lessons, diagrams, references, curated resources and the public knowledge graph do not require an account.</p>
+      <h2>Signed out: browser storage</h2><p>Progress, highlights, notes and Self pages use IndexedDB in your current browser profile and site origin. Clearing browser data can remove them. Export a backup from Self before clearing it.</p>
+      <h2>Signed in: private account storage</h2><p>Google handles sign-in. The application stores your Google account identifier, name, email and session information, plus notebook data you save while signed in. Notebook data is stored in MongoDB Atlas and served through authenticated APIs on Vercel. It is not included in public pages or the public graph.</p>
+      <p>This is account-private storage, not end-to-end encryption. The project operator and infrastructure providers can access stored data as required to operate the service. Do not store passwords, credentials or other sensitive material in your notebook.</p>
+      <h2>Import is explicit</h2><p>Signing in does not automatically upload browser-local writing. Self offers an explicit import. It leaves browser copies intact and does not overwrite existing account records with the same ID.</p>
+      <h2>Whiteboards</h2><p>Whiteboards, diagram sequences, explanations and embedded image files use the same active notebook storage. The drawing editor runs in your browser with self-hosted fonts; boards are not sent to Excalidraw’s collaboration service. Exported JSON and SVG files may contain private architecture details; handle them like your notes.</p>
+      <h2>Export, edit and remove</h2><p>Self can export all saved notebook data as JSON and individual pages as Markdown. Notes, highlights and Self pages can be removed using their controls. Signing out does not delete your account data.</p>
+      <h2>External resources</h2><p>Following a YouTube, article or repository link visits that service. Remote images in personal writing load from their hosting provider, without a referrer header; that provider still receives the network request.</p>
+      <h2>Free hosting has limits</h2><p>Free-tier availability, quotas and provider terms can change. Keep regular exports. Cloud saves need a working connection; a failed cloud request is reported rather than silently written to a different browser-local notebook.</p>
+    </section>
+  </div>
+</Layout>

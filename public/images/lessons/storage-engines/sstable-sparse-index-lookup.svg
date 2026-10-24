@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="lr-title" aria-describedby="lr-desc">
+  <title id="lr-title">LSM read order and a sparse-index lookup inside one SSTable</title>
+  <desc id="lr-desc">The top row shows the order in which sources are checked for a key: the memtable first, then SSTables from newest to oldest. The lower part zooms into one SSTable. A sparse index lists the first key of each data block with its offset: handbag at offset 0, handsome at offset 4096, and hangar at offset 8192. To find handiwork, the lookup picks the last index entry not greater than handiwork, which is handbag, reads the block at offset 0, and scans its sorted keys.</desc>
+  <defs>
+    <marker id="lr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">LSM read: newest source first, then jump to one block with a sparse index</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="76" width="190" height="56" fill="#e0e0e0"/>
+    <rect x="270" y="76" width="190" height="56" fill="#f2f2f2"/>
+    <rect x="500" y="76" width="190" height="56" fill="#f2f2f2"/>
+    <rect x="730" y="76" width="190" height="56" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="100">1. Memtable</text>
+    <text x="52" y="118">(memory, newest)</text>
+    <text x="282" y="100">2. SSTable C</text>
+    <text x="282" y="118">(newer data)</text>
+    <text x="512" y="100">3. SSTable B</text>
+    <text x="512" y="118">(zoomed below)</text>
+    <text x="742" y="100">4. SSTable A</text>
+    <text x="742" y="118">(oldest data)</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#lr-arrow)">
+    <path d="M230 104 H268"/>
+    <path d="M460 104 H498"/>
+    <path d="M690 104 H728"/>
+  </g>
+  <text x="40" y="150" font-family="sans-serif" font-size="13" fill="#111111">Stop at the first record found for the key, whether a value or a tombstone.</text>
+  <text x="40" y="168" font-family="sans-serif" font-size="13" fill="#111111">Go to an older source only when the newer ones lack the key. Age means write order, not file creation time.</text>
+
+  <text x="40" y="196" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Inside SSTable B: look up the key "handiwork"</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="214" width="260" height="30" fill="#e0e0e0"/>
+    <rect x="40" y="244" width="260" height="30" fill="#ffffff"/>
+    <rect x="40" y="274" width="260" height="30" fill="#ffffff"/>
+    <rect x="40" y="304" width="260" height="30" fill="#ffffff"/>
+    <rect x="400" y="214" width="520" height="52" fill="#f2f2f2"/>
+    <rect x="400" y="276" width="520" height="52" fill="#ffffff"/>
+    <rect x="400" y="338" width="520" height="52" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="234" font-weight="bold">Sparse index (first key, offset)</text>
+    <text x="52" y="264">handbag  to offset 0</text>
+    <text x="52" y="294">handsome  to offset 4096</text>
+    <text x="52" y="324">hangar  to offset 8192</text>
+    <text x="412" y="234">Data block at offset 0 (keys sorted):</text>
+    <text x="412" y="254">handbag, handicap, handiwork, handle, ...</text>
+    <text x="412" y="296">Data block at offset 4096 (keys sorted):</text>
+    <text x="412" y="316">handsome, handy, hang, ...</text>
+    <text x="412" y="358">Data block at offset 8192 (keys sorted):</text>
+    <text x="412" y="378">hangar, hanger, hangnail, ...</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#lr-arrow)">
+    <path d="M300 259 H360 V240 H398"/>
+  </g>
+  <rect x="40" y="244" width="260" height="30" fill="none" stroke="#111111" stroke-width="3"/>
+  <rect x="400" y="214" width="520" height="52" fill="none" stroke="#111111" stroke-width="3"/>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="420">Thick outlines mark the path: the last index entry with first key at or below "handiwork" is handbag,</text>
+    <text x="40" y="440">so only block 0 can hold it. Scan that block's sorted keys: either find the key or pass</text>
+    <text x="40" y="460">its position and know it is absent from this file. Absent here is not absent everywhere:</text>
+    <text x="40" y="480">the next older file can still hold the key.</text>
+    <text x="40" y="512">Offsets and keys are illustrative. Real tables add checksums, compression, and filter blocks.</text>
+  </g>
+</svg>

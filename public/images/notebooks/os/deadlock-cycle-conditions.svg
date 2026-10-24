@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dl-title dl-desc" font-family="sans-serif" font-size="14">
+  <title id="dl-title">Lock-order cycle, the four deadlock conditions, and ways to break them</title>
+  <desc id="dl-desc">Left: thread 1 holds lock 1 and wants lock 2, while thread 2 holds lock 2 and wants lock 1, forming a cycle. Right: a table of the four conditions for deadlock (mutual exclusion, hold and wait, no preemption, circular wait) and a practical way to break each. Bottom: three boxes distinguishing deadlock (blocked, no progress), livelock (running, no progress) and starvation (system progresses, one thread does not).</desc>
+  <defs>
+    <marker id="dl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">Deadlock needs a cycle. Break any one condition to remove it.</text>
+
+  <text x="40" y="72" font-weight="bold" fill="#111111">Wait-for cycle</text>
+  <rect x="60" y="90" width="110" height="44" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="84" y="117" fill="#111111">Thread 1</text>
+  <rect x="330" y="90" width="110" height="44" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="354" y="117" fill="#111111">Thread 2</text>
+  <rect x="60" y="226" width="110" height="44" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="90" y="253" fill="#111111">Lock 1</text>
+  <rect x="330" y="226" width="110" height="44" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="360" y="253" fill="#111111">Lock 2</text>
+  <line x1="115" y1="134" x2="115" y2="224" stroke="#111111" stroke-width="1.5" marker-end="url(#dl-arrow)"/>
+  <line x1="385" y1="134" x2="385" y2="224" stroke="#111111" stroke-width="1.5" marker-end="url(#dl-arrow)"/>
+  <line x1="150" y1="134" x2="352" y2="224" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#dl-arrow)"/>
+  <line x1="350" y1="134" x2="148" y2="224" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#dl-arrow)"/>
+  <text x="40" y="298" fill="#111111">Solid arrow: holds. Dashed arrow: waits for.</text>
+
+  <text x="500" y="72" font-weight="bold" fill="#111111">Four conditions, one way to break each</text>
+  <rect x="500" y="84" width="420" height="40" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="512" y="109" fill="#111111">Mutual exclusion: share, or use lock-free data</text>
+  <rect x="500" y="124" width="420" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="512" y="149" fill="#111111">Hold and wait: trylock, release all, retry</text>
+  <rect x="500" y="164" width="420" height="40" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="512" y="189" fill="#111111">No preemption: rollback-capable owner (txn abort)</text>
+  <rect x="500" y="204" width="420" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="512" y="229" fill="#111111">Circular wait: one global lock order</text>
+  <text x="500" y="270" fill="#111111">A common practical fix is lock ordering.</text>
+  <text x="500" y="292" fill="#111111">Ordering is a convention the code must follow.</text>
+
+  <line x1="40" y1="322" x2="920" y2="322" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <rect x="40" y="342" width="280" height="150" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="370" font-weight="bold" fill="#111111">Deadlock</text>
+  <text x="54" y="398" fill="#111111">Threads are blocked.</text>
+  <text x="54" y="422" fill="#111111">No thread in the cycle can run.</text>
+  <text x="54" y="446" fill="#111111">CPU use of the cycle is near zero.</text>
+  <rect x="340" y="342" width="280" height="150" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="354" y="370" font-weight="bold" fill="#111111">Livelock</text>
+  <text x="354" y="398" fill="#111111">Threads are running.</text>
+  <text x="354" y="422" fill="#111111">They keep backing off and retrying.</text>
+  <text x="354" y="446" fill="#111111">CPU is busy, useful work is not.</text>
+  <rect x="640" y="342" width="280" height="150" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="654" y="370" font-weight="bold" fill="#111111">Starvation</text>
+  <text x="654" y="398" fill="#111111">The system makes progress.</text>
+  <text x="654" y="422" fill="#111111">One thread rarely or never does.</text>
+  <text x="654" y="446" fill="#111111">Often a fairness or priority issue.</text>
+</svg>

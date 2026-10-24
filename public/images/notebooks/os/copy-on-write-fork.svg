@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="cow-title cow-desc" font-family="sans-serif" font-size="14">
+  <title id="cow-title">Copy-on-write across fork</title>
+  <desc id="cow-desc">Three stages. Before fork, the parent's page-table entry maps one page to frame F1 with write permission. After fork, parent and child entries both map the page to F1 as read-only shared. After the child writes, the kernel copies the contents into a new frame F2 and maps the child's entry to F2 as writable, while the parent's entry still maps F1.</desc>
+  <defs>
+    <marker id="cow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">Fork copies mappings. Page contents are copied on the first write.</text>
+
+  <text x="40" y="76" font-weight="bold" fill="#111111">1. Before fork</text>
+  <rect x="40" y="96" width="260" height="48" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="125" fill="#111111">Parent: page 5, writable</text>
+  <rect x="40" y="300" width="260" height="60" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="326" fill="#111111">Frame F1</text>
+  <text x="54" y="346" fill="#111111">one owner</text>
+  <line x1="170" y1="144" x2="170" y2="298" stroke="#111111" stroke-width="1.5" marker-end="url(#cow-arrow)"/>
+
+  <text x="350" y="76" font-weight="bold" fill="#111111">2. After fork</text>
+  <rect x="350" y="96" width="260" height="48" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="364" y="125" fill="#111111">Parent: page 5, read-only</text>
+  <rect x="350" y="176" width="260" height="48" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="364" y="205" fill="#111111">Child: page 5, read-only</text>
+  <rect x="350" y="300" width="260" height="60" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="364" y="326" fill="#111111">Frame F1</text>
+  <text x="364" y="346" fill="#111111">shared by two mappings</text>
+  <path d="M350 120 L333 120 L333 330 L348 330" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#cow-arrow)"/>
+  <line x1="530" y1="224" x2="530" y2="298" stroke="#111111" stroke-width="1.5" marker-end="url(#cow-arrow)"/>
+
+  <text x="660" y="76" font-weight="bold" fill="#111111">3. Child writes page 5</text>
+  <rect x="660" y="96" width="260" height="48" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="674" y="125" fill="#111111">Parent: page 5, still F1</text>
+  <rect x="660" y="176" width="260" height="48" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="674" y="205" fill="#111111">Child: page 5, now F2, writable</text>
+  <rect x="660" y="300" width="120" height="60" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="672" y="326" fill="#111111">Frame F1</text>
+  <text x="672" y="346" fill="#111111">original</text>
+  <rect x="800" y="300" width="120" height="60" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="812" y="326" fill="#111111">Frame F2</text>
+  <text x="812" y="346" fill="#111111">private copy</text>
+  <path d="M660 120 L643 120 L643 330 L658 330" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#cow-arrow)"/>
+  <line x1="860" y1="224" x2="860" y2="298" stroke="#111111" stroke-width="1.5" marker-end="url(#cow-arrow)"/>
+  <text x="850" y="266" text-anchor="end" fill="#111111">copy on fault</text>
+
+  <text x="40" y="410" fill="#111111">Fork still duplicates mapping metadata and populated page tables, so its cost grows with those, not raw bytes.</text>
+  <text x="40" y="436" fill="#111111">For private writable pages the copy waits for a write; a sole remaining owner may just regain write access.</text>
+  <text x="40" y="462" fill="#111111">A parent with a large dirty heap can still see a burst of faults and memory growth after fork.</text>
+</svg>

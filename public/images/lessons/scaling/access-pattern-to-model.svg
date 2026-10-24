@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sc11-title sc11-desc">
+  <title id="sc11-title">From dominant access pattern to data model</title>
+  <desc id="sc11-desc">Six rows, each mapping a dominant access pattern to a data model. Joins and multi-row rules map to relational. Reading a whole tree-shaped record at once with varied fields maps to document. Lookup or write by one known key maps to key-value. Keeping related columns together for locality maps to wide-column. Many-to-many links traversed over several hops map to graph. Scanning a few columns over many rows to aggregate maps to columnar analytics. A note says real systems often mix models and each extra store adds operations and synchronization work.</desc>
+  <defs>
+    <marker id="sc11-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Start from the dominant access pattern</text>
+  <text x="40" y="76" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Dominant access pattern</text>
+  <text x="640" y="76" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Model that fits it</text>
+
+  <g stroke="#111111" stroke-width="2" fill="#ffffff">
+    <rect x="40" y="90" width="520" height="46"/>
+    <rect x="40" y="152" width="520" height="46"/>
+    <rect x="40" y="214" width="520" height="46"/>
+    <rect x="40" y="276" width="520" height="46"/>
+    <rect x="40" y="338" width="520" height="46"/>
+    <rect x="40" y="400" width="520" height="46"/>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="#f2f2f2">
+    <rect x="640" y="90" width="280" height="46"/>
+    <rect x="640" y="152" width="280" height="46"/>
+    <rect x="640" y="214" width="280" height="46"/>
+    <rect x="640" y="276" width="280" height="46"/>
+    <rect x="640" y="338" width="280" height="46"/>
+    <rect x="640" y="400" width="280" height="46"/>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <line x1="560" y1="113" x2="636" y2="113" marker-end="url(#sc11-arrow)"/>
+    <line x1="560" y1="175" x2="636" y2="175" marker-end="url(#sc11-arrow)"/>
+    <line x1="560" y1="237" x2="636" y2="237" marker-end="url(#sc11-arrow)"/>
+    <line x1="560" y1="299" x2="636" y2="299" marker-end="url(#sc11-arrow)"/>
+    <line x1="560" y1="361" x2="636" y2="361" marker-end="url(#sc11-arrow)"/>
+    <line x1="560" y1="423" x2="636" y2="423" marker-end="url(#sc11-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="52" y="118">Joins, multi-row rules, ad hoc queries</text>
+    <text x="52" y="180">Read a whole tree-shaped record; fields vary</text>
+    <text x="52" y="242">Look up or write by one known key</text>
+    <text x="52" y="304">Keep related columns together for locality</text>
+    <text x="52" y="366">Many-to-many links, traversed several hops</text>
+    <text x="52" y="428">Scan a few columns across many rows</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">
+    <text x="652" y="118">Relational</text>
+    <text x="652" y="180">Document</text>
+    <text x="652" y="242">Key-value</text>
+    <text x="652" y="304">Wide-column</text>
+    <text x="652" y="366">Graph</text>
+    <text x="652" y="428">Columnar analytics</text>
+  </g>
+  <text x="40" y="482" font-family="sans-serif" font-size="14" fill="#111111">Models overlap and real systems mix them. Each extra store adds operations and a copy to keep in sync.</text>
+  <text x="40" y="504" font-family="sans-serif" font-size="14" fill="#111111">Pattern, not product: this diagram ranks no vendor.</text>
+</svg>

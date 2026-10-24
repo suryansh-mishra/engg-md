@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-labelledby="fr-title fr-desc">
+  <title id="fr-title">Frame boundaries and recv boundaries do not line up</title>
+  <desc id="fr-desc">Two length-prefixed frames, one with payload one and one with payload two, form a 14-byte stream. The receiving application's recv calls return 2, 6, 1 and 5 bytes, which cut across the frame boundaries. A box lists the reader's rule: read exactly four bytes for the length, check it against a cap, read exactly that many payload bytes, and treat end of file inside a frame as an error.</desc>
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">TCP keeps the bytes in order, not the message boundaries</text>
+
+  <text x="40" y="104" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Frames</text>
+  <text x="40" y="196" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">recv() results</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="170" y="80" width="160" height="36" fill="#ffffff"/>
+    <rect x="330" y="80" width="120" height="36" fill="#d9d9d9"/>
+    <rect x="450" y="80" width="160" height="36" fill="#ffffff"/>
+    <rect x="610" y="80" width="120" height="36" fill="#d9d9d9"/>
+    <rect x="170" y="172" width="80" height="36" fill="#ffffff"/>
+    <rect x="250" y="172" width="240" height="36" fill="#ffffff"/>
+    <rect x="490" y="172" width="40" height="36" fill="#ffffff"/>
+    <rect x="530" y="172" width="200" height="36" fill="#ffffff"/>
+    <rect x="40" y="250" width="820" height="110" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="250" y="103">length = 3</text>
+    <text x="390" y="103">"one"</text>
+    <text x="530" y="103">length = 3</text>
+    <text x="670" y="103">"two"</text>
+    <text x="210" y="195">2 bytes</text>
+    <text x="370" y="195">6 bytes</text>
+    <text x="510" y="195" font-size="11">1 B</text>
+    <text x="630" y="195">5 bytes</text>
+    <text x="450" y="140">4-byte length header, then the payload; 14 bytes in all</text>
+    <text x="450" y="232">the application's reads cut across frame boundaries</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="60" y="276" font-weight="bold">The reader's rule</text>
+    <text x="60" y="298">1. Read exactly 4 bytes (looping on short reads) to get the length.</text>
+    <text x="60" y="316">2. Reject a length above the cap before reading or allocating anything.</text>
+    <text x="60" y="334">3. Read exactly that many bytes. EOF between frames is clean; EOF inside a frame is an error.</text>
+    <text x="60" y="352">4. Use one total deadline for the whole frame, not a fresh timeout per recv.</text>
+  </g>
+  <text x="40" y="396" font-family="sans-serif" font-size="12" fill="#111111">Companion programs: framing_demo.py and framing_demo.c</text>
+</svg>

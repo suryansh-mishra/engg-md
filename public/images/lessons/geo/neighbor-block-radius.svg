@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">A 3 by 3 cell block covers a radius only if the radius is at most the cell size</title>
+  <desc id="d">Two panels, each showing a 3 by 3 block of equal grid cells with a query point near the upper right corner of the center cell. Left panel: a circle of radius 0.9 cell sizes stays inside the block, so checking the 9 cells finds every point within the radius. Right panel: a circle of radius 1.3 cell sizes extends past the top and right edges of the block, so points in unchecked cells can be missed.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-size="22" font-weight="bold" fill="#111111">Cell plus 8 neighbors: when is that enough?</text>
+
+  <text x="60" y="100" font-size="16" font-weight="bold" fill="#111111">r = 0.9 &#215; cell size: covered</text>
+  <g stroke="#777777" stroke-width="1.5">
+    <line x1="60" y1="230" x2="360" y2="230"/><line x1="60" y1="330" x2="360" y2="330"/>
+    <line x1="160" y1="130" x2="160" y2="430"/><line x1="260" y1="130" x2="260" y2="430"/>
+  </g>
+  <rect x="60" y="130" width="300" height="300" fill="none" stroke="#111111" stroke-width="2"/>
+  <rect x="160" y="230" width="100" height="100" fill="none" stroke="#111111" stroke-width="4"/>
+  <circle cx="250" cy="240" r="90" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="8 5"/>
+  <circle cx="250" cy="240" r="5" fill="#111111"/>
+  <text x="212" y="262" font-size="14" fill="#111111">query</text>
+  <text x="60" y="456" font-size="14" fill="#111111">Circle stays inside the 9 cells.</text>
+
+  <text x="520" y="100" font-size="16" font-weight="bold" fill="#111111">r = 1.3 &#215; cell size: points can be missed</text>
+  <g stroke="#777777" stroke-width="1.5">
+    <line x1="520" y1="230" x2="820" y2="230"/><line x1="520" y1="330" x2="820" y2="330"/>
+    <line x1="620" y1="130" x2="620" y2="430"/><line x1="720" y1="130" x2="720" y2="430"/>
+  </g>
+  <rect x="520" y="130" width="300" height="300" fill="none" stroke="#111111" stroke-width="2"/>
+  <rect x="620" y="230" width="100" height="100" fill="none" stroke="#111111" stroke-width="4"/>
+  <circle cx="710" cy="240" r="130" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="8 5"/>
+  <circle cx="710" cy="240" r="5" fill="#111111"/>
+  <text x="672" y="262" font-size="14" fill="#111111">query</text>
+  <text x="850" y="262" font-size="14" fill="#111111">outside</text>
+  <text x="850" y="280" font-size="14" fill="#111111">the block</text>
+  <text x="520" y="456" font-size="14" fill="#111111">Circle leaves the block at the top and right.</text>
+
+  <text x="40" y="490" font-size="14" fill="#111111">Thick square = cell holding the query point. Thin grid = its 8 neighbors. Dashed circle = search radius.</text>
+  <text x="40" y="514" font-size="14" fill="#111111">Rule (lesson's own): r &#8804; min(cell width, cell height). A length-6 geohash cell is 1.222 km wide at the equator but about 418 m wide at 70&#176;N.</text>
+</svg>

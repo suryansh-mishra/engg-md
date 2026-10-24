@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="kci-title kci-desc">
+  <title id="kci-title">Rules matched to the mechanism that enforces them</title>
+  <desc id="kci-desc">Six rules for a workshop registration app, each paired with the database mechanism that enforces it. Five rules map to declared constraints: primary key, not null with check, foreign key, partial unique index, and exclusion constraint. The sixth rule, a workshop never exceeds its capacity, has no direct declarative constraint in this schema and is shown in a dashed box that needs transaction control.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Declare what the database can check; plan for the rest</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" font-weight="bold">
+    <text x="40" y="92">Rule (illustrative)</text>
+    <text x="520" y="92">Mechanism</text>
+  </g>
+  <line x1="40" y1="102" x2="920" y2="102" stroke="#111111" stroke-width="1"/>
+
+  <g font-family="sans-serif" font-size="15" fill="#111111">
+    <text x="40" y="136">Every workshop has an identity</text>
+    <text x="40" y="186">A title is present and capacity is positive</text>
+    <text x="40" y="236">A registration names a real workshop and person</text>
+    <text x="40" y="286">One active registration per person per workshop</text>
+    <text x="40" y="336">A room is not booked for overlapping times</text>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#111111">
+    <text x="520" y="136">PRIMARY KEY</text>
+    <text x="520" y="186">NOT NULL + CHECK (capacity &gt; 0)</text>
+    <text x="520" y="236">FOREIGN KEY</text>
+    <text x="520" y="286">partial UNIQUE index</text>
+    <text x="520" y="336">EXCLUDE USING gist</text>
+  </g>
+  <g stroke="#111111" stroke-width="1" fill="none">
+    <line x1="40" y1="152" x2="920" y2="152"/>
+    <line x1="40" y1="202" x2="920" y2="202"/>
+    <line x1="40" y1="252" x2="920" y2="252"/>
+    <line x1="40" y1="302" x2="920" y2="302"/>
+    <line x1="40" y1="352" x2="920" y2="352"/>
+  </g>
+
+  <rect x="40" y="380" width="880" height="100" fill="#f2f2f2" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+  <g font-family="sans-serif" font-size="15" fill="#111111">
+    <text x="60" y="412">A workshop never has more registrations than its capacity</text>
+    <text x="60" y="440" font-size="14">No direct count constraint exists in this schema; it needs transaction control.</text>
+    <text x="60" y="462" font-size="14">Needs a transaction plus locking or serializable isolation (later lessons).</text>
+  </g>
+  <text x="40" y="512" font-family="sans-serif" font-size="13" fill="#111111">Solid rows: declared constraints the database checks on every write. Dashed box: needs transaction control.</text>
+</svg>

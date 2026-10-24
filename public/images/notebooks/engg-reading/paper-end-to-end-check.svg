@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="pe-title pe-desc">
+  <title id="pe-title">An end-to-end check on a file transfer, and the per-hop checks that cannot replace it</title>
+  <desc id="pe-desc">Data flows left to right through five boxes: host A disk, host A transfer program, a gateway, host B transfer program and host B disk. Dashed arrows and labels mark per-hop checks on the two network hops. The gateway box is shaded and annotated: a memory fault while copying between buffers is not covered by any per-hop check. A bold line runs from host B disk back to the host A transfer program and represents the end-to-end check: B flushes the copy, then re-reads it, computes its checksum, sends it to A, and A commits only if it equals the checksum of the original, otherwise retries.</desc>
+  <defs>
+    <marker id="pe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+    <marker id="pe-arrow-bold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Where correctness is checked in a careful file transfer</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">An illustrative layout following the paper's example. The final check belongs to the application at the two ends.</text>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="110" width="130" height="80"/>
+    <rect x="200" y="110" width="130" height="80"/>
+    <rect x="370" y="110" width="190" height="80" fill="#d9d9d9"/>
+    <rect x="600" y="110" width="130" height="80"/>
+    <rect x="770" y="110" width="130" height="80"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="95" y="146">Host A disk</text>
+    <text x="95" y="166">stored file</text>
+    <text x="265" y="146">Host A</text>
+    <text x="265" y="166">transfer program</text>
+    <text x="465" y="140">Gateway</text>
+    <text x="465" y="158">copies data between</text>
+    <text x="465" y="176">buffers in memory</text>
+    <text x="665" y="146">Host B</text>
+    <text x="665" y="166">transfer program</text>
+    <text x="835" y="146">Host B disk</text>
+    <text x="835" y="166">stored copy</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#pe-arrow)">
+    <line x1="160" y1="150" x2="198" y2="150"/>
+    <line x1="730" y1="150" x2="768" y2="150"/>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#pe-arrow)">
+    <line x1="330" y1="150" x2="368" y2="150"/>
+    <line x1="560" y1="150" x2="598" y2="150"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="350" y="100">per-hop check</text>
+    <text x="580" y="100">per-hop check</text>
+  </g>
+  <text x="465" y="212" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">a fault while copying here is covered by no per-hop check</text>
+
+  <polyline points="835,192 835,262 265,262 265,194" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#pe-arrow-bold)"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="280" y="288">1. B flushes the copy, then re-reads it and computes its checksum.</text>
+    <text x="280" y="308">2. B sends the checksum value back to A.</text>
+    <text x="280" y="328">3. A compares it with the checksum of the original file. Commit only on a match; otherwise retry.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <line x1="30" y1="372" x2="70" y2="372" stroke="#111111" stroke-width="1.5" marker-end="url(#pe-arrow)"/>
+    <text x="80" y="376">data movement</text>
+    <line x1="200" y1="372" x2="240" y2="372" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pe-arrow)"/>
+    <text x="250" y="376">hop with a per-hop checksum</text>
+    <line x1="480" y1="372" x2="520" y2="372" stroke="#111111" stroke-width="3" marker-end="url(#pe-arrow-bold)"/>
+    <text x="530" y="376">end-to-end check, run by the application</text>
+  </g>
+
+  <rect x="30" y="404" width="900" height="112" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="428">Per-hop checks catch many errors early and cut the number of retries. They are a performance aid.</text>
+    <text x="46" y="450">They do not show that the stored copy equals the original, so they cannot replace the end-to-end check.</text>
+    <text x="46" y="472">On a lossy link, retrying only whole files gets slower as files grow, which is why lower layers still help.</text>
+    <text x="46" y="494">A TCP acknowledgment says the peer's stack got bytes. It does not say its application finished correctly.</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ca-title ca-desc">
+  <title id="ca-title">Cache-aside read on a miss, and invalidation on write</title>
+  <desc id="ca-desc">Sequence between the application, the cache, and the database. Read on a miss: the application asks the cache and gets a miss, queries the database and gets a row, then stores the row in the cache with an expiry. Write: the application updates the database, which confirms the commit, and then deletes the cache key. A note says that if the delete fails after the commit, the old entry stays until it expires or is deleted.</desc>
+  <defs>
+    <marker id="ca-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="34" y="36" font-size="20" font-weight="bold">Cache-aside: the application moves the data</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="120" y="52" width="160" height="40" fill="#ffffff"/>
+      <rect x="400" y="52" width="160" height="40" fill="#e8e8e8"/>
+      <rect x="680" y="52" width="160" height="40" fill="#ffffff"/>
+    </g>
+    <g font-size="15" font-weight="bold" text-anchor="middle">
+      <text x="200" y="78">Application</text>
+      <text x="480" y="78">Cache</text>
+      <text x="760" y="78">Database</text>
+    </g>
+    <g stroke="#111111" stroke-width="1">
+      <line x1="200" y1="92" x2="200" y2="450"/>
+      <line x1="480" y1="92" x2="480" y2="450"/>
+      <line x1="760" y1="92" x2="760" y2="450"/>
+    </g>
+
+    <text x="34" y="132" font-size="14" font-weight="bold">Read, cache miss</text>
+    <text x="34" y="332" font-size="14" font-weight="bold">Write</text>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="200" y1="150" x2="476" y2="150" marker-end="url(#ca-arrow)"/>
+      <line x1="480" y1="180" x2="204" y2="180" stroke-dasharray="8 5" marker-end="url(#ca-arrow)"/>
+      <line x1="200" y1="210" x2="756" y2="210" marker-end="url(#ca-arrow)"/>
+      <line x1="760" y1="240" x2="204" y2="240" stroke-dasharray="8 5" marker-end="url(#ca-arrow)"/>
+      <line x1="200" y1="270" x2="476" y2="270" marker-end="url(#ca-arrow)"/>
+
+      <line x1="200" y1="350" x2="756" y2="350" marker-end="url(#ca-arrow)"/>
+      <line x1="760" y1="380" x2="204" y2="380" stroke-dasharray="8 5" marker-end="url(#ca-arrow)"/>
+      <line x1="200" y1="410" x2="476" y2="410" marker-end="url(#ca-arrow)"/>
+    </g>
+
+    <g font-size="13">
+      <text x="210" y="142">1  GET key</text>
+      <text x="410" y="172">2  miss</text>
+      <text x="520" y="202">3  SELECT the row</text>
+      <text x="520" y="232">4  row</text>
+      <text x="210" y="262">5  SET key + expiry</text>
+
+      <text x="520" y="342">6  UPDATE, COMMIT</text>
+      <text x="520" y="372">7  committed</text>
+      <text x="210" y="402">8  DEL key</text>
+    </g>
+
+    <text x="34" y="478" font-size="14">If step 8 fails after step 6 commits, the old entry stays until it expires or is deleted.</text>
+    <text x="34" y="504" font-size="13">Solid arrow: request. Dashed arrow: reply. Illustrative; numbers show order only.</text>
+  </g>
+</svg>

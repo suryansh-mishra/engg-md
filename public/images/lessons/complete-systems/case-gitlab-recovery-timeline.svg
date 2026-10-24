@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="gl-title gl-desc">
+  <title id="gl-title">Timeline of the reported January 31 2017 database incident</title>
+  <desc id="gl-desc">A time axis in UTC from 17:00 on January 31 to about 18:00 on February 1, 2017, drawn to scale. Marks above the axis: 17:20 a snapshot is taken, about 19:00 a load spike, about 23:00 replication fails, about 23:30 a data directory is removed on the primary. Below the axis, a bar from 17:20 to 23:30 shows the data-loss window as given in the postmortem's data-loss section, and a bar from about 23:30 to about 18:00 on February 1 shows the roughly 18 hour outage. Marks near the end show the database restored without webhooks at about 17:00 and webhooks restored at about 18:00. A note says the sources give the end of the loss window as 23:30, about 23:25, and 00:00, so no single recovery point objective is inferred.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Reported timeline, January 31 to February 1, 2017 (UTC, to scale)</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Times are the postmortem's approximate values; bar ends are as reported, not measured by us.</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none">
+    <line x1="60" y1="230" x2="920" y2="230" stroke-width="2"/>
+    <line x1="71" y1="104" x2="71" y2="230"/>
+    <line x1="127" y1="144" x2="127" y2="230"/>
+    <line x1="262" y1="124" x2="262" y2="230"/>
+    <line x1="279" y1="104" x2="279" y2="230"/>
+    <line x1="60" y1="224" x2="60" y2="236"/>
+    <line x1="262" y1="224" x2="262" y2="236"/>
+    <line x1="464" y1="224" x2="464" y2="236"/>
+    <line x1="667" y1="224" x2="667" y2="236"/>
+    <line x1="869" y1="224" x2="869" y2="236"/>
+    <line x1="869" y1="380" x2="869" y2="410" stroke-dasharray="5 4"/>
+    <line x1="903" y1="380" x2="903" y2="434" stroke-dasharray="5 4"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="75" y="100">17:20 snapshot taken</text>
+    <text x="131" y="140">about 19:00 load spike</text>
+    <text x="258" y="120" text-anchor="end">about 23:00 replication fails</text>
+    <text x="283" y="100">about 23:30 data directory removed on the primary</text>
+    <g text-anchor="middle">
+      <text x="60" y="254">Jan 31 17:00</text>
+      <text x="262" y="254">23:00</text>
+      <text x="464" y="254">Feb 1 05:00</text>
+      <text x="667" y="254">11:00</text>
+      <text x="869" y="254">17:00</text>
+    </g>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="71" y="285" width="208" height="34" fill="#d9d9d9"/>
+    <rect x="279" y="345" width="624" height="34" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="175" y="306" text-anchor="middle">data-loss window (see note)</text>
+    <text x="591" y="366" text-anchor="middle">GitLab.com unavailable, about 18 hours</text>
+    <text x="865" y="414" text-anchor="end">about 17:00 database restored, webhooks not yet</text>
+    <text x="899" y="438" text-anchor="end">about 18:00 webhooks restored</text>
+  </g>
+
+  <rect x="30" y="462" width="900" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="46" y="484">Note: the sources give the loss window's end as 23:30 (postmortem data-loss section), about 23:25 (initial report), and 00:00</text>
+    <text x="46" y="502">(postmortem introduction). The bar uses 23:30. The lesson infers no single recovery point objective from these statements.</text>
+  </g>
+</svg>

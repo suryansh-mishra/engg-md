@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="rv-title rv-desc">
+  <title id="rv-title">One event log, several derived views, and a rebuild</title>
+  <desc id="rv-desc">An append-only event log feeds a fold step running code version 1, which writes three derived views: a current-cart table, a daily-count table, and a feature table. Below, a dashed rebuild path reads the log again from offset zero with fixed code version 2, writes a replacement counts view, and then readers switch to it.</desc>
+  <defs>
+    <marker id="rv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Events are the facts; views are computed from them</text>
+
+  <rect x="30" y="100" width="290" height="150" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="175" y="126" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Event log (append-only)</text>
+  <g font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">
+    <rect x="46" y="146" width="44" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><text x="68" y="171">e0</text>
+    <rect x="96" y="146" width="44" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><text x="118" y="171">e1</text>
+    <rect x="146" y="146" width="44" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><text x="168" y="171">e2</text>
+    <rect x="196" y="146" width="44" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><text x="218" y="171">e3</text>
+    <rect x="246" y="146" width="44" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><text x="268" y="171">e4</text>
+  </g>
+  <text x="175" y="212" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Offsets grow to the right.</text>
+  <text x="175" y="234" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Events are never edited.</text>
+
+  <line x1="320" y1="175" x2="376" y2="175" stroke="#111111" stroke-width="2" marker-end="url(#rv-arrow)"/>
+  <rect x="380" y="140" width="170" height="70" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="465" y="170" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Fold step</text>
+  <text x="465" y="192" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">code v1</text>
+
+  <line x1="550" y1="165" x2="636" y2="125" stroke="#111111" stroke-width="2" marker-end="url(#rv-arrow)"/>
+  <line x1="550" y1="175" x2="636" y2="185" stroke="#111111" stroke-width="2" marker-end="url(#rv-arrow)"/>
+  <line x1="550" y1="185" x2="636" y2="245" stroke="#111111" stroke-width="2" marker-end="url(#rv-arrow)"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect x="640" y="100" width="290" height="50" fill="#ffffff" stroke="#111111" stroke-width="2"/><text x="785" y="130">Current cart (latest per cart)</text>
+    <rect x="640" y="160" width="290" height="50" fill="#ffffff" stroke="#111111" stroke-width="2"/><text x="785" y="190">Daily add counts per SKU</text>
+    <rect x="640" y="220" width="290" height="50" fill="#ffffff" stroke="#111111" stroke-width="2"/><text x="785" y="250">Feature table (co-occurring SKUs)</text>
+  </g>
+
+  <line x1="30" y1="300" x2="930" y2="300" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+  <text x="40" y="326" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Rebuild after fixing a bug in the counting code</text>
+
+  <rect x="30" y="346" width="170" height="64" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="115" y="374" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Log from offset 0</text>
+  <text x="115" y="394" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">if still retained</text>
+  <line x1="200" y1="378" x2="246" y2="378" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#rv-arrow)"/>
+  <rect x="250" y="346" width="190" height="64" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="345" y="374" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Fold step</text>
+  <text x="345" y="394" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">code v2 (fixed)</text>
+  <line x1="440" y1="378" x2="486" y2="378" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#rv-arrow)"/>
+  <rect x="490" y="346" width="200" height="64" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="590" y="374" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">New counts view</text>
+  <text x="590" y="394" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">written beside the old one</text>
+  <line x1="690" y1="378" x2="736" y2="378" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#rv-arrow)"/>
+  <rect x="740" y="346" width="190" height="64" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="835" y="374" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Readers switch</text>
+  <text x="835" y="394" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">after a check</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="450">solid arrow: normal flow, dashed arrow: rebuild flow</text>
+    <text x="40" y="478" font-weight="bold">Limits</text>
+    <text x="40" y="500">Views lag the log. A rebuild is impossible for events already deleted by retention.</text>
+  </g>
+</svg>

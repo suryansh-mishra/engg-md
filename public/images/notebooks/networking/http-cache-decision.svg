@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="hc-title hc-desc">
+  <title id="hc-title">How an HTTP cache answers a request</title>
+  <desc id="hc-desc">A request arrives at a cache. If there is no stored response for the URL whose Vary headers match, the cache forwards to the origin and stores the reply only if allowed. If a matching response is stored and still fresh, it is served with no origin traffic. If it is stale, the cache sends a conditional request using If-None-Match or If-Modified-Since. A 304 reply lets the cache reuse the stored body and refresh its freshness, while a 200 reply replaces the stored response. A side panel lists the directives max-age, no-cache, no-store, private and Vary.</desc>
+  <defs>
+    <marker id="hc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="900" height="440" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">Fresh, stale, or absent: three paths through a cache</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="70" width="170" height="60" fill="#ffffff"/>
+    <rect x="290" y="70" width="200" height="60" fill="#ffffff"/>
+    <rect x="590" y="70" width="270" height="60" fill="#d9d9d9"/>
+    <rect x="290" y="190" width="200" height="60" fill="#ffffff"/>
+    <rect x="590" y="190" width="270" height="60" fill="#d9d9d9"/>
+    <rect x="290" y="310" width="200" height="64" fill="#ffffff"/>
+    <rect x="590" y="290" width="270" height="44" fill="#d9d9d9"/>
+    <rect x="590" y="346" width="270" height="44" fill="#d9d9d9"/>
+    <rect x="40" y="190" width="210" height="184" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="125" y="105">Request arrives</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="390" y="96">Stored response for this URL</text>
+    <text x="390" y="114">whose Vary headers match?</text>
+    <text x="390" y="216">Still fresh?</text>
+    <text x="390" y="234">(age below freshness lifetime)</text>
+    <text x="390" y="328">Stale: ask the origin with</text>
+    <text x="390" y="345">If-None-Match (ETag) or</text>
+    <text x="390" y="362">If-Modified-Since</text>
+    <text x="725" y="96">No: forward to the origin.</text>
+    <text x="725" y="114">Store the reply only if allowed.</text>
+    <text x="725" y="216">Yes: serve from cache.</text>
+    <text x="725" y="234">No origin traffic (a hit).</text>
+    <text x="725" y="308">304: reuse the stored body,</text>
+    <text x="725" y="324">refresh its freshness</text>
+    <text x="725" y="364">200: replace the stored</text>
+    <text x="725" y="380">response with the new one</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="212" font-weight="bold">Directives that steer this</text>
+    <text x="52" y="238">max-age: freshness lifetime</text>
+    <text x="52" y="262">no-cache: store, but always</text>
+    <text x="52" y="278">revalidate before reuse</text>
+    <text x="52" y="302">no-store: do not store</text>
+    <text x="52" y="326">private: not for shared caches</text>
+    <text x="52" y="350">Vary: pick by request headers</text>
+  </g>
+  <g font-family="sans-serif" font-size="11" fill="#111111">
+    <text x="530" y="90" text-anchor="middle">no</text>
+    <text x="530" y="210" text-anchor="middle">yes</text>
+    <text x="400" y="160">yes</text>
+    <text x="400" y="284">no</text>
+    <text x="40" y="420">Companion model: http_cache_demo.py</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#hc-a)">
+    <path d="M212 100H286"/>
+    <path d="M492 100H586"/>
+    <path d="M390 132V186"/>
+    <path d="M492 220H586"/>
+    <path d="M390 252V306"/>
+    <path d="M492 342H540V312H586"/>
+    <path d="M540 342V368H586"/>
+  </g>
+</svg>

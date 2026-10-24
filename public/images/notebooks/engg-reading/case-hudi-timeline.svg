@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="hu-title" aria-describedby="hu-desc">
+  <title id="hu-title">One file group over time: update, failed compaction, rollback and two query views</title>
+  <desc id="hu-desc">A lane diagram for one file group over five commit times. A base Parquet file exists at t1. Update records are appended to an Avro log at t2 and t3. At t4 a compaction begins writing a new Parquet file and fails, leaving a partial file with no commit on the timeline. At t5 the next compaction rolls back the partial file and commits Parquet version 2. Two panels explain the worked trace and the query views described in the 2017 article: a read-optimized view, a real-time view and an incremental pull, plus what the article does not establish.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="38" font-family="sans-serif" font-size="20" fill="#111111">Mutations by logging first, compacting later, committing last</text>
+  <text x="40" y="60" font-family="sans-serif" font-size="12" fill="#111111">One file group (fileId F1) with invented keys and commit times. Mechanism per the March 2017 article.</text>
+
+  <g font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="240" y="92">t1</text><text x="380" y="92">t2</text><text x="520" y="92">t3</text><text x="660" y="92">t4</text><text x="800" y="92">t5</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">
+    <text x="40" y="124">Parquet files</text>
+    <text x="40" y="140">(scan-optimized)</text>
+    <text x="40" y="190">Avro log</text>
+    <text x="40" y="206">(write-optimized)</text>
+    <text x="40" y="256">Timeline</text>
+    <text x="40" y="272">(commit metadata)</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="180" y="108" width="120" height="44" fill="#e0e0e0"/>
+    <rect x="600" y="108" width="120" height="44" fill="#f2f2f2" stroke-dasharray="4 3"/>
+    <rect x="740" y="108" width="120" height="44" fill="#e0e0e0"/>
+    <rect x="320" y="174" width="120" height="44" fill="#ffffff"/>
+    <rect x="460" y="174" width="120" height="44" fill="#ffffff"/>
+    <rect x="180" y="240" width="120" height="44" fill="#ffffff"/>
+    <rect x="320" y="240" width="120" height="44" fill="#ffffff"/>
+    <rect x="460" y="240" width="120" height="44" fill="#ffffff"/>
+    <rect x="600" y="240" width="120" height="44" fill="#f2f2f2"/>
+    <rect x="740" y="240" width="120" height="44" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="240" y="135">base v1</text>
+    <text x="660" y="135">partial v2 (dashed)</text>
+    <text x="800" y="135">base v2</text>
+    <text x="380" y="201">update k7</text>
+    <text x="520" y="201">update k7, k9</text>
+    <text x="240" y="267">commit</text>
+    <text x="380" y="267">commit</text>
+    <text x="520" y="267">commit</text>
+    <text x="660" y="267">inflight only</text>
+    <text x="800" y="267">commit + rollback</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="302" width="430" height="210" fill="#ffffff"/>
+    <rect x="490" y="302" width="430" height="210" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="324" font-size="13" font-weight="bold">Worked trace</text>
+    <text x="52" y="346">1. Late record k7 arrives. Bloom filters in the Parquet</text>
+    <text x="52" y="362">   footers nominate F1; a key check confirms: an update.</text>
+    <text x="52" y="382">2. The update is appended to F1's log (t2). The commit is</text>
+    <text x="52" y="398">   recorded by renaming an inflight file (atomic on HDFS).</text>
+    <text x="52" y="418">3. At t4 an asynchronous compaction fails after writing</text>
+    <text x="52" y="434">   part of a new Parquet file. No commit exists for t4.</text>
+    <text x="52" y="454">4. Queries only pick files from completed commits, so the</text>
+    <text x="52" y="470">   partial file is ignored.</text>
+    <text x="52" y="490">5. The next compaction rolls it back and retries (t5).</text>
+    <text x="504" y="324" font-size="13" font-weight="bold">Views after t3, and limits</text>
+    <text x="504" y="346">Read-optimized: latest compacted Parquet only (base v1).</text>
+    <text x="504" y="366">Real-time: base v1 merged with the log (t2, t3).</text>
+    <text x="504" y="386">Incremental pull between two commit times: only the</text>
+    <text x="504" y="402">changes, limited by how many versions stay uncleaned.</text>
+    <text x="504" y="426" font-weight="bold">Not established</text>
+    <text x="504" y="444">Modern Hudi, Uber's current system, or object-store commits.</text>
+    <text x="504" y="460">The edited article cannot show the original Hoodie text.</text>
+    <text x="504" y="476">No throughput or latency numbers are given for the</text>
+    <text x="504" y="492">design beyond its stated target of minutes.</text>
+  </g>
+</svg>

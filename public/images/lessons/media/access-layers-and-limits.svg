@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ac-title" aria-describedby="ac-desc">
+  <title id="ac-title">Media access layers and what each leaves open</title>
+  <desc id="ac-desc">Four steps left to right: application authorization, signed URL checked at the CDN, key and license through a license server and decryption module, and output to screen and speakers. Under each is a box saying what that layer does not stop. A bottom box gives a hypothetical window in which stale access still works after a subscription ends.</desc>
+  <defs>
+    <marker id="ac-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="34" font-family="sans-serif" font-size="20" fill="#111111">Each layer answers one question and leaves something open</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="40" y="60" width="190" height="120"/>
+    <rect x="270" y="60" width="190" height="120"/>
+    <rect x="500" y="60" width="190" height="120"/>
+    <rect x="730" y="60" width="190" height="120" stroke-dasharray="6 4"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="82" font-size="13" font-weight="bold">1 Application</text>
+    <text x="52" y="104">May this user play this</text>
+    <text x="52" y="122">title? User, tenant, and</text>
+    <text x="52" y="140">entitlement, checked each</text>
+    <text x="52" y="158">time a URL or key is issued.</text>
+    <text x="282" y="82" font-size="13" font-weight="bold">2 Signed URL/cookie</text>
+    <text x="282" y="104">May this request fetch this</text>
+    <text x="282" y="122">file now? Signature and expiry,</text>
+    <text x="282" y="140">checked on every request, for</text>
+    <text x="282" y="158">every asset you sign.</text>
+    <text x="512" y="82" font-size="13" font-weight="bold">3 Key and license</text>
+    <text x="512" y="104">May this player decrypt?</text>
+    <text x="512" y="122">Encrypted segments, license</text>
+    <text x="512" y="140">server, decryption module,</text>
+    <text x="512" y="158">a key per policy group.</text>
+    <text x="742" y="82" font-size="13" font-weight="bold">4 Output</text>
+    <text x="742" y="104">Screen, speakers, and any</text>
+    <text x="742" y="122">camera or recorder pointed</text>
+    <text x="742" y="140">at them. No key or license</text>
+    <text x="742" y="158">controls this step.</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ac-arrow)">
+    <path d="M232 120H268"/>
+    <path d="M462 120H498"/>
+    <path d="M692 120H728"/>
+  </g>
+
+  <text x="40" y="208" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">What each layer does not stop</text>
+  <g stroke="#111111" stroke-width="1.5" fill="#f2f2f2">
+    <rect x="40" y="220" width="190" height="130"/>
+    <rect x="270" y="220" width="190" height="130"/>
+    <rect x="500" y="220" width="190" height="130"/>
+    <rect x="730" y="220" width="190" height="130"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="52" y="244">A valid user who shares</text>
+    <text x="52" y="262">access, or an entitlement</text>
+    <text x="52" y="280">that ended after the last</text>
+    <text x="52" y="298">check.</text>
+    <text x="282" y="244">Reuse of the URL by anyone</text>
+    <text x="282" y="262">holding it until policy expiry.</text>
+    <text x="282" y="280">A signed manifest URL does not</text>
+    <text x="282" y="298">cover segments or keys.</text>
+    <text x="512" y="244">Use of the key once granted.</text>
+    <text x="512" y="262">Delivered bytes and keys can't</text>
+    <text x="512" y="280">be recalled. A license lives</text>
+    <text x="512" y="298">until it expires.</text>
+    <text x="742" y="244">Copying what is shown.</text>
+    <text x="742" y="262">A watermark can help trace</text>
+    <text x="742" y="280">a leak. It does not prevent</text>
+    <text x="742" y="298">one.</text>
+  </g>
+
+  <rect x="40" y="382" width="880" height="128" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="406" font-weight="bold">Stale access is a window (hypothetical numbers)</text>
+    <text x="52" y="432">10:00  subscription ends.</text>
+    <text x="52" y="454">9:58  signed URL issued, 5-minute policy expiry: the edge still accepts it until 10:03.</text>
+    <text x="52" y="476">9:00  license issued for 24 hours: it can still decrypt what the player holds until it expires.</text>
+    <text x="52" y="498">Shorter lifetimes shrink the window but add refresh traffic. The edge checks expiry, not entitlement.</text>
+  </g>
+</svg>

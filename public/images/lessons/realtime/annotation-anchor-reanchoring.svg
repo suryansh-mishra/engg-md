@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="an-title an-desc">
+  <title id="an-title">Offsets break after an edit; a quote selector can re-anchor</title>
+  <desc id="an-desc">An annotation is created on version 1 of the text "the cat sat on the mat" with offsets 4 to 7, which select "cat". In version 2, "Yesterday, " is inserted at the start. The stored offsets 4 to 7 now select "erd", drawn with a dashed outline, while a quote selector with the exact text "cat" finds it at offsets 15 to 18, drawn with a solid outline. A box states the re-anchoring rule: use offsets only on the same version, search by quote on newer versions, move the anchor on exactly one match, and mark it orphaned or ambiguous otherwise.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="34" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">An annotation anchor must survive edits or say that it did not</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <rect data-box="" x="40" y="56" width="880" height="110" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="60" y="82" font-weight="bold">Annotation created on version v1</text>
+    <text x="60" y="130">v1</text>
+    <text x="140" y="130" font-family="monospace" font-size="16" textLength="220" lengthAdjust="spacing">the cat sat on the mat</text>
+    <rect x="180" y="112" width="30" height="26" fill="none" stroke="#111111" stroke-width="2"/>
+    <text x="500" y="116">offsets 4 to 7 select "cat"</text>
+    <text x="500" y="140">quote: "cat", prefix "the ", suffix " sat"</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <rect data-box="" x="40" y="184" width="880" height="170" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="60" y="210" font-weight="bold">Version v2: "Yesterday, " was inserted at the start</text>
+    <text x="60" y="262">v2</text>
+    <text x="140" y="262" font-family="monospace" font-size="16" textLength="330" lengthAdjust="spacing">Yesterday, the cat sat on the mat</text>
+    <rect x="180" y="244" width="30" height="26" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="290" y="244" width="30" height="26" fill="none" stroke="#111111" stroke-width="3"/>
+    <text x="500" y="250">dashed: stored offsets 4 to 7 now select "erd"</text>
+    <text x="500" y="274">solid: the quote selector finds "cat" at 15 to 18</text>
+    <text x="60" y="326">Offsets alone point at the wrong text without any error. The quote re-anchors it.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <rect data-box="" x="40" y="372" width="880" height="140" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="60" y="398" font-weight="bold">Re-anchoring rule</text>
+    <text x="60" y="424">Same version as stored: the offsets are exact.</text>
+    <text x="60" y="448">Newer version: search for the quote, using its prefix and suffix to separate repeats.</text>
+    <text x="60" y="472">Exactly one match: move the anchor. No match or several: mark it orphaned or ambiguous.</text>
+    <text x="60" y="496">Do not guess; show the original version or ask the author.</text>
+  </g>
+</svg>

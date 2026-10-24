@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="syscall-title syscall-desc">
+  <title id="syscall-title">From a library call to a kernel entry and back</title>
+  <desc id="syscall-desc">In user mode, 100 fputc calls fill a stdio buffer without entering the kernel. A libc wrapper for write places the call number and arguments in registers and executes a trap instruction. The kernel checks the file descriptor, pointer and size, then does the work or blocks. If the call must wait, the scheduler runs another task, shown as a dashed branch; the timer or other work can also cause a switch at any time. The result returns as a count, or as minus one with errno set.</desc>
+  <defs>
+    <marker id="syscall-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">A system call is a trap; a task switch is a separate decision</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="56" width="900" height="130" fill="#ececec"/>
+      <rect x="50" y="96" width="200" height="70" fill="#ffffff"/>
+      <rect x="290" y="96" width="200" height="70" fill="#ffffff"/>
+      <rect x="530" y="96" width="380" height="70" fill="#ffffff"/>
+      <rect x="30" y="236" width="900" height="140" fill="#cfcfcf"/>
+      <rect x="530" y="276" width="380" height="70" fill="#ffffff"/>
+      <rect x="50" y="276" width="240" height="70" fill="#ffffff"/>
+    </g>
+
+    <g font-size="14" font-weight="bold">
+      <text x="46" y="78">USER MODE</text>
+      <text x="46" y="258">KERNEL MODE</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="150" y="126">100 calls to fputc</text>
+      <text x="150" y="148">no kernel entry yet</text>
+      <text x="390" y="126">stdio buffer</text>
+      <text x="390" y="148">holds the 100 bytes</text>
+      <text x="720" y="118">libc wrapper for write(2)</text>
+      <text x="720" y="138">call number and arguments in registers</text>
+      <text x="720" y="156">then the trap instruction</text>
+      <text x="720" y="306">entry: check descriptor, pointer, size</text>
+      <text x="720" y="326">do the work, or block the thread</text>
+      <text x="170" y="306">scheduler runs another task</text>
+      <text x="170" y="326">then wakes this thread</text>
+      <text x="410" y="300" font-size="12">when the call must wait</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#syscall-arrow)">
+      <line x1="250" y1="131" x2="288" y2="131"/>
+      <line x1="490" y1="131" x2="528" y2="131"/>
+      <line x1="600" y1="168" x2="600" y2="274"/>
+      <line x1="700" y1="274" x2="700" y2="168"/>
+      <line x1="528" y1="311" x2="292" y2="311" stroke-dasharray="7 5"/>
+    </g>
+    <text x="588" y="222" font-size="13" text-anchor="end">trap: privilege goes up</text>
+    <text x="712" y="222" font-size="13">return: n, or -1 and errno</text>
+    <text x="30" y="414" font-size="13">A mode change happens on every call. A task switch is not required, but a wait or the timer can cause one.</text>
+  </g>
+</svg>

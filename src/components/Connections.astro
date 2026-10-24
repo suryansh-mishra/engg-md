@@ -1,0 +1,29 @@
+---
+import { connectionsFor } from '../data/knowledge-graph';
+import { curatedPlaylists, curatedReferences } from '../data/curated-resources';
+interface Props { resource: string; }
+const connections = connectionsFor(Astro.props.resource);
+const groups = [
+  { title: 'Terms in this page', nodes: connections.terms },
+  { title: 'Continue the connection', nodes: connections.links },
+  { title: 'Linked from / used in', nodes: connections.backlinks },
+].filter((group) => group.nodes.length);
+const resources = [
+  ...curatedPlaylists.flatMap((playlist) => playlist.videos.map((video) => ({ ...video, kind: 'Video' }))),
+  ...curatedReferences.map((reference) => ({ ...reference, kind: reference.kind === 'article' ? 'Article' : 'Repository' })),
+].filter((resource) => resource.lessonPaths.includes(Astro.props.resource));
+---
+<section class="connections" aria-labelledby="connections-heading">
+  <div class="connections-heading"><div><p class="eyebrow">FOLLOW THE THREAD</p><h2 id="connections-heading">Connected notes</h2></div><a class="text-link" href={`/graph/?focus=${encodeURIComponent(connections.id)}`}>Explore the graph ↗</a></div>
+  <div class="connection-grid">
+    {groups.map((group) => <div class="connection-group"><h3>{group.title}</h3><ul>{group.nodes.slice(0, 6).map((node) => <li><a href={node.url}><span>{node.title}</span><span class="connection-tag">{node.group}</span></a></li>)}</ul>
+      {group.nodes.length > 6 && <details><summary>Show {group.nodes.length - 6} more connections</summary><ul>{group.nodes.slice(6).map((node) => <li><a href={node.url}><span>{node.title}</span><span class="connection-tag">{node.group}</span></a></li>)}</ul></details>}
+    </div>)}
+  </div>
+  {resources.length > 0 && <div class="connection-group curated-connections"><h3>Watch & read alongside</h3><ul>{resources.slice(0, 4).map((resource) => <li><a href={resource.url}><span>{resource.title} ↗</span><span class="connection-tag">{resource.kind}</span></a></li>)}</ul><a class="text-link" href="/resources/">Browse all curated resources ↗</a></div>}
+  <p class="connections-key">Built from internal links and term mentions. Connections are reading pointers, not external-source citations.</p>
+</section>
+<style>
+  .curated-connections { margin-top: 28px; }
+  .curated-connections .text-link { margin-top: 14px; }
+</style>

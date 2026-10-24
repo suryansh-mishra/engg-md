@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ar-title ar-desc" font-family="sans-serif" font-size="14">
+  <title id="ar-title">Atomic replacement by rename: names, inodes, and open descriptors</title>
+  <desc id="ar-desc">Top: four steps, create a temp file in the same directory, write and fsync it, rename it over the real name, then fsync the directory. Middle left, before the rename: the names config.txt and config.link and an open descriptor all point to the old inode holding version 1. Middle right, after the rename: config.txt points to a new inode holding version 2, while config.link and the open descriptor still point to the old inode. Bottom: three notes on atomicity for other processes, side effects of replacing the inode, and what durability needs.</desc>
+  <defs>
+    <marker id="ar-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">Rename swaps which inode a name points to. Other references keep the old one.</text>
+
+  <rect x="40" y="56" width="205" height="44" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="52" y="83" fill="#111111">1. temp, same directory</text>
+  <rect x="265" y="56" width="205" height="44" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="277" y="83" fill="#111111">2. write, then fsync</text>
+  <rect x="490" y="56" width="205" height="44" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="502" y="83" fill="#111111">3. rename over the name</text>
+  <rect x="715" y="56" width="205" height="44" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="727" y="83" fill="#111111">4. fsync the directory</text>
+  <line x1="245" y1="78" x2="263" y2="78" stroke="#111111" stroke-width="1.5" marker-end="url(#ar-arrow)"/>
+  <line x1="470" y1="78" x2="488" y2="78" stroke="#111111" stroke-width="1.5" marker-end="url(#ar-arrow)"/>
+  <line x1="695" y1="78" x2="713" y2="78" stroke="#111111" stroke-width="1.5" marker-end="url(#ar-arrow)"/>
+
+  <text x="40" y="132" font-weight="bold" fill="#111111">Before the rename</text>
+  <rect x="56" y="150" width="140" height="36" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="68" y="173" fill="#111111">config.txt</text>
+  <rect x="56" y="200" width="140" height="36" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="68" y="223" fill="#111111">config.link</text>
+  <rect x="56" y="250" width="140" height="36" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="68" y="273" fill="#111111">open descriptor</text>
+  <rect x="300" y="180" width="140" height="76" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="312" y="208" fill="#111111">inode A</text>
+  <text x="312" y="230" fill="#111111">holds version 1</text>
+  <line x1="196" y1="168" x2="298" y2="200" stroke="#111111" stroke-width="1.5" marker-end="url(#ar-arrow)"/>
+  <line x1="196" y1="218" x2="298" y2="218" stroke="#111111" stroke-width="1.5" marker-end="url(#ar-arrow)"/>
+  <line x1="196" y1="268" x2="298" y2="238" stroke="#111111" stroke-width="1.5" marker-end="url(#ar-arrow)"/>
+
+  <text x="500" y="132" font-weight="bold" fill="#111111">After the rename</text>
+  <rect x="516" y="150" width="140" height="36" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="528" y="173" fill="#111111">config.txt</text>
+  <rect x="516" y="200" width="140" height="36" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="528" y="223" fill="#111111">config.link</text>
+  <rect x="516" y="250" width="140" height="36" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="528" y="273" fill="#111111">open descriptor</text>
+  <rect x="760" y="150" width="140" height="50" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="772" y="171" fill="#111111">inode B</text>
+  <text x="772" y="191" fill="#111111">holds version 2</text>
+  <rect x="760" y="226" width="140" height="50" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="772" y="247" fill="#111111">inode A</text>
+  <text x="772" y="267" fill="#111111">holds version 1</text>
+  <line x1="656" y1="168" x2="758" y2="168" stroke="#111111" stroke-width="1.5" marker-end="url(#ar-arrow)"/>
+  <line x1="656" y1="218" x2="758" y2="246" stroke="#111111" stroke-width="1.5" marker-end="url(#ar-arrow)"/>
+  <line x1="656" y1="268" x2="758" y2="262" stroke="#111111" stroke-width="1.5" marker-end="url(#ar-arrow)"/>
+
+  <line x1="40" y1="312" x2="920" y2="312" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <rect x="40" y="332" width="280" height="150" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="360" font-weight="bold" fill="#111111">Atomic for other processes</text>
+  <text x="54" y="388" fill="#111111">A lookup finds the old file or the</text>
+  <text x="54" y="410" fill="#111111">new one, never a mixture. Same</text>
+  <text x="54" y="432" fill="#111111">filesystem only (EXDEV otherwise).</text>
+  <rect x="340" y="332" width="280" height="150" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="354" y="360" font-weight="bold" fill="#111111">Side effects of a new inode</text>
+  <text x="354" y="388" fill="#111111">Other hard links keep the old data.</text>
+  <text x="354" y="410" fill="#111111">Owner, mode, ACLs, and attributes</text>
+  <text x="354" y="432" fill="#111111">must be copied if they matter.</text>
+  <rect x="640" y="332" width="280" height="150" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="654" y="360" font-weight="bold" fill="#111111">Crash durability is separate</text>
+  <text x="654" y="388" fill="#111111">Flush the temp file before rename</text>
+  <text x="654" y="410" fill="#111111">and the directory after it. Do not</text>
+  <text x="654" y="432" fill="#111111">rely on filesystem heuristics.</text>
+</svg>

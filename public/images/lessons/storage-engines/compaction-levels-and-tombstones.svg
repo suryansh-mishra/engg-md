@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="cp-title" aria-describedby="cp-desc">
+  <title id="cp-title">Leveled compaction and the tombstone-retention rule</title>
+  <desc id="cp-desc">Three levels of sorted files. Level 0 holds three overlapping files flushed from the memtable. Level 1 holds three non-overlapping files covering a-h, i-p, and q-z, and the middle file i-p is chosen for compaction. Level 2 holds five non-overlapping files, and the three that overlap i-p are rewritten together with it. A side panel states that a tombstone may be dropped only when no older record for the key can survive in a deeper level, an older file, or a replica that has not yet received the delete. A bottom panel names write, read, and space amplification.</desc>
+  <defs>
+    <marker id="cp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Leveled compaction: push one file down by merging it with its overlaps</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">
+    <text x="40" y="110">L0</text>
+    <text x="40" y="200">L1</text>
+    <text x="40" y="290">L2</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="170" y="86" width="130" height="40" fill="#e0e0e0"/>
+    <rect x="312" y="86" width="130" height="40" fill="#e0e0e0"/>
+    <rect x="454" y="86" width="130" height="40" fill="#e0e0e0"/>
+    <rect x="170" y="176" width="130" height="40" fill="#f2f2f2"/>
+    <rect x="312" y="176" width="130" height="40" fill="#f2f2f2" stroke-dasharray="6 4" stroke-width="2.5"/>
+    <rect x="454" y="176" width="130" height="40" fill="#f2f2f2"/>
+    <rect x="170" y="266" width="78" height="40" fill="#f2f2f2"/>
+    <rect x="254" y="266" width="78" height="40" fill="#f2f2f2" stroke-dasharray="6 4" stroke-width="2.5"/>
+    <rect x="338" y="266" width="78" height="40" fill="#f2f2f2" stroke-dasharray="6 4" stroke-width="2.5"/>
+    <rect x="422" y="266" width="78" height="40" fill="#f2f2f2" stroke-dasharray="6 4" stroke-width="2.5"/>
+    <rect x="506" y="266" width="78" height="40" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="235" y="111">keys a-z</text>
+    <text x="377" y="111">keys c-q</text>
+    <text x="519" y="111">keys f-t</text>
+    <text x="235" y="201">a-h</text>
+    <text x="377" y="201">i-p (picked)</text>
+    <text x="519" y="201">q-z</text>
+    <text x="209" y="291">a-e</text>
+    <text x="293" y="291">f-j</text>
+    <text x="377" y="291">k-n</text>
+    <text x="461" y="291">o-s</text>
+    <text x="545" y="291">t-z</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#cp-arrow)">
+    <path d="M377 126 V174"/>
+    <path d="M377 216 V264"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="390" y="154">L0 files overlap (count trigger)</text>
+    <text x="390" y="244">merge with f-j, k-n, o-s</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="620" y="86" width="300" height="220" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="632" y="110" font-weight="bold">Tombstone rule</text>
+    <text x="632" y="134">Drop a tombstone for key K only if</text>
+    <text x="632" y="152">no older record for K can survive in:</text>
+    <text x="632" y="178">- a deeper level or an older file</text>
+    <text x="632" y="198">- a replica that has not received</text>
+    <text x="632" y="216">  the delete (Cassandra waits for</text>
+    <text x="632" y="234">  gc_grace_seconds, and repair)</text>
+    <text x="632" y="262">Dropped too early: the old value</text>
+    <text x="632" y="280">can reappear (resurrection).</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="340" width="880" height="100" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="52" y="364" font-weight="bold">Three costs that move against each other</text>
+    <text x="52" y="388">Write amplification: live data rewritten each time it is compacted, on top of the WAL and the flush.</text>
+    <text x="52" y="408">Read amplification: files or levels a lookup may have to check before it has an answer.</text>
+    <text x="52" y="428">Space amplification: superseded values and tombstones still occupying disk until compaction.</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="478">Dashed thick outlines mark the files chosen for this compaction. File names and key ranges are illustrative.</text>
+    <text x="40" y="500">Size-tiered compaction merges files of similar size instead and trades differently; neither wins on every workload.</text>
+  </g>
+</svg>

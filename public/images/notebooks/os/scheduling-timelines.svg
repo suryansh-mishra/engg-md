@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sch-title sch-desc">
+  <title id="sch-title">Run to completion versus round robin on the same jobs</title>
+  <desc id="sch-desc">A long batch job arrives at time 0 and three short web jobs arrive at times 1, 2 and 3. Under run to completion the batch job runs until time 100 and the web jobs run from 100 to 115, so web-1 first runs 99 units after arrival. Under round robin with a slice of 10, the web jobs run between times 10 and 25 and web-1 first runs 9 units after arrival. The bottom text reports the simulation's switching cost results.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="36" font-family="sans-serif" font-size="20" fill="#111111">Same work, same finish time, very different waiting</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="30" y="116" font-weight="bold">Run to</text>
+    <text x="30" y="136" font-weight="bold">completion</text>
+    <text x="30" y="236" font-weight="bold">Round robin,</text>
+    <text x="30" y="256" font-weight="bold">slice 10</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="150" y="90" width="650" height="60" fill="#f0f0f0"/>
+    <rect x="800" y="90" width="32.5" height="60" fill="#d9d9d9"/>
+    <rect x="832.5" y="90" width="32.5" height="60" fill="#d9d9d9"/>
+    <rect x="865" y="90" width="32.5" height="60" fill="#d9d9d9"/>
+
+    <rect x="150" y="210" width="65" height="60" fill="#f0f0f0"/>
+    <rect x="215" y="210" width="32.5" height="60" fill="#d9d9d9"/>
+    <rect x="247.5" y="210" width="32.5" height="60" fill="#d9d9d9"/>
+    <rect x="280" y="210" width="32.5" height="60" fill="#d9d9d9"/>
+    <rect x="312.5" y="210" width="585" height="60" fill="#f0f0f0"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="475" y="126">batch job (100 units)</text>
+    <text x="816" y="126">w1</text>
+    <text x="849" y="126">w2</text>
+    <text x="881" y="126">w3</text>
+
+    <text x="183" y="246">batch</text>
+    <text x="231" y="246">w1</text>
+    <text x="264" y="246">w2</text>
+    <text x="296" y="246">w3</text>
+    <text x="605" y="246">batch (remaining 90 units, in slices)</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="150" y="176">web-1 arrives at 1 and first runs at 100: it waits 99 units</text>
+    <text x="150" y="296">web-1 arrives at 1 and first runs at 10: it waits 9 units</text>
+  </g>
+
+  <path d="M150 322H897.5" stroke="#111111" stroke-width="1.5" fill="none"/>
+  <g stroke="#111111" stroke-width="1.5">
+    <path d="M150 316V328"/><path d="M215 316V328"/><path d="M312.5 316V328"/><path d="M800 316V328"/><path d="M897.5 316V328"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="150" y="346">0</text>
+    <text x="215" y="346">10</text>
+    <text x="312" y="346">25</text>
+    <text x="800" y="346">100</text>
+    <text x="897" y="346">115</text>
+  </g>
+  <text x="30" y="346" font-family="sans-serif" font-size="13" fill="#111111">abstract time</text>
+
+  <rect x="30" y="378" width="900" height="130" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="46" y="402" font-weight="bold">Simulation output (illustrative model, not a real kernel)</text>
+    <text x="46" y="428">Average response: 77.2 run to completion; 9.8 with slice 10 and free switches.</text>
+    <text x="46" y="452">Add 1 unit per switch: slice 10 gives overhead 4 and finishes at 119.</text>
+    <text x="46" y="476">Slice 1 gives average response 2.5, but overhead 21 and finishes at 136.</text>
+    <text x="46" y="498">A shorter slice buys responsiveness and pays for it in switching.</text>
+  </g>
+</svg>

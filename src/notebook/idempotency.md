@@ -1,0 +1,10 @@
+---
+title: "Idempotency"
+description: "Repeating the same intended operation has the same effect as doing it once; the key and server memory make that true."
+---
+
+An operation is idempotent when repeating the same intended request leaves the system as one execution would. HTTP defines `PUT` and `DELETE` as idempotent, but `POST` usually is not, so a retried payment can happen twice.[^rfc9110] To make such requests safe, clients send an idempotency key: the server stores it with the first attempt's outcome and returns that result for repeats.[^stripe] The key names one intent and must not be reused with a different payload, so the server validates the payload; the draft leaves uniqueness to the resource owner, so scope keys to the authenticated caller or tenant.[^draft] Recording the key must be atomic with the local business effect, such as one database transaction. The common pitfall is saving it as a separate step: a crash between them makes the retry repeat the effect. Keep keys as long as clients may retry, and serialize or reject concurrent duplicates. An external side effect, such as a card charge, needs its own honored key or reconciliation, since a local record cannot make it atomic. See [idempotent consumers](/system/learn/idempotent-consumers/) and [errors and retry contracts](/system/learn/errors-and-retry-contracts/).
+
+[^rfc9110]: R. Fielding et al., [RFC 9110, "HTTP Semantics"](https://www.rfc-editor.org/rfc/rfc9110.html), §9.2.2 (idempotent methods and automatic retries).
+[^stripe]: Stripe API reference, ["Idempotent requests"](https://docs.stripe.com/api/idempotent_requests): the first result is saved per key, parameters must match, and keys may be pruned after at least 24 hours.
+[^draft]: J. Jena, S. Dalal, and D. Tishkin, ["The Idempotency-Key HTTP Header Field"](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/), Internet-Draft draft-ietf-httpapi-idempotency-key-header-08 (work in progress, not yet a standard), §2.2-§2.6: uniqueness, expiry, enforcement, and 409/422 responses.

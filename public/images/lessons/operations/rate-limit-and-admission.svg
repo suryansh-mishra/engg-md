@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ops-admit-title ops-admit-desc">
+  <title id="ops-admit-title">A rate limit and an admission check answer different questions</title>
+  <desc id="ops-admit-desc">Requests from two tenants first reach a rate limit that asks whether the caller is within its budget. A shared store or a budget split across instances can give a global cap, while a local counter limits one instance. Requests that pass reach an admission check on the instance, which asks whether it can finish more work now using its local queue and CPU. Requests that pass are served. A caller over budget gets a 429 response. An overloaded instance gives a 503 response.</desc>
+  <defs>
+    <marker id="ops-admit-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Policy limit first, local protection second</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="30" y="150" width="160" height="64" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="110" y="178" text-anchor="middle" font-weight="bold">Tenant A</text>
+    <text x="110" y="198" text-anchor="middle">heavy requests</text>
+    <rect x="30" y="250" width="160" height="64" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="110" y="278" text-anchor="middle" font-weight="bold">Tenant B</text>
+    <text x="110" y="298" text-anchor="middle">light requests</text>
+  </g>
+
+  <path d="M190 182H256" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-admit-arrow)"/>
+  <path d="M190 282H256" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-admit-arrow)"/>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="260" y="130" width="220" height="200" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="276" y="160" font-size="16" font-weight="bold">Rate limit</text>
+    <text x="276" y="190">Is this caller within its budget?</text>
+    <text x="276" y="224" font-weight="bold">Purpose</text>
+    <text x="276" y="244">Fairness, abuse, cost</text>
+    <text x="276" y="274" font-weight="bold">State</text>
+    <text x="276" y="294">Shared or split: global cap</text>
+    <text x="276" y="314">Local counter: one instance</text>
+  </g>
+
+  <path d="M480 230H536" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-admit-arrow)"/>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="540" y="130" width="200" height="200" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="556" y="160" font-size="16" font-weight="bold">Admission check</text>
+    <text x="556" y="190">Can this instance finish</text>
+    <text x="556" y="208">more work now?</text>
+    <text x="556" y="242" font-weight="bold">State</text>
+    <text x="556" y="262">Local queue and CPU</text>
+    <text x="556" y="292" font-weight="bold">Coordination</text>
+    <text x="556" y="312">None needed</text>
+  </g>
+
+  <path d="M740 230H796" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-admit-arrow)"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="800" y="198" width="130" height="64" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+    <text x="865" y="236" text-anchor="middle" font-weight="bold">Serve request</text>
+  </g>
+
+  <path d="M370 330V386" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ops-admit-arrow)"/>
+  <path d="M640 330V386" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ops-admit-arrow)"/>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="260" y="390" width="220" height="90" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="276" y="418" font-size="14" font-weight="bold">429 Too Many Requests</text>
+    <text x="276" y="442">This caller is over budget.</text>
+    <text x="276" y="462">May carry Retry-After.</text>
+
+    <rect x="540" y="390" width="200" height="90" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="556" y="418" font-size="14" font-weight="bold">503 Service Unavailable</text>
+    <text x="556" y="442">This instance is overloaded.</text>
+    <text x="556" y="462">May carry Retry-After.</text>
+  </g>
+</svg>

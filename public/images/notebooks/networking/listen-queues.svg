@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-labelledby="lq-title lq-desc">
+  <title id="lq-title">Two queues between an incoming SYN and accept()</title>
+  <desc id="lq-desc">A client SYN reaches a listening socket in the kernel and creates a half-open entry in the SYN queue, in state SYN_RECV. When the client's final ACK arrives the connection moves to the accept queue as ESTABLISHED and waits until the application calls accept(). The SYN queue is limited by tcp_max_syn_backlog on Linux. The accept queue is limited by the smaller of the listen backlog and somaxconn. When the accept queue is full, Linux by default sends no reset and a burst-induced overflow can recover; with tcp_abort_on_overflow enabled the connection is reset.</desc>
+  <defs>
+    <marker id="lq-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">A new connection waits in two kernel queues before your code sees it</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="80" width="130" height="80" fill="#ffffff"/>
+    <rect x="260" y="80" width="190" height="80" fill="#d9d9d9"/>
+    <rect x="540" y="80" width="170" height="80" fill="#d9d9d9"/>
+    <rect x="780" y="80" width="90" height="80" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="105" y="116" font-weight="bold">Client</text>
+    <text x="105" y="138" font-size="12">connect()</text>
+    <text x="355" y="110" font-weight="bold">SYN queue</text>
+    <text x="355" y="132" font-size="12">half-open, SYN_RECV</text>
+    <text x="625" y="110" font-weight="bold">Accept queue</text>
+    <text x="625" y="132" font-size="12">ESTABLISHED, unclaimed</text>
+    <text x="825" y="116" font-weight="bold">Your app</text>
+    <text x="825" y="138" font-size="12">accept()</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#lq-a)">
+    <path d="M172 105H256"/>
+    <path d="M452 105H536"/>
+    <path d="M712 105H776"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="214" y="96">SYN</text>
+    <text x="494" y="96">final ACK</text>
+      <text x="744" y="96">pop</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.3" fill="#ffffff">
+    <rect x="260" y="190" width="190" height="52"/>
+    <rect x="540" y="190" width="170" height="52"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="355" y="212">Linux limit:</text>
+    <text x="355" y="230">tcp_max_syn_backlog</text>
+    <text x="625" y="212">Linux limit:</text>
+    <text x="625" y="230">min(backlog, somaxconn)</text>
+  </g>
+
+  <rect x="40" y="274" width="820" height="116" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="55" y="298" font-weight="bold">When the accept queue is full (Linux, per the kernel documentation; macOS differs, see text)</text>
+    <text x="55" y="322">Default: no reset is sent; the documentation says a connection overflowed by a burst "will recover" once the queue drains.</text>
+    <text x="55" y="344">With tcp_abort_on_overflow enabled: the connection is reset, and the client sees a reset instead of a delay.</text>
+    <text x="55" y="366">Both are signs that accept() is not keeping up, not that the network is lossy.</text>
+  </g>
+</svg>

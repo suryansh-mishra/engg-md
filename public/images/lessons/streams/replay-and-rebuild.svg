@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="rp-title rp-desc">
+  <title id="rp-title">Replay from a trusted start state and an unbroken log</title>
+  <desc id="rp-desc">A log of six segments. The oldest segment has been deleted by retention, and a retention boundary marks where history now starts. A state snapshot sits at a marked offset inside the retained part. A dashed replay arrow starts at the snapshot offset, runs corrected code, and writes a new view beside the old view. A note says the start state must already cover every event before the snapshot. Below, four boxes list what must line up for the result to match the past: retention, snapshot position and state, code and schema version, and external side effects.</desc>
+  <defs>
+    <marker id="rp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Replay needs a correct start state and an unbroken log</text>
+
+  <rect x="40" y="96" width="140" height="56" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="110" y="120" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Segment 1</text>
+  <text x="110" y="140" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">deleted</text>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <rect x="180" y="96" width="140" height="56" fill="#f2f2f2" stroke="#111111" stroke-width="2"/><text x="250" y="129">Segment 2</text>
+    <rect x="320" y="96" width="140" height="56" fill="#f2f2f2" stroke="#111111" stroke-width="2"/><text x="390" y="129">Segment 3</text>
+    <rect x="460" y="96" width="140" height="56" fill="#f2f2f2" stroke="#111111" stroke-width="2"/><text x="530" y="129">Segment 4</text>
+    <rect x="600" y="96" width="140" height="56" fill="#f2f2f2" stroke="#111111" stroke-width="2"/><text x="670" y="129">Segment 5</text>
+    <rect x="740" y="96" width="140" height="56" fill="#f2f2f2" stroke="#111111" stroke-width="2"/><text x="810" y="129">Segment 6</text>
+  </g>
+  <text x="884" y="128" font-family="sans-serif" font-size="12" fill="#111111">head</text>
+
+  <line x1="180" y1="84" x2="180" y2="170" stroke="#111111" stroke-width="3"/>
+  <text x="180" y="184" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">retention boundary</text>
+  <text x="180" y="200" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">(oldest retained offset)</text>
+
+  <line x1="460" y1="84" x2="460" y2="170" stroke="#111111" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="460" y="184" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">state snapshot at offset S</text>
+  <text x="460" y="200" font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">(state and offset saved together)</text>
+
+  <line x1="460" y1="232" x2="640" y2="232" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#rp-arrow)"/>
+  <text x="420" y="274" font-family="sans-serif" font-size="13" fill="#111111">Replay from S with corrected code</text>
+  <rect x="650" y="212" width="230" height="40" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="765" y="237" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">New view, beside the old one</text>
+  <text x="40" y="228" font-family="sans-serif" font-size="12" fill="#111111">Events before the boundary are gone, so the start</text>
+  <text x="40" y="246" font-family="sans-serif" font-size="12" fill="#111111">state must already cover them (correct snapshot at S).</text>
+
+  <line x1="30" y1="282" x2="930" y2="282" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+  <text x="40" y="310" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Four things must line up for the rebuilt result to match the past</text>
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle">
+    <rect x="40" y="330" width="205" height="110" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="142" y="358" font-size="14" font-weight="bold">1. Retention</text>
+    <text x="142" y="384" font-size="12">Is the start of the range</text>
+    <text x="142" y="402" font-size="12">still in the log?</text>
+    <rect x="260" y="330" width="205" height="110" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="362" y="358" font-size="14" font-weight="bold">2. Snapshot position</text>
+    <text x="362" y="384" font-size="12">Is the start state correct,</text>
+    <text x="362" y="402" font-size="12">and aligned to the offset?</text>
+    <rect x="480" y="330" width="205" height="110" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="582" y="358" font-size="14" font-weight="bold">3. Code and schema</text>
+    <text x="582" y="384" font-size="12">Which versions read each</text>
+    <text x="582" y="402" font-size="12">range, and is it deterministic?</text>
+    <rect x="700" y="330" width="205" height="110" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="802" y="358" font-size="14" font-weight="bold">4. Side effects</text>
+    <text x="802" y="384" font-size="12">Emails, charges, and calls</text>
+    <text x="802" y="402" font-size="12">happen again unless guarded.</text>
+  </g>
+  <text x="40" y="480" font-family="sans-serif" font-size="13" fill="#111111">Dashed: a position marker or the replay path. Solid thick line: the retention boundary.</text>
+  <text x="40" y="502" font-family="sans-serif" font-size="12" fill="#111111">Segment names and offsets are illustrative.</text>
+</svg>

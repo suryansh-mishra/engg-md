@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ql-title ql-desc">
+  <title id="ql-title">A task queue removes messages; an event log keeps them</title>
+  <desc id="ql-desc">Left panel: a producer adds messages to a task queue, two workers each receive different messages, and an acknowledged message is deleted. Right panel: an append-only log partition with records at offsets 0 to 7; consumer group A has read through offset 4 and group B through offset 1, each keeping its own position, and no record is removed by reading.</desc>
+  <defs>
+    <marker id="ql-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <line x1="480" y1="30" x2="480" y2="510" stroke="#111111" stroke-width="1" stroke-dasharray="6 6"/>
+
+  <text x="40" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Task queue</text>
+  <text x="40" y="72" font-family="sans-serif" font-size="14" fill="#111111">Each message goes to one worker, then is deleted.</text>
+
+  <rect x="40" y="130" width="100" height="56" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="90" y="163" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Producer</text>
+  <line x1="140" y1="158" x2="186" y2="158" stroke="#111111" stroke-width="2" marker-end="url(#ql-arrow)"/>
+
+  <rect x="190" y="118" width="130" height="80" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <g font-family="monospace" font-size="14" fill="#111111" text-anchor="middle">
+    <rect x="198" y="130" width="34" height="56" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="215" y="163">m5</text>
+    <rect x="238" y="130" width="34" height="56" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="255" y="163">m4</text>
+    <rect x="278" y="130" width="34" height="56" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="295" y="163">m3</text>
+  </g>
+  <text x="255" y="224" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">queue</text>
+
+  <line x1="320" y1="140" x2="386" y2="116" stroke="#111111" stroke-width="2" marker-end="url(#ql-arrow)"/>
+  <line x1="320" y1="176" x2="386" y2="200" stroke="#111111" stroke-width="2" marker-end="url(#ql-arrow)"/>
+  <rect x="390" y="90" width="70" height="52" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="425" y="113" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Worker 1</text>
+  <text x="425" y="131" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">m2</text>
+  <rect x="390" y="174" width="70" height="52" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="425" y="197" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">Worker 2</text>
+  <text x="425" y="215" font-family="monospace" font-size="13" fill="#111111" text-anchor="middle">m1</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="290">1. A worker receives a message.</text>
+    <text x="40" y="318">2. The worker does the job.</text>
+    <text x="40" y="346">3. The worker acknowledges, and the broker</text>
+    <text x="40" y="366">    deletes the message.</text>
+    <text x="40" y="402">Position state is kept per message:</text>
+    <text x="40" y="422">waiting, in flight, or deleted.</text>
+  </g>
+
+  <text x="520" y="48" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Event log (one partition)</text>
+  <text x="520" y="72" font-family="sans-serif" font-size="14" fill="#111111">Records stay until retention removes them.</text>
+
+  <g stroke="#111111" stroke-width="2" fill="#f2f2f2">
+    <rect x="520" y="130" width="50" height="56"/>
+    <rect x="570" y="130" width="50" height="56"/>
+    <rect x="620" y="130" width="50" height="56"/>
+    <rect x="670" y="130" width="50" height="56"/>
+    <rect x="720" y="130" width="50" height="56"/>
+    <rect x="770" y="130" width="50" height="56" fill="#ffffff"/>
+    <rect x="820" y="130" width="50" height="56" fill="#ffffff"/>
+    <rect x="870" y="130" width="50" height="56" fill="#ffffff"/>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="545" y="163">r0</text><text x="595" y="163">r1</text><text x="645" y="163">r2</text><text x="695" y="163">r3</text>
+    <text x="745" y="163">r4</text><text x="795" y="163">r5</text><text x="845" y="163">r6</text><text x="895" y="163">r7</text>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="545" y="206">0</text><text x="595" y="206">1</text><text x="645" y="206">2</text><text x="695" y="206">3</text>
+    <text x="745" y="206">4</text><text x="795" y="206">5</text><text x="845" y="206">6</text><text x="895" y="206">7</text>
+  </g>
+  <text x="520" y="226" font-family="sans-serif" font-size="13" fill="#111111">offset (gray: read by at least one group)</text>
+
+  <line x1="645" y1="290" x2="645" y2="240" stroke="#111111" stroke-width="2" marker-end="url(#ql-arrow)"/>
+  <text x="645" y="310" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Group B</text>
+  <text x="645" y="328" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">next read: offset 2</text>
+  <line x1="795" y1="290" x2="795" y2="240" stroke="#111111" stroke-width="2" marker-end="url(#ql-arrow)"/>
+  <text x="795" y="310" font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">Group A</text>
+  <text x="795" y="328" font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">next read: offset 5</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="520" y="402">Position state is one offset per group.</text>
+    <text x="520" y="422">A group can rewind to replay retained records.</text>
+    <text x="520" y="442">Order holds within this partition only.</text>
+  </g>
+</svg>

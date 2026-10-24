@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Workflow states with a compensation path</title>
+  <desc id="wf-desc">A state machine for an order. The forward path is received, stock reserved, card charged, shipped, completed. If shipping fails permanently after the card is charged, the workflow moves to refunding, then releasing stock, then cancelled. If a compensation step itself fails, the workflow moves to needs attention for a person. Each transition is stored in the database before the next command is sent. A note says compensation is a new action and does not undo effects such as an email already sent.</desc>
+  <defs>
+    <marker id="wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Each state is stored before the next step runs</text>
+
+  <g stroke="#111111" stroke-width="2">
+    <rect x="30" y="80" width="150" height="56" fill="#ffffff"/>
+    <rect x="210" y="80" width="150" height="56" fill="#ffffff"/>
+    <rect x="390" y="80" width="150" height="56" fill="#ffffff"/>
+    <rect x="570" y="80" width="150" height="56" fill="#ffffff"/>
+    <rect x="750" y="80" width="150" height="56" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="105" y="114">Received</text>
+    <text x="285" y="114">Stock reserved</text>
+    <text x="465" y="114">Card charged</text>
+    <text x="645" y="114">Shipped</text>
+    <text x="825" y="114">Completed</text>
+  </g>
+  <g stroke="#111111" stroke-width="2" marker-end="url(#wf-arrow)">
+    <line x1="180" y1="108" x2="206" y2="108"/>
+    <line x1="360" y1="108" x2="386" y2="108"/>
+    <line x1="540" y1="108" x2="566" y2="108"/>
+    <line x1="720" y1="108" x2="746" y2="108"/>
+  </g>
+
+  <line x1="465" y1="136" x2="465" y2="226" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#wf-arrow)"/>
+  <text x="477" y="186" font-family="sans-serif" font-size="13" fill="#111111">shipping fails</text>
+  <text x="477" y="203" font-family="sans-serif" font-size="13" fill="#111111">permanently</text>
+
+  <g stroke="#111111" stroke-width="2">
+    <rect x="390" y="230" width="150" height="56" fill="#ffffff"/>
+    <rect x="210" y="230" width="150" height="56" fill="#ffffff"/>
+    <rect x="30" y="230" width="150" height="56" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="465" y="264">Refunding</text>
+    <text x="285" y="264">Releasing stock</text>
+    <text x="105" y="264">Cancelled</text>
+  </g>
+  <g stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#wf-arrow)">
+    <line x1="390" y1="258" x2="364" y2="258"/>
+    <line x1="210" y1="258" x2="184" y2="258"/>
+  </g>
+
+  <line x1="465" y1="286" x2="465" y2="346" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#wf-arrow)"/>
+  <line x1="285" y1="286" x2="285" y2="316" stroke="#111111" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="285" y1="316" x2="400" y2="316" stroke="#111111" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="400" y1="316" x2="400" y2="346" stroke="#111111" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#wf-arrow)"/>
+  <rect x="340" y="350" width="190" height="56" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+  <text x="435" y="384" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Needs attention</text>
+  <text x="560" y="372" font-family="sans-serif" font-size="13" fill="#111111">a compensation step failed;</text>
+  <text x="560" y="390" font-family="sans-serif" font-size="13" fill="#111111">a person must resolve it</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="40" y="446" font-weight="bold">Compensation is a new action, not a rollback.</text>
+    <text x="40" y="470">A refund is a second payment event. A shipment label, an email, or a partner call already made stays made.</text>
+    <text x="40" y="494">Each arrow is a database transaction: new state plus the next command, with an idempotency key.</text>
+  </g>
+</svg>

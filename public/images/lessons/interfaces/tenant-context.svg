@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="tn-title tn-desc">
+  <title id="tn-title">Server-verified tenant context flowing to every layer</title>
+  <desc id="tn-desc">A client sends a credential and a tenant name that it chose. The server authenticates the caller, checks that the caller is a member of that tenant, and creates a verified tenant context. Solid arrows carry that context to the database, the cache, a queue message, and rate limits. A dashed arrow leads to a 403 or 404 response when the caller is not a member.</desc>
+  <defs>
+    <marker id="tn-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="36" font-size="20" font-weight="bold">The tenant comes from verification, not from the request</text>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="30" y="190" width="200" height="110"/>
+    </g>
+    <g font-size="13">
+      <text x="42" y="214" font-weight="bold">Client</text>
+      <text x="42" y="238">credential</text>
+      <text x="42" y="256">tenant name: acme</text>
+      <text x="42" y="278">(a claim, untrusted)</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#e6e6e6">
+      <rect x="290" y="130" width="260" height="230"/>
+    </g>
+    <g font-size="13">
+      <text x="302" y="154" font-weight="bold">Server</text>
+      <text x="302" y="182">1. Authenticate: caller = member 7</text>
+      <text x="302" y="212">2. Is member 7 in tenant acme?</text>
+      <text x="302" y="230">   Look this up in server-side records.</text>
+      <text x="302" y="260">3. If yes, create the verified</text>
+      <text x="302" y="278">   tenant context: acme</text>
+      <text x="302" y="308">The context travels with the request.</text>
+      <text x="302" y="326">Handlers do not read the tenant</text>
+      <text x="302" y="344">name from the client again.</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none" marker-end="url(#tn-arrow)">
+      <line x1="230" y1="245" x2="288" y2="245"/>
+      <path d="M550,200 L600,200 L600,106 L650,106"/>
+      <path d="M550,230 L600,230 L600,190 L650,190"/>
+      <path d="M550,260 L600,260 L600,274 L650,274"/>
+      <path d="M550,290 L600,290 L600,358 L650,358"/>
+    </g>
+
+    <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+      <rect x="650" y="70" width="280" height="72"/>
+      <rect x="650" y="154" width="280" height="72"/>
+      <rect x="650" y="238" width="280" height="72"/>
+      <rect x="650" y="322" width="280" height="72"/>
+    </g>
+    <g font-size="13">
+      <text x="662" y="94" font-weight="bold">Database</text>
+      <text x="662" y="114">Queries filter by tenant; row-level</text>
+      <text x="662" y="130">policy as a second layer</text>
+
+      <text x="662" y="178" font-weight="bold">Cache</text>
+      <text x="662" y="198">Key includes tenant:</text>
+      <text x="662" y="214">acme:reservation:981</text>
+
+      <text x="662" y="262" font-weight="bold">Queue message</text>
+      <text x="662" y="282">Carries tenant ID; the consumer</text>
+      <text x="662" y="298">checks it again before acting</text>
+
+      <text x="662" y="346" font-weight="bold">Limits and logs</text>
+      <text x="662" y="366">Per-tenant rate limits, quotas,</text>
+      <text x="662" y="382">and audit records</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#tn-arrow)">
+      <line x1="420" y1="360" x2="420" y2="410"/>
+    </g>
+    <g stroke="#111111" stroke-width="1.5" stroke-dasharray="7 5" fill="#ffffff">
+      <rect x="290" y="412" width="260" height="56"/>
+    </g>
+    <g font-size="13">
+      <text x="302" y="436" font-weight="bold">Not a member: 403 or 404</text>
+      <text x="302" y="454">Nothing is read or written.</text>
+    </g>
+
+    <g font-size="13">
+      <text x="30" y="500" font-weight="bold">A tenant name or ID in the URL only says which tenant the caller wants.</text>
+      <text x="30" y="520">The server decides whether the caller may act inside it.</text>
+    </g>
+  </g>
+</svg>

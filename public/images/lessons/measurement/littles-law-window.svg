@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="lit-title lit-desc">
+  <title id="lit-title">Six requests in a 10-second window and the number in the system over time</title>
+  <desc id="lit-desc">Illustrative timeline. Six requests are in the system for intervals 0.5 to 3.5, 1 to 2.5, 2 to 6, 5 to 7, 6.5 to 8.5, and 8 to 9.5 seconds. Below, a step chart shows how many are in the system at each moment, peaking at 3. The area under the step chart is 14 request-seconds. With 6 arrivals in 10 seconds, arrival rate is 0.6 per second, average time in system is 2.33 seconds, and average number in system is 1.4, which equals 0.6 times 2.33.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+    <text x="40" y="30" font-size="18" font-weight="bold">One 10-second window, empty at both ends (illustrative requests)</text>
+    <text x="100" y="52" font-size="13">Each bar is one request from arrival to departure.</text>
+
+    <rect x="136" y="62" width="216" height="16" fill="#e6e6e6" stroke="#111111" stroke-width="1.5"/><text x="92" y="75" text-anchor="end" font-size="13">R1</text><text x="140" y="74" font-size="11">0.5–3.5 s</text>
+    <rect x="172" y="88" width="108" height="16" fill="#e6e6e6" stroke="#111111" stroke-width="1.5"/><text x="92" y="101" text-anchor="end" font-size="13">R2</text><text x="176" y="100" font-size="11">1–2.5 s</text>
+    <rect x="244" y="114" width="288" height="16" fill="#e6e6e6" stroke="#111111" stroke-width="1.5"/><text x="92" y="127" text-anchor="end" font-size="13">R3</text><text x="248" y="126" font-size="11">2–6 s</text>
+    <rect x="460" y="140" width="144" height="16" fill="#e6e6e6" stroke="#111111" stroke-width="1.5"/><text x="92" y="153" text-anchor="end" font-size="13">R4</text><text x="464" y="152" font-size="11">5–7 s</text>
+    <rect x="568" y="166" width="144" height="16" fill="#e6e6e6" stroke="#111111" stroke-width="1.5"/><text x="92" y="179" text-anchor="end" font-size="13">R5</text><text x="572" y="178" font-size="11">6.5–8.5 s</text>
+    <rect x="676" y="192" width="108" height="16" fill="#e6e6e6" stroke="#111111" stroke-width="1.5"/><text x="92" y="205" text-anchor="end" font-size="13">R6</text><text x="680" y="204" font-size="11">8–9.5 s</text>
+
+    <text x="100" y="252" font-size="14" font-weight="bold">n(t): requests in the system at time t</text>
+    <polygon points="100,400 136,400 136,360 172,360 172,320 244,320 244,280 280,280 280,320 352,320 352,360 460,360 460,320 532,320 532,360 568,360 568,320 604,320 604,360 676,360 676,320 712,320 712,360 784,360 784,400 820,400" fill="#e6e6e6" stroke="#111111" stroke-width="2"/>
+    <line x1="100" y1="400" x2="830" y2="400" stroke="#111111" stroke-width="1.5"/>
+    <line x1="100" y1="270" x2="100" y2="400" stroke="#111111" stroke-width="1.5"/>
+    <line x1="100" y1="344" x2="830" y2="344" stroke="#111111" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <text x="836" y="348" font-size="13" font-weight="bold">L = 1.4</text>
+    <g font-size="12" text-anchor="end">
+      <text x="92" y="404">0</text><text x="92" y="364">1</text><text x="92" y="324">2</text><text x="92" y="284">3</text>
+    </g>
+    <g stroke="#111111" stroke-width="1" font-size="12">
+      <line x1="100" y1="400" x2="100" y2="406"/><text x="100" y="420" text-anchor="middle" stroke="none">0</text>
+      <line x1="172" y1="400" x2="172" y2="406"/><text x="172" y="420" text-anchor="middle" stroke="none">1</text>
+      <line x1="244" y1="400" x2="244" y2="406"/><text x="244" y="420" text-anchor="middle" stroke="none">2</text>
+      <line x1="316" y1="400" x2="316" y2="406"/><text x="316" y="420" text-anchor="middle" stroke="none">3</text>
+      <line x1="388" y1="400" x2="388" y2="406"/><text x="388" y="420" text-anchor="middle" stroke="none">4</text>
+      <line x1="460" y1="400" x2="460" y2="406"/><text x="460" y="420" text-anchor="middle" stroke="none">5</text>
+      <line x1="532" y1="400" x2="532" y2="406"/><text x="532" y="420" text-anchor="middle" stroke="none">6</text>
+      <line x1="604" y1="400" x2="604" y2="406"/><text x="604" y="420" text-anchor="middle" stroke="none">7</text>
+      <line x1="676" y1="400" x2="676" y2="406"/><text x="676" y="420" text-anchor="middle" stroke="none">8</text>
+      <line x1="748" y1="400" x2="748" y2="406"/><text x="748" y="420" text-anchor="middle" stroke="none">9</text>
+      <line x1="820" y1="400" x2="820" y2="406"/><text x="820" y="420" text-anchor="middle" stroke="none">10</text>
+    </g>
+    <text x="460" y="438" font-size="12" text-anchor="middle">time (seconds)</text>
+
+    <rect x="40" y="448" width="880" height="80" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+    <g font-size="14">
+      <text x="56" y="470">Area under n(t) = 14 request-seconds = sum of the six bar lengths (3 + 1.5 + 4 + 2 + 2 + 1.5).</text>
+      <text x="56" y="492">λ = 6 arrivals / 10 s = 0.6 per s.  W = 14 / 6 = 2.33 s average time in system.  L = 14 / 10 = 1.4 on average.</text>
+      <text x="56" y="514" font-weight="bold">Check: λ × W = 0.6 × 2.33 = 1.4 = L. The same area is counted two ways.</text>
+    </g>
+  </g>
+</svg>

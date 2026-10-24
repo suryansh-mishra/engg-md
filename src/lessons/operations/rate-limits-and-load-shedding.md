@@ -1,0 +1,62 @@
+---
+title: "Rate limits and load shedding"
+subtitle: "A rate limit enforces a budget per caller; load shedding protects one instance from more work than it can finish."
+description: "Learn how rate limits and load shedding differ, why per-instance limits are not a global budget, why request counts miss costly work, and how 429, 503, and Retry-After fit together."
+readingTime: "7 min"
+---
+
+Both mechanisms reject work, so they are easy to confuse. They answer different questions. A **rate limit** asks whether this caller has used its share. **Load shedding** asks whether this instance can finish another request right now. Mixing them up leads to limits that do not protect anything, or to protection that punishes the wrong caller.
+
+## Rate limits: a budget per caller
+
+A rate limit counts requests, or better, cost, per caller in a time window and refuses what exceeds the budget. A **token bucket** refills at a steady rate and lets short bursts through up to its size. A fixed window is simple but allows a double burst across a window boundary, and sliding-window variants smooth that out. The purpose is fairness, abuse control, and cost control.[^vitillo]
+
+The central question is where the count lives. A counter inside each instance limits that instance only. With ten instances each allowing 100 requests per second (illustrative), a caller spread evenly across them can reach about 1,000, and an uneven spread makes the effective limit unpredictable. A **global budget** can be enforced in more than one way. The direct way is shared state, such as a store with an atomic get-and-increment, which adds a dependency on every request. Batching counter updates reduces that cost but lets a caller overshoot briefly. The alternative is to avoid per-request coordination: give each caller a fixed owner instance, split the rate into static per-instance allocations that sum to the budget, or hand out chunks of budget ahead of time, an escrow, that instances spend locally. These can hold a hard global upper bound, but at a cost: a caller whose traffic is uneven is refused on a busy instance while others sit unused, and allocations must be rebalanced when instances change. Bursts need the same care, since each local bucket's burst size adds to the total.
+
+You must also decide what happens when a shared store is unreachable. Refusing every request because the limiter's store is down can hurt more than the overuse it prevents, so Vitillo describes the choice to keep serving on the last state read, accepting weaker protection for a while.[^vitillo] That is a trade-off, not a universal default. For a route where unlimited use is costly or is an abuse risk, such as login attempts, password resets, or expensive operations, failing closed can be the better choice, and the decision can differ per route.
+
+Count cost, not just requests. Request rate is a poor proxy because one request can read a handful of rows and another can scan millions. Google's overload chapter reports that "queries per second" and similar static features made a poor capacity model, and prefers per-customer quotas expressed in resources such as CPU time.[^sreoverload] A cost-based limit needs the cost before the work is done, so it relies on an up-front estimate or reservation, for example from the query plan, page size, or batch size, with hard bounds on the work itself when the true cost is only known afterwards; charging after the fact only limits the next request. OWASP lists the missing limits that make an API consumable by a single client: execution timeouts, memory, upload size, operations per request such as batch size, records per page, and spending limits on paid third-party calls.[^owasp] This ties to [tenant boundaries](/system/learn/tenant-boundaries/) and [resources and pagination](/system/learn/resources-and-pagination/).
+
+## Load shedding: protect the instance
+
+This lesson uses instance-level shedding to show the mechanism. An instance watches its own queue length, requests in flight, or CPU, and rejects new work early and cheaply once it passes a threshold. Admission control also exists at the edge and in front of services, and those layers can use broader signals; the instance-level check is the last line, not the only one. One simple form returns 503 when in-flight requests exceed a limit. Dropping requests whose deadline has passed avoids spending effort on work the caller has already given up on, and the cascading-failures chapter describes last-in-first-out and CoDel queues as ways to favor requests that can still succeed.[^cascade] LIFO alone is not deadline cancellation, and it can starve old work: a practical design bounds the queue, checks each request's remaining deadline before starting it, and rejects what cannot finish. Under overload the useful number is **goodput**, the rate of requests that finish correctly and in time for the client to use them; as a fraction, goodput divided by throughput is the share of work that was useful. Slow responses that arrive after the timeout are wasted work that only adds load.[^awsshed]
+
+Shedding can be selective. Requests can carry a criticality, so batch traffic is rejected before interactive traffic, and a caller that is over quota is shed before one within quota.[^sreoverload] Rejecting still costs something, and when a request is nearly as cheap to serve as to refuse, a flood of rejections can still keep the backend busy. Clients can help by throttling themselves when many recent requests were rejected.[^sreoverload]
+
+<figure class="lesson-figure" tabindex="0" aria-label="Diagram of a rate limit followed by an admission check">
+  <a href="/images/lessons/operations/rate-limit-and-admission.svg" target="_blank" rel="noopener noreferrer" aria-label="Open diagram at full size">
+    <img src="/images/lessons/operations/rate-limit-and-admission.svg" width="960" height="540" loading="lazy" alt="Requests from two tenants reach a rate limit that asks whether the caller is within its budget, using a shared store or a budget split across instances for a global cap, or a local counter for one instance. Requests that pass reach an admission check on the instance, which asks whether it can finish more work now using its local queue and CPU, with no coordination. Passing requests are served. A caller over budget gets 429 Too Many Requests. An overloaded instance returns 503 Service Unavailable. Both may carry Retry-After." />
+  </a>
+  <figcaption>Figure 1. The rate limit judges the caller; the admission check judges the instance.</figcaption>
+</figure>
+
+## Telling the caller what to do
+
+| | Rate limit | Load shedding |
+|---|---|---|
+| Trigger | Caller exceeded its budget | Instance or service is overloaded |
+| State | Shared, or statically divided with escrow, for a global budget; local counters give per-instance limits | Local at the instance: queue, in-flight, CPU |
+| Typical response | 429 | 503 |
+| Protects | Fairness, cost, other tenants | The instance's ability to finish work |
+| Weakness | Ignores overall health; may leave capacity unused[^cascade] | Does not distinguish callers unless it uses priority |
+
+HTTP defines 429 as "too many requests in a given amount of time" and says the response may include a `Retry-After` header; it does not say how the server identifies the caller or counts.[^rfc6585] A 503 means the server is temporarily unable to handle the request, for example from overload, and may also carry `Retry-After`; a server is not required to use 503 when overloaded and might simply refuse the connection.[^rfc9110] A 503 can be retried, but only after a delay, with jitter and a retry budget, and only if the operation is safe to repeat. See [errors and retry contracts](/system/learn/errors-and-retry-contracts/) and [retry budgets and dead letters](/system/learn/retry-budgets-and-dead-letters/). A rate limit also does not replace a limit on in-flight work: many callers each within budget can still overload an instance together.
+
+<details class="knowledge-check">
+<summary>Every instance of a service enforces "100 requests per second per customer" with a local counter, and there are 20 instances behind a load balancer. What is the customer's actual limit, and how would you give them a global limit?</summary>
+
+It depends on how the balancer spreads their traffic: with even spreading up to about 2,000 requests per second in total, with uneven spreading less predictably. For a global limit, keep the counter in shared state with an atomic increment, accepting the extra dependency, or give each instance a fixed share of the budget, which holds the upper bound but wastes capacity when traffic is uneven and needs rebalancing. Then decide per route whether to fail open or closed when shared state is unavailable.
+
+</details>
+
+**Takeaway:** a rate limit is a per-caller policy. It is a global budget only if the count is shared or the budget is divided so the parts cannot exceed the whole, and division costs utilization. Instance-level shedding protects one instance, alongside admission at other layers. Estimate cost before work where cost varies, and return a response that tells the client whether and when to retry.
+
+## References
+
+[^vitillo]: Roberto Vitillo, Understanding Distributed Systems, v1.0.4 (February 2021; not a verified numbered edition), ch. 17, "Upstream resiliency," sections on load shedding, load leveling, rate limiting, and bulkheads, printed pp. 176-186 (PDF pp. 178-188). 503 for shedding and 429 with Retry-After for rate limiting; local versus distributed rate-limiter implementations; time buckets and a sliding window; a shared store with atomic get-and-increment instead of transactions; batched asynchronous bucket updates that reduce accuracy; preferring to keep serving on the last-read state when the limiter store is down (her stated trade-off). The token-bucket description, the fixed-window boundary burst, the ten-instance example, and the fixed-owner/static-allocation/escrow alternatives, per-route fail-closed note, and up-front cost estimate are standard background and this lesson's own reasoning, not quotations.
+[^sreoverload]: Betsy Beyer et al., Site Reliability Engineering, ch. 21, ["Handling Overload"](https://sre.google/sre-book/handling-overload/), read as fetched. "Queries per second" as a poor capacity model; cost as normalized CPU time; per-customer quotas that may sum above capacity; client-side adaptive throttling; criticality levels and their use in rejecting lower-criticality traffic first; per-request and per-client retry budgets.
+[^cascade]: Betsy Beyer et al., Site Reliability Engineering, ch. 22, ["Addressing Cascading Failures"](https://sre.google/sre-book/addressing-cascading-failures/), read as fetched. Load shedding by in-flight limit with HTTP 503; LIFO or CoDel queues and deadline propagation to drop work unlikely to be useful; rate limiting at proxies, load balancers, and tasks, which often does not take service health into account and may leave capacity unused.
+[^awsshed]: ["Using load shedding to avoid overload"](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/), Amazon Builders' Library, read as fetched. Goodput versus throughput; wasted work after client timeouts amplifying overload; throttling for fairness among clients and prioritization combined. The goodput-divided-by-throughput fraction is this lesson's own restatement.
+[^owasp]: OWASP API Security Top 10 2023, ["API4:2023 Unrestricted Resource Consumption"](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/), read as fetched. The list of limits whose absence makes an API vulnerable, and the prevention guidance including rate limiting tuned to business needs and third-party spending limits.
+[^rfc6585]: M. Nottingham and R. Fielding, ["RFC 6585: Additional HTTP Status Codes"](https://www.rfc-editor.org/rfc/rfc6585.html), April 2012, section 4 (429 Too Many Requests), read as fetched. The status indicates rate limiting, may include Retry-After, does not define how users are identified or requests counted, and responses must not be stored by a cache.
+[^rfc9110]: R. Fielding et al., ["RFC 9110: HTTP Semantics"](https://www.rfc-editor.org/rfc/rfc9110.html), June 2022, sections 15.6.4 (503 Service Unavailable) and 10.2.3 (Retry-After), read as fetched. 503 indicates temporary overload or maintenance and may include Retry-After; servers are not required to use 503 when overloaded.

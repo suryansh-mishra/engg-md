@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="Self" description="Your private writing desk. Markdown pages, reading notes and portable backups, with optional account sync.">
+  <div class="container self-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Notebook</a><span>/</span><span aria-current="page">Self</span></nav>
+    <header class="workspace-header"><div><p class="eyebrow">A SPACE TO THINK</p><h1>Self<span class="accent-text">.</span></h1><p class="intro-copy">Your pages. Your connections. A little room in the margin.</p></div><span class="local-badge"><span class="status-dot"></span><span data-storage-badge>ON THIS DEVICE</span></span></header>
+    <section id="cloud-local-import" class="cloud-import" hidden>
+      <div><p class="eyebrow">BRING YOUR EXISTING NOTEBOOK</p><h2>Import this browser’s saved work</h2><p id="cloud-local-import-copy"></p><p>Nothing is uploaded until you choose Import. Browser copies stay intact; existing account IDs are left unchanged.</p></div>
+      <button type="button" class="personal-button" id="cloud-local-import-button">Import browser data into my account</button>
+      <p id="cloud-local-import-status" class="personal-status" role="status"></p>
+    </section>
+    <div class="self-workspace">
+      <aside class="self-library" aria-label="Your writing">
+        <div class="notes-section-heading"><h2>Your pages</h2><button type="button" class="personal-button" id="self-new" disabled>+ New page</button></div>
+        <label class="visually-hidden" for="self-search">Find your writing</label><input type="search" id="self-search" class="personal-input" placeholder="Find pages, notes, highlights…" />
+        <div id="self-pages" class="personal-entry-list"><p>Loading your notebook…</p></div>
+        <div class="notes-section-heading self-reading-heading"><h2>Your whiteboards</h2><a class="personal-button" href="/whiteboard/">Open whiteboard →</a></div><div id="self-boards" class="personal-entry-list"></div>
+        <h2 class="self-reading-heading">Reading notes & highlights</h2><div id="self-reading-notes" class="personal-entry-list"></div>
+        <details class="self-backups"><summary>Import & export</summary><p>Exports download your active notebook. Imports save to your account when signed in, or to this browser when signed out. Browser copies are tied to this origin and profile; keep a backup before clearing them.</p><button type="button" class="personal-button" id="self-backup" disabled>Export all personal data</button><label class="personal-button file-button">Restore backup<input type="file" id="self-restore" accept=".json,application/json" /></label><label class="personal-button file-button">Import Markdown<input type="file" id="self-import-markdown" accept=".md,.markdown,text/markdown,text/plain" /></label></details>
+      </aside>
+      <section class="self-writing" aria-label="Writing desk">
+        <div id="self-empty" class="self-empty"><span class="eyebrow">01 / OPEN A FRESH PAGE</span><h2>Make the idea your own.</h2><p>Write in rich text or Markdown. Link a lesson, sketch an explanation, embed an image by URL.</p><button type="button" class="button button-primary" id="self-start" disabled>Create a page</button></div>
+        <div id="self-edit" hidden>
+          <label class="field-label" for="self-title">Page title</label><input id="self-title" class="self-title personal-input" placeholder="An idea worth keeping" maxlength="240" />
+          <div id="self-editor-host" class="editor-host"></div>
+          <div class="editor-save-row"><button type="button" class="button button-primary" id="self-save">Save page</button><button type="button" class="personal-button" id="self-export-markdown">Export .md</button><button type="button" class="personal-button" id="self-delete" hidden>Delete page</button><span id="self-save-state" role="status"></span></div>
+        </div>
+        <p id="self-status" class="personal-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to write and access personal data. Published lessons remain available without it.</p></noscript>
+  </div>
+</Layout>
+<script>
+  import '../../lib/self-workspace';
+</script>

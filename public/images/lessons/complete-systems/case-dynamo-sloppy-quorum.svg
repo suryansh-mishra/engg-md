@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dy1-title dy1-desc">
+  <title id="dy1-title">A sloppy quorum write when a usual replica is unreachable</title>
+  <desc id="dy1-desc">Six nodes A to F are shown in ring order unrolled left to right. Key K maps to coordinator B. The usual three replicas are B, C and D, but C is unreachable. B sends a write with a hint for C to E, which is outside the usual three, and E acknowledges. The copy to D is still in flight. In this illustrative trace C recovers before E hands its copy over, so a later read that contacts C and D gets two replies that both hold the old value, while B and E hold the new one. With N 3, R 2 and W 2, R plus W exceeds N, yet the read misses the write because the acknowledging set included E.</desc>
+  <defs>
+    <marker id="dy1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">Sloppy quorum and hinted handoff, illustrated with N = 3</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Ring order unrolled left to right. Illustrative trace; dashed arrows are copies not yet delivered. Roles and values are not measurements.</text>
+
+  <g font-family="sans-serif" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="70" y="105" width="100" height="36" fill="#ffffff"/>
+    <text x="120" y="128" font-size="14" stroke="none">Key K</text>
+
+    <rect x="60" y="210" width="110" height="50" fill="#ffffff"/><text x="115" y="240" font-size="16" stroke="none">A</text>
+    <rect x="210" y="210" width="110" height="50" fill="#d9d9d9"/><text x="265" y="233" font-size="16" stroke="none">B</text><text x="265" y="251" font-size="12" stroke="none">coordinator</text>
+    <rect x="360" y="210" width="110" height="50" fill="#ffffff" stroke-dasharray="6 4"/><text x="415" y="233" font-size="16" stroke="none">C</text><text x="415" y="251" font-size="12" stroke="none">down at write</text>
+    <rect x="510" y="210" width="110" height="50" fill="#ffffff"/><text x="565" y="233" font-size="16" stroke="none">D</text><text x="565" y="251" font-size="12" stroke="none">usual replica</text>
+    <rect x="660" y="210" width="110" height="50" fill="#d9d9d9"/><text x="715" y="233" font-size="16" stroke="none">E</text><text x="715" y="251" font-size="12" stroke="none">next healthy node</text>
+    <rect x="810" y="210" width="110" height="50" fill="#ffffff"/><text x="865" y="240" font-size="16" stroke="none">F</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dy1-arrow)">
+    <line x1="150" y1="141" x2="250" y2="208"/>
+    <path d="M715,208 V170 H415 V208" stroke-dasharray="6 4"/>
+    <path d="M285,262 V312 H565 V262" stroke-dasharray="6 4"/>
+    <path d="M265,262 V344 H715 V262"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="565" y="162">later: E hands its copy to C</text>
+    <text x="425" y="330">copy to D, still in flight</text>
+    <text x="490" y="362">write carrying a hint "intended for C", acknowledged</text>
+  </g>
+  <text x="30" y="290" font-family="sans-serif" font-size="12" fill="#111111">F links back to A (ring wraps)</text>
+
+  <rect x="30" y="384" width="900" height="124" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="408">Illustration with N = 3, R = 2, W = 2. B and E acknowledge the write; D has not applied it yet.</text>
+    <text x="46" y="432">C recovers before E hands over the hint. A later read contacting C and D gets two old-value replies; B and E hold the new value.</text>
+    <text x="46" y="456">R + W &gt; N guarantees overlap only for a fixed replica set. Here the acknowledging set included E, outside C and D.</text>
+    <text x="46" y="480">Hinted handoff and anti-entropy repair are separate mechanisms; neither makes this read linearizable.</text>
+  </g>
+</svg>

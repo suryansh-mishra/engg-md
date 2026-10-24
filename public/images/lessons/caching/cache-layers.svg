@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="cl-title cl-desc">
+  <title id="cl-title">Five layers that can answer a read</title>
+  <desc id="cl-desc">A request moves left to right through five components, each containing a cache: the browser's private HTTP cache, a CDN or proxy shared HTTP cache, the application instance's in-process cache, a shared cache such as Redis, and the database's page cache. Under each component are who shares that cache and what its key is. The first four hold copies; the database holds the authoritative data, and a page-cache hit there still costs a database call.</desc>
+  <defs>
+    <marker id="cl-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="34" y="44" font-size="22" font-weight="bold">Five places a read can be answered</text>
+    <text x="34" y="76" font-size="15">Request path, left to right. Each arrow is a miss. Gray boxes are caches.</text>
+
+    <g stroke="#111111" stroke-width="2" fill="#ffffff">
+      <rect x="34" y="110" width="148" height="110"/>
+      <rect x="220" y="110" width="148" height="110"/>
+      <rect x="406" y="110" width="148" height="110"/>
+      <rect x="592" y="110" width="148" height="110"/>
+      <rect x="778" y="110" width="148" height="110"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="#e8e8e8">
+      <rect x="46" y="150" width="124" height="58"/>
+      <rect x="232" y="150" width="124" height="58"/>
+      <rect x="418" y="150" width="124" height="58"/>
+      <rect x="604" y="150" width="124" height="58"/>
+      <rect x="790" y="150" width="124" height="58"/>
+    </g>
+
+    <g font-size="15" font-weight="bold" text-anchor="middle">
+      <text x="108" y="136">Browser</text>
+      <text x="294" y="136">CDN or proxy</text>
+      <text x="480" y="136">App instance</text>
+      <text x="666" y="136">Cache service</text>
+      <text x="852" y="136">Database</text>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="108" y="174">private HTTP</text>
+      <text x="108" y="192">cache</text>
+      <text x="294" y="174">shared HTTP</text>
+      <text x="294" y="192">cache</text>
+      <text x="480" y="174">in-process</text>
+      <text x="480" y="192">cache</text>
+      <text x="666" y="174">shared object</text>
+      <text x="666" y="192">cache</text>
+      <text x="852" y="174">page cache</text>
+      <text x="852" y="192">(buffers)</text>
+    </g>
+
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="182" y1="165" x2="218" y2="165" marker-end="url(#cl-arrow)"/>
+      <line x1="368" y1="165" x2="404" y2="165" marker-end="url(#cl-arrow)"/>
+      <line x1="554" y1="165" x2="590" y2="165" marker-end="url(#cl-arrow)"/>
+      <line x1="740" y1="165" x2="776" y2="165" marker-end="url(#cl-arrow)"/>
+    </g>
+
+    <g font-size="13" text-anchor="middle">
+      <text x="108" y="256" font-weight="bold">Key</text>
+      <text x="108" y="274">URL + Vary</text>
+      <text x="108" y="292">request headers</text>
+      <text x="108" y="326" font-weight="bold">Shared by</text>
+      <text x="108" y="344">one browser</text>
+
+      <text x="294" y="256" font-weight="bold">Key</text>
+      <text x="294" y="274">URL + Vary</text>
+      <text x="294" y="292">request headers</text>
+      <text x="294" y="326" font-weight="bold">Shared by</text>
+      <text x="294" y="344">many users</text>
+
+      <text x="480" y="256" font-weight="bold">Key</text>
+      <text x="480" y="274">chosen by your</text>
+      <text x="480" y="292">code</text>
+      <text x="480" y="326" font-weight="bold">Shared by</text>
+      <text x="480" y="344">one process</text>
+
+      <text x="666" y="256" font-weight="bold">Key</text>
+      <text x="666" y="274">chosen by your</text>
+      <text x="666" y="292">code</text>
+      <text x="666" y="326" font-weight="bold">Shared by</text>
+      <text x="666" y="344">all app instances</text>
+
+      <text x="852" y="256" font-weight="bold">Key</text>
+      <text x="852" y="274">page number</text>
+      <text x="852" y="292">(engine-managed)</text>
+      <text x="852" y="326" font-weight="bold">Shared by</text>
+      <text x="852" y="344">all connections</text>
+    </g>
+
+    <line x1="34" y1="388" x2="926" y2="388" stroke="#111111" stroke-width="1" stroke-dasharray="8 6"/>
+    <text x="34" y="424" font-size="15">The first four layers hold copies. Your code or response headers set how long a copy may be reused.</text>
+    <text x="34" y="452" font-size="15">The database holds the authoritative data. A page-cache hit avoids disk reads, not the call to the database.</text>
+    <text x="34" y="500" font-size="13">Illustrative request path. Real deployments may omit layers or add more.</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+public/vendor/excalidraw/
+.vercel/
+.DS_Store
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example

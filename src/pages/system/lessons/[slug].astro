@@ -1,0 +1,33 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
+import { lessons, lessonPath, moduleId, pad } from '../../../data/course';
+
+export function getStaticPaths() {
+  return lessons.map((lesson, index) => ({
+    params: { slug: lesson.slug },
+    props: { lesson, previous: lessons[index - 1], next: lessons[index + 1] },
+  }));
+}
+
+const { lesson, previous, next } = Astro.props;
+---
+<Layout title={lesson.title} description={`${lesson.title} — ${lesson.module.title}, System design. An unwritten page in the engg-md notebook.`}>
+  <article class="container lesson-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Notebook</a><span>/</span>
+      <a href="/system/">System design</a><span>/</span>
+      <a href={`/system/legacy/#${moduleId(lesson.module.number)}`}>{lesson.module.title}</a>
+    </nav>
+    <header class="lesson-header">
+      <p class="eyebrow">MODULE {pad(lesson.module.number)} <span class="meta-dot">/</span> LESSON {pad(lesson.number)}</p>
+      <h1>{lesson.title}</h1>
+      <a class="text-link lesson-back" href={`/system/legacy/#${moduleId(lesson.module.number)}`}>← Back to {lesson.module.title}</a>
+    </header>
+    <div class="lesson-content"></div>
+    <nav class="lesson-pagination" aria-label="Lesson navigation">
+      {previous ? <a class="pagination-link" href={lessonPath(previous.slug)} rel="prev"><span class="eyebrow">← PREVIOUS LESSON</span><span>{previous.title}</span></a> : <div />}
+      {next ? <a class="pagination-link next" href={lessonPath(next.slug)} rel="next"><span class="eyebrow">NEXT LESSON →</span><span>{next.title}</span></a> : <a class="pagination-link next" href="/system/legacy/"><span class="eyebrow">BACK TO THE MAP <Icon name="arrow" size={14} /></span><span>Original title inventory</span></a>}
+    </nav>
+  </article>
+</Layout>

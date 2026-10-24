@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="id-title id-desc">
+  <title id="id-title">What an idempotency key has to bind together</title>
+  <desc id="id-desc">A client request with a key and payload enters one database transaction with three steps: claim the key with a fingerprint of the payload, apply the effect, and store the result. A repeat request with the same key finds one of four states: in flight and uncommitted gives 409; committed with the same fingerprint replays the stored result; committed with a different fingerprint gives 422; a pruned key is treated as a new request, which can repeat the effect. An external provider sits outside the transaction, so a crash after calling it and a retry call it again unless it honors the same key.</desc>
+  <defs>
+    <marker id="id-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="30" y="34" font-size="20" font-weight="bold">The key, the payload, the effect, and the result must commit together</text>
+
+    <g stroke="#111111" stroke-width="2">
+      <rect x="30" y="140" width="150" height="80" fill="#ffffff"/>
+      <rect x="240" y="66" width="340" height="234" fill="#e8e8e8"/>
+      <rect x="256" y="104" width="308" height="50" fill="#ffffff"/>
+      <rect x="256" y="168" width="308" height="50" fill="#ffffff"/>
+      <rect x="256" y="232" width="308" height="50" fill="#ffffff"/>
+      <rect x="640" y="76" width="290" height="50" fill="#ffffff"/>
+      <rect x="640" y="136" width="290" height="50" fill="#ffffff"/>
+      <rect x="640" y="196" width="290" height="50" fill="#ffffff"/>
+      <rect x="640" y="256" width="290" height="50" fill="#c8c8c8"/>
+      <rect x="240" y="326" width="340" height="78" fill="#ffffff" stroke-dasharray="7 5"/>
+    </g>
+    <g stroke="#111111" stroke-width="2" fill="none">
+      <line x1="180" y1="180" x2="236" y2="180" marker-end="url(#id-arrow)"/>
+      <line x1="580" y1="190" x2="636" y2="190" marker-end="url(#id-arrow)"/>
+    </g>
+    <g font-size="15" font-weight="bold">
+      <text x="46" y="170">Client</text>
+      <text x="256" y="90">One database transaction</text>
+      <text x="640" y="64">A repeat with the same key finds</text>
+    </g>
+    <g font-size="13">
+      <text x="46" y="192">key K, payload P</text>
+      <text x="46" y="210">may retry</text>
+      <text x="270" y="126">1 claim K with fingerprint(P);</text>
+      <text x="270" y="144">unique key, one winner</text>
+      <text x="270" y="190">2 apply the effect</text>
+      <text x="270" y="208">(here, a ledger row)</text>
+      <text x="270" y="254">3 store the result under K,</text>
+      <text x="270" y="272">then commit all three together</text>
+      <text x="654" y="97">in flight, uncommitted:</text>
+      <text x="654" y="115">409, wait, or retry later</text>
+      <text x="654" y="157">committed, same fingerprint:</text>
+      <text x="654" y="175">replay the stored result</text>
+      <text x="654" y="217">committed, different payload:</text>
+      <text x="654" y="235">reject, 422</text>
+      <text x="654" y="277">key pruned, or a fresh key:</text>
+      <text x="654" y="295">looks new; effect can repeat</text>
+      <text x="256" y="350">External provider, outside the transaction:</text>
+      <text x="256" y="368">a crash after the call, then a retry, calls it</text>
+      <text x="256" y="386">again unless it honors the same key.</text>
+      <text x="640" y="340">Retention: a key protects only while its</text>
+      <text x="640" y="358">row exists, so keep it as long as clients</text>
+      <text x="640" y="376">may retry. After a timeout the outcome is</text>
+      <text x="640" y="394">unknown until the key is looked up.</text>
+    </g>
+  </g>
+</svg>

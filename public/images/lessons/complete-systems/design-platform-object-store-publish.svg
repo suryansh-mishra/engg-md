@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dpo-title dpo-desc">
+  <title id="dpo-title">Object store write: durable bytes, then one metadata commit publishes the object</title>
+  <desc id="dpo-desc">A sequence between a client, a gateway, six data node pieces of a 4+2 erasure code placed in different racks, and a metadata shard. The gateway writes pieces, receives five acknowledgments that bytes and mapping are durable, commits one metadata row and an operation record replicated by majority, and only then replies. Two crash windows are marked: one before the metadata commit, which leaves unreferenced bytes whose upload record expires and is claimed by the collector with a conditional update, and one after the commit, where a retry with the same unexpired signed token finds the operation record and returns the same version even if a newer version was written meanwhile, while an expired token gets an explicit outcome-unknown error. A late data write already in flight is handled by repeated cleanup, not by the state change. A strip below shows compaction order: copy live objects, switch the mapping in a transaction, drain readers, then delete the old file.</desc>
+  <defs>
+    <marker id="dpo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="34" font-family="sans-serif" font-size="20" fill="#111111">Write path: bytes become durable first, one metadata commit publishes</text>
+  <text x="30" y="56" font-family="sans-serif" font-size="14" fill="#111111">Illustrative 4+2 code, six racks. Example policy: commit at 5 of 6 pieces, one more loss tolerated until repair.</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="70" width="120" height="34" fill="#d9d9d9"/><text x="90" y="92" stroke="none">Client</text>
+    <rect x="220" y="70" width="140" height="34" fill="#d9d9d9"/><text x="290" y="92" stroke="none">Gateway</text>
+    <rect x="450" y="70" width="170" height="34" fill="#d9d9d9"/><text x="535" y="92" stroke="none">Data nodes (6 racks)</text>
+    <rect x="730" y="70" width="170" height="34" fill="#d9d9d9"/><text x="815" y="92" stroke="none">Metadata shard</text>
+  </g>
+
+  <g stroke="#737373" stroke-width="1" stroke-dasharray="3 4">
+    <line x1="90" y1="104" x2="90" y2="298"/>
+    <line x1="290" y1="104" x2="290" y2="298"/>
+    <line x1="535" y1="104" x2="535" y2="298"/>
+    <line x1="815" y1="104" x2="815" y2="298"/>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dpo-arrow)">
+    <line x1="90" y1="128" x2="288" y2="128"/>
+    <line x1="290" y1="156" x2="533" y2="156"/>
+    <line x1="535" y1="184" x2="292" y2="184"/>
+    <line x1="290" y1="226" x2="813" y2="226"/>
+    <line x1="815" y1="256" x2="292" y2="256"/>
+    <line x1="290" y1="288" x2="92" y2="288"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="12.5" fill="#111111" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">
+    <text x="190" y="122">1 PUT k, signed token t9 (has expiry)</text>
+    <text x="412" y="150">2 write 6 pieces, checksums, mapping</text>
+    <text x="412" y="178">3 durable acks (bytes + mapping): 5 of 6</text>
+    <text x="552" y="220">4 commit row (k to v1, checksum, placement) + op record t9</text>
+    <text x="552" y="250">5 committed by majority: published</text>
+    <text x="190" y="282">6 200 OK</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="283" y1="196" x2="297" y2="210"/>
+    <line x1="297" y1="196" x2="283" y2="210"/>
+    <line x1="283" y1="262" x2="297" y2="276"/>
+    <line x1="297" y1="262" x2="283" y2="276"/>
+  </g>
+  <g font-family="sans-serif" font-size="12.5" fill="#111111" text-anchor="end">
+    <text x="272" y="207">crash A</text>
+    <text x="272" y="273">crash B</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" stroke="#111111" stroke-width="1.2">
+    <rect x="30" y="316" width="290" height="104" fill="#ffffff"/>
+    <rect x="335" y="316" width="290" height="104" fill="#ffffff"/>
+    <rect x="640" y="316" width="290" height="104" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" stroke="none">
+    <text x="44" y="338" font-weight="bold">Crash A: before the commit</text>
+    <text x="44" y="358">Pieces durable, no row. Upload row</text>
+    <text x="44" y="376">expires; collector CAS active to</text>
+    <text x="44" y="394">deleting, then deletes. A late publish</text>
+    <text x="44" y="412">fails; late bytes: repeat cleanup.</text>
+    <text x="349" y="338" font-weight="bold">Crash B: after the commit</text>
+    <text x="349" y="358">Row published, client unsure. Retry</text>
+    <text x="349" y="376">with t9 finds the op record, returns</text>
+    <text x="349" y="394">v1 even if v2 is head. Expired t9: unknown.</text>
+    <text x="654" y="338" font-weight="bold">Read rule</text>
+    <text x="654" y="358">Current-term leader or lease serves</text>
+    <text x="654" y="376">the key to row lookup, then bytes are</text>
+    <text x="654" y="394">checked against the row. A valid</text>
+    <text x="654" y="412">checksum does not make it current.</text>
+  </g>
+
+  <text x="30" y="442" font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">Compaction order (readers may still hold the old mapping)</text>
+  <g font-family="sans-serif" font-size="12.5" fill="#111111" text-anchor="middle" stroke="#111111" stroke-width="1.2">
+    <rect x="30" y="452" width="205" height="56" fill="#ffffff"/>
+    <rect x="265" y="452" width="205" height="56" fill="#ffffff"/>
+    <rect x="500" y="452" width="205" height="56" fill="#ffffff"/>
+    <rect x="735" y="452" width="195" height="56" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="12.5" fill="#111111" text-anchor="middle">
+    <text x="132" y="476">1 copy live objects</text><text x="132" y="494">from F1 into new F2</text>
+    <text x="367" y="476">2 one transaction:</text><text x="367" y="494">mapping F1 to F2</text>
+    <text x="602" y="476">3 drain readers on F1,</text><text x="602" y="494">or make reads retry</text>
+    <text x="832" y="476">4 delete F1</text><text x="832" y="494">only after step 3</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dpo-arrow)">
+    <line x1="235" y1="480" x2="263" y2="480"/>
+    <line x1="470" y1="480" x2="498" y2="480"/>
+    <line x1="705" y1="480" x2="733" y2="480"/>
+  </g>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="hf-title hf-desc">
+  <title id="hf-title">Hybrid feed: write path and read path</title>
+  <desc id="hf-desc">Write path: a created post is stored as a durable origin row, a fanout queue with a cursor, retries, and deduplication feeds fanout workers that write post IDs into follower feed lists. A dashed box shows that posts by hot authors skip per-follower writes. Read path: pushed feed list IDs and pulled recent posts from hot authors are merged, deduplicated, and ranked, then access-checked and hydrated, then returned as a page with a cursor. A note says posts are the durable origin, feed lists are rebuildable copies, and there is no universal hot-account cutoff.</desc>
+  <defs>
+    <marker id="hf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="34" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Hybrid feed: push for most authors, pull for hot ones, check at read time</text>
+  <text x="40" y="64" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Write path</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="40" y="76" width="250" height="76" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="165" y="108" font-weight="bold">Create post</text>
+    <text x="165" y="132">durable row is the origin</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="355" y="76" width="250" height="76" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="480" y="108" font-weight="bold">Fanout queue</text>
+    <text x="480" y="132">cursor, retries, dedup</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="670" y="76" width="250" height="76" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="795" y="108" font-weight="bold">Fanout workers</text>
+    <text x="795" y="132">write IDs to follower feeds</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="40" y="186" width="250" height="64" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="165" y="214" font-weight="bold">Hot author</text>
+    <text x="165" y="236">no per-follower writes</text>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="290" y1="114" x2="351" y2="114" marker-end="url(#hf-arrow)"/>
+    <line x1="605" y1="114" x2="666" y2="114" marker-end="url(#hf-arrow)"/>
+    <line x1="165" y1="152" x2="165" y2="182" stroke-dasharray="8 6" marker-end="url(#hf-arrow)"/>
+  </g>
+
+  <text x="40" y="288" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Read path</text>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="40" y="298" width="250" height="60" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="165" y="324" font-weight="bold">Pushed feed list</text>
+    <text x="165" y="344">post IDs, bounded length</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="40" y="378" width="250" height="60" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="165" y="404" font-weight="bold">Pulled hot-author posts</text>
+    <text x="165" y="424">recent posts, fetched on read</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="360" y="318" width="170" height="100" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="445" y="360" font-weight="bold">Merge</text>
+    <text x="445" y="382">dedupe by post ID, rank</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="590" y="318" width="170" height="100" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="675" y="360" font-weight="bold">Access check</text>
+    <text x="675" y="382">then hydrate posts</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="820" y="318" width="100" height="100" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="870" y="360" font-weight="bold">Page</text>
+    <text x="870" y="382">and cursor</text>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="290" y1="328" x2="356" y2="350" marker-end="url(#hf-arrow)"/>
+    <line x1="290" y1="408" x2="356" y2="386" marker-end="url(#hf-arrow)"/>
+    <line x1="530" y1="368" x2="586" y2="368" marker-end="url(#hf-arrow)"/>
+    <line x1="760" y1="368" x2="816" y2="368" marker-end="url(#hf-arrow)"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="40" y="460" width="880" height="64" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="480" y="486">Posts are the durable origin; feed lists are rebuildable copies. Filtering at fanout time is not enough.</text>
+    <text x="480" y="510">There is no universal follower-count cutoff for a hot author; measure and revisit it.</text>
+  </g>
+</svg>

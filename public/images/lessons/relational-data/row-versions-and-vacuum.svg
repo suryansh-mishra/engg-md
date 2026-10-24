@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="mv-title" aria-describedby="mv-desc">
+  <title id="mv-title">Row versions, snapshots, and what vacuum can reclaim</title>
+  <desc id="mv-desc">Top: a timeline for one row. An UPDATE at time 2 creates version 2 and leaves version 1 behind. A long-running reader that started before the update still needs version 1, so vacuum cannot remove it until that reader ends. Bottom: after the reader ends and vacuum runs, the space of version 1 is marked reusable inside the same file, and the file size does not shrink.</desc>
+  <defs>
+    <marker id="mv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">An update adds a version; vacuum reclaims it only when no snapshot needs it</text>
+
+  <text x="40" y="84" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">One row over time</text>
+  <line x1="40" y1="118" x2="920" y2="118" stroke="#111111" stroke-width="2" marker-end="url(#mv-arrow)"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="120" y="108">1: insert</text>
+    <text x="400" y="108">2: UPDATE commits</text>
+    <text x="700" y="108">3: reader ends</text>
+    <text x="860" y="108">4: vacuum</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="2" fill="#f2f2f2">
+    <rect x="60" y="150" width="240" height="64"/>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="#ffffff">
+    <rect x="360" y="150" width="240" height="64"/>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#111111">
+    <text x="76" y="176">version 1: qty = 5</text>
+    <text x="76" y="198">old; still in the table</text>
+    <text x="376" y="176">version 2: qty = 4</text>
+    <text x="376" y="198">current for new snapshots</text>
+  </g>
+
+  <rect x="60" y="250" width="540" height="56" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="76" y="274">Long-running reader (started at time 1) still sees version 1.</text>
+    <text x="76" y="296">Vacuum must keep version 1 until this reader ends.</text>
+  </g>
+
+  <line x1="40" y1="340" x2="920" y2="340" stroke="#111111" stroke-width="1"/>
+  <text x="40" y="370" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">The table file after vacuum</text>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="60" y="390" width="150" height="56" fill="#ffffff"/>
+    <rect x="210" y="390" width="150" height="56" fill="#f2f2f2" stroke-dasharray="8 6"/>
+    <rect x="360" y="390" width="150" height="56" fill="#ffffff"/>
+    <rect x="510" y="390" width="150" height="56" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="135" y="423">live rows</text>
+    <text x="285" y="413">free space,</text>
+    <text x="285" y="431">reusable</text>
+    <text x="435" y="423">live rows</text>
+    <text x="585" y="423">live rows</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="690" y="412">Space is reused by later writes.</text>
+    <text x="690" y="434">The file is usually not shortened.</text>
+  </g>
+  <text x="40" y="496" font-family="sans-serif" font-size="13" fill="#111111">Illustrative. Ordinary VACUUM marks space reusable; shrinking the file is a separate, heavier operation.</text>
+</svg>

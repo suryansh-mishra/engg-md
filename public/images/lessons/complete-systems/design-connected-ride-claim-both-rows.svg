@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dcm-title dcm-desc">
+  <title id="dcm-title">Ride matching: one transaction locks in order, then claims the offer, ride and driver</title>
+  <desc id="dcm-desc">Two accept requests race for the same driver: accept offer o1 for ride r1 and accept offer o2 for ride r2; the ride comes from the stored offer for the authenticated driver. Each runs one database transaction with five steps: read the offer for this driver, lock ride then driver then offer, in a later statement mark the offer accepted only if it has not expired by the database clock, set the driver busy and the ride assigned with conditional updates, then write the outbox row and commit. Any update that changes zero rows rolls back. The first commit wins; the second waits for the locks, then finds the driver busy and reports no longer available. A partial unique index is a backstop allowing one active ride per driver. A lower row separates authority, which is the offer, ride and driver rows with conditional state, from things that are not authority: location age, a hold flag, a worker's timer or a cached lock.</desc>
+  <defs>
+    <marker id="dcm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">The assignment is a conditional state change on both rows</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Two accepts race for driver d2. Exactly one transaction can change the driver from available to busy.</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="90" width="220" height="76" fill="#ffffff"/>
+    <rect x="30" y="190" width="220" height="76" fill="#ffffff"/>
+    <rect x="290" y="80" width="400" height="270" fill="#ffffff"/>
+    <rect x="306" y="112" width="368" height="34" fill="#d9d9d9"/>
+    <rect x="306" y="152" width="368" height="34" fill="#d9d9d9"/>
+    <rect x="306" y="192" width="368" height="34" fill="#d9d9d9"/>
+    <rect x="306" y="232" width="368" height="34" fill="#d9d9d9"/>
+    <rect x="306" y="272" width="368" height="34" fill="#d9d9d9"/>
+    <rect x="730" y="90" width="200" height="76" fill="#d9d9d9"/>
+    <rect x="730" y="190" width="200" height="76" fill="#ffffff"/>
+    <rect x="730" y="290" width="200" height="48" fill="#ffffff"/>
+    <rect x="30" y="364" width="440" height="84" fill="#d9d9d9"/>
+    <rect x="490" y="364" width="440" height="84" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="112" font-weight="bold">Accept o1</text>
+    <text x="40" y="134">driver d2; r1 comes from the offer</text>
+    <text x="40" y="154">may arrive twice (retry)</text>
+    <text x="40" y="212" font-weight="bold">Accept o2</text>
+    <text x="40" y="234">driver d2; r2 comes from the offer</text>
+    <text x="40" y="254">at the same moment</text>
+    <text x="302" y="102" font-weight="bold">One database transaction per accept</text>
+    <text x="316" y="134">1  read offer for this driver: r, d are stored</text>
+    <text x="316" y="174">2  lock ride, then driver, then offer</text>
+    <text x="316" y="214">3  later statement: open to accepted if unexpired</text>
+    <text x="316" y="254">4  driver to busy, ride to assigned (conditional)</text>
+    <text x="316" y="294">5  outbox row, then commit</text>
+    <text x="302" y="328">Any update that changes 0 rows: roll back</text>
+    <text x="740" y="112" font-weight="bold">First commit wins</text>
+    <text x="740" y="134">ride assigned, driver busy</text>
+    <text x="740" y="154">a repeat gets the same answer</text>
+    <text x="740" y="212" font-weight="bold">Second waits, then fails</text>
+    <text x="740" y="234">driver no longer available</text>
+    <text x="740" y="254">roll back, try next driver</text>
+    <text x="740" y="311" font-weight="bold">Backstop</text>
+    <text x="740" y="329" font-size="12">unique active ride per driver</text>
+    <text x="40" y="386" font-weight="bold">Authority</text>
+    <text x="40" y="408">the offer, ride and driver rows, changed only by</text>
+    <text x="40" y="428">conditional updates in one transaction</text>
+    <text x="500" y="386" font-weight="bold">Not authority</text>
+    <text x="500" y="408">location age, a hold flag, a worker's timer or</text>
+    <text x="500" y="428">cached lock: each can be stale when it is used</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dcm-arrow)">
+    <line x1="250" y1="128" x2="288" y2="128"/>
+    <line x1="250" y1="228" x2="288" y2="228"/>
+    <line x1="690" y1="128" x2="728" y2="128"/>
+    <line x1="690" y1="228" x2="728" y2="228"/>
+  </g>
+
+  <rect x="30" y="468" width="900" height="60" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="42" y="490">A fresh location does not prove a driver is free, and a stale one does not prove they are. Availability is a stored state.</text>
+    <text x="42" y="510">An offer is not a claim: expiry is judged by the database clock after the locks are held, not by a timer alone.</text>
+  </g>
+</svg>

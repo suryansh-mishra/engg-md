@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WhiteboardIsland from '../../components/WhiteboardIsland';
+---
+<Layout title="Whiteboard" description="A private visual thinking desk. Draw architectures, sequence explanations, and exchange editable Excalidraw scenes with agents.">
+  <div class="whiteboard-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Notebook</a><span>/</span><span aria-current="page">Whiteboard</span></nav>
+    <header class="workspace-header"><div><p class="eyebrow">THOUGHTS, WITH STRUCTURE</p><h1>Whiteboard<span class="accent-text">.</span></h1><p class="intro-copy">Draw the architecture. Explain the boundary. Keep the next step connected.</p></div><span class="local-badge"><span class="status-dot"></span><span data-storage-badge>ON THIS DEVICE</span></span></header>
+    <WhiteboardIsland client:only="react"><p slot="fallback">Loading the drawing desk…</p></WhiteboardIsland>
+    <noscript><p>Enable JavaScript to draw and save boards. Lessons and resources remain readable without it.</p></noscript>
+  </div>
+</Layout>
+<script is:inline>window.EXCALIDRAW_ASSET_PATH = '/vendor/excalidraw/';</script>

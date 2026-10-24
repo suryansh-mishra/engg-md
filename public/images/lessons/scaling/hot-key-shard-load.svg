@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="sc7-title sc7-desc">
+  <title id="sc7-title">Write load per shard under three partition keys</title>
+  <desc id="sc7-desc">Three bar charts with five shards each, for a flash sale of 100,000 writes to one event. Partitioning by event id puts all 100 thousand writes on one shard. Partitioning by order id spreads them 20 thousand per shard but makes per-event reads touch every shard. Partitioning by event id plus a suffix from 0 to 4 splits the event into five sub-keys; one possible hashed placement puts two sub-keys on one shard, giving 40, 20, 20, 20, and 0 thousand.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">Flash sale: 100,000 writes to one event in a minute, five shards</text>
+
+  <g font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">
+    <text x="40" y="90">Key: event_id</text>
+    <text x="350" y="90">Key: order_id</text>
+    <text x="660" y="90">Key: event_id + suffix 0-4</text>
+  </g>
+
+  <line x1="40" y1="380" x2="290" y2="380" stroke="#111111" stroke-width="2"/>
+  <line x1="350" y1="380" x2="600" y2="380" stroke="#111111" stroke-width="2"/>
+  <line x1="660" y1="380" x2="910" y2="380" stroke="#111111" stroke-width="2"/>
+
+  <g stroke="#111111" stroke-width="2" fill="#f2f2f2">
+    <rect x="46" y="180" width="36" height="200"/>
+    <rect x="356" y="340" width="36" height="40"/>
+    <rect x="404" y="340" width="36" height="40"/>
+    <rect x="452" y="340" width="36" height="40"/>
+    <rect x="500" y="340" width="36" height="40"/>
+    <rect x="548" y="340" width="36" height="40"/>
+    <rect x="666" y="300" width="36" height="80"/>
+    <rect x="714" y="340" width="36" height="40"/>
+    <rect x="762" y="340" width="36" height="40"/>
+    <rect x="810" y="340" width="36" height="40"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="64" y="172">100</text>
+    <text x="374" y="332">20</text><text x="422" y="332">20</text><text x="470" y="332">20</text><text x="518" y="332">20</text><text x="566" y="332">20</text>
+    <text x="684" y="292">40</text><text x="732" y="332">20</text><text x="780" y="332">20</text><text x="828" y="332">20</text><text x="876" y="372">0</text>
+    <text x="64" y="398">s1</text><text x="112" y="398">s2</text><text x="160" y="398">s3</text><text x="208" y="398">s4</text><text x="256" y="398">s5</text>
+    <text x="374" y="398">s1</text><text x="422" y="398">s2</text><text x="470" y="398">s3</text><text x="518" y="398">s4</text><text x="566" y="398">s5</text>
+    <text x="684" y="398">s1</text><text x="732" y="398">s2</text><text x="780" y="398">s3</text><text x="828" y="398">s4</text><text x="876" y="398">s5</text>
+    <text x="112" y="372">0</text><text x="160" y="372">0</text><text x="208" y="372">0</text><text x="256" y="372">0</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="40" y="430">All writes share one key,</text>
+    <text x="40" y="448">so one shard takes everything.</text>
+    <text x="350" y="430">Even writes, but "all orders</text>
+    <text x="350" y="448">for this event" asks all shards.</text>
+    <text x="660" y="430">Sub-keys can still collide on a shard;</text>
+    <text x="660" y="448">reads must combine five keys.</text>
+  </g>
+  <text x="40" y="496" font-family="sans-serif" font-size="12" fill="#111111">Numbers are thousands of writes per shard. Illustrative; the right-hand placement is one possible hash outcome, not a typical one.</text>
+</svg>

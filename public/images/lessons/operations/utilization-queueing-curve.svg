@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ops-queue-title ops-queue-desc">
+  <title id="ops-queue-title">Response time climbs steeply as utilization nears capacity</title>
+  <desc id="ops-queue-desc">An illustrative line chart of mean response time for an M/M/1 queue, which assumes Poisson arrivals, exponential service times, one server, and a stable load. The horizontal axis is utilization of the busiest resource. The vertical axis is mean response time as a multiple of mean service time. The curve is nearly flat at low utilization, reaches 2 times at 50 percent, 5 times at 80 percent, 10 times at 90 percent, and 20 times at 95 percent, and rises steeply toward 100 percent, which is capacity.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">Queueing delay grows faster than utilization</text>
+
+  <rect x="110" y="96" width="400" height="66" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="124" y="116">Mean of an M/M/1 queue: Poisson arrivals, exponential</text>
+    <text x="124" y="134">service times, one server, stable load. Not a p99;</text>
+    <text x="124" y="152">real services differ.</text>
+  </g>
+
+  <path d="M90 440H900" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <path d="M90 440V70" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <path d="M890 440V92" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+  <path d="M90 427 L170 426 L250 424 L330 421 L410 418 L490 414 L570 408 L650 397 L690 388 L730 375 L770 353 L794 332 L810 310 L826 277 L842 223 L850 180 L858 115" fill="none" stroke="#111111" stroke-width="2.5"/>
+
+  <g fill="#111111" stroke="#111111" stroke-width="1.5">
+    <circle cx="490" cy="414" r="4"/>
+    <circle cx="730" cy="375" r="4"/>
+    <circle cx="810" cy="310" r="4"/>
+    <circle cx="850" cy="180" r="4"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="490" y="396" text-anchor="middle">2x at 50%</text>
+    <text x="730" y="357" text-anchor="middle">5x at 80%</text>
+    <text x="796" y="306" text-anchor="end">10x at 90%</text>
+    <text x="836" y="176" text-anchor="end">20x at 95%</text>
+    <text x="886" y="84" text-anchor="end">100% = capacity</text>
+
+    <text x="80" y="431" text-anchor="end">1x</text>
+    <text x="80" y="314" text-anchor="end">10x</text>
+    <text x="80" y="184" text-anchor="end">20x</text>
+    <text x="100" y="64" font-weight="bold">Mean response time as a multiple of mean service time</text>
+
+    <text x="90" y="462" text-anchor="middle">0%</text>
+    <text x="490" y="462" text-anchor="middle">50%</text>
+    <text x="730" y="462" text-anchor="middle">80%</text>
+    <text x="810" y="462" text-anchor="middle">90%</text>
+    <text x="490" y="494" text-anchor="middle" font-weight="bold">Utilization of the busiest resource (share of capacity)</text>
+  </g>
+</svg>

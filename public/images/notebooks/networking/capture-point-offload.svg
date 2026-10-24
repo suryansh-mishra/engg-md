@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-labelledby="pc-title pc-desc">
+  <title id="pc-title">Where a host capture sits relative to segmentation and checksum offload</title>
+  <desc id="pc-desc">On the sending path, an application write goes to the kernel TCP and IP code, which may build one large segment using generic or TCP segmentation offload. A capture point on the same host sees that large packet with an unfinished checksum. The driver or network card then splits it into frames no larger than the MTU and fills in checksums before the wire. A separate observer on the wire sees MTU-sized frames with valid checksums.</desc>
+  <defs>
+    <marker id="pc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">Sending path: what you see depends on where you look</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="42" y="80" width="136" height="90" fill="#ffffff"/>
+    <rect x="212" y="80" width="136" height="90" fill="#ffffff"/>
+    <rect x="382" y="80" width="136" height="90" fill="#d9d9d9"/>
+    <rect x="552" y="80" width="136" height="90" fill="#ffffff"/>
+    <rect x="722" y="80" width="136" height="90" fill="#ffffff"/>
+    <rect x="42" y="230" width="390" height="120" fill="#ffffff"/>
+    <rect x="468" y="230" width="390" height="120" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="110" y="104" font-weight="bold">Application</text>
+    <text x="280" y="104" font-weight="bold">Kernel TCP/IP</text>
+    <text x="450" y="104" font-weight="bold">Capture point</text>
+    <text x="620" y="104" font-weight="bold">Driver / NIC</text>
+    <text x="790" y="104" font-weight="bold">Wire</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="110" y="128">write() of 64 KiB</text>
+    <text x="280" y="128">may build one large</text>
+    <text x="280" y="146">segment (GSO/TSO)</text>
+    <text x="450" y="128">on this same host</text>
+    <text x="450" y="146">sees the large packet</text>
+    <text x="620" y="128">splits to MTU-size</text>
+    <text x="620" y="146">frames, finishes sums</text>
+    <text x="790" y="128">frames no larger</text>
+    <text x="790" y="146">than the MTU</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#pc-a)">
+    <path d="M180 125H208"/>
+    <path d="M350 125H378"/>
+    <path d="M520 125H548"/>
+    <path d="M690 125H718"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" font-weight="bold" fill="#111111">
+    <text x="60" y="256">Capture on this host can show</text>
+    <text x="486" y="256">An observer on the wire shows</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="60" y="282">an IP packet longer than the MTU, such as 2960 bytes;</text>
+    <text x="60" y="302">a TCP checksum that looks wrong because it is not</text>
+    <text x="60" y="322">computed yet. Check offload settings before blaming the network.</text>
+    <text x="486" y="282">frames that fit the MTU, with valid checksums.</text>
+    <text x="486" y="302">On the receive side, GRO may merge frames before the capture</text>
+    <text x="486" y="322">point, so even a capture can differ from the wire.</text>
+  </g>
+  <text x="40" y="396" font-family="sans-serif" font-size="12" fill="#111111">Companion model: pcap_reader_demo.py (synthetic packets, no live capture)</text>
+</svg>

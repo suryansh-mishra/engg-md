@@ -1,0 +1,17 @@
+---
+import CompletionToggle from './CompletionToggle.astro';
+import NotesButton from './NotesButton.astro';
+interface Props { resource: string; title: string; }
+const { resource, title } = Astro.props;
+---
+<div class="reading-tools" data-reading-resource={resource} data-reading-title={title}>
+  <div class="reading-completion"><CompletionToggle resource={resource} title={title} /><span>Mark as read</span></div>
+  <NotesButton resource={resource} title={title} includeHighlights />
+  <span class="selection-hint">Select text to annotate. Click a highlight to open it.</span>
+</div>
+<details id="saved-annotations" class="saved-annotations" hidden>
+  <summary>Saved notes & highlights <span id="saved-annotation-count"></span></summary>
+  <p>Jump to a passage, open its note, or remove its highlight. <span data-storage-privacy>Private to this browser.</span></p>
+  <div id="saved-annotation-list"></div>
+</details>
+<p id="annotation-warning" class="annotation-warning personal-status" role="status" aria-live="polite" hidden></p>

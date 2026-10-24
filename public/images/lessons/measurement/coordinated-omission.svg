@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="co-title" aria-describedby="co-desc">
+  <title id="co-title">A load generator that waits for responses hides a server stall</title>
+  <desc id="co-desc">Illustrative 10-second test, one connection, a plan of 10 requests per second, normal latency 10 ms, and a server stall from 1.0 to 3.0 seconds. Top timeline: a closed-loop driver sends one request at 1.0 s that finishes at 3.0 s, so it records 81 samples with p95 of 10 ms and p99 of 2000 ms. Bottom timeline: measuring each request from its planned send time counts the 20 planned sends during the stall, which waited between 100 and 2000 ms, giving 100 samples with p90 of 1000 ms, p95 of 1500 ms, and p99 of 1900 ms.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+    <text x="40" y="30" font-size="18" font-weight="bold">Same server, same 2-second stall, two ways of measuring (illustrative)</text>
+
+    <g stroke="#111111" stroke-width="1.5" stroke-dasharray="6 5">
+      <line x1="180" y1="90" x2="180" y2="124"/>
+      <line x1="340" y1="90" x2="340" y2="124"/>
+      <line x1="180" y1="244" x2="180" y2="292"/>
+      <line x1="340" y1="244" x2="340" y2="292"/>
+    </g>
+    <text x="260" y="56" font-size="13" font-weight="bold" text-anchor="middle">server stalled 1.0 to 3.0 s</text>
+
+    <text x="100" y="80" font-size="14" font-weight="bold">A. Closed-loop driver: sends the next request only after the previous response</text>
+    <path d="M100,100v16M108,100v16M116,100v16M124,100v16M132,100v16M140,100v16M148,100v16M156,100v16M164,100v16M172,100v16M340,100v16M348,100v16M356,100v16M364,100v16M372,100v16M380,100v16M388,100v16M396,100v16M404,100v16M412,100v16M420,100v16M428,100v16M436,100v16M444,100v16M452,100v16M460,100v16M468,100v16M476,100v16M484,100v16M492,100v16M500,100v16M508,100v16M516,100v16M524,100v16M532,100v16M540,100v16M548,100v16M556,100v16M564,100v16M572,100v16M580,100v16M588,100v16M596,100v16M604,100v16M612,100v16M620,100v16M628,100v16M636,100v16M644,100v16M652,100v16M660,100v16M668,100v16M676,100v16M684,100v16M692,100v16M700,100v16M708,100v16M716,100v16M724,100v16M732,100v16M740,100v16M748,100v16M756,100v16M764,100v16M772,100v16M780,100v16M788,100v16M796,100v16M804,100v16M812,100v16M820,100v16M828,100v16M836,100v16M844,100v16M852,100v16M860,100v16M868,100v16M876,100v16M884,100v16M892,100v16" stroke="#111111" stroke-width="1.5" fill="none"/>
+    <rect x="180" y="102" width="160" height="12" fill="#e6e6e6" stroke="#111111" stroke-width="1.5"/>
+    <text x="260" y="112" font-size="11" text-anchor="middle">1 request, 2000 ms</text>
+    <text x="100" y="140" font-size="13">The 20 sends planned during the stall are never made, so they are never measured.</text>
+    <text x="100" y="162" font-size="14" font-weight="bold">Result: 81 samples. p90 = 10 ms, p95 = 10 ms, p99 = 2000 ms.</text>
+
+    <text x="100" y="232" font-size="14" font-weight="bold">B. Latency measured from each planned send time (intended schedule)</text>
+    <path d="M100,250v16M108,250v16M116,250v16M124,250v16M132,250v16M140,250v16M148,250v16M156,250v16M164,250v16M172,250v16M340,250v16M348,250v16M356,250v16M364,250v16M372,250v16M380,250v16M388,250v16M396,250v16M404,250v16M412,250v16M420,250v16M428,250v16M436,250v16M444,250v16M452,250v16M460,250v16M468,250v16M476,250v16M484,250v16M492,250v16M500,250v16M508,250v16M516,250v16M524,250v16M532,250v16M540,250v16M548,250v16M556,250v16M564,250v16M572,250v16M580,250v16M588,250v16M596,250v16M604,250v16M612,250v16M620,250v16M628,250v16M636,250v16M644,250v16M652,250v16M660,250v16M668,250v16M676,250v16M684,250v16M692,250v16M700,250v16M708,250v16M716,250v16M724,250v16M732,250v16M740,250v16M748,250v16M756,250v16M764,250v16M772,250v16M780,250v16M788,250v16M796,250v16M804,250v16M812,250v16M820,250v16M828,250v16M836,250v16M844,250v16M852,250v16M860,250v16M868,250v16M876,250v16M884,250v16M892,250v16" stroke="#111111" stroke-width="1.5" fill="none"/>
+    <path d="M180,250v16M188,250v16M196,250v16M204,250v16M212,250v16M220,250v16M228,250v16M236,250v16M244,250v16M252,250v16M260,250v16M268,250v16M276,250v16M284,250v16M292,250v16M300,250v16M308,250v16M316,250v16M324,250v16M332,250v16" stroke="#111111" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+    <line x1="180" y1="284" x2="338" y2="284" stroke="#111111" stroke-width="2" marker-end="url(#co-arrow)"/>
+    <defs>
+      <marker id="co-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+      </marker>
+    </defs>
+    <text x="100" y="304" font-size="13">Dashed marks: 20 planned sends that had to wait until 3.0 s, with latencies 2000, 1900, ... 100 ms.</text>
+    <text x="100" y="326" font-size="14" font-weight="bold">Result: 100 samples. p90 = 1000 ms, p95 = 1500 ms, p99 = 1900 ms.</text>
+
+    <line x1="100" y1="350" x2="900" y2="350" stroke="#111111" stroke-width="1.5"/>
+    <g stroke="#111111" stroke-width="1" font-size="12">
+      <line x1="100" y1="350" x2="100" y2="356"/><text x="100" y="370" text-anchor="middle" stroke="none">0</text>
+      <line x1="180" y1="350" x2="180" y2="356"/><text x="180" y="370" text-anchor="middle" stroke="none">1</text>
+      <line x1="260" y1="350" x2="260" y2="356"/><text x="260" y="370" text-anchor="middle" stroke="none">2</text>
+      <line x1="340" y1="350" x2="340" y2="356"/><text x="340" y="370" text-anchor="middle" stroke="none">3</text>
+      <line x1="420" y1="350" x2="420" y2="356"/><text x="420" y="370" text-anchor="middle" stroke="none">4</text>
+      <line x1="500" y1="350" x2="500" y2="356"/><text x="500" y="370" text-anchor="middle" stroke="none">5</text>
+      <line x1="580" y1="350" x2="580" y2="356"/><text x="580" y="370" text-anchor="middle" stroke="none">6</text>
+      <line x1="660" y1="350" x2="660" y2="356"/><text x="660" y="370" text-anchor="middle" stroke="none">7</text>
+      <line x1="740" y1="350" x2="740" y2="356"/><text x="740" y="370" text-anchor="middle" stroke="none">8</text>
+      <line x1="820" y1="350" x2="820" y2="356"/><text x="820" y="370" text-anchor="middle" stroke="none">9</text>
+      <line x1="900" y1="350" x2="900" y2="356"/><text x="900" y="370" text-anchor="middle" stroke="none">10</text>
+    </g>
+    <text x="500" y="388" font-size="12" text-anchor="middle">time (seconds); each tick mark is one request, planned every 0.1 s</text>
+
+    <rect x="40" y="404" width="880" height="120" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+    <g font-size="14">
+      <text x="56" y="430" font-weight="bold">Only the measurement method differs. A driver that waits for the server also stops sending during the stall.</text>
+      <text x="56" y="454">Fast samples (80 of 81 in A) dominate A. In B the stalled period is counted in proportion to how long users waited.</text>
+      <text x="56" y="478">Assumptions: one connection, plan of 10 requests per second (100 sends in 10 s), 10 ms normal latency.</text>
+      <text x="56" y="502">Percentiles use the nearest-rank method. Real load generators run many connections, which changes the counts.</text>
+    </g>
+  </g>
+</svg>

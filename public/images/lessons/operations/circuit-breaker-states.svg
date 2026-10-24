@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ops-breaker-title ops-breaker-desc">
+  <title id="ops-breaker-title">Circuit breaker states and what an open breaker does not prove</title>
+  <desc id="ops-breaker-desc">A state diagram with three states. In the closed state calls pass through. When failures or slow calls pass a threshold the breaker opens. In the open state calls fail fast and none are sent. After a wait period the breaker becomes half-open and allows a few trial calls. If the trial calls succeed it returns to closed. If a trial call fails it opens again. A note says an open breaker stops this caller from sending new calls but does not prove earlier requests stopped running on the remote side.</desc>
+  <defs>
+    <marker id="ops-breaker-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-family="sans-serif" font-size="20" fill="#111111">A breaker limits what the caller sends, not what the remote does</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <rect x="30" y="150" width="190" height="90" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+    <text x="125" y="188" text-anchor="middle" font-size="16" font-weight="bold">Closed</text>
+    <text x="125" y="212" text-anchor="middle">Calls pass through</text>
+
+    <rect x="385" y="150" width="190" height="90" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+    <text x="480" y="188" text-anchor="middle" font-size="16" font-weight="bold">Open</text>
+    <text x="480" y="212" text-anchor="middle">Fail fast, send nothing</text>
+
+    <rect x="740" y="150" width="190" height="90" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+    <text x="835" y="188" text-anchor="middle" font-size="16" font-weight="bold">Half-open</text>
+    <text x="835" y="212" text-anchor="middle">A few trial calls</text>
+  </g>
+
+  <path d="M220 195H381" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-breaker-arrow)"/>
+  <path d="M575 195H736" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-breaker-arrow)"/>
+  <path d="M835 240V320H125V244" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#ops-breaker-arrow)"/>
+  <path d="M870 150V108H510V146" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ops-breaker-arrow)"/>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111" text-anchor="middle">
+    <text x="300" y="172">Failures or slow calls</text>
+    <text x="300" y="188">over a threshold</text>
+    <text x="655" y="188">After a wait period</text>
+    <text x="480" y="308">Trial calls succeed: resume normal traffic</text>
+    <text x="690" y="98">A trial call fails: open again</text>
+  </g>
+
+  <rect x="30" y="380" width="900" height="100" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="48" y="410" font-size="15" font-weight="bold">What an open breaker does not prove</text>
+    <text x="48" y="436" font-size="13">It stops this caller from sending new calls. Requests already sent may still be running on the remote side,</text>
+    <text x="48" y="456" font-size="13">and a half-open trial call may itself have real effects.</text>
+  </g>
+</svg>

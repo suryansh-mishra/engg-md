@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import LinkButton from '../../components/LinkButton.astro';
+import CompletionToggle from '../../components/CompletionToggle.astro';
+import NotesButton from '../../components/NotesButton.astro';
+import ProgressSummary from '../../components/ProgressSummary.astro';
+import { sectionIcon } from '../../data/icons';
+import { curriculumLessons, foundationPath, sections } from '../../data/learning-path';
+import { publishedLessons } from '../../data/lesson-content';
+const pad = (value: number) => String(value).padStart(2, '0');
+const publishedSlugs = new Set(publishedLessons.map((lesson) => lesson.slug));
+---
+<Layout title="System design" description={`A dependency-ordered system design notebook: ${sections.length} sections and ${curriculumLessons.length} lesson topics, with original diagrams and cited sources in authored lessons.`} personalTools>
+  <div class="container curriculum-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Notebook</a><span>/</span><span aria-current="page">System design</span></nav>
+    <header class="course-header">
+      <p class="eyebrow"><span class="status-dot"></span> VOLUME 01 / SYSTEMS & ARCHITECTURE</p>
+      <h1>System design<span class="accent-text">.</span></h1>
+      <p class="intro-copy">Follow a request. Understand its limits. Change the system.<br />A learning path ordered by what you need to know next.</p>
+      <div class="course-header-bottom">
+        <div class="stat-group"><span><strong>{sections.length}</strong> sections</span><span><strong>{publishedLessons.length}</strong> lessons</span></div>
+        <LinkButton href={foundationPath(curriculumLessons[0]!.slug)}>Start with the foundations</LinkButton>
+      </div>
+    </header>
+    <ProgressSummary resources={publishedLessons.map((lesson) => foundationPath(lesson.slug))} />
+
+    <nav class="part-nav" aria-label="System design volumes">
+      <a href="/system/#map-heading"><Icon name="layers" size={15} /><span>01</span>Core curriculum</a>
+      <a href="/system/reading/"><Icon name="book" size={15} /><span>02</span>Engg Reading</a>
+      <a href="/terms/"><Icon name="code" size={15} />Term Refreshers</a>
+    </nav>
+
+    <section class="curriculum-map" aria-labelledby="map-heading">
+      <div class="section-label"><h2 id="map-heading" class="eyebrow">THE CURRICULUM AT A GLANCE</h2><span class="small-muted">Find a concept. Follow its connections.</span></div>
+      <div class="module-grid">
+        {sections.map((section, index) => <a class="module-card" href={`#section-${pad(index + 1)}`}>
+          <span class="section-icon"><Icon name={sectionIcon(section.slug)} size={19} /></span>
+          <span class="module-card-copy"><span class="module-card-title">{section.title}</span><span class="module-count">{pad(index + 1)} / {section.lessons.length} lessons</span></span>
+          <Icon name="arrow" size={15} />
+        </a>)}
+      </div>
+    </section>
+    <section aria-labelledby="lessons-heading">
+      <div class="section-label"><h2 id="lessons-heading" class="eyebrow">EXPLORE THE LESSONS</h2><span class="small-muted">Ordered by prerequisites and failure modes</span></div>
+      <div class="module-list">
+        {sections.map((section, sectionIndex) => {
+          const authored = section.lessons.filter((lesson) => publishedSlugs.has(lesson.slug)).length;
+          return <details class="module-detail" id={`section-${pad(sectionIndex + 1)}`} open={sectionIndex === 0}>
+            <summary><span class="module-number">{pad(sectionIndex + 1)}</span><span class="section-icon"><Icon name={sectionIcon(section.slug)} size={17} /></span><h2>{section.title}</h2><span class="detail-count">{authored === section.lessons.length ? `${authored} lessons` : `${authored}/${section.lessons.length} available`}</span><span class="expand-icon"><Icon name="plus" size={18} /></span></summary>
+            <p class="curriculum-section-description">{section.description}</p>
+            <div class="section-tools"><NotesButton resource={`/system/#section-${pad(sectionIndex + 1)}`} title={section.title} /></div>
+            <ol class:list={['lesson-list', { 'foundation-lesson-list': sectionIndex === 0 }]}>
+              {section.lessons.map((lesson, lessonIndex) => <li>{publishedSlugs.has(lesson.slug)
+                ? <a href={foundationPath(lesson.slug)}><span class="lesson-number">{pad(sectionIndex + 1)}.{pad(lessonIndex + 1)}</span><span>{lesson.title}</span><Icon name="arrow" size={16} /></a>
+                : <div class="planned-lesson"><span class="lesson-number">{pad(sectionIndex + 1)}.{pad(lessonIndex + 1)}</span><span>{lesson.title}</span></div>
+              }{publishedSlugs.has(lesson.slug) && <CompletionToggle resource={foundationPath(lesson.slug)} title={lesson.title} />}</li>)}
+            </ol>
+          </details>;
+        })}
+      </div>
+    </section>
+  </div>
+</Layout>
+<script>
+  function openLinkedSection() {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  openLinkedSection();
+  window.addEventListener('hashchange', openLinkedSection);
+</script>

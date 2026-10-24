@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="pgd-title" aria-describedby="pgd-desc">
+  <title id="pgd-title">Row versions in a heap page, an index entry, a snapshot, and the write-ahead log</title>
+  <desc id="pgd-desc">A heap page holds a header with the last change LSN, line pointers, and two versions of one row: the old version with xmin 744 and xmax 745 whose t_ctid header field links to the new version, and the new version with xmin 745. A B-tree index entry holds a tuple identifier (page and slot) that leads to the old version. A snapshot taken before transaction 745 commits sees the old version, and a later snapshot sees the new one. Below, a commit appends the change to the log, flushes the log before the commit returns, and the dirty data page is written later.</desc>
+  <defs>
+    <marker id="pgd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" fill="#111111">One row update in PostgreSQL: versions in a page, and the log before the page</text>
+
+  <text x="40" y="78" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Heap page (8 kB by default build)</text>
+  <rect x="40" y="90" width="400" height="250" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <rect x="52" y="100" width="376" height="30" fill="#e0e0e0" stroke="#111111" stroke-width="1"/>
+  <text x="62" y="120" font-family="monospace" font-size="13" fill="#111111">header: pd_lsn = LSN of last change</text>
+  <g font-family="monospace" font-size="13" fill="#111111" stroke="#111111" stroke-width="1">
+    <rect x="52" y="142" width="86" height="28" fill="#ffffff"/>
+    <rect x="144" y="142" width="86" height="28" fill="#ffffff"/>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="62" y="161">slot 1</text>
+    <text x="154" y="161">slot 4</text>
+    <text x="244" y="161">item pointers</text>
+  </g>
+  <rect x="52" y="186" width="376" height="64" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="62" y="206">old version  bal=100</text>
+    <text x="62" y="226">xmin 744  xmax 745</text>
+    <text x="62" y="244">t_ctid (0,4)</text>
+  </g>
+  <rect x="52" y="266" width="376" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="62" y="286">new version  bal=90</text>
+    <text x="62" y="306">xmin 745  xmax 0</text>
+    <text x="62" y="322">t_ctid (0,4) (itself)</text>
+  </g>
+  <path d="M300 250 V264" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#pgd-arrow)"/>
+  <text x="312" y="262" font-family="sans-serif" font-size="12" fill="#111111">t_ctid link</text>
+
+  <text x="500" y="78" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">B-tree index</text>
+  <rect x="500" y="90" width="420" height="80" fill="#e0e0e0" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="512" y="116">key id=1  &#8594;  TID (0,1)</text>
+  </g>
+  <text x="512" y="140" font-family="sans-serif" font-size="12" fill="#111111">An entry names a page and slot, so it can lead to a</text>
+  <text x="512" y="158" font-family="sans-serif" font-size="12" fill="#111111">version a reader may not be allowed to see.</text>
+  <path d="M498 130 H442" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#pgd-arrow)"/>
+
+  <text x="500" y="204" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Visibility is decided by the reader's snapshot</text>
+  <rect x="500" y="216" width="420" height="124" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="monospace" font-size="13" fill="#111111">
+    <text x="512" y="240">snapshot before 745 commits:</text>
+    <text x="512" y="260">  sees the old version (xmax not visible)</text>
+    <text x="512" y="288">snapshot after 745 commits:</text>
+    <text x="512" y="308">  sees the new version (xmin visible)</text>
+  </g>
+
+  <text x="40" y="378" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Commit: the log is flushed before the page needs to be written</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="392" width="260" height="80" fill="#e0e0e0"/>
+    <rect x="350" y="392" width="260" height="80" fill="#e0e0e0"/>
+    <rect x="660" y="392" width="260" height="80" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="54" y="418" font-weight="bold">1. Append to WAL</text>
+    <text x="54" y="440">change record for the page,</text>
+    <text x="54" y="458">page marked dirty in memory</text>
+    <text x="364" y="418" font-weight="bold">2. Flush WAL at COMMIT</text>
+    <text x="364" y="440">default settings: commit returns</text>
+    <text x="364" y="458">after the log is flushed (not if async)</text>
+    <text x="674" y="418" font-weight="bold">3. Write the page later</text>
+    <text x="674" y="440">a checkpoint or eviction writes</text>
+    <text x="674" y="458">it; crash recovery replays the log</text>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#pgd-arrow)">
+    <path d="M302 432 H348"/>
+    <path d="M612 432 H658"/>
+  </g>
+  <text x="40" y="508" font-family="sans-serif" font-size="12" fill="#111111">Values shown come from a local PostgreSQL 16.14 trace; slot numbers and xids vary by run.</text>
+</svg>

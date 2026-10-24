@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="abt-title" aria-describedby="abt-desc">
+  <title id="abt-title">Moving the database and storage boundary: what crosses the network</title>
+  <desc id="abt-desc">Two panels compare the write path in the 2017 Aurora paper. In a mirrored MySQL deployment across availability zones, the database engine sends redo log, binary log, modified pages, a double-write copy and metadata across the network to mirrored storage, with synchronous steps chained across replicas. In Aurora the engine sends only redo log records to a storage service that applies them in the background to build pages, keeps six copies in three zones and repairs them. The paper's own 30-minute write-only SysBench result is shown for each: 780,000 transactions at 7.4 I/Os per transaction for mirrored MySQL and 27,378,000 at 0.95 for Aurora, on one 2017 instance type, as the authors' claim.</desc>
+  <defs>
+    <marker id="abt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#111111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-family="sans-serif" font-size="20" fill="#111111">Where the boundary sits decides what crosses the network</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="62" width="430" height="418" fill="#ffffff"/>
+    <rect x="490" y="62" width="430" height="418" fill="#f2f2f2"/>
+  </g>
+  <g font-family="sans-serif" fill="#111111">
+    <text x="56" y="88" font-size="14" font-weight="bold">Mirrored MySQL across zones</text>
+    <text x="506" y="88" font-size="14" font-weight="bold">Aurora: the log is the database</text>
+  </g>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="56" y="108" width="100" height="224" fill="#ffffff"/>
+    <rect x="326" y="108" width="128" height="224" fill="#d9d9d9"/>
+    <rect x="506" y="108" width="100" height="224" fill="#ffffff"/>
+    <rect x="776" y="108" width="128" height="224" fill="#d9d9d9"/>
+  </g>
+  <g fill="none" stroke="#111111" stroke-width="1.5">
+    <path d="M156 142H322" marker-end="url(#abt-arrow)"/>
+    <path d="M156 184H322" marker-end="url(#abt-arrow)"/>
+    <path d="M156 226H322" marker-end="url(#abt-arrow)"/>
+    <path d="M156 268H322" marker-end="url(#abt-arrow)"/>
+    <path d="M156 310H322" marker-end="url(#abt-arrow)"/>
+    <path d="M606 220H772" marker-end="url(#abt-arrow)"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="106" y="214">Database</text>
+    <text x="106" y="230">engine</text>
+    <text x="556" y="214">Database</text>
+    <text x="556" y="230">engine</text>
+    <text x="240" y="134">redo log</text>
+    <text x="240" y="176">binary log</text>
+    <text x="240" y="218">modified pages</text>
+    <text x="240" y="260">double-write copy</text>
+    <text x="240" y="302">metadata</text>
+    <text x="689" y="212">redo records only</text>
+    <text x="390" y="190">Mirrored</text>
+    <text x="390" y="206">storage across</text>
+    <text x="390" y="222">zones; steps are</text>
+    <text x="390" y="238">chained across</text>
+    <text x="390" y="254">replicas</text>
+    <text x="840" y="180">Storage service</text>
+    <text x="840" y="198">applies records</text>
+    <text x="840" y="214">in the background</text>
+    <text x="840" y="230">to build pages;</text>
+    <text x="840" y="246">six copies, three</text>
+    <text x="840" y="262">zones; repairs</text>
+    <text x="840" y="278">segments</text>
+  </g>
+
+  <g font-family="sans-serif" fill="#111111">
+    <text x="56" y="362" font-size="12">One change becomes several kinds of write, and the</text>
+    <text x="56" y="380" font-size="12">network between engine and storage is the limit.</text>
+    <text x="506" y="362" font-size="12">Pages are not written by the engine in normal</text>
+    <text x="506" y="380" font-size="12">operation; page reads go to one copy known to be</text>
+    <text x="506" y="398" font-size="12">complete, not a quorum read.</text>
+    <text x="56" y="424" font-size="13" font-weight="bold">Reported for mirrored MySQL:</text>
+    <text x="56" y="442" font-size="12">780,000 transactions at 7.4 I/Os each</text>
+    <text x="506" y="424" font-size="13" font-weight="bold">Reported for Aurora:</text>
+    <text x="506" y="442" font-size="12">27,378,000 transactions at 0.95 I/Os each</text>
+  </g>
+  <text x="40" y="510" font-family="sans-serif" font-size="12" fill="#111111">Numbers: one 30-minute write-only SysBench run on r3.8xlarge in 2017, the authors' own claim, not a general speedup.</text>
+</svg>

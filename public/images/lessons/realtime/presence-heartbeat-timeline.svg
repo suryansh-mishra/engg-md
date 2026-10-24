@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="ph-title ph-desc">
+  <title id="ph-title">Presence as a heartbeat lease with a timeout</title>
+  <desc id="ph-desc">Two timelines with illustrative numbers. In both, a client sends heartbeats at 0, 5, and 10 seconds and the timeout is 30 seconds, so the deadline is 40 seconds. In the first, the connection drops from 10 to 22 seconds, a heartbeat arrives at 22 seconds, the deadline moves to 52 seconds, and the user stays shown as online. In the second, no heartbeat arrives and the user is marked offline at 40 seconds. A note says the display can lag a real disconnect by up to the timeout.</desc>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Online means a heartbeat arrived recently, not that the user is present</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <rect data-box="" x="40" y="56" width="880" height="190" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="56" y="82" font-weight="bold">A. Brief drop: a heartbeat arrives before the deadline</text>
+    <text x="620" y="124" text-anchor="middle">old deadline 40 s</text>
+    <text x="764" y="148" text-anchor="middle">new deadline 52 s</text>
+    <text x="332" y="150" text-anchor="middle">connection down 12 s</text>
+    <line x1="140" y1="170" x2="266" y2="170" stroke="#111111" stroke-width="2"/>
+    <line x1="266" y1="170" x2="398" y2="170" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <line x1="404" y1="170" x2="860" y2="170" stroke="#111111" stroke-width="2" marker-end="url(#ph-arrow)"/>
+    <circle cx="140" cy="170" r="6" fill="#111111"/>
+    <circle cx="200" cy="170" r="6" fill="#111111"/>
+    <circle cx="260" cy="170" r="6" fill="#111111"/>
+    <circle cx="404" cy="170" r="6" fill="#111111"/>
+    <line x1="620" y1="130" x2="620" y2="170" stroke="#111111" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="764" y1="154" x2="764" y2="170" stroke="#111111" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="140" y="198" text-anchor="middle">0 s</text>
+    <text x="200" y="198" text-anchor="middle">5 s</text>
+    <text x="260" y="198" text-anchor="middle">10 s</text>
+    <text x="404" y="198" text-anchor="middle">22 s</text>
+    <text x="56" y="232">Status: online throughout. Filled dots are heartbeats; the dashed line is the dropped connection.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <rect data-box="" x="40" y="262" width="880" height="184" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="56" y="288" font-weight="bold">B. No heartbeat: the lease runs out</text>
+    <text x="620" y="330" text-anchor="middle">40 s: marked offline</text>
+    <text x="440" y="356" text-anchor="middle">silence, nothing received</text>
+    <line x1="140" y1="372" x2="266" y2="372" stroke="#111111" stroke-width="2"/>
+    <line x1="266" y1="372" x2="614" y2="372" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <line x1="620" y1="372" x2="860" y2="372" stroke="#111111" stroke-width="2" marker-end="url(#ph-arrow)"/>
+    <circle cx="140" cy="372" r="6" fill="#111111"/>
+    <circle cx="200" cy="372" r="6" fill="#111111"/>
+    <circle cx="260" cy="372" r="6" fill="#111111"/>
+    <line x1="620" y1="338" x2="620" y2="372" stroke="#111111" stroke-width="3"/>
+    <text x="140" y="400" text-anchor="middle">0 s</text>
+    <text x="200" y="400" text-anchor="middle">5 s</text>
+    <text x="260" y="400" text-anchor="middle">10 s</text>
+    <text x="620" y="400" text-anchor="middle">40 s</text>
+    <text x="56" y="432">Status: offline from 40 s. The client may be alive behind a bad network.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <rect data-box="" x="40" y="458" width="880" height="66" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="480" y="484" font-weight="bold" text-anchor="middle">Trade-off, using illustrative numbers: heartbeat every 5 s, timeout 30 s</text>
+    <text x="480" y="508" text-anchor="middle">A crash right after a heartbeat shows as online for up to 30 s. A shorter timeout flaps more on brief drops.</text>
+  </g>
+  <defs>
+    <marker id="ph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+</svg>

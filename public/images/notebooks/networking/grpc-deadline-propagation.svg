@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="gd-title gd-desc">
+  <title id="gd-title">A deadline shrinks across hops and cancellation does not undo committed work</title>
+  <desc id="gd-desc">A client calls service A with a relative timeout of 1000 milliseconds. Service A calls service B with the remaining 800 milliseconds, and B calls a store with the remaining 450 milliseconds. A timeline below shows the call starting, service B committing a write early, the client's deadline expiring and the client cancelling, and the cancellation reaching B later. The committed write is not rolled back.</desc>
+  <defs>
+    <marker id="gd-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="900" height="440" fill="#ffffff"/>
+  <text x="40" y="30" font-family="sans-serif" font-size="16" fill="#111111">Each hop passes on what is left of the budget</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="90" width="140" height="70" fill="#ffffff"/>
+    <rect x="270" y="90" width="150" height="70" fill="#d9d9d9"/>
+    <rect x="510" y="90" width="150" height="70" fill="#d9d9d9"/>
+    <rect x="740" y="90" width="120" height="70" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <text x="110" y="120" font-weight="bold">Client</text>
+    <text x="110" y="142" font-size="12">budget 1 s</text>
+    <text x="345" y="120" font-weight="bold">Service A</text>
+    <text x="345" y="142" font-size="12">handler running</text>
+    <text x="585" y="120" font-weight="bold">Service B</text>
+    <text x="585" y="142" font-size="12">handler running</text>
+    <text x="800" y="120" font-weight="bold">Store</text>
+    <text x="800" y="142" font-size="12">holds the row</text>
+  </g>
+  <g font-family="sans-serif" font-size="11" fill="#111111" text-anchor="middle">
+    <text x="225" y="104">timeout</text>
+    <text x="225" y="118">1000m</text>
+    <text x="465" y="104">timeout</text>
+    <text x="465" y="118">800m</text>
+    <text x="700" y="104">timeout</text>
+    <text x="700" y="118">450m</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#gd-a)">
+    <path d="M182 140H266"/>
+    <path d="M422 140H506"/>
+    <path d="M662 140H736"/>
+  </g>
+  <text x="40" y="196" font-family="sans-serif" font-size="12" fill="#111111">Each caller sends a remaining timeout, not an absolute clock time, so clock skew between hosts does not change the budget.</text>
+
+  <g stroke="#111111" stroke-width="1.5" fill="none">
+    <path d="M40 300H860"/>
+    <path d="M40 292V308"/>
+    <path d="M150 292V308"/>
+    <path d="M690 292V308"/>
+    <path d="M790 292V308"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="40" y="330">call starts</text>
+    <text x="150" y="282" text-anchor="middle">B commits a write</text>
+    <text x="690" y="330" text-anchor="middle">deadline: client cancels</text>
+    <text x="790" y="282" text-anchor="middle">cancel reaches B</text>
+    <text x="860" y="330" text-anchor="end">time</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="40" y="360" width="820" height="50" fill="#d9d9d9"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="54" y="381">Cancellation stops further work. It does not roll back the write that was already committed.</text>
+    <text x="54" y="399" font-size="12">A retry therefore needs an idempotency key, or it may apply the effect twice.</text>
+  </g>
+</svg>

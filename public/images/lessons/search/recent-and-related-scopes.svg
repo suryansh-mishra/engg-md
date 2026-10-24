@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="rr-title desc-rr">
+  <title id="rr-title">Private recent lists versus thresholded related-search counts</title>
+  <desc id="desc-rr">On the left, recent searches are stored per tenant and per user, for example acme and user u1 hold d, b, a. A dashed boundary separates them from the right side, where related-search counts are kept per tenant. In the example, running shoes followed by trail running shoes occurs in 4 sessions from 3 distinct users and is shown with an illustrative threshold of 3 users. Running shoes followed by marathon training plan has 1 user and is suppressed. A bottom note shows a recent list with cap 3 moving from a, b, c to b, a, c and then d, b, a.</desc>
+  <defs>
+    <marker id="rr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="44" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Two stores, two privacy scopes</text>
+
+  <text x="40" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Recent searches: keyed by (tenant, user)</text>
+  <g stroke="#111111" stroke-width="1.5" fill="#ffffff">
+    <rect x="40" y="96" width="370" height="56"/>
+    <rect x="40" y="166" width="370" height="56"/>
+    <rect x="40" y="236" width="370" height="56"/>
+  </g>
+  <g font-family="monospace" font-size="14" fill="#111111">
+    <text x="54" y="120">acme   / u1 : [d, b, a]</text>
+    <text x="54" y="190">acme   / u2 : [x, y]</text>
+    <text x="54" y="260">globex / u7 : [p, q, r]</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="54" y="140">readable only by that user in that tenant</text>
+    <text x="54" y="210">other users never see this list</text>
+    <text x="54" y="280">another tenant, separate store</text>
+  </g>
+
+  <line x1="440" y1="76" x2="440" y2="330" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+  <g font-family="sans-serif" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="440" y="350">aggregation boundary</text>
+  </g>
+  <line x1="412" y1="196" x2="468" y2="196" stroke="#111111" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#rr-arrow)"/>
+
+  <text x="480" y="82" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111111">Related searches: counts per tenant</text>
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="480" y="96" width="440" height="34" fill="#d9d9d9"/>
+  </g>
+  <g stroke="#111111" stroke-width="1" fill="#ffffff">
+    <rect x="480" y="130" width="440" height="40"/>
+    <rect x="480" y="170" width="440" height="40"/>
+  </g>
+  <g stroke="#111111" stroke-width="1" fill="none">
+    <line x1="720" y1="96" x2="720" y2="210"/>
+    <line x1="790" y1="96" x2="790" y2="210"/>
+    <line x1="860" y1="96" x2="860" y2="210"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="488" y="118" font-weight="bold">Query -&gt; next query</text>
+    <text x="728" y="118" font-weight="bold">Sessions</text>
+    <text x="798" y="118" font-weight="bold">Users</text>
+    <text x="866" y="118" font-weight="bold">Shown</text>
+    <text x="488" y="146">running shoes -&gt;</text>
+    <text x="488" y="162">trail running shoes</text>
+    <text x="728" y="155">4</text><text x="798" y="155">3</text><text x="868" y="155">yes</text>
+    <text x="488" y="186">running shoes -&gt;</text>
+    <text x="488" y="202">marathon training plan</text>
+    <text x="728" y="195">1</text><text x="798" y="195">1</text><text x="868" y="195">no</text>
+  </g>
+  <rect x="480" y="228" width="440" height="64" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="492" y="252">Rule (illustrative): show a pair only if at least 3 distinct users</text>
+    <text x="492" y="272">produced it. Repeats by one user do not add users.</text>
+  </g>
+
+  <rect x="40" y="376" width="880" height="132" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="56" y="402" font-weight="bold">Recent list with cap 3 (illustrative)</text>
+    <text x="56" y="428" font-family="monospace">start: [a, b, c]; search b -&gt; [b, a, c]; search d -&gt; [d, b, a] (c dropped)</text>
+    <text x="56" y="458">Re-searching a query moves it to the front instead of duplicating it. The cap bounds storage and exposure.</text>
+    <text x="56" y="482">Deleting a user's history must remove the list and any copies; raw query text should not cross the dashed boundary.</text>
+  </g>
+</svg>

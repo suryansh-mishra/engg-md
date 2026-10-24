@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="dtb-title dtb-desc">
+  <title id="dtb-title">A seat row decides holds and the hold-versus-payment race</title>
+  <desc id="dtb-desc">The left panel shows seat row states in the database: available, held with a hold identifier and expiry, and sold with a booking identifier. Claiming locks the seat rows first and then decides with a clock reading taken after the locks, so a seat is free if available or if its hold had expired at that decision. Confirming is a conditional update that requires the hold identifier to still match and the status to still be held. The right panel shows a race: user A holds a seat until 12:05:00, A's payment succeeds at 12:04:59, user B claims the expired hold at 12:05:10, and A's late payment notice at 12:05:30 changes zero rows, so the booking becomes refund pending. A box notes that the payment provider and the database cannot commit together, so a charge can briefly outlive the seat; the booking row, locked first, makes one terminal decision, a duplicate success for a confirmed booking is not a refund, and a cache lock never owns the seat.</desc>
+  <defs>
+    <marker id="dtb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="38" font-family="sans-serif" font-size="20" fill="#111111">The seat row decides who owns a seat, even when payment is late</text>
+  <text x="30" y="60" font-family="sans-serif" font-size="14" fill="#111111">Illustrative times and identifiers for one seat, 12C.</text>
+
+  <g stroke="#111111" stroke-width="1.5">
+    <rect x="30" y="78" width="435" height="30" fill="#d9d9d9"/>
+    <rect x="495" y="78" width="435" height="30" fill="#d9d9d9"/>
+    <rect x="30" y="108" width="435" height="270" fill="#ffffff"/>
+    <rect x="495" y="108" width="435" height="270" fill="#ffffff"/>
+    <rect x="60" y="130" width="170" height="36" fill="#ffffff"/>
+    <rect x="60" y="215" width="250" height="36" fill="#ffffff"/>
+    <rect x="60" y="300" width="170" height="36" fill="#ffffff"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" font-weight="bold">
+    <text x="46" y="99">Seat row states (authoritative database)</text>
+    <text x="511" y="99">Race: payment succeeds after the hold expires</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111">
+    <text x="72" y="153">available</text>
+    <text x="72" y="238">held: hold_id, expires_at</text>
+    <text x="72" y="323">sold: booking_id</text>
+  </g>
+  <g stroke="#111111" stroke-width="1.5" fill="none" marker-end="url(#dtb-arrow)">
+    <line x1="145" y1="166" x2="145" y2="213"/>
+    <line x1="145" y1="251" x2="145" y2="298"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#111111">
+    <text x="160" y="184">claim: lock the row, then decide</text>
+    <text x="160" y="200">free, or expired at that decision</text>
+    <text x="160" y="269">confirm: WHERE hold_id = H1</text>
+    <text x="160" y="285">AND status = 'held'</text>
+    <text x="60" y="362">Expiry needs no timer: a claim simply takes an expired seat.</text>
+  </g>
+
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="511" y="140">12:00:00  A holds 12C: hold H1, expires 12:05:00</text>
+    <text x="511" y="172">12:04:59  A's payment succeeds at the provider</text>
+    <text x="511" y="204">12:05:10  B claims 12C: H1 expired, new hold H2</text>
+    <text x="511" y="236">12:05:30  A's payment notice arrives, late</text>
+    <text x="511" y="276" font-weight="bold">confirm WHERE hold_id = H1 changes 0 rows</text>
+    <text x="511" y="304" font-weight="bold">A's booking becomes refund_pending</text>
+    <text x="511" y="332">a refund is requested; it is a new operation that can</text>
+    <text x="511" y="352">itself fail and be retried or reviewed</text>
+  </g>
+
+  <rect x="30" y="398" width="900" height="122" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="46" y="418">The payment provider and the database cannot commit together, so a charge can briefly outlive the seat.</text>
+    <text x="46" y="438">The booking row, locked first, makes one terminal decision: confirmed, or refund_pending then refunded, else needs_review.</text>
+    <text x="46" y="458">A duplicate success for a confirmed booking is not a refund, and refund_pending never later confirms.</text>
+    <text x="46" y="478">A TTL lock in a cache may throttle contention, but it never owns the seat: it can expire while its holder still runs.</text>
+    <text x="46" y="498">Only a conditional write on the seat row, with the hold_id check, is allowed to say who has the seat.</text>
+  </g>
+</svg>

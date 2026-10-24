@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="mp-title mp-desc" font-family="sans-serif" font-size="14">
+  <title id="mp-title">Memory pressure escalation and what each step looks like</title>
+  <desc id="mp-desc">A vertical sequence of four steps with a matching observation for each. Host free memory above its watermark shows little stall, unless a cgroup limit applies. Background reclaim drops clean file pages and swaps or writes back others, visible as swap and page-cache activity. Direct reclaim makes allocating tasks wait, visible as memory pressure stall time and major faults. When reclaim cannot free enough, or a cgroup reaches its hard limit, the out-of-memory killer terminates a process, visible in kernel logs and the cgroup oom_kill counter.</desc>
+  <defs>
+    <marker id="mp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="36" font-size="18" font-weight="bold" fill="#111111">Pressure escalates in steps. Each step has a different signal.</text>
+  <text x="40" y="70" font-weight="bold" fill="#111111">What the kernel does</text>
+  <text x="520" y="70" font-weight="bold" fill="#111111">What you can observe</text>
+
+  <rect x="40" y="86" width="400" height="76" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="112" fill="#111111">1. Host free memory above its low watermark</text>
+  <text x="54" y="136" fill="#111111">Allocations usually succeed at once</text>
+  <rect x="520" y="86" width="400" height="76" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="534" y="112" fill="#111111">Little stall, unless a cgroup limit bites</text>
+  <text x="534" y="136" fill="#111111">Resident size can still be large</text>
+
+  <line x1="240" y1="162" x2="240" y2="190" stroke="#111111" stroke-width="1.5" marker-end="url(#mp-arrow)"/>
+
+  <rect x="40" y="192" width="400" height="76" fill="#f0f0f0" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="218" fill="#111111">2. Background reclaim</text>
+  <text x="54" y="242" fill="#111111">Drop clean cache, write back, swap anonymous pages</text>
+  <rect x="520" y="192" width="400" height="76" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="534" y="218" fill="#111111">Swap-in and swap-out counters rise</text>
+  <text x="534" y="242" fill="#111111">Page cache shrinks, tasks mostly unaffected</text>
+
+  <line x1="240" y1="268" x2="240" y2="296" stroke="#111111" stroke-width="1.5" marker-end="url(#mp-arrow)"/>
+
+  <rect x="40" y="298" width="400" height="76" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="54" y="324" fill="#111111">3. Direct reclaim, or cgroup memory.high</text>
+  <text x="54" y="348" fill="#111111">The allocating task waits and reclaims for itself</text>
+  <rect x="520" y="298" width="400" height="76" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="534" y="324" fill="#111111">Memory PSI some/full time grows</text>
+  <text x="534" y="348" fill="#111111">Major faults and latency rise (thrashing)</text>
+
+  <line x1="240" y1="374" x2="240" y2="402" stroke="#111111" stroke-width="1.5" marker-end="url(#mp-arrow)"/>
+
+  <rect x="40" y="404" width="400" height="76" fill="#d9d9d9" stroke="#111111" stroke-width="2.5"/>
+  <text x="54" y="430" fill="#111111">4. Reclaim cannot keep up, or memory.max hit</text>
+  <text x="54" y="454" fill="#111111">The OOM killer picks a victim by badness score</text>
+  <rect x="520" y="404" width="400" height="76" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+  <text x="534" y="430" fill="#111111">Kernel log OOM report, SIGKILL to the victim</text>
+  <text x="534" y="454" fill="#111111">memory.events oom_kill counter increments</text>
+
+  <line x1="440" y1="124" x2="518" y2="124" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#mp-arrow)"/>
+  <line x1="440" y1="230" x2="518" y2="230" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#mp-arrow)"/>
+  <line x1="440" y1="336" x2="518" y2="336" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#mp-arrow)"/>
+  <line x1="440" y1="442" x2="518" y2="442" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#mp-arrow)"/>
+
+  <text x="40" y="512" fill="#111111">Without swap, dirty anonymous pages cannot be evicted, so step 4 can arrive sooner.</text>
+</svg>

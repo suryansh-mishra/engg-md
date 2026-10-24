@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="rx-title rx-desc">
+  <title id="rx-title">Reactions as desired state with exact and approximate counts</title>
+  <desc id="rx-desc">A client sends a PUT of its desired reaction. A reactions table with a unique key on actor, post, and type stores it. From there, one path updates a counter row in the same transaction, which is exact but can contend on a hot post. A dashed path emits an event to an aggregator that updates a cached count later, which is approximate and lags. Both feed a live push to viewers that carries the absolute count and a version rather than a delta. A note says retries repeat the same desired state and counts can be recomputed from rows.</desc>
+  <defs>
+    <marker id="rx-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="34" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Store who reacted; derive how many</text>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="30" y="200" width="150" height="100" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="105" y="240" font-weight="bold">Client</text>
+    <text x="105" y="262">PUT desired state</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="225" y="200" width="200" height="100" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="325" y="232" font-weight="bold">Reactions table</text>
+    <text x="325" y="256">one row per reaction</text>
+    <text x="325" y="278">unique actor, post, type</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="490" y="86" width="230" height="110" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="605" y="120" font-weight="bold">Counter row</text>
+    <text x="605" y="144">same transaction as the row</text>
+    <text x="605" y="166">exact; hot posts contend</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="490" y="304" width="230" height="110" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="605" y="338" font-weight="bold">Event, aggregator, cache</text>
+    <text x="605" y="362">updated later</text>
+    <text x="605" y="384">approximate; lags the rows</text>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="770" y="200" width="160" height="100" fill="#f2f2f2" stroke="#111111" stroke-width="2"/>
+    <text x="850" y="226" font-weight="bold">Live push</text>
+    <text x="850" y="248">absolute count</text>
+    <text x="850" y="268">with a version</text>
+    <text x="850" y="288">not a +1 delta</text>
+  </g>
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <line x1="180" y1="250" x2="221" y2="250" marker-end="url(#rx-arrow)"/>
+    <line x1="425" y1="226" x2="486" y2="166" marker-end="url(#rx-arrow)"/>
+    <line x1="425" y1="274" x2="486" y2="338" stroke-dasharray="8 6" marker-end="url(#rx-arrow)"/>
+    <line x1="720" y1="166" x2="766" y2="226" marker-end="url(#rx-arrow)"/>
+    <line x1="720" y1="338" x2="766" y2="274" stroke-dasharray="8 6" marker-end="url(#rx-arrow)"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" fill="#111111" text-anchor="middle">
+    <rect data-box="" x="40" y="446" width="880" height="72" fill="#ffffff" stroke="#111111" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="480" y="474">A retry repeats the same desired state, so the row and the count do not change.</text>
+    <text x="480" y="498">Counts are derived: recompute them from the rows to repair drift.</text>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="gp-title" aria-describedby="gp-desc">
+  <title id="gp-title">Goodput against offered load in a step-load test (illustrative shape)</title>
+  <desc id="gp-desc">Illustrative chart, not measured data. The horizontal axis is offered load in requests per second, from 0 to 800. A dashed diagonal line shows offered load. A solid line shows goodput, requests that succeeded within the latency target. Goodput follows offered load up to about 400, flattens and peaks near 500 to 560, then falls to about 320 at 800 offered load as queues, timeouts, and retries waste work. A test that stops at 300 would not see the peak or the fall.</desc>
+  <defs>
+    <marker id="gp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+    <text x="40" y="30" font-size="18" font-weight="bold">Step-load test: offered load vs goodput (illustrative shape, not measured)</text>
+
+    <line x1="100" y1="440" x2="900" y2="440" stroke="#111111" stroke-width="1.5"/>
+    <line x1="100" y1="70" x2="100" y2="440" stroke="#111111" stroke-width="1.5"/>
+    <line x1="100" y1="440" x2="900" y2="80" stroke="#111111" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <polyline points="100,440 200,395 300,350 400,305 500,260 600,219.5 660,215 720,233 800,260 900,296" fill="none" stroke="#111111" stroke-width="3.5"/>
+    <g fill="#ffffff" stroke="#111111" stroke-width="1.5">
+      <circle cx="200" cy="395" r="4"/><circle cx="300" cy="350" r="4"/><circle cx="400" cy="305" r="4"/><circle cx="500" cy="260" r="4"/>
+      <circle cx="600" cy="219.5" r="4"/><circle cx="700" cy="226.5" r="4"/><circle cx="800" cy="260" r="4"/><circle cx="900" cy="296" r="4"/>
+    </g>
+
+    <g font-size="12" text-anchor="middle">
+      <text x="100" y="458">0</text><text x="200" y="458">100</text><text x="300" y="458">200</text><text x="400" y="458">300</text>
+      <text x="500" y="458">400</text><text x="600" y="458">500</text><text x="700" y="458">600</text><text x="800" y="458">700</text><text x="900" y="458">800</text>
+    </g>
+    <text x="500" y="480" font-size="13" text-anchor="middle">offered load (requests per second, one step per dot)</text>
+    <text x="40" y="250" font-size="13" transform="rotate(-90 40 250)" text-anchor="middle">goodput (requests per second)</text>
+
+    <text x="130" y="250" font-size="13" font-weight="bold">dashed line: offered load</text>
+    <text x="720" y="206" font-size="13" font-weight="bold">solid line: goodput</text>
+    <line x1="400" y1="150" x2="400" y2="296" stroke="#111111" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#gp-arrow)"/>
+    <text x="408" y="130" font-size="13" font-weight="bold">A test that stops here</text>
+    <text x="408" y="146" font-size="13" font-weight="bold">sees no saturation.</text>
+    <line x1="660" y1="340" x2="660" y2="222" stroke="#111111" stroke-width="1.5" marker-end="url(#gp-arrow)"/>
+    <text x="560" y="360" font-size="13" font-weight="bold">Peak goodput: the knee.</text>
+    <text x="560" y="376" font-size="13">Past it, queues and timeouts</text>
+    <text x="560" y="392" font-size="13">waste work; goodput falls.</text>
+
+    <rect x="40" y="494" width="880" height="36" fill="#f2f2f2" stroke="#111111" stroke-width="1.5"/>
+    <text x="56" y="517" font-size="13">The shape is typical of overload; the numbers are made up. Measure your own system, and test past the point where goodput stops rising.</text>
+  </g>
+</svg>
