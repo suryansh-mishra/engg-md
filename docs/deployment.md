@@ -25,6 +25,10 @@ The existing Vercel project connects to this repository through Vercel's GitHub
 integration: `main` deploys to production, and other branches/pull requests produce
 previews. Production secrets remain in Vercel's Production environment; previews
 keep cloud sync disabled and do not access the production notebook database.
+Commits must use an email associated with the connected GitHub account, such as
+its verified GitHub noreply address. Vercel can block a build before it starts if
+the commit author cannot be matched; changing the deployment token does not fix
+the commit identity.
 
 GitHub CI and Vercel's native builds run independently. A successful Vercel build
 does not mean the GitHub tests passed, and CI alone does not prevent a direct push
