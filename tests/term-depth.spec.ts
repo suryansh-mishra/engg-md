@@ -93,7 +93,8 @@ test('home restores the tilted system diagram and locally served technical fonts
   await expect(page.locator('.system-sketch svg')).toBeVisible();
   const transform = await page.locator('.system-sketch').evaluate((node) => getComputedStyle(node).transform);
   expect(transform).not.toBe('none');
-  expect(await page.evaluate(() => [...document.fonts].some((font) => font.family.includes('IBM Plex Sans') && font.status === 'loaded'))).toBe(true);
+  expect(await page.evaluate(() => [...document.fonts].some((font) => font.family.includes('Overused Grotesk') && font.status === 'loaded'))).toBe(true);
+  expect(await page.evaluate(() => [...document.fonts].some((font) => font.family.includes('IBM Plex Mono') && font.status === 'loaded'))).toBe(true);
   expect(externalFonts).toEqual([]);
   await page.goto('/system/');
   await expect(page.locator('.curriculum-map .module-card .section-icon')).toHaveCount(16);

@@ -1,0 +1,6 @@
+Overused Grotesk by Bao Nguyen (RandomMaerks).
+Source: https://github.com/RandomMaerks/Overused-Grotesk
+Revision: 73d02b98d4d9c3cb0532fb0c72f5e1597a46f106
+File: fonts/variable/OverusedGrotesk-VF.woff2
+Unmodified font, redistributed under the SIL Open Font License 1.1.
+See LICENSE.txt in this directory.
