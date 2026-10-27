@@ -240,6 +240,7 @@ test('upgrading existing storage merges duplicate highlights without losing note
 });
 
 test('saved highlights are reachable from Self and can be opened by clicking the passage', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(lessonPath);
   await expect(page.locator('[data-completion-resource]')).toBeEnabled();
   const passage = await selectPassage(page);
