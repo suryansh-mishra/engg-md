@@ -64,7 +64,7 @@ cycle-2 state=WAITING
   ...
 ```
 
-Reading it is a loop: pick a thread, note the lock it waits for, follow "held by" to the next thread, and repeat until you return to the start. `cycle-1` waits on a lock held by `cycle-2`, which waits on a lock held by `cycle-1`. The stack names the exact line of the *second* acquisition (`takeBoth`, line 37), and the owner line tells you the first lock is held. Both threads are `WAITING`, not `BLOCKED`, because `ReentrantLock` parks them rather than blocking on a monitor. The test then interrupts both threads, joins each with a bound, and asserts both are dead, both saw `InterruptedException`, and no lock is held afterwards.
+Reading it is a loop: pick a thread, note the lock it waits for, follow "held by" to the next thread, and repeat until you return to the start. `cycle-1` waits on a lock held by `cycle-2`, which waits on a lock held by `cycle-1`. The stack names the exact line of the *second* acquisition (`takeBoth`, line 37), and the owner line tells you the first lock is held. Both threads are `WAITING`, not `BLOCKED`, because `ReentrantLock` parks them rather than blocking on a monitor. The test then interrupts only `cycle-1` and joins both with a bound. Its interrupted acquisition throws, and its `finally` releases the first lock, allowing `cycle-2` to finish normally. The assertions require both threads to have terminated, exactly one `InterruptedException`, and no held locks. Interrupting both threads instead would not guarantee two exceptions: the first interruption can release a lock before the second thread is interrupted. A separate `finally` still interrupts and joins both workers to clean up if any assertion fails.
 
 ## The fix: one global order
 

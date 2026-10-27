@@ -74,16 +74,19 @@ class DeadlockTest {
             List<Long> deadlocked = Arrays.stream(ids).boxed().toList();
             assertTrue(deadlocked.contains(t1.threadId()));
             assertTrue(deadlocked.contains(t2.threadId()));
+            t1.interrupt();
+            t1.join(5_000);
+            t2.join(5_000);
+            assertFalse(t1.isAlive());
+            assertFalse(t2.isAlive());
+            assertEquals(1, interrupted.get());
+            assertFalse(locking.anyLockHeld());
         } finally {
             t1.interrupt();
             t2.interrupt();
             t1.join(5_000);
             t2.join(5_000);
         }
-        assertFalse(t1.isAlive());
-        assertFalse(t2.isAlive());
-        assertEquals(2, interrupted.get());
-        assertFalse(locking.anyLockHeld());
     }
 
     private interface InterruptibleTask {

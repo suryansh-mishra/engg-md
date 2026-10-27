@@ -8,7 +8,7 @@ import java.util.concurrent.locks.ReentrantLock;
  * the second. That is a real lock cycle.
  *
  * <p>The second acquisition uses {@code lockInterruptibly} so the test can break the deadlock by
- * interrupting both threads; with a plain {@code lock()} the threads could never be stopped. Every
+ * interrupting one participant; with a plain {@code lock()} the threads could never be stopped. Every
  * lock the task holds is released in {@code finally}.
  *
  * <p>Thread safety: deadlock-prone by design.
