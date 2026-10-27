@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Open extension point versus closed switch versus sealed hierarchy</title>
+  <desc id="d">Three columns. A closed enum switch with a default returns full price for an unimplemented promotion. An open PriceCalculator takes DiscountRule lambdas and clamps the best discount. A sealed ShippingMethod switch without default fails to compile when a case is missing.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Adding the next case: three designs</text>
+    <rect x="20" y="52" width="290" height="380" rx="8" fill="#f0f0f0"/>
+    <text x="165" y="78" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">Closed enum switch</text>
+    <rect x="40" y="92" width="250" height="90" rx="6" fill="#ffffff"/>
+    <text x="52" y="114" font-size="12" stroke="none">switch (promotion) {</text>
+    <text x="52" y="132" font-size="12" stroke="none">  case TEN_PERCENT: ...</text>
+    <text x="52" y="150" font-size="12" stroke="none">  default: return subtotal;</text>
+    <text x="52" y="168" font-size="12" stroke="none">}</text>
+    <text x="40" y="208" font-size="12" stroke="none">Add HAPPY_HOUR constant only:</text>
+    <rect x="40" y="218" width="250" height="40" rx="6" fill="#d9d9d9"/>
+    <text x="165" y="243" text-anchor="middle" font-size="12" stroke="none">compiles, prices at 18.00, no error</text>
+    <text x="40" y="288" font-size="12" stroke="none">Files edited: enum + switch</text>
+    <text x="40" y="308" font-size="12" stroke="none">Failure: silent, found by customers</text>
+    <text x="40" y="328" font-size="12" stroke="none">Open to: nobody outside</text>
+    <text x="40" y="358" font-size="12" stroke="none" font-weight="bold">Use for: throwaway code</text>
+    <text x="40" y="378" font-size="12" stroke="none">Never keep a default that hides</text>
+    <text x="40" y="396" font-size="12" stroke="none">a forgotten case</text>
+    <rect x="335" y="52" width="290" height="380" rx="8" fill="#f0f0f0"/>
+    <text x="480" y="78" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">Open extension point</text>
+    <rect x="355" y="92" width="250" height="60" rx="6" fill="#ffffff"/>
+    <text x="480" y="116" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">PriceCalculator</text>
+    <text x="480" y="136" text-anchor="middle" font-size="12" stroke="none">best of rules, clamp 0..subtotal</text>
+    <line x1="480" y1="152" x2="480" y2="180" marker-end="url(#a)"/>
+    <rect x="355" y="182" width="250" height="40" rx="6" fill="#ffffff"/>
+    <text x="480" y="207" text-anchor="middle" font-size="12" stroke="none">DiscountRule: Cart -&gt; BigDecimal</text>
+    <text x="355" y="248" font-size="12" stroke="none">New rule = a lambda in a new place</text>
+    <rect x="355" y="258" width="250" height="40" rx="6" fill="#d9d9d9"/>
+    <text x="480" y="283" text-anchor="middle" font-size="12" stroke="none">null result or 1000 discount contained</text>
+    <text x="355" y="328" font-size="12" stroke="none">Files edited: none existing</text>
+    <text x="355" y="348" font-size="12" stroke="none">Failure: contract breach, bounded</text>
+    <text x="355" y="368" font-size="12" stroke="none">Left closed: how rules combine</text>
+    <text x="355" y="398" font-size="12" stroke="none" font-weight="bold">Use for: variants that changed twice</text>
+    <rect x="650" y="52" width="290" height="380" rx="8" fill="#f0f0f0"/>
+    <text x="795" y="78" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">Sealed, closed on purpose</text>
+    <rect x="670" y="92" width="250" height="90" rx="6" fill="#ffffff"/>
+    <text x="682" y="114" font-size="12" stroke="none">sealed interface ShippingMethod</text>
+    <text x="682" y="132" font-size="12" stroke="none">Standard | Express | Pickup</text>
+    <text x="682" y="152" font-size="12" stroke="none">switch has no default branch</text>
+    <text x="682" y="170" font-size="12" stroke="none">feeCents: 499 / 1299 / 0</text>
+    <text x="670" y="208" font-size="12" stroke="none">Remove one case:</text>
+    <rect x="670" y="218" width="250" height="40" rx="6" fill="#d9d9d9"/>
+    <text x="795" y="243" text-anchor="middle" font-size="12" stroke="none">compiler.err.not.exhaustive</text>
+    <text x="670" y="288" font-size="12" stroke="none">Files edited: type + each switch</text>
+    <text x="670" y="308" font-size="12" stroke="none">Failure: compile time</text>
+    <text x="670" y="328" font-size="12" stroke="none">Open to: only this team</text>
+    <text x="670" y="358" font-size="12" stroke="none" font-weight="bold">Use for: small fixed set,</text>
+    <text x="670" y="378" font-size="12" stroke="none">many operations</text>
+    <rect x="20" y="450" width="920" height="70" rx="8" fill="#ffffff"/>
+    <text x="35" y="474" font-size="13" stroke="none" font-weight="bold">Decision</text>
+    <text x="35" y="494" font-size="12" stroke="none">Open the axis that changed twice. Close the axis whose growth should break the build. Do not add an extension point for a</text>
+    <text x="35" y="512" font-size="12" stroke="none">second variant nobody has asked for; refactor when the second one arrives.</text>
+  </g>
+</svg>

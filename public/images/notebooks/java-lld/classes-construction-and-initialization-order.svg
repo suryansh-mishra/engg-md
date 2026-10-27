@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Initialization order for new Puppy and a half-built object</title>
+  <desc id="d">A numbered timeline of static initialization once and per-object steps through Animal, Dog and Puppy, and a panel showing HalfBuiltBase calling an overridable method during super while the child's label is still null.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">new Puppy(): the order, and what a half-built object sees</text>
+
+    <text x="40" y="76" font-size="13" font-weight="700">Once per class (first use)</text>
+    <g stroke="#333333" stroke-width="1.5">
+      <rect x="40" y="88" width="170" height="40" fill="#dddddd"/>
+      <rect x="230" y="88" width="170" height="40" fill="#dddddd"/>
+      <rect x="420" y="88" width="170" height="40" fill="#dddddd"/>
+    </g>
+    <g font-size="12" text-anchor="middle">
+      <text x="125" y="113">1 Animal static init</text>
+      <text x="315" y="113">2 Dog static init</text>
+      <text x="505" y="113">3 Puppy static init</text>
+    </g>
+    <line x1="210" y1="108" x2="228" y2="108" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="400" y1="108" x2="418" y2="108" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="620" y="108" font-size="12" fill="#333333">superclasses first, never repeated</text>
+
+    <text x="40" y="162" font-size="13" font-weight="700">Every new object: defaults, then root to leaf</text>
+    <rect x="40" y="174" width="880" height="34" fill="#f2f2f2" stroke="#333333"/>
+    <text x="52" y="196" font-size="12">0 all fields in the whole hierarchy get default values (0, false, null)</text>
+    <rect x="40" y="214" width="290" height="92" fill="#eeeeee" stroke="#333333"/>
+    <text x="52" y="236" font-size="12" font-weight="700">Animal</text>
+    <text x="52" y="256" font-size="12">4 field initializer</text>
+    <text x="52" y="274" font-size="12">5 instance init block</text>
+    <text x="52" y="292" font-size="12">6 constructor body</text>
+    <rect x="340" y="214" width="290" height="92" fill="#eeeeee" stroke="#333333"/>
+    <text x="352" y="236" font-size="12" font-weight="700">Dog (after super() returns)</text>
+    <text x="352" y="256" font-size="12">7 field initializer</text>
+    <text x="352" y="274" font-size="12">8 constructor body</text>
+    <rect x="640" y="214" width="280" height="92" fill="#eeeeee" stroke="#333333"/>
+    <text x="652" y="236" font-size="12" font-weight="700">Puppy (after super() returns)</text>
+    <text x="652" y="256" font-size="12">9 constructor body</text>
+    <line x1="330" y1="260" x2="338" y2="260" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="630" y1="260" x2="638" y2="260" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="40" y="330" width="880" height="180" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="56" y="356" font-size="14" font-weight="700">Failure: an overridable call while the child is half built</text>
+    <rect x="56" y="372" width="250" height="56" fill="#f2f2f2" stroke="#333333"/>
+    <text x="66" y="394" font-size="12">HalfBuiltBase()</text>
+    <text x="66" y="414" font-size="12" fill="#333333">summary = describe()</text>
+    <rect x="356" y="372" width="260" height="56" fill="#dddddd" stroke="#333333"/>
+    <text x="366" y="394" font-size="12">child's describe() runs now</text>
+    <text x="366" y="414" font-size="12" fill="#333333">reads label: still null</text>
+    <rect x="666" y="372" width="240" height="56" fill="#f2f2f2" stroke="#333333"/>
+    <text x="676" y="394" font-size="12">then child body runs</text>
+    <text x="676" y="414" font-size="12" fill="#333333">label = "ready" (too late)</text>
+    <line x1="306" y1="400" x2="354" y2="400" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="616" y1="400" x2="664" y2="400" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="56" y="458" font-size="12">summary() is "child:null", yet describe() later says "child:ready".</text>
+    <text x="56" y="480" font-size="12" fill="#333333">Same for passing this out of a constructor: the callee sees unassigned fields.</text>
+    <text x="56" y="500" font-size="12" fill="#333333">Fix: no overridable calls and no escape; finish building, then publish via a factory.</text>
+  </g>
+</svg>

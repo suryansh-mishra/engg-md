@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">One contract suite run against valid and violating Fifo implementations</title>
+  <desc id="d">A FifoContract suite of five checks runs against ArrayRingFifo and LinkedFifo which pass, and against LossyFifo, StackFifo and SingleUseFifo which each fail one named check. Below, a fat store interface is split into Lookup and Registry roles.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Substitution is checked by behavior, not by signature</text>
+    <rect x="20" y="52" width="250" height="250" rx="8" fill="#f0f0f0"/>
+    <text x="145" y="76" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">FifoContract (5 checks)</text>
+    <text x="34" y="100" font-size="11" stroke="none">1 oldest-first order</text>
+    <text x="34" y="120" font-size="11" stroke="none">2 full offer: false, unchanged</text>
+    <text x="34" y="140" font-size="11" stroke="none">3 size within 0..capacity</text>
+    <text x="34" y="160" font-size="11" stroke="none">4 null rejected, state kept</text>
+    <text x="34" y="180" font-size="11" stroke="none">5 offers valid after polls</text>
+    <text x="34" y="214" font-size="11" stroke="none">Inherited by FifoContractTest;</text>
+    <text x="34" y="232" font-size="11" stroke="none">subclass implements create(n)</text>
+    <text x="34" y="262" font-size="11" stroke="none" font-weight="bold">Implementation counts as a</text>
+    <text x="34" y="280" font-size="11" stroke="none" font-weight="bold">Fifo only if all five pass</text>
+    <line x1="270" y1="120" x2="330" y2="90" marker-end="url(#a)"/>
+    <line x1="270" y1="170" x2="330" y2="170" marker-end="url(#a)"/>
+    <line x1="270" y1="220" x2="330" y2="250" marker-end="url(#a)"/>
+    <rect x="335" y="64" width="250" height="52" rx="6" fill="#ffffff"/>
+    <text x="460" y="86" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">ArrayRingFifo, LinkedFifo</text>
+    <text x="460" y="104" text-anchor="middle" font-size="12" stroke="none">pass all five checks</text>
+    <rect x="335" y="140" width="250" height="60" rx="6" fill="#d9d9d9"/>
+    <text x="460" y="162" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">LossyFifo</text>
+    <text x="460" y="180" text-anchor="middle" font-size="12" stroke="none">full offer drops oldest, says true</text>
+    <text x="460" y="194" text-anchor="middle" font-size="11" stroke="none">fails check 2: postcondition</text>
+    <rect x="335" y="214" width="250" height="52" rx="6" fill="#d9d9d9"/>
+    <text x="460" y="236" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">StackFifo</text>
+    <text x="460" y="254" text-anchor="middle" font-size="11" stroke="none">newest first: fails check 1 (history)</text>
+    <rect x="335" y="276" width="250" height="52" rx="6" fill="#d9d9d9"/>
+    <text x="460" y="298" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">SingleUseFifo</text>
+    <text x="460" y="316" text-anchor="middle" font-size="11" stroke="none">offer after poll throws: check 5</text>
+    <text x="610" y="76" font-size="13" stroke="none" font-weight="bold">Trace: producer trusts offer()</text>
+    <text x="610" y="98" font-size="12" stroke="none">cap 2, Lossy: a, b, c all return true</text>
+    <text x="610" y="116" font-size="12" stroke="none">c arrived full, so a was dropped</text>
+    <text x="610" y="134" font-size="12" stroke="none">consumer polls: b, c   (a is gone)</text>
+    <text x="610" y="152" font-size="12" stroke="none">no exception, no false, no log</text>
+    <text x="610" y="180" font-size="12" stroke="none" font-weight="bold">Fault is in the subtype, not</text>
+    <text x="610" y="198" font-size="12" stroke="none" font-weight="bold">in the caller that obeyed the doc</text>
+    <rect x="20" y="350" width="920" height="170" rx="8" fill="#f0f0f0"/>
+    <text x="35" y="374" font-size="14" stroke="none" font-weight="bold">Interface segregation: roles instead of optional operations</text>
+    <rect x="35" y="390" width="250" height="110" rx="6" fill="#ffffff"/>
+    <text x="160" y="412" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">FatStore (demo)</text>
+    <text x="160" y="434" text-anchor="middle" font-size="12" stroke="none">find, register, remove</text>
+    <text x="160" y="454" text-anchor="middle" font-size="12" stroke="none">ReadOnlyFatStore.register</text>
+    <text x="160" y="472" text-anchor="middle" font-size="12" stroke="none">throws at run time</text>
+    <text x="305" y="450" font-size="22" stroke="none">-&gt;</text>
+    <rect x="350" y="390" width="170" height="44" rx="6" fill="#ffffff"/>
+    <text x="435" y="410" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Lookup</text>
+    <text x="435" y="426" text-anchor="middle" font-size="11" stroke="none">find only</text>
+    <rect x="350" y="456" width="170" height="44" rx="6" fill="#ffffff"/>
+    <text x="435" y="476" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Registry extends Lookup</text>
+    <text x="435" y="492" text-anchor="middle" font-size="11" stroke="none">adds register</text>
+    <line x1="435" y1="456" x2="435" y2="436" marker-end="url(#a)"/>
+    <text x="545" y="410" font-size="12" stroke="none">FrozenLookup implements Lookup:</text>
+    <text x="545" y="428" font-size="12" stroke="none">no write method to fake</text>
+    <text x="545" y="456" font-size="12" stroke="none">NameDirectory takes a Lookup, so</text>
+    <text x="545" y="474" font-size="12" stroke="none">it accepts MapRegistry or FrozenLookup</text>
+    <text x="545" y="494" font-size="12" stroke="none">Wrong call: compile error, not UOE</text>
+  </g>
+</svg>

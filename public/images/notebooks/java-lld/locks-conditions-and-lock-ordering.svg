@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">One lock with two condition queues, and ordered lock acquisition</title>
+  <desc id="d">Left: a bounded buffer guarded by one lock, with a notFull queue that holds waiting producers and a notEmpty queue that holds waiting consumers. Put signals notEmpty and take signals notFull. Right: two transfer threads taking account locks in opposite order form a waits-for cycle; the same threads taking the lower id lock first have no cycle.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Wait on the predicate you need, acquire in one order</text>
+
+    <rect x="20" y="52" width="450" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="34" y="76">BoundedBuffer: one lock, two Conditions</text></g>
+    <rect x="50" y="100" width="390" height="150" rx="8" fill="#f0f0f0"/>
+    <g font-size="12" font-weight="bold" stroke="none"><text x="66" y="122">ReentrantLock guards count and items</text></g>
+    <g font-size="11" stroke="none"><text x="66" y="142">invariant: 0 ≤ count ≤ capacity</text></g>
+    <rect x="66" y="156" width="64" height="30" fill="#d9d9d9"/>
+    <rect x="136" y="156" width="64" height="30" fill="#d9d9d9"/>
+    <rect x="206" y="156" width="64" height="30" fill="#ffffff"/>
+    <rect x="276" y="156" width="64" height="30" fill="#ffffff"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="98" y="176">item</text><text x="168" y="176">item</text><text x="238" y="176">free</text><text x="308" y="176">free</text>
+    </g>
+    <g font-size="11" stroke="none"><text x="66" y="214">put: lockInterruptibly, while full await, enqueue.</text><text x="66" y="234">take: while empty await, dequeue.</text></g>
+    <rect x="50" y="276" width="180" height="96" rx="6" fill="#d9d9d9"/>
+    <rect x="260" y="276" width="180" height="96" rx="6" fill="#d9d9d9"/>
+    <g font-size="12" font-weight="bold" text-anchor="middle" stroke="none"><text x="140" y="298">notFull queue</text><text x="350" y="298">notEmpty queue</text></g>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="140" y="322">waiting producers</text><text x="140" y="342">predicate: count less</text><text x="140" y="358">than capacity</text>
+      <text x="350" y="322">waiting consumers</text><text x="350" y="342">predicate: count above 0</text>
+    </g>
+    <line x1="230" y1="300" x2="258" y2="300" stroke="#d9d9d9"/>
+    <path d="M300 276 C 300 262 180 262 140 276" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+    <g font-size="11" stroke="none">
+      <text x="50" y="402" font-weight="bold">await: release lock, suspend, re-acquire on return.</text>
+      <text x="50" y="422">enqueue signals notEmpty; dequeue signals notFull.</text>
+      <text x="50" y="442">Spurious wake-ups allowed, so wait in a loop.</text>
+      <text x="50" y="462">awaitNanos returns the remaining budget.</text>
+      <text x="50" y="486">Interrupt: exception thrown, never swallowed.</text>
+      <text x="50" y="504">Test: 50 interrupts, buffer still works.</text>
+    </g>
+
+    <rect x="490" y="52" width="450" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="504" y="76">Two accounts, two threads</text></g>
+    <g font-size="12" font-weight="bold" stroke="none"><text x="504" y="104">Opposite order: waits-for cycle</text></g>
+    <rect x="510" y="116" width="130" height="38" fill="#d9d9d9"/>
+    <rect x="770" y="116" width="130" height="38" fill="#d9d9d9"/>
+    <rect x="510" y="196" width="130" height="38" fill="#f0f0f0"/>
+    <rect x="770" y="196" width="130" height="38" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="575" y="139">thread A holds 1</text><text x="835" y="139">thread B holds 2</text>
+      <text x="575" y="219">A wants lock 2</text><text x="835" y="219">B wants lock 1</text>
+    </g>
+    <line x1="575" y1="156" x2="575" y2="194" marker-end="url(#a)"/>
+    <line x1="835" y1="156" x2="835" y2="194" marker-end="url(#a)"/>
+    <path d="M642 215 L 768 135" fill="none" marker-end="url(#a)"/>
+    <path d="M768 215 L 642 135" fill="none" marker-end="url(#a)"/>
+    <g font-size="11" stroke="none"><text x="504" y="262">Each waits for the other: neither can proceed.</text></g>
+
+    <g font-size="12" font-weight="bold" stroke="none"><text x="504" y="300">Lower id first: no cycle</text></g>
+    <rect x="510" y="312" width="130" height="38" fill="#d9d9d9"/>
+    <rect x="770" y="312" width="130" height="38" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="575" y="335">A holds 1, then 2</text><text x="835" y="335">B waits at lock 1</text>
+    </g>
+    <line x1="770" y1="331" x2="642" y2="331" marker-end="url(#a)"/>
+    <g font-size="11" stroke="none">
+      <text x="504" y="378">B holds nothing while it waits. A finishes, B runs.</text>
+      <text x="504" y="408" font-weight="bold">Also in the box</text>
+      <text x="504" y="428">tryLock() ignores fairness; fair locks may be slower.</text>
+      <text x="504" y="446">Read lock cannot be upgraded; write can downgrade.</text>
+      <text x="504" y="464">Never call listeners while holding a lock.</text>
+      <text x="504" y="488">Test: 4 threads, 5,000 seeded transfers each,</text>
+      <text x="504" y="506">total conserved. Evidence, not a proof.</text>
+    </g>
+  </g>
+</svg>

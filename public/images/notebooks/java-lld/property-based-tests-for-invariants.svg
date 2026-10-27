@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Property test loop: generate, check, shrink, replay</title>
+  <desc id="d">A four-stage loop. Generate: a per-case seed derived from the run seed and the case index feeds a fresh SplittableRandom. Check: the property returns true, false or throws. Shrink: from a failing value, keep the first smaller candidate that still fails, until none does. Replay: the case seed regenerates the original failing value alone. A side box states that a pass means no counterexample in N cases, not a proof.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333" stroke="none"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="30" y="30" font-size="20" font-weight="bold" stroke="none">A property run: seed in, smallest counterexample out</text>
+
+    <rect x="30" y="56" width="200" height="190" rx="6" fill="#f0f0f0"/>
+    <text x="44" y="80" font-size="13" font-weight="bold" stroke="none">1. Generate</text>
+    <rect x="44" y="94" width="172" height="34" rx="4" fill="#ffffff"/>
+    <text x="54" y="108" font-size="11" stroke="none">caseSeed = seed * K + i</text>
+    <text x="54" y="122" font-size="11" stroke="none">(K = 0x9E3779B97F4A7C15)</text>
+    <line x1="130" y1="128" x2="130" y2="142" marker-end="url(#a)"/>
+    <rect x="44" y="144" width="172" height="26" rx="4" fill="#ffffff"/>
+    <text x="54" y="161" font-size="11" stroke="none">new SplittableRandom(caseSeed)</text>
+    <line x1="130" y1="170" x2="130" y2="184" marker-end="url(#a)"/>
+    <rect x="44" y="186" width="172" height="44" rx="4" fill="#d9d9d9"/>
+    <text x="54" y="204" font-size="11" stroke="none">value = generator(random)</text>
+    <text x="54" y="220" font-size="11" stroke="none">one fresh source per case</text>
+
+    <rect x="270" y="56" width="200" height="190" rx="6" fill="#f0f0f0"/>
+    <text x="284" y="80" font-size="13" font-weight="bold" stroke="none">2. Check</text>
+    <rect x="284" y="94" width="172" height="34" rx="4" fill="#ffffff"/>
+    <text x="294" y="108" font-size="11" stroke="none">property.test(value)</text>
+    <text x="294" y="122" font-size="11" stroke="none">true | false | throws</text>
+    <text x="284" y="152" font-size="11" stroke="none">true: next case</text>
+    <text x="284" y="170" font-size="11" stroke="none">false or RuntimeException:</text>
+    <text x="284" y="186" font-size="11" stroke="none">record reason, start shrinking</text>
+    <text x="284" y="212" font-size="11" stroke="none">an Error is not caught:</text>
+    <text x="284" y="228" font-size="11" stroke="none">it escapes unshrunk</text>
+
+    <rect x="510" y="56" width="200" height="190" rx="6" fill="#f0f0f0"/>
+    <text x="524" y="80" font-size="13" font-weight="bold" stroke="none">3. Shrink (greedy)</text>
+    <rect x="524" y="94" width="172" height="40" rx="4" fill="#ffffff"/>
+    <text x="534" y="110" font-size="11" stroke="none">456298535 : [31,30,25,22,</text>
+    <text x="534" y="125" font-size="11" stroke="none">41,59,99]  fails</text>
+    <line x1="610" y1="134" x2="610" y2="150" marker-end="url(#a)"/>
+    <rect x="524" y="152" width="172" height="28" rx="4" fill="#ffffff"/>
+    <text x="534" y="170" font-size="11" stroke="none">keep first still-failing one</text>
+    <line x1="610" y1="180" x2="610" y2="194" marker-end="url(#a)"/>
+    <rect x="524" y="196" width="172" height="40" rx="4" fill="#d9d9d9"/>
+    <text x="534" y="212" font-size="11" stroke="none">total 1 : [1,1]   fails</text>
+    <text x="534" y="228" font-size="11" stroke="none">44 steps, no candidate fails</text>
+
+    <rect x="750" y="56" width="180" height="190" rx="6" fill="#f0f0f0"/>
+    <text x="764" y="80" font-size="13" font-weight="bold" stroke="none">4. Report</text>
+    <text x="764" y="104" font-size="11" stroke="none">Failure(caseIndex,</text>
+    <text x="764" y="120" font-size="11" stroke="none">  caseSeed, original,</text>
+    <text x="764" y="136" font-size="11" stroke="none">  shrunk, shrinkSteps,</text>
+    <text x="764" y="152" font-size="11" stroke="none">  reason)</text>
+    <text x="764" y="182" font-size="11" stroke="none">Result has runs and a</text>
+    <text x="764" y="198" font-size="11" stroke="none">nullable failure. No</text>
+    <text x="764" y="214" font-size="11" stroke="none">"proved" state exists.</text>
+
+    <line x1="230" y1="150" x2="268" y2="150" marker-end="url(#a)"/>
+    <line x1="470" y1="150" x2="508" y2="150" marker-end="url(#a)"/>
+    <line x1="710" y1="150" x2="748" y2="150" marker-end="url(#a)"/>
+
+    <rect x="30" y="276" width="440" height="230" rx="6" fill="#f0f0f0"/>
+    <text x="44" y="300" font-size="13" font-weight="bold" stroke="none">Replay: one case, no search</text>
+    <rect x="44" y="314" width="412" height="36" rx="4" fill="#ffffff"/>
+    <text x="54" y="330" font-size="12" stroke="none">generateCase(failure.caseSeed(), generator)</text>
+    <text x="54" y="344" font-size="11" stroke="none">same seed, same program: identical sequence</text>
+    <text x="44" y="378" font-size="12" stroke="none">Why a per-case seed, not one shared stream:</text>
+    <text x="44" y="398" font-size="11" stroke="none">case 4,000 would need cases 0 to 3,999 replayed first.</text>
+    <text x="44" y="424" font-size="12" stroke="none">Same run seed, same suite, same failure:</text>
+    <text x="44" y="444" font-size="11" stroke="none">a second check() returned an equal Failure.</text>
+    <text x="44" y="474" font-size="11" font-style="italic" stroke="none">Shrinking is capped at 10,000 steps and can stop at a</text>
+    <text x="44" y="490" font-size="11" font-style="italic" stroke="none">local minimum.</text>
+
+    <rect x="510" y="276" width="420" height="230" rx="6" fill="#d9d9d9"/>
+    <text x="524" y="300" font-size="13" font-weight="bold" stroke="none">What 5,000 passing cases mean</text>
+    <rect x="524" y="314" width="392" height="64" rx="4" fill="#ffffff"/>
+    <text x="534" y="336" font-size="12" font-weight="bold" stroke="none">No counterexample was found</text>
+    <text x="534" y="354" font-size="12" stroke="none">in those cases, from that generator, at that seed.</text>
+    <text x="534" y="370" font-size="11" stroke="none">It is evidence about the generated region.</text>
+    <text x="524" y="402" font-size="12" stroke="none">Not covered by a pass:</text>
+    <text x="524" y="422" font-size="11" stroke="none">inputs the generator never produces</text>
+    <text x="524" y="440" font-size="11" stroke="none">(Money range stops short of Long.MIN_VALUE)</text>
+    <text x="524" y="458" font-size="11" stroke="none">rare conditions needing a biased generator</text>
+    <text x="524" y="484" font-size="11" font-style="italic" stroke="none">Check that the property can fail: mutate the code.</text>
+  </g>
+</svg>

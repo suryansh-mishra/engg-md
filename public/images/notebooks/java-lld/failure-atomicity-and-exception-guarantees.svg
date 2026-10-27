@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">One injected failure, three transfer designs</title>
+  <desc id="d">Three rows show a 30 unit transfer from alice to bob with a failure after the debit. In-place mutation ends with alice 70, bob 50 and total 120. Copy then commit discards the private copy and keeps alice 100, bob 50, total 150. Per-account locks let an observer read total 120 between the debit and the credit, then 150 after resuming.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Transfer 30 units; the failure lands after the debit</text>
+    <g font-size="12" stroke="none">
+      <text x="30" y="68" font-size="14" font-weight="bold">1. Mutate in place (no guarantee)</text>
+      <rect x="30" y="78" width="200" height="60" fill="#f0f0f0"/><text x="130" y="102" text-anchor="middle">alice 100, bob 50</text><text x="130" y="122" text-anchor="middle">total 150</text>
+      <rect x="300" y="78" width="200" height="60" fill="#f0f0f0"/><text x="400" y="102" text-anchor="middle">debit applied in place</text><text x="400" y="122" text-anchor="middle">alice 70, bob 50</text>
+      <rect x="570" y="78" width="170" height="60" fill="#d9d9d9"/><text x="655" y="102" text-anchor="middle" font-weight="bold">exception thrown</text><text x="655" y="122" text-anchor="middle">credit never runs</text>
+      <rect x="780" y="78" width="150" height="60" fill="#ffffff"/><text x="855" y="102" text-anchor="middle" font-weight="bold">total 120</text><text x="855" y="122" text-anchor="middle">30 units lost</text>
+    </g>
+    <line x1="230" y1="108" x2="298" y2="108" marker-end="url(#a)"/><line x1="500" y1="108" x2="568" y2="108" marker-end="url(#a)"/><line x1="740" y1="108" x2="778" y2="108" marker-end="url(#a)"/>
+    <g font-size="12" stroke="none">
+      <text x="30" y="188" font-size="14" font-weight="bold">2. Copy then commit (strong guarantee)</text>
+      <rect x="30" y="198" width="200" height="60" fill="#f0f0f0"/><text x="130" y="222" text-anchor="middle">published: 100 / 50</text><text x="130" y="242" text-anchor="middle">total 150</text>
+      <rect x="300" y="198" width="200" height="60" fill="#f0f0f0"/><text x="400" y="222" text-anchor="middle">private copy edited</text><text x="400" y="242" text-anchor="middle">copy: 70 / 50</text>
+      <rect x="570" y="198" width="170" height="60" fill="#d9d9d9"/><text x="655" y="222" text-anchor="middle" font-weight="bold">exception thrown</text><text x="655" y="242" text-anchor="middle">copy discarded</text>
+      <rect x="780" y="198" width="150" height="60" fill="#ffffff"/><text x="855" y="222" text-anchor="middle" font-weight="bold">total 150</text><text x="855" y="242" text-anchor="middle">state unchanged</text>
+    </g>
+    <line x1="230" y1="228" x2="298" y2="228" marker-end="url(#a)"/><line x1="500" y1="228" x2="568" y2="228" marker-end="url(#a)"/><line x1="740" y1="228" x2="778" y2="228" marker-end="url(#a)"/>
+    <g font-size="12" stroke="none">
+      <text x="30" y="308" font-size="14" font-weight="bold">3. Per-account locks (race-free, not atomic)</text>
+      <rect x="30" y="318" width="200" height="60" fill="#f0f0f0"/><text x="130" y="342" text-anchor="middle">lock alice, debit, unlock</text><text x="130" y="362" text-anchor="middle">alice 70</text>
+      <rect x="300" y="318" width="200" height="60" fill="#d9d9d9"/><text x="400" y="342" text-anchor="middle" font-weight="bold">observer reads total</text><text x="400" y="362" text-anchor="middle">70 + 50 = 120 in flight</text>
+      <rect x="570" y="318" width="170" height="60" fill="#f0f0f0"/><text x="655" y="342" text-anchor="middle">lock bob, credit, unlock</text><text x="655" y="362" text-anchor="middle">bob 80</text>
+      <rect x="780" y="318" width="150" height="60" fill="#ffffff"/><text x="855" y="342" text-anchor="middle" font-weight="bold">total 150 later</text><text x="855" y="362" text-anchor="middle">middle was visible</text>
+    </g>
+    <line x1="230" y1="348" x2="298" y2="348" marker-end="url(#a)"/><line x1="500" y1="348" x2="568" y2="348" marker-end="url(#a)"/><line x1="740" y1="348" x2="778" y2="348" marker-end="url(#a)"/>
+    <line x1="30" y1="405" x2="930" y2="405" stroke="#dddddd"/>
+    <g font-size="12" stroke="none">
+      <text x="30" y="430" font-size="14" font-weight="bold">Which property comes from where</text>
+      <text x="30" y="456">Failure atomicity: validate first, mutate a copy, publish with one assignment.</text>
+      <text x="30" y="478">Isolation from other threads: one monitor held from validation until the assignment.</text>
+      <text x="30" y="500">Two separate critical sections give neither, even though each one is data-race-free.</text>
+      <text x="30" y="522">Basic guarantee: invariants hold, state may differ. Strong: state is exactly the original.</text>
+    </g>
+  </g>
+</svg>

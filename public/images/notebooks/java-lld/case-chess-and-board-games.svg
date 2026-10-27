@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Chess: from pseudo-legal moves to legal moves and game status</title>
+  <desc id="d">Top: the move pipeline. The generator produces pseudo-legal moves that never capture a king; each candidate is applied to the board, the mover's own king is tested for attack, and the move is undone; surviving moves are the legal moves. Bottom left: status derived from legal-move count and check, giving ONGOING, CHECK, CHECKMATE or STALEMATE. Bottom right: a small board where a pinned knight has pseudo-legal moves that are all illegal, and a list of what is implemented and what is a stated extension.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Legal means: after the move, my own king is not attacked</text>
+
+    <rect x="20" y="52" width="200" height="86" rx="8" fill="#ffffff"/>
+    <text x="120" y="76" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">MoveGenerator</text>
+    <text x="120" y="94" text-anchor="middle" font-size="11" stroke="none">pseudoLegal(board, side)</text>
+    <text x="120" y="110" text-anchor="middle" font-size="10" stroke="none">piece geometry, blockers,</text>
+    <text x="120" y="124" text-anchor="middle" font-size="10" stroke="none">captures never take a king</text>
+    <rect x="270" y="52" width="200" height="86" rx="8" fill="#f0f0f0"/>
+    <text x="370" y="76" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">apply(move)</text>
+    <text x="370" y="94" text-anchor="middle" font-size="11" stroke="none">board changes, UndoRecord</text>
+    <text x="370" y="110" text-anchor="middle" font-size="10" stroke="none">keeps move, mover, captured,</text>
+    <text x="370" y="124" text-anchor="middle" font-size="10" stroke="none">so promotion is undoable</text>
+    <rect x="520" y="52" width="200" height="86" rx="8" fill="#dddddd"/>
+    <text x="620" y="76" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">isAttacked(own king)</text>
+    <text x="620" y="94" text-anchor="middle" font-size="11" stroke="none">pawn, knight, king, rays</text>
+    <text x="620" y="110" text-anchor="middle" font-size="10" stroke="none">separate from generation, so a</text>
+    <text x="620" y="124" text-anchor="middle" font-size="10" stroke="none">king can be attacked, never taken</text>
+    <rect x="770" y="52" width="170" height="86" rx="8" fill="#ffffff"/>
+    <text x="855" y="76" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">revert(record)</text>
+    <text x="855" y="94" text-anchor="middle" font-size="11" stroke="none">board restored exactly</text>
+    <text x="855" y="110" text-anchor="middle" font-size="10" stroke="none">keep the move only if the</text>
+    <text x="855" y="124" text-anchor="middle" font-size="10" stroke="none">king was safe</text>
+    <line x1="220" y1="95" x2="270" y2="95" marker-end="url(#a)"/>
+    <line x1="470" y1="95" x2="520" y2="95" marker-end="url(#a)"/>
+    <line x1="720" y1="95" x2="770" y2="95" marker-end="url(#a)"/>
+    <text x="20" y="162" font-size="11" stroke="none">The same loop answers three questions: which moves are legal, whether a proposed move is legal, and whether the side to move has any move at all.</text>
+
+    <text x="20" y="200" font-size="13" stroke="none" font-weight="bold">status() is derived, never stored</text>
+    <rect x="20" y="212" width="430" height="130" rx="6" fill="#f0f0f0"/>
+    <text x="36" y="236" font-size="12" stroke="none">legal moves exist, king not attacked</text>
+    <text x="330" y="236" font-size="12" stroke="none" font-weight="bold">ONGOING</text>
+    <text x="36" y="262" font-size="12" stroke="none">legal moves exist, king attacked</text>
+    <text x="330" y="262" font-size="12" stroke="none" font-weight="bold">CHECK</text>
+    <text x="36" y="288" font-size="12" stroke="none">no legal move, king attacked</text>
+    <text x="330" y="288" font-size="12" stroke="none" font-weight="bold">CHECKMATE</text>
+    <text x="36" y="314" font-size="12" stroke="none">no legal move, king not attacked</text>
+    <text x="330" y="314" font-size="12" stroke="none" font-weight="bold">STALEMATE</text>
+    <text x="36" y="334" font-size="10" stroke="none">winner() exists only after checkmate; moves after the end are refused.</text>
+
+    <text x="20" y="372" font-size="13" stroke="none" font-weight="bold">Refusal order for play(move)</text>
+    <text x="20" y="392" font-size="11" stroke="none">1 GAME_OVER   2 EMPTY_SQUARE   3 NOT_YOUR_PIECE</text>
+    <text x="20" y="410" font-size="11" stroke="none">4 ILLEGAL_GEOMETRY   5 KING_LEFT_IN_CHECK</text>
+    <text x="20" y="430" font-size="11" stroke="none">A refused move changes nothing, so a caller can retry.</text>
+    <text x="20" y="460" font-size="12" stroke="none" font-weight="bold">Bounded on purpose</text>
+    <text x="20" y="478" font-size="11" stroke="none">Implemented: moves, captures, check, checkmate, stalemate, undo,</text>
+    <text x="20" y="494" font-size="11" stroke="none">auto-queen promotion, shared game under one lock.</text>
+    <text x="20" y="512" font-size="11" stroke="none">Stated extensions: castling, en passant, underpromotion, draws.</text>
+
+    <text x="490" y="200" font-size="13" stroke="none" font-weight="bold">A pin: pseudo-legal is not legal</text>
+    <g stroke-width="1">
+      <rect x="490" y="212" width="40" height="40" fill="#ffffff"/><rect x="530" y="212" width="40" height="40" fill="#dddddd"/><rect x="570" y="212" width="40" height="40" fill="#ffffff"/><rect x="610" y="212" width="40" height="40" fill="#dddddd"/>
+      <rect x="490" y="252" width="40" height="40" fill="#dddddd"/><rect x="530" y="252" width="40" height="40" fill="#ffffff"/><rect x="570" y="252" width="40" height="40" fill="#dddddd"/><rect x="610" y="252" width="40" height="40" fill="#ffffff"/>
+      <rect x="490" y="292" width="40" height="40" fill="#ffffff"/><rect x="530" y="292" width="40" height="40" fill="#dddddd"/><rect x="570" y="292" width="40" height="40" fill="#ffffff"/><rect x="610" y="292" width="40" height="40" fill="#dddddd"/>
+    </g>
+    <text x="510" y="240" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">b</text>
+    <text x="550" y="280" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">N</text>
+    <text x="590" y="320" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">K</text>
+    <text x="670" y="236" font-size="11" stroke="none">Black bishop (b), white knight</text>
+    <text x="670" y="252" font-size="11" stroke="none">(N), white king (K) on one</text>
+    <text x="670" y="268" font-size="11" stroke="none">diagonal. The knight is pinned:</text>
+    <text x="670" y="284" font-size="11" stroke="none">any jump uncovers the king,</text>
+    <text x="670" y="300" font-size="11" stroke="none">so every one is refused as</text>
+    <text x="670" y="316" font-size="11" stroke="none">KING_LEFT_IN_CHECK.</text>
+    <text x="490" y="356" font-size="11" stroke="none">Generation alone would list the knight's jumps.</text>
+    <text x="490" y="372" font-size="11" stroke="none">Only the apply, test, revert loop removes them.</text>
+
+    <rect x="490" y="396" width="450" height="124" rx="6" fill="#ffffff"/>
+    <text x="500" y="416" font-size="12" stroke="none" font-weight="bold">Oracle: perft counts of legal move paths</text>
+    <text x="500" y="436" font-size="11" stroke="none">start position, depth 1 to 4: 20, 400, 8,902, 197,281</text>
+    <text x="500" y="454" font-size="11" stroke="none">depth 3: 34 captures, 12 checks, 0 mates</text>
+    <text x="500" y="472" font-size="11" stroke="none">depth 4: 1,576 captures, 469 checks, 8 mates</text>
+    <text x="500" y="494" font-size="10" stroke="none">Only depths with no castling, en passant or promotion are used,</text>
+    <text x="500" y="508" font-size="10" stroke="none">so the bounded rules can be checked against published numbers.</text>
+  </g>
+</svg>

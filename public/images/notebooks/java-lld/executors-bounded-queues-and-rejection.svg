@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Thread pool admission order, four rejection policies, two-phase shutdown</title>
+  <desc id="d">Left: the four admission steps of a thread pool in order: start a thread below core size, enqueue, start another thread only if the queue is full and the pool is below max, otherwise reject. Middle: a saturated pool of one thread and one queue slot and what each rejection policy does with the overflow task. Right: orderly shutdown, awaitTermination, forced shutdownNow, and a second wait, followed by notes on unstarted tasks and the unbounded queue behind a fixed thread pool.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">A pool has three limits; "full" needs an answer</text>
+
+    <rect x="20" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="34" y="76">1. Admission order</text></g>
+    <rect x="40" y="94" width="260" height="42" fill="#f0f0f0"/>
+    <rect x="40" y="170" width="260" height="42" fill="#f0f0f0"/>
+    <rect x="40" y="246" width="260" height="42" fill="#f0f0f0"/>
+    <rect x="40" y="322" width="260" height="42" fill="#d9d9d9"/>
+    <line x1="170" y1="136" x2="170" y2="168" marker-end="url(#a)"/>
+    <line x1="170" y1="212" x2="170" y2="244" marker-end="url(#a)"/>
+    <line x1="170" y1="288" x2="170" y2="320" marker-end="url(#a)"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="170" y="112">fewer than core threads?</text>
+      <text x="170" y="128">start a thread for this task</text>
+      <text x="170" y="188">else: queue accepts it?</text>
+      <text x="170" y="204">wait in the queue</text>
+      <text x="170" y="264">queue full and below max?</text>
+      <text x="170" y="280">start a thread for this task</text>
+      <text x="170" y="340">else: saturated</text>
+      <text x="170" y="356">hand to the rejection handler</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="40" y="398" font-weight="bold">Unbounded queue</text>
+      <text x="40" y="416">Step 3 never runs, so max has</text>
+      <text x="40" y="432">no effect.</text>
+      <text x="40" y="460" font-weight="bold">Test: core 1, max 2, queue 1</text>
+      <text x="40" y="478">pool size 1, 1, then 2, then reject</text>
+      <text x="40" y="496">after the queue filled.</text>
+    </g>
+
+    <rect x="330" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="344" y="76">2. Saturated: 1 thread, 1 slot</text></g>
+    <rect x="350" y="96" width="70" height="30" fill="#d9d9d9"/>
+    <rect x="440" y="96" width="70" height="30" fill="#f0f0f0"/>
+    <rect x="530" y="96" width="80" height="30" fill="#ffffff"/>
+    <line x1="510" y1="111" x2="526" y2="111" marker-end="url(#a)" stroke-dasharray="4 3"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="385" y="115">running</text>
+      <text x="475" y="115">queued</text>
+      <text x="570" y="115">overflow</text>
+    </g>
+    <g font-size="10" stroke="none"><text x="350" y="146">Latch holds the running task; no sleeps.</text></g>
+
+    <rect x="350" y="164" width="260" height="56" fill="#f0f0f0"/>
+    <rect x="350" y="232" width="260" height="56" fill="#ffffff"/>
+    <rect x="350" y="300" width="260" height="56" fill="#f0f0f0"/>
+    <rect x="350" y="368" width="260" height="56" fill="#ffffff"/>
+    <g font-size="11" stroke="none">
+      <text x="360" y="184" font-weight="bold">AbortPolicy</text>
+      <text x="360" y="202">throws to the submitter; count it</text>
+      <text x="360" y="252" font-weight="bold">CallerRunsPolicy</text>
+      <text x="360" y="270">submitter runs it: slows the producer</text>
+      <text x="360" y="320" font-weight="bold">DiscardPolicy</text>
+      <text x="360" y="338">dropped silently, no signal</text>
+      <text x="360" y="388" font-weight="bold">DiscardOldestPolicy</text>
+      <text x="360" y="406">queued task dropped, new one kept</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="344" y="450" font-weight="bold">Default to abort plus a counter.</text>
+      <text x="344" y="468">The count is the overload signal.</text>
+      <text x="344" y="494">Discarding loses work unannounced.</text>
+    </g>
+
+    <rect x="640" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="654" y="76">3. Shutdown, two phases</text></g>
+    <rect x="660" y="94" width="260" height="34" fill="#f0f0f0"/>
+    <rect x="660" y="152" width="260" height="34" fill="#f0f0f0"/>
+    <rect x="660" y="210" width="260" height="34" fill="#d9d9d9"/>
+    <rect x="660" y="268" width="260" height="34" fill="#d9d9d9"/>
+    <line x1="790" y1="128" x2="790" y2="150" marker-end="url(#a)"/>
+    <line x1="790" y1="186" x2="790" y2="208" marker-end="url(#a)"/>
+    <line x1="790" y1="244" x2="790" y2="266" marker-end="url(#a)"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="790" y="116">shutdown(): drain the queue</text>
+      <text x="790" y="174">awaitTermination(timeout)</text>
+      <text x="790" y="232">timed out: shutdownNow()</text>
+      <text x="790" y="290">awaitTermination again</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="660" y="334" font-weight="bold">shutdownNow</text>
+      <text x="660" y="352">interrupts workers, best effort,</text>
+      <text x="660" y="370">and returns the unstarted tasks.</text>
+      <text x="660" y="398" font-weight="bold">If the waiter is interrupted</text>
+      <text x="660" y="416">cancel again, restore the flag.</text>
+      <text x="660" y="444" font-weight="bold">Hidden queue</text>
+      <text x="660" y="462">newFixedThreadPool: threads bounded,</text>
+      <text x="660" y="480">backlog unbounded.</text>
+      <text x="660" y="504">Cancelled scheduled tasks stay queued.</text>
+    </g>
+  </g>
+</svg>

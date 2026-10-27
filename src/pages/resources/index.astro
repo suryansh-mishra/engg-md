@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { knowledgeGraph } from '../../data/knowledge-graph';
-import { curatedPlaylists, curatedReferences, resourceTracks, resourcesVerifiedOn } from '../../data/curated-resources';
+import { curatedPlaylists, curatedReferences, resourceTracks, resourcesVerifiedOn, javaResourcesVerifiedOn } from '../../data/curated-resources';
 const titles = new Map(knowledgeGraph.nodes.map((node) => [node.url, node.title]));
 const videoCount = curatedPlaylists.reduce((count, playlist) => count + playlist.videos.length, 0);
 ---
@@ -12,7 +12,7 @@ const videoCount = curatedPlaylists.reduce((count, playlist) => count + playlist
       <p class="eyebrow">WATCH / READ / CONNECT</p>
       <h1>A few good sources<span class="accent-text">.</span></h1>
       <p class="intro-copy">Full courses when you need depth. Selected videos when you need a particular mechanism. Follow the lesson links to connect them to your notebook.</p>
-      <div class="resource-stats"><span>{curatedPlaylists.length} playlists</span><span>{videoCount} selected videos</span><span>{curatedReferences.length} articles & repositories</span></div>
+      <div class="resource-stats"><span>{curatedPlaylists.length} playlists</span><span>{videoCount} selected videos</span><span>{curatedReferences.length} reading resources</span></div>
     </header>
     <nav class="resource-tracks" aria-label="Resource tracks">
       {resourceTracks.map((track) => <a class="personal-button" href={`#${track.id}`}>{track.title} <span aria-hidden="true">↓</span></a>)}
@@ -25,10 +25,10 @@ const videoCount = curatedPlaylists.reduce((count, playlist) => count + playlist
             <header><p class="eyebrow">YOUTUBE PLAYLIST / {playlist.channel}</p><h3><a href={playlist.url}>{playlist.title} <span aria-hidden="true">↗</span></a></h3><p>{playlist.summary}</p></header>
             <div class="resource-lessons" aria-label="Related notebook lessons">{playlist.lessonPaths.map((path) => <a href={path}>{titles.get(path)} →</a>)}</div>
             <div class="playlist-actions"><a class="button button-primary" href={playlist.url}>Open playlist <span aria-hidden="true">↗</span></a><a class="text-link" href={playlist.verificationUrl}>Course / publisher source ↗</a></div>
-            <details class="selected-videos" open>
+            {playlist.videos.length > 0 && <details class="selected-videos" open>
               <summary>{playlist.videos.length} selected videos</summary>
               <ol>{playlist.videos.map((video) => <li><h4><a href={video.url}>{video.title} <span aria-hidden="true">↗</span></a></h4><p>{video.summary}</p><div class="resource-lessons">{video.lessonPaths.map((path) => <a href={path}>{titles.get(path)} →</a>)}</div></li>)}</ol>
-            </details>
+            </details>}
           </article>
         ))}
         <div class="resource-references">
@@ -38,7 +38,7 @@ const videoCount = curatedPlaylists.reduce((count, playlist) => count + playlist
         </div>
       </section>
     ))}
-    <p class="resource-verification">Links and titles checked <time datetime={resourcesVerifiedOn}>{resourcesVerifiedOn}</time>. Video summaries describe topics from titles and publisher/course indexes; they are not viewing notes or transcripts. Selected videos are not a complete playlist index. Community notes are reading pointers, not authoritative references.</p>
+    <p class="resource-verification">Original collection links and titles checked <time datetime={resourcesVerifiedOn}>{resourcesVerifiedOn}</time>; Java resources checked <time datetime={javaResourcesVerifiedOn}>{javaResourcesVerifiedOn}</time>. Video summaries describe topics from titles and publisher/course indexes; they are not viewing notes or transcripts. Selected videos are not a complete playlist index. Community notes and tutorials are supplementary, not authoritative specifications. External course accounts, paid extras, and exercise platforms are controlled by their publishers; no paid subscription is required for this notebook.</p>
   </div>
 </Layout>
 <style>

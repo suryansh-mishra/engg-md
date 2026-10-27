@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">CompletableFuture stage graph, failure wrapping, timeout versus work</title>
+  <desc id="d">Left: a price stage and a stock stage run on a named executor and join in a combine stage that yields a receipt. Middle: a thrown OutOfStockException becomes a CompletionException; join throws it directly, get wraps it in an ExecutionException, and handle unwraps it into a REJECTED receipt. Right: two timelines; the future ends with TimeoutException at the deadline while the work lane keeps running until its latch is released.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Stages are code that runs later, somewhere</text>
+
+    <rect x="20" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="34" y="76">1. Stage graph on one executor</text></g>
+    <rect x="36" y="92" width="268" height="150" fill="#ffffff" stroke-dasharray="5 4"/>
+    <g font-size="10" stroke="none"><text x="44" y="108">executor: named pool, orders-1 to orders-4</text></g>
+    <rect x="50" y="120" width="110" height="46" fill="#f0f0f0"/>
+    <rect x="50" y="180" width="110" height="46" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="105" y="140">supplyAsync</text><text x="105" y="156">unit price</text>
+      <text x="105" y="200">supplyAsync</text><text x="105" y="216">reserve stock</text>
+    </g>
+    <line x1="160" y1="143" x2="204" y2="168" marker-end="url(#a)"/>
+    <line x1="160" y1="203" x2="204" y2="180" marker-end="url(#a)"/>
+    <rect x="206" y="148" width="86" height="46" fill="#d9d9d9"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="249" y="168">thenCombine</text><text x="249" y="184">Receipt</text></g>
+    <g font-size="11" stroke="none">
+      <text x="40" y="272" font-weight="bold">Who runs the combine?</text>
+      <text x="40" y="290">A non-async stage may run on the thread</text>
+      <text x="40" y="308">that completes the last input, or on the</text>
+      <text x="40" y="326">caller of a completion method.</text>
+      <text x="40" y="358" font-weight="bold">Default *Async executor</text>
+      <text x="40" y="376">The JVM-wide common pool. Name your own.</text>
+      <text x="40" y="408" font-weight="bold">Test: wait for the slower leg</text>
+      <text x="40" y="426">A latch holds stock; isDone() stays false;</text>
+      <text x="40" y="444">release it, then check the total.</text>
+      <text x="40" y="462">RepeatedTest(50) in one Maven run.</text>
+      <text x="40" y="490">Equal to the blocking version, 4 inputs.</text>
+    </g>
+
+    <rect x="330" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="344" y="76">2. One failure, three wrappers</text></g>
+    <rect x="350" y="94" width="260" height="34" fill="#f0f0f0"/>
+    <rect x="350" y="152" width="260" height="34" fill="#d9d9d9"/>
+    <line x1="480" y1="128" x2="480" y2="150" marker-end="url(#a)"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="480" y="116">combine throws OutOfStockException</text>
+      <text x="480" y="174">dependent stage: CompletionException</text>
+    </g>
+    <line x1="400" y1="186" x2="400" y2="226" marker-end="url(#a)"/>
+    <line x1="480" y1="186" x2="480" y2="226" marker-end="url(#a)"/>
+    <line x1="560" y1="186" x2="560" y2="226" marker-end="url(#a)"/>
+    <rect x="350" y="228" width="76" height="62" fill="#ffffff"/>
+    <rect x="442" y="228" width="76" height="62" fill="#ffffff"/>
+    <rect x="534" y="228" width="76" height="62" fill="#ffffff"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="388" y="250" font-weight="bold">join()</text><text x="388" y="268">throws</text><text x="388" y="282">Completion</text>
+      <text x="480" y="250" font-weight="bold">get()</text><text x="480" y="268">throws</text><text x="480" y="282">Execution</text>
+      <text x="572" y="250" font-weight="bold">handle</text><text x="572" y="268">sees the</text><text x="572" y="282">wrapper</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="350" y="322" font-weight="bold">At the edge</text>
+      <text x="350" y="340">unwrap() peels both wrappers, then the</text>
+      <text x="350" y="358">receipt reads REJECTED plus the message.</text>
+      <text x="350" y="390" font-weight="bold">Two failing inputs</text>
+      <text x="350" y="408">The reported cause may be either one;</text>
+      <text x="350" y="426">do not assert which.</text>
+      <text x="350" y="458" font-weight="bold">Both failure sources tested</text>
+      <text x="350" y="476">A stock refusal and a pricing service</text>
+      <text x="350" y="494">that throws.</text>
+    </g>
+
+    <rect x="640" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="654" y="76">3. The future ends, the work runs</text></g>
+    <g font-size="11" stroke="none"><text x="660" y="108" font-weight="bold">Timeline, left to right</text></g>
+    <g font-size="11" stroke="none"><text x="660" y="140">future</text></g>
+    <rect x="714" y="126" width="80" height="20" fill="#d9d9d9"/>
+    <line x1="794" y1="116" x2="794" y2="156" stroke-dasharray="4 3"/>
+    <g font-size="10" stroke="none"><text x="800" y="140">TimeoutException</text></g>
+    <g font-size="11" stroke="none"><text x="660" y="192">work</text></g>
+    <rect x="714" y="178" width="190" height="20" fill="#f0f0f0"/>
+    <g font-size="10" stroke="none"><text x="714" y="216">still running after the deadline,</text><text x="714" y="230">ends when the test releases its latch</text></g>
+    <g font-size="11" stroke="none">
+      <text x="660" y="272" font-weight="bold">orTimeout</text>
+      <text x="660" y="290">Completes the future with a timeout.</text>
+      <text x="660" y="308">One daemon thread fires timers; it</text>
+      <text x="660" y="326">does not run or stop your work.</text>
+      <text x="660" y="358" font-weight="bold">cancel(true)</text>
+      <text x="660" y="376">CancellationException, no interrupt:</text>
+      <text x="660" y="394">mayInterruptIfRunning has no effect.</text>
+      <text x="660" y="426" font-weight="bold">To stop the work</text>
+      <text x="660" y="444">Give it a cooperative flag or run it</text>
+      <text x="660" y="462">with submit so the pool can interrupt.</text>
+      <text x="660" y="490">Tests assert the call outlives the deadline.</text>
+    </g>
+  </g>
+</svg>

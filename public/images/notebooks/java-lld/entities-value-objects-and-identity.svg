@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Entity identity versus value equality</title>
+  <desc id="d">Left: a Customer entity keeps identity c-1 while name and address change. Right: an Address value is replaced by a new value when a component changes. Bottom: a HashSet bucket diagram showing a name-keyed object lost after rename.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="34" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Same thing, or same data?</text>
+    <rect x="30" y="60" width="440" height="210" rx="8" fill="#f0f0f0"/>
+    <text x="250" y="88" text-anchor="middle" font-size="16" stroke="none" font-weight="bold">Entity: Customer (equal by id)</text>
+    <rect x="50" y="105" width="180" height="70" fill="#ffffff"/>
+    <text x="140" y="130" text-anchor="middle" font-size="13" stroke="none">id = c-1 (final)</text>
+    <text x="140" y="150" text-anchor="middle" font-size="13" stroke="none">name = Asha</text>
+    <text x="140" y="168" text-anchor="middle" font-size="13" stroke="none">address = A1</text>
+    <rect x="270" y="105" width="180" height="70" fill="#ffffff"/>
+    <text x="360" y="130" text-anchor="middle" font-size="13" stroke="none">id = c-1 (final)</text>
+    <text x="360" y="150" text-anchor="middle" font-size="13" stroke="none">name = Asha K</text>
+    <text x="360" y="168" text-anchor="middle" font-size="13" stroke="none">address = A2</text>
+    <line x1="230" y1="140" x2="268" y2="140" marker-end="url(#a)"/>
+    <text x="250" y="200" text-anchor="middle" font-size="13" stroke="none">rename() and moveTo() mutate attributes</text>
+    <text x="250" y="225" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">equals: true   hashCode: unchanged</text>
+    <text x="250" y="250" text-anchor="middle" font-size="12" stroke="none">hash comes from the immutable CustomerId</text>
+    <rect x="490" y="60" width="440" height="210" rx="8" fill="#ffffff"/>
+    <text x="710" y="88" text-anchor="middle" font-size="16" stroke="none" font-weight="bold">Value: Address record (equal by components)</text>
+    <rect x="510" y="105" width="180" height="70" fill="#f0f0f0"/>
+    <text x="600" y="130" text-anchor="middle" font-size="13" stroke="none">1 High St, Leeds</text>
+    <text x="600" y="150" text-anchor="middle" font-size="13" stroke="none">"ls1 4ab" -&gt; LS14AB</text>
+    <rect x="730" y="105" width="180" height="70" fill="#f0f0f0"/>
+    <text x="820" y="130" text-anchor="middle" font-size="13" stroke="none">1 High St, Leeds</text>
+    <text x="820" y="150" text-anchor="middle" font-size="13" stroke="none">"LS1 4AB" -&gt; LS14AB</text>
+    <text x="710" y="140" text-anchor="middle" font-size="22" stroke="none">=</text>
+    <text x="710" y="200" text-anchor="middle" font-size="13" stroke="none">normalized in the compact constructor</text>
+    <text x="710" y="225" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">change = a new Address, never a mutation</text>
+    <text x="710" y="250" text-anchor="middle" font-size="12" stroke="none">immutable, so safe to share (no aliasing bug)</text>
+    <text x="480" y="305" text-anchor="middle" font-size="16" stroke="none" font-weight="bold">Failure: equals over a mutable field (NameKeyedCustomer in a HashSet)</text>
+    <g font-size="13" stroke="none">
+      <rect x="40" y="325" width="270" height="130" rx="6" fill="#f0f0f0"/>
+      <text x="55" y="348" font-weight="bold">1. add(customer)</text>
+      <text x="55" y="370">hash("Asha") = 7 -&gt; bucket 7</text>
+      <rect x="60" y="385" width="140" height="28" fill="#ffffff"/>
+      <text x="70" y="404">bucket 7: customer</text>
+      <text x="55" y="440">set.size() = 1</text>
+      <line x1="310" y1="390" x2="350" y2="390" marker-end="url(#a)"/>
+      <rect x="350" y="325" width="270" height="130" rx="6" fill="#f0f0f0"/>
+      <text x="365" y="348" font-weight="bold">2. customer.rename("Asha K")</text>
+      <text x="365" y="370">same object, hash("Asha K") = 2</text>
+      <rect x="370" y="385" width="140" height="28" fill="#ffffff"/>
+      <text x="380" y="404">bucket 7: customer</text>
+      <text x="365" y="440">set not told; entry stays in 7</text>
+      <line x1="620" y1="390" x2="660" y2="390" marker-end="url(#a)"/>
+      <rect x="660" y="325" width="270" height="130" rx="6" fill="#d9d9d9"/>
+      <text x="675" y="348" font-weight="bold">3. set.contains(customer)</text>
+      <text x="675" y="370">looks in bucket 2: empty</text>
+      <text x="675" y="395" font-weight="bold">returns false (same reference)</text>
+      <text x="675" y="420">size() still 1; no exception</text>
+    </g>
+    <text x="480" y="495" text-anchor="middle" font-size="14" stroke="none">Fix: hash and equals use only the immutable id</text>
+  </g>
+</svg>

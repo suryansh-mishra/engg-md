@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Access order, iteration and fail-fast iterators</title>
+  <desc id="d">An LRU cache of capacity two evicts the least recently used entry after a get refreshes another; a get inside a loop over the same access-ordered map throws ConcurrentModificationException; removing the second-to-last list element ends the loop silently; Iterator.remove and removeIf are the safe ways.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">A read that moves an entry is a write</text>
+
+    <rect x="40" y="62" width="880" height="200" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="56" y="86" font-size="14" font-weight="700">LRU cache, capacity 2, order: eldest on the left, newest on the right</text>
+    <g font-size="11" text-anchor="middle">
+      <text x="120" y="114" font-weight="700">put a, put b</text>
+      <rect x="64" y="124" width="52" height="34" fill="#ffffff" stroke="#333333"/><text x="90" y="146">a</text>
+      <rect x="118" y="124" width="52" height="34" fill="#ffffff" stroke="#333333"/><text x="144" y="146">b</text>
+      <line x1="184" y1="141" x2="226" y2="141" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+      <text x="340" y="114" font-weight="700">get a: a is now newest</text>
+      <rect x="260" y="124" width="52" height="34" fill="#ffffff" stroke="#333333"/><text x="286" y="146">b</text>
+      <rect x="314" y="124" width="52" height="34" fill="#dddddd" stroke="#333333" stroke-width="2"/><text x="340" y="146">a</text>
+      <line x1="398" y1="141" x2="440" y2="141" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+      <text x="580" y="114" font-weight="700">put c: size 3 is over 2</text>
+      <rect x="460" y="124" width="52" height="34" fill="#ffffff" stroke="#333333" stroke-dasharray="5 3"/><text x="486" y="146">b</text>
+      <rect x="514" y="124" width="52" height="34" fill="#ffffff" stroke="#333333"/><text x="540" y="146">a</text>
+      <rect x="568" y="124" width="52" height="34" fill="#dddddd" stroke="#333333" stroke-width="2"/><text x="594" y="146">c</text>
+      <line x1="640" y1="141" x2="682" y2="141" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+      <text x="800" y="114" font-weight="700">b evicted</text>
+      <rect x="740" y="124" width="52" height="34" fill="#ffffff" stroke="#333333"/><text x="766" y="146">a</text>
+      <rect x="794" y="124" width="52" height="34" fill="#ffffff" stroke="#333333"/><text x="820" y="146">c</text>
+    </g>
+    <text x="56" y="192" font-size="11">removeEldestEntry returns size() &gt; capacity after each put; put of an existing key moves it, no eviction.</text>
+    <text x="56" y="212" font-size="11">Accesses: put, get, getOrDefault, compute*, merge, putIfAbsent. View operations do not reorder.</text>
+    <text x="56" y="236" font-size="11" fill="#333333">Not thread-safe: even get changes the structure. Eviction runs after insertion, so size briefly exceeds capacity.</text>
+
+    <rect x="40" y="282" width="430" height="226" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="56" y="306" font-size="14" font-weight="700">Fail-fast, and its limits</text>
+    <rect x="56" y="320" width="398" height="50" fill="#ffffff" stroke="#333333"/>
+    <text x="68" y="340" font-size="11">for (k : cache.keySet()) cache.get(k);</text>
+    <text x="68" y="358" font-size="11" font-weight="700">ConcurrentModificationException</text>
+    <rect x="56" y="380" width="398" height="50" fill="#ffffff" stroke="#333333"/>
+    <text x="68" y="400" font-size="11">for (n : [1,2,3]) if (n == 2) list.remove(n);</text>
+    <text x="68" y="418" font-size="11" font-weight="700">no exception, 3 never visited</text>
+    <text x="56" y="452" font-size="11">Docs: best-effort; use only to detect bugs.</text>
+    <text x="56" y="470" font-size="11" fill="#333333">A passing run does not make a loop that removes correct.</text>
+    <text x="56" y="488" font-size="11" fill="#333333">The silent case is a JDK 21 observation.</text>
+
+    <rect x="490" y="282" width="430" height="226" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="506" y="306" font-size="14" font-weight="700">Safe ways to change while walking</text>
+    <rect x="506" y="320" width="398" height="50" fill="#dddddd" stroke="#333333"/>
+    <text x="518" y="340" font-size="11" font-weight="700">Iterator.remove()</text>
+    <text x="518" y="358" font-size="11">once per next(); only removal</text>
+    <rect x="506" y="380" width="398" height="50" fill="#dddddd" stroke="#333333"/>
+    <text x="518" y="400" font-size="11" font-weight="700">collection.removeIf(predicate)</text>
+    <text x="518" y="418" font-size="11">[1,2,3,4] with even removed: [1, 3]</text>
+    <text x="506" y="452" font-size="11">Or iterate over List.copyOf(...) or build a new list.</text>
+    <text x="506" y="470" font-size="11" fill="#333333">Do not catch the exception to carry on.</text>
+    <text x="506" y="488" font-size="11" fill="#333333">Gate: G1 diagnostic in the readiness lesson.</text>
+  </g>
+</svg>

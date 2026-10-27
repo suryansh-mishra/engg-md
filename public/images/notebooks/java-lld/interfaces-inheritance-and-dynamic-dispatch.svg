@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Two-stage method selection and the fragile base class</title>
+  <desc id="d">A Base-typed variable holds a Derived object. The compiler fixes signature, field and static method from declared types; the JVM picks the overriding implementation from the actual class. A counting bag that extends SimpleBag counts addAll items twice; a delegating bag counts once.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">Compile time picks the signature, run time picks the body</text>
+
+    <rect x="40" y="64" width="150" height="46" fill="#dddddd" stroke="#333333"/>
+    <text x="115" y="84" font-size="12" text-anchor="middle" font-weight="700">Base receiver</text>
+    <text x="115" y="101" font-size="11" text-anchor="middle" fill="#333333">static type Base</text>
+    <line x1="194" y1="87" x2="246" y2="87" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="250" y="64" width="160" height="46" fill="#dddddd" stroke="#333333"/>
+    <text x="330" y="84" font-size="12" text-anchor="middle" font-weight="700">new Derived()</text>
+    <text x="330" y="101" font-size="11" text-anchor="middle" fill="#333333">run-time class Derived</text>
+
+    <rect x="40" y="130" width="180" height="214" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="52" y="152" font-size="13" font-weight="700">Compiler (declared types)</text>
+    <text x="52" y="176" font-size="12">overload choice:</text>
+    <text x="52" y="192" font-size="11" fill="#333333">argument static type</text>
+    <text x="52" y="216" font-size="12">field access:</text>
+    <text x="52" y="232" font-size="11" fill="#333333">receiver static type</text>
+    <text x="52" y="256" font-size="12">static method:</text>
+    <text x="52" y="272" font-size="11" fill="#333333">class named in the call</text>
+    <text x="52" y="304" font-size="11" fill="#333333">calls 2, 3, 4, 6 in the table</text>
+
+    <rect x="230" y="130" width="180" height="214" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="242" y="152" font-size="13" font-weight="700">JVM (actual class)</text>
+    <text x="242" y="176" font-size="12">instance method body:</text>
+    <text x="242" y="192" font-size="11" fill="#333333">search Derived, then Base</text>
+    <text x="242" y="216" font-size="12">calls inside defaults:</text>
+    <text x="242" y="232" font-size="11" fill="#333333">this.name() is dispatched</text>
+    <text x="242" y="256" font-size="12">private, static, super:</text>
+    <text x="242" y="272" font-size="11" fill="#333333">no overriding</text>
+    <text x="242" y="304" font-size="11" fill="#333333">calls 1, 5 in the table</text>
+
+    <rect x="40" y="364" width="370" height="140" fill="#ffffff" stroke="#333333"/>
+    <text x="52" y="386" font-size="12" font-weight="700">Six results (Base receiver, Derived object)</text>
+    <text x="52" y="408" font-size="11">1 who()            Derived.who</text>
+    <text x="52" y="424" font-size="11">2 over(String)     Base.over(String)</text>
+    <text x="52" y="440" font-size="11">3 over(Object)     Derived.over(Object)</text>
+    <text x="52" y="456" font-size="11">4 .field           Base.field</text>
+    <text x="52" y="472" font-size="11">5 greet()          hello derived</text>
+    <text x="52" y="488" font-size="11">6 Base.kind()      Base.kind</text>
+
+    <rect x="450" y="64" width="470" height="210" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="466" y="88" font-size="14" font-weight="700">Extends SimpleBag: addAll counts twice</text>
+    <rect x="466" y="104" width="438" height="30" fill="#dddddd" stroke="#333333"/>
+    <text x="478" y="124" font-size="12">InheritedCountingBag.addAll(a, b, c): additions += 3</text>
+    <line x1="685" y1="136" x2="685" y2="152" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="466" y="154" width="438" height="30" fill="#ffffff" stroke="#333333"/>
+    <text x="478" y="174" font-size="12">SimpleBag.addAll loops and calls add(item)</text>
+    <line x1="685" y1="186" x2="685" y2="202" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="466" y="204" width="438" height="30" fill="#dddddd" stroke="#333333"/>
+    <text x="478" y="224" font-size="12">overriding add runs three times: additions += 3</text>
+    <text x="466" y="256" font-size="12" font-weight="700">size() = 3 but additions() = 6</text>
+
+    <rect x="450" y="294" width="470" height="210" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="466" y="318" font-size="14" font-weight="700">Delegates to a Bag: counts once</text>
+    <rect x="466" y="334" width="190" height="56" fill="#dddddd" stroke="#333333"/>
+    <text x="561" y="356" font-size="12" text-anchor="middle" font-weight="700">DelegatingCountingBag</text>
+    <text x="561" y="376" font-size="11" text-anchor="middle">additions += size</text>
+    <line x1="660" y1="362" x2="716" y2="362" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="720" y="334" width="184" height="56" fill="#ffffff" stroke="#333333"/>
+    <text x="812" y="356" font-size="12" text-anchor="middle" font-weight="700">delegate: any Bag</text>
+    <text x="812" y="376" font-size="11" text-anchor="middle">its self-calls stay inside</text>
+    <text x="466" y="424" font-size="12" font-weight="700">addAll(3 items) + add(1): size() = 4, additions() = 4</text>
+    <text x="466" y="450" font-size="12" fill="#333333">The wrapper uses only the Bag contract, not how</text>
+    <text x="466" y="468" font-size="12" fill="#333333">the wrapped class implements addAll.</text>
+    <text x="466" y="492" font-size="12" fill="#333333">Make the wrapper final.</text>
+  </g>
+</svg>

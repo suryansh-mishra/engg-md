@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Three diagrams, three questions, checked against code</title>
+  <desc id="d">Left a sequence diagram of OrderFlow, Inventory and Payments with an alt branch releasing stock; centre a two-state turnstile diagram; right a package diagram infra to app to domain. Each has a test that compares the drawing to the code.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Pick the diagram by the question, then test it</text>
+    <text x="150" y="64" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">Sequence: in what order?</text>
+    <g font-size="12" text-anchor="middle" stroke="none">
+      <rect x="20" y="75" width="90" height="28" fill="#f0f0f0" stroke="#333333"/><text x="65" y="94">OrderFlow</text>
+      <rect x="125" y="75" width="90" height="28" fill="#f0f0f0" stroke="#333333"/><text x="170" y="94">Inventory</text>
+      <rect x="230" y="75" width="80" height="28" fill="#f0f0f0" stroke="#333333"/><text x="270" y="94">Payments</text>
+    </g>
+    <g stroke="#dddddd" stroke-dasharray="4 4"><line x1="65" y1="103" x2="65" y2="360"/><line x1="170" y1="103" x2="170" y2="360"/><line x1="270" y1="103" x2="270" y2="360"/></g>
+    <line x1="65" y1="140" x2="168" y2="140" marker-end="url(#a)"/><text x="116" y="133" font-size="11" text-anchor="middle" stroke="none">reserve</text>
+    <line x1="65" y1="185" x2="268" y2="185" marker-end="url(#a)"/><text x="165" y="178" font-size="11" text-anchor="middle" stroke="none">charge</text>
+    <rect x="25" y="205" width="290" height="105" fill="none" stroke="#333333" stroke-dasharray="6 3"/>
+    <rect x="25" y="205" width="125" height="20" fill="#d9d9d9"/><text x="32" y="220" font-size="11" stroke="none">alt [charge declined]</text>
+    <line x1="65" y1="265" x2="168" y2="265" marker-end="url(#a)"/><text x="116" y="258" font-size="11" text-anchor="middle" stroke="none">release</text>
+    <text x="20" y="338" font-size="11" stroke="none">Else: no message (PLACED)</text>
+    <text x="165" y="385" text-anchor="middle" font-size="12" stroke="none">Test: MessageLog lines == diagram lines</text>
+    <line x1="340" y1="60" x2="340" y2="400" stroke="#dddddd"/>
+    <text x="500" y="64" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">State: which moves are legal?</text>
+    <rect x="390" y="150" width="110" height="50" rx="22" fill="#f0f0f0"/><text x="445" y="180" text-anchor="middle" font-size="13" stroke="none">LOCKED</text>
+    <rect x="530" y="270" width="120" height="50" rx="22" fill="#f0f0f0"/><text x="590" y="300" text-anchor="middle" font-size="13" stroke="none">UNLOCKED</text>
+    <path d="M470 200 C 490 250, 510 270, 528 285" fill="none" marker-end="url(#a)"/><text x="450" y="255" font-size="12" stroke="none">COIN</text>
+    <path d="M600 270 C 600 220, 560 170, 502 172" fill="none" marker-end="url(#a)"/><text x="590" y="225" font-size="12" stroke="none">PUSH</text>
+    <text x="500" y="350" text-anchor="middle" font-size="12" stroke="none">Ignored events (PUSH while locked) are not drawn</text>
+    <text x="500" y="385" text-anchor="middle" font-size="12" stroke="none">Test: drawn edge set == implemented edge set</text>
+    <line x1="690" y1="60" x2="690" y2="400" stroke="#dddddd"/>
+    <text x="810" y="64" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">Package: who may import whom?</text>
+    <rect x="740" y="90" width="150" height="50" fill="#f0f0f0"/><text x="815" y="120" text-anchor="middle" font-size="13" stroke="none">infra</text>
+    <rect x="740" y="190" width="150" height="50" fill="#f0f0f0"/><text x="815" y="220" text-anchor="middle" font-size="13" stroke="none">app</text>
+    <rect x="740" y="290" width="150" height="50" fill="#d9d9d9"/><text x="815" y="320" text-anchor="middle" font-size="13" stroke="none">domain</text>
+    <line x1="815" y1="140" x2="815" y2="188" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <line x1="815" y1="240" x2="815" y2="288" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <path d="M740 115 C 705 190, 705 270, 738 310" fill="none" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <text x="815" y="360" text-anchor="middle" font-size="12" stroke="none">Scanner reads import lines only</text>
+    <text x="815" y="385" text-anchor="middle" font-size="12" stroke="none">Test: stricter map names infra -&gt; app</text>
+    <rect x="30" y="420" width="900" height="100" rx="8" fill="#f0f0f0"/>
+    <g font-size="13" stroke="none">
+      <text x="48" y="446" font-weight="bold">What each check proves, and what it does not</text>
+      <text x="48" y="470">Sequence: message order and endpoints in 3 paths. Silent on timing, arguments, and a throwing charge().</text>
+      <text x="48" y="492">State: the set of edges. Package: no forbidden import lines; fully qualified use or reflection would pass unseen.</text>
+      <text x="48" y="512" font-size="12">Every check has a negative test that fails when the drawing and the code disagree.</text>
+    </g>
+  </g>
+</svg>

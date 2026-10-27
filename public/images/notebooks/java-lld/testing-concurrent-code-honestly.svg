@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Forced interleaving versus unforced stress, and what the harness guarantees</title>
+  <desc id="d">Top timeline: two threads book seat 7. Both check that the seat is free, both meet at a barrier inside the check-to-act window, then both write, and both bookings return true. Bottom timeline: an unforced stress run where most rounds the writes do not overlap and the bug stays hidden; five manual runs found a double booking in 137, 274, 153, 116 and 131 of 2000 rounds. A right-hand strip lists the harness guarantees and what it does not promise.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333" stroke="none"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="30" y="30" font-size="20" font-weight="bold" stroke="none">A failing test is evidence; a passing one is a sample</text>
+
+    <rect x="30" y="50" width="620" height="230" rx="6" fill="#f0f0f0"/>
+    <text x="44" y="74" font-size="13" font-weight="bold" stroke="none">Forced: hook + two-party barrier (fails every run)</text>
+    <text x="44" y="112" font-size="12" stroke="none">Ann</text>
+    <text x="44" y="172" font-size="12" stroke="none">Bob</text>
+    <line x1="90" y1="108" x2="630" y2="108"/>
+    <line x1="90" y1="168" x2="630" y2="168"/>
+    <rect x="100" y="94" width="120" height="28" rx="4" fill="#ffffff"/>
+    <text x="108" y="112" font-size="11" stroke="none">containsKey(7): no</text>
+    <rect x="120" y="154" width="120" height="28" rx="4" fill="#ffffff"/>
+    <text x="128" y="172" font-size="11" stroke="none">containsKey(7): no</text>
+    <rect x="300" y="86" width="60" height="110" rx="4" fill="#d9d9d9"/>
+    <text x="304" y="136" font-size="11" font-weight="bold" stroke="none">barrier</text>
+    <text x="304" y="152" font-size="10" stroke="none">2 arrive</text>
+    <rect x="400" y="94" width="100" height="28" rx="4" fill="#ffffff"/>
+    <text x="408" y="112" font-size="11" stroke="none">put(7, ann)</text>
+    <rect x="400" y="154" width="100" height="28" rx="4" fill="#ffffff"/>
+    <text x="408" y="172" font-size="11" stroke="none">put(7, bob)</text>
+    <rect x="530" y="94" width="96" height="28" rx="4" fill="#d9d9d9"/>
+    <text x="538" y="112" font-size="11" stroke="none">returns true</text>
+    <rect x="530" y="154" width="96" height="28" rx="4" fill="#d9d9d9"/>
+    <text x="538" y="172" font-size="11" stroke="none">returns true</text>
+    <line x1="220" y1="108" x2="298" y2="108" marker-end="url(#a)"/>
+    <line x1="240" y1="168" x2="298" y2="168" marker-end="url(#a)"/>
+    <line x1="362" y1="108" x2="398" y2="108" marker-end="url(#a)"/>
+    <line x1="362" y1="168" x2="398" y2="168" marker-end="url(#a)"/>
+    <text x="44" y="226" font-size="12" stroke="none">Both callers are told they own seat 7. The window is held open on purpose,</text>
+    <text x="44" y="244" font-size="12" stroke="none">so nothing depends on scheduler luck. The barrier wait is bounded at 5 s.</text>
+    <text x="44" y="266" font-size="11" font-style="italic" stroke="none">Needs a seam in the code under test; targets one window only.</text>
+
+    <rect x="30" y="300" width="620" height="206" rx="6" fill="#f0f0f0"/>
+    <text x="44" y="324" font-size="13" font-weight="bold" stroke="none">Unforced: 4 threads, 50 seats, 2000 rounds, no-op hook</text>
+    <rect x="44" y="340" width="592" height="30" rx="4" fill="#ffffff"/>
+    <text x="52" y="359" font-size="11" stroke="none">most rounds: the check and the write of different threads do not overlap, so the bug stays hidden</text>
+    <text x="44" y="394" font-size="12" font-weight="bold" stroke="none">Rounds with a double booking, five manual runs (Apple M5, JDK 21):</text>
+    <rect x="44" y="404" width="592" height="40" rx="4" fill="#d9d9d9"/>
+    <text x="54" y="429" font-size="14" font-weight="bold" stroke="none">137     274     153     116     131</text>
+    <text x="44" y="466" font-size="12" stroke="none">The rate moves more than 2x between runs. A run with zero would prove nothing:</text>
+    <text x="44" y="484" font-size="12" stroke="none">the same code is wrong in every one of them. This demo is not part of the test suite.</text>
+
+    <rect x="670" y="50" width="260" height="456" rx="6" fill="#d9d9d9"/>
+    <text x="684" y="74" font-size="13" font-weight="bold" stroke="none">ConcurrentHarness.runAll</text>
+    <rect x="684" y="88" width="232" height="104" rx="4" fill="#ffffff"/>
+    <text x="694" y="108" font-size="12" font-weight="bold" stroke="none">Guarantees</text>
+    <text x="694" y="126" font-size="11" stroke="none">tasks live before any start</text>
+    <text x="694" y="142" font-size="11" stroke="none">one overall deadline</text>
+    <text x="694" y="158" font-size="11" stroke="none">task exceptions surfaced</text>
+    <text x="694" y="174" font-size="11" stroke="none">shutdownNow + 5 s bounded wait</text>
+    <text x="684" y="220" font-size="12" font-weight="bold" stroke="none">When cleanup also fails</text>
+    <rect x="684" y="230" width="232" height="30" rx="4" fill="#f0f0f0"/>
+    <text x="694" y="250" font-size="11" stroke="none">task failure (primary) is thrown</text>
+    <line x1="800" y1="260" x2="800" y2="274" marker-end="url(#a)"/>
+    <rect x="684" y="276" width="232" height="30" rx="4" fill="#f0f0f0"/>
+    <text x="694" y="296" font-size="11" stroke="none">cleanup failure: addSuppressed</text>
+    <text x="684" y="330" font-size="11" stroke="none">Not replaced: an abrupt finally</text>
+    <text x="684" y="346" font-size="11" stroke="none">would discard the real cause.</text>
+    <rect x="684" y="366" width="232" height="124" rx="4" fill="#ffffff"/>
+    <text x="694" y="386" font-size="12" font-weight="bold" stroke="none">Does not promise</text>
+    <text x="694" y="404" font-size="11" stroke="none">to stop a worker that ignores</text>
+    <text x="694" y="420" font-size="11" stroke="none">interrupts. Daemon threads let</text>
+    <text x="694" y="436" font-size="11" stroke="none">the JVM exit; they do not free</text>
+    <text x="694" y="452" font-size="11" stroke="none">files, locks or other resources.</text>
+    <text x="694" y="476" font-size="11" stroke="none">105 executions pass on JDK 21.</text>
+  </g>
+</svg>

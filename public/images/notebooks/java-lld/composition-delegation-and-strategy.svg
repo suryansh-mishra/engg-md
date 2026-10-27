@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Delegation to a strategy and a lambda versus a subclass per combination</title>
+  <desc id="d">Left: ParkingLot delegates spot choice to an AllocationStrategy interface with NearestEntrance, BestFit and RandomSpot, and fee calculation to a ToIntFunction lambda with hourly and flat rules, giving six combinations from five parts. Right: an InheritedLot tree needing one subclass for each of six combinations.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Two independent decisions: add, or multiply</text>
+    <text x="20" y="64" font-size="15" stroke="none" font-weight="bold">Composition: 3 + 2 parts, 6 combinations</text>
+    <rect x="20" y="76" width="220" height="90" rx="8" fill="#f0f0f0"/>
+    <text x="130" y="102" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">ParkingLot</text>
+    <text x="130" y="122" text-anchor="middle" font-size="12" stroke="none">spots, tickets, filtering</text>
+    <text x="130" y="140" text-anchor="middle" font-size="12" stroke="none">checks the strategy's result</text>
+    <rect x="290" y="76" width="190" height="40" rx="6" fill="#ffffff"/>
+    <text x="385" y="101" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">AllocationStrategy</text>
+    <rect x="290" y="126" width="190" height="40" rx="6" fill="#ffffff"/>
+    <text x="385" y="151" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">ToIntFunction&lt;Duration&gt;</text>
+    <line x1="240" y1="96" x2="288" y2="96" marker-end="url(#a)"/>
+    <line x1="240" y1="146" x2="288" y2="146" marker-end="url(#a)"/>
+    <rect x="20" y="196" width="140" height="44" rx="6" fill="#f0f0f0"/>
+    <text x="90" y="216" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">NearestEntrance</text>
+    <text x="90" y="232" text-anchor="middle" font-size="11" stroke="none">stateless</text>
+    <rect x="170" y="196" width="100" height="44" rx="6" fill="#f0f0f0"/>
+    <text x="220" y="216" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">BestFit</text>
+    <text x="220" y="232" text-anchor="middle" font-size="11" stroke="none">stateless</text>
+    <rect x="280" y="196" width="200" height="44" rx="6" fill="#f0f0f0"/>
+    <text x="380" y="216" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">RandomSpot</text>
+    <text x="380" y="232" text-anchor="middle" font-size="11" stroke="none">holds a seeded RandomGenerator</text>
+    <line x1="90" y1="196" x2="340" y2="118" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <line x1="220" y1="196" x2="360" y2="118" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <line x1="400" y1="196" x2="410" y2="118" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <rect x="20" y="262" width="215" height="40" rx="6" fill="#ffffff"/>
+    <text x="127" y="287" text-anchor="middle" font-size="12" stroke="none">HOURLY: d -&gt; ceil(hours) * 200</text>
+    <rect x="265" y="262" width="215" height="40" rx="6" fill="#ffffff"/>
+    <text x="372" y="287" text-anchor="middle" font-size="12" stroke="none">FLAT: d -&gt; 500</text>
+    <text x="20" y="330" font-size="12" stroke="none">Lambda enough: stateless one expression.</text>
+    <text x="20" y="348" font-size="12" stroke="none">Named class: state, a name, or a contract.</text>
+    <text x="500" y="64" font-size="15" stroke="none" font-weight="bold">Inheritance: one class per combination</text>
+    <rect x="620" y="76" width="200" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="720" y="101" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">InheritedLot (abstract)</text>
+    <g font-size="11" stroke="none">
+      <rect x="500" y="170" width="140" height="30" rx="4" fill="#d9d9d9"/><text x="570" y="190" text-anchor="middle">NearestHourly</text>
+      <rect x="650" y="170" width="140" height="30" rx="4" fill="#d9d9d9"/><text x="720" y="190" text-anchor="middle">NearestFlat</text>
+      <rect x="800" y="170" width="140" height="30" rx="4" fill="#d9d9d9"/><text x="870" y="190" text-anchor="middle">BestFitHourly</text>
+      <rect x="500" y="210" width="140" height="30" rx="4" fill="#d9d9d9"/><text x="570" y="230" text-anchor="middle">BestFitFlat</text>
+      <rect x="650" y="210" width="140" height="30" rx="4" fill="#d9d9d9"/><text x="720" y="230" text-anchor="middle">RandomHourly</text>
+      <rect x="800" y="210" width="140" height="30" rx="4" fill="#d9d9d9"/><text x="870" y="230" text-anchor="middle">RandomFlat</text>
+    </g>
+    <line x1="700" y1="116" x2="590" y2="168" marker-end="url(#a)"/>
+    <line x1="720" y1="116" x2="720" y2="168" marker-end="url(#a)"/>
+    <line x1="740" y1="116" x2="850" y2="168" marker-end="url(#a)"/>
+    <text x="500" y="270" font-size="12" stroke="none">A third fee rule adds 3 classes; a clock or capacity</text>
+    <text x="500" y="288" font-size="12" stroke="none">axis multiplies again. The choice is fixed in the type,</text>
+    <text x="500" y="306" font-size="12" stroke="none">so a running lot cannot change policy.</text>
+    <rect x="20" y="380" width="920" height="140" rx="8" fill="#f0f0f0"/>
+    <text x="35" y="404" font-size="14" stroke="none" font-weight="bold">Contract at the boundary: park(vehicle)</text>
+    <text x="35" y="428" font-size="12" stroke="none">1. lot builds candidates: free spots that fit; empty list means no call to the strategy</text>
+    <text x="35" y="448" font-size="12" stroke="none">2. strategy.choose(candidates, vehicle) ranks them and returns one</text>
+    <text x="35" y="468" font-size="12" stroke="none">3. lot verifies candidates.contains(chosen); a spot never offered (id 99) throws IllegalStateException</text>
+    <text x="35" y="488" font-size="12" stroke="none">4. only then is a ticket issued and the spot marked occupied</text>
+    <text x="35" y="508" font-size="12" stroke="none">Do not extract a strategy for one implementation with no second in sight; a flag and an if is fine.</text>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Collection contracts and unmodifiable views</title>
+  <desc id="d">A source list a, b gains c. A copyOf snapshot stays a, b. An unmodifiableList view shows a, b, c and throws on add. An Arrays.asList wrapper writes through to its array and cannot grow. Below, a table maps eight requirements to collection types.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">Snapshot, view, fixed-size window: change the source, then look</text>
+
+    <rect x="40" y="62" width="200" height="130" fill="#dddddd" stroke="#333333" stroke-width="2"/>
+    <text x="140" y="86" font-size="13" text-anchor="middle" font-weight="700">source ArrayList</text>
+    <text x="140" y="112" font-size="12" text-anchor="middle">[a, b]</text>
+    <text x="140" y="140" font-size="11" text-anchor="middle">then source.add("c")</text>
+    <text x="140" y="164" font-size="12" text-anchor="middle" font-weight="700">[a, b, c]</text>
+
+    <line x1="240" y1="100" x2="290" y2="100" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="294" y="62" width="200" height="130" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="394" y="84" font-size="12" text-anchor="middle" font-weight="700">List.copyOf: snapshot</text>
+    <text x="394" y="110" font-size="12" text-anchor="middle">[a, b]  unchanged</text>
+    <text x="394" y="134" font-size="11" text-anchor="middle">add throws</text>
+    <text x="394" y="152" font-size="11" text-anchor="middle">independent storage</text>
+    <text x="394" y="176" font-size="11" text-anchor="middle" fill="#333333">null elements rejected</text>
+
+    <line x1="240" y1="130" x2="518" y2="130" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <line x1="518" y1="130" x2="540" y2="130" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="544" y="62" width="180" height="130" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="634" y="84" font-size="12" text-anchor="middle" font-weight="700">unmodifiableList</text>
+    <text x="634" y="102" font-size="11" text-anchor="middle">read-only view</text>
+    <text x="634" y="126" font-size="12" text-anchor="middle">[a, b, c]  live</text>
+    <text x="634" y="150" font-size="11" text-anchor="middle">add throws</text>
+    <text x="634" y="174" font-size="11" text-anchor="middle" fill="#333333">owner stays mutable</text>
+
+    <rect x="750" y="62" width="170" height="130" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="835" y="84" font-size="12" text-anchor="middle" font-weight="700">Arrays.asList</text>
+    <text x="835" y="102" font-size="11" text-anchor="middle">fixed-size, backed</text>
+    <text x="835" y="126" font-size="11" text-anchor="middle">set writes the array</text>
+    <text x="835" y="150" font-size="11" text-anchor="middle">add throws</text>
+    <text x="835" y="174" font-size="11" text-anchor="middle" fill="#333333">neither frozen nor growable</text>
+
+    <text x="40" y="226" font-size="14" font-weight="700">Choose by requirement (each row is a test)</text>
+    <rect x="40" y="238" width="880" height="26" fill="#dddddd" stroke="#333333"/>
+    <text x="52" y="256" font-size="12" font-weight="700">Requirement</text>
+    <text x="400" y="256" font-size="12" font-weight="700">Type</text>
+    <text x="580" y="256" font-size="12" font-weight="700">Contract that proves it</text>
+
+    <g font-size="11">
+      <rect x="40" y="264" width="880" height="26" fill="#ffffff" stroke="#333333"/>
+      <text x="52" y="282">arrival order, duplicates</text><text x="400" y="282">ArrayList</text><text x="580" y="282">[open, pay, pay] kept</text>
+      <rect x="40" y="290" width="880" height="26" fill="#f2f2f2" stroke="#333333"/>
+      <text x="52" y="308">no duplicates, arrival order</text><text x="400" y="308">LinkedHashSet</text><text x="580" y="308">add returns false on duplicate</text>
+      <rect x="40" y="316" width="880" height="26" fill="#ffffff" stroke="#333333"/>
+      <text x="52" y="334">look up by key</text><text x="400" y="334">HashMap</text><text x="580" y="334">put returns previous; miss is null</text>
+      <rect x="40" y="342" width="880" height="26" fill="#f2f2f2" stroke="#333333"/>
+      <text x="52" y="360">keys in sorted order</text><text x="400" y="360">TreeMap</text><text x="580" y="360">a, b, c regardless of input order</text>
+      <rect x="40" y="368" width="880" height="26" fill="#ffffff" stroke="#333333"/>
+      <text x="52" y="386">last in, first out</text><text x="400" y="386">ArrayDeque</text><text x="580" y="386">pop on empty throws</text>
+      <rect x="40" y="394" width="880" height="26" fill="#f2f2f2" stroke="#333333"/>
+      <text x="52" y="412">first in, first out</text><text x="400" y="412">ArrayDeque</text><text x="580" y="412">poll gives null, remove throws</text>
+      <rect x="40" y="420" width="880" height="26" fill="#ffffff" stroke="#333333"/>
+      <text x="52" y="438">predictable map order</text><text x="400" y="438">LinkedHashMap</text><text x="580" y="438">z, a in insertion order</text>
+      <rect x="40" y="446" width="880" height="26" fill="#f2f2f2" stroke="#333333"/>
+      <text x="52" y="464">fixed reference table</text><text x="400" y="464">Map.of</text><text x="580" y="464">put throws</text>
+    </g>
+    <text x="40" y="504" font-size="12" font-weight="700">remove(1) on List of Integer removes by position; remove(Integer.valueOf(1)) by value.</text>
+  </g>
+</svg>

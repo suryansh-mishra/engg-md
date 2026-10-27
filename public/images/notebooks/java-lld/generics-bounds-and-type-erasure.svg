@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Generics, bounds and type erasure</title>
+  <desc id="d">Source types are checked, then erased to bounds with inserted casts, so at run time a list of strings and a list of integers share one class. A raw reference inserts an Integer into a list of strings silently, and the later read fails at the compiler-inserted cast.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">Checked at compile time, erased at run time</text>
+
+    <rect x="40" y="64" width="270" height="200" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="56" y="88" font-size="14" font-weight="700">1 Source</text>
+    <text x="56" y="112" font-size="11">Repository&lt;ID, E extends Entity&lt;ID&gt;&gt;</text>
+    <text x="56" y="132" font-size="11">List&lt;String&gt;  List&lt;Integer&gt;</text>
+    <text x="56" y="152" font-size="11">max(List&lt;? extends T&gt;)</text>
+    <text x="56" y="172" font-size="11">copy(src extends, dest super)</text>
+    <text x="56" y="204" font-size="12" font-weight="700">Compiler checks every call:</text>
+    <text x="56" y="222" font-size="11" fill="#333333">List&lt;Integer&gt; is not a</text>
+    <text x="56" y="238" font-size="11" fill="#333333">List&lt;Number&gt; (invariant)</text>
+    <line x1="314" y1="164" x2="344" y2="164" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="350" y="64" width="270" height="200" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="366" y="88" font-size="14" font-weight="700">2 Erasure</text>
+    <text x="366" y="112" font-size="11">type parameter becomes its bound</text>
+    <text x="366" y="128" font-size="11">or Object if unbounded</text>
+    <text x="366" y="152" font-size="11">List&lt;String&gt;, List&lt;Integer&gt; both</text>
+    <text x="366" y="168" font-size="11">become List</text>
+    <text x="366" y="192" font-size="11">casts inserted at reads;</text>
+    <text x="366" y="208" font-size="11">bridge methods added</text>
+    <text x="366" y="238" font-size="11" fill="#333333">E extends Entity: Entity stays</text>
+    <line x1="624" y1="164" x2="654" y2="164" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="660" y="64" width="260" height="200" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="676" y="88" font-size="14" font-weight="700">3 Run time</text>
+    <rect x="676" y="104" width="228" height="34" fill="#dddddd" stroke="#333333"/>
+    <text x="688" y="126" font-size="12">strings: an ArrayList</text>
+    <rect x="676" y="146" width="228" height="34" fill="#dddddd" stroke="#333333"/>
+    <text x="688" y="168" font-size="12">integers: an ArrayList</text>
+    <text x="676" y="204" font-size="12" font-weight="700">same getClass(): true</text>
+    <text x="676" y="228" font-size="11" fill="#333333">no instanceof List&lt;String&gt;;</text>
+    <text x="676" y="244" font-size="11" fill="#333333">no new T[2]</text>
+
+    <rect x="40" y="284" width="880" height="226" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="56" y="308" font-size="14" font-weight="700">Heap pollution: the check is bypassed, the failure moves</text>
+    <rect x="56" y="324" width="250" height="64" fill="#dddddd" stroke="#333333"/>
+    <text x="68" y="346" font-size="12" font-weight="700">List raw = strings;</text>
+    <text x="68" y="366" font-size="12">raw.add(Integer 42)</text>
+    <text x="68" y="380" font-size="11" fill="#333333">no compile error, no exception</text>
+    <line x1="310" y1="356" x2="350" y2="356" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="354" y="324" width="250" height="64" fill="#ffffff" stroke="#333333"/>
+    <text x="366" y="346" font-size="12" font-weight="700">List&lt;String&gt; strings</text>
+    <text x="366" y="366" font-size="12">holds an Integer; size() is 1</text>
+    <text x="366" y="380" font-size="11" fill="#333333">heap pollution</text>
+    <line x1="608" y1="356" x2="648" y2="356" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="652" y="324" width="252" height="64" fill="#dddddd" stroke="#333333" stroke-width="1.5"/>
+    <text x="664" y="346" font-size="12" font-weight="700">strings.get(0) as String</text>
+    <text x="664" y="366" font-size="12">ClassCastException</text>
+    <text x="664" y="380" font-size="11" fill="#333333">at the inserted cast, far away</text>
+    <text x="56" y="420" font-size="12" font-weight="700">Defences</text>
+    <text x="56" y="440" font-size="12">Treat every raw type or unchecked warning as a bug.</text>
+    <text x="56" y="458" font-size="12">Keep collections private and never alias them raw.</text>
+    <text x="56" y="476" font-size="12">Suppress a warning only with a comment explaining why it is safe.</text>
+    <text x="56" y="496" font-size="11" fill="#333333">Observed on JDK 21 in ErasureDemo and its test.</text>
+  </g>
+</svg>

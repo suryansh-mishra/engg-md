@@ -10,3 +10,5 @@ tests
 test-results
 playwright-report
 docs
+.java-lld-build
+public/examples/java-lld/target

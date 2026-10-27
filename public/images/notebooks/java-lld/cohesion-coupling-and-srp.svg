@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">One class with three change axes, split by decision</title>
+  <desc id="d">Left: InvoiceGod holds tax rule, layout and delivery over shared mutable fields lines and subtotal, so a second invoice inherits the first. Right: InvoiceService calls TaxCalculator and InvoiceFormatter and writes to an Appendable; a dashed box shows the rejected split of subtotal from tax.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Split along decisions that change independently</text>
+    <text x="30" y="68" font-size="15" stroke="none" font-weight="bold">Before: InvoiceGod</text>
+    <rect x="30" y="80" width="360" height="250" rx="8" fill="#f0f0f0"/>
+    <rect x="50" y="96" width="320" height="44" rx="6" fill="#ffffff"/>
+    <text x="210" y="123" text-anchor="middle" font-size="13" stroke="none">tax rule: rate, rounding</text>
+    <rect x="50" y="152" width="320" height="44" rx="6" fill="#ffffff"/>
+    <text x="210" y="179" text-anchor="middle" font-size="13" stroke="none">layout: text of the invoice</text>
+    <rect x="50" y="208" width="320" height="44" rx="6" fill="#ffffff"/>
+    <text x="210" y="235" text-anchor="middle" font-size="13" stroke="none">delivery: StringBuilder out</text>
+    <rect x="50" y="264" width="320" height="50" rx="6" fill="#d9d9d9"/>
+    <text x="210" y="285" text-anchor="middle" font-size="12" stroke="none">shared mutable: lines, subtotal</text>
+    <text x="210" y="303" text-anchor="middle" font-size="12" stroke="none">second invoice inherits the first</text>
+    <text x="30" y="360" font-size="12" stroke="none">Asha: 3 pens -&gt; subtotal 3.30, lines 1</text>
+    <text x="30" y="380" font-size="12" stroke="none">Ben adds a pad -&gt; subtotal 7.55, lines 2</text>
+    <text x="30" y="400" font-size="12" stroke="none">Ben is billed for Asha's pens</text>
+    <text x="440" y="68" font-size="15" stroke="none" font-weight="bold">After: three decisions, no shared state</text>
+    <rect x="620" y="90" width="200" height="60" rx="8" fill="#f0f0f0"/>
+    <text x="720" y="116" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">InvoiceService</text>
+    <text x="720" y="136" text-anchor="middle" font-size="12" stroke="none">workflow only</text>
+    <rect x="440" y="210" width="200" height="60" rx="8" fill="#f0f0f0"/>
+    <text x="540" y="236" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">TaxCalculator</text>
+    <text x="540" y="256" text-anchor="middle" font-size="12" stroke="none">tax rule, final fields</text>
+    <rect x="680" y="210" width="200" height="60" rx="8" fill="#f0f0f0"/>
+    <text x="780" y="236" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">InvoiceFormatter</text>
+    <text x="780" y="256" text-anchor="middle" font-size="12" stroke="none">layout, no arithmetic</text>
+    <line x1="690" y1="150" x2="560" y2="208" marker-end="url(#a)"/>
+    <line x1="750" y1="150" x2="770" y2="208" marker-end="url(#a)"/>
+    <rect x="620" y="320" width="200" height="50" rx="8" fill="#ffffff"/>
+    <text x="720" y="342" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">Appendable</text>
+    <text x="720" y="360" text-anchor="middle" font-size="12" stroke="none">StringBuilder or Writer</text>
+    <line x1="720" y1="150" x2="720" y2="318" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <text x="728" y="300" font-size="11" stroke="none">write(customer, lines, out)</text>
+    <rect x="440" y="320" width="150" height="50" rx="6" fill="#ffffff" stroke-dasharray="6 4"/>
+    <text x="515" y="342" text-anchor="middle" font-size="12" stroke="none">SubtotalCalculator</text>
+    <text x="515" y="360" text-anchor="middle" font-size="11" stroke="none">rejected split</text>
+    <text x="440" y="396" font-size="12" stroke="none">Tax is a percent of subtotal; every</text>
+    <text x="440" y="414" font-size="12" stroke="none">change touches both, so one reason.</text>
+    <rect x="30" y="440" width="900" height="70" rx="8" fill="#ffffff"/>
+    <text x="45" y="464" font-size="13" stroke="none" font-weight="bold">Rule of thumb</text>
+    <text x="45" y="484" font-size="12" stroke="none">Name the next real change. If it edits three unrelated parts of one class, split. If two classes are always edited together, merge them.</text>
+    <text x="45" y="502" font-size="12" stroke="none">Tests: tax without strings, layout without arithmetic, service twice on one instance.</text>
+  </g>
+</svg>

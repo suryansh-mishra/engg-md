@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">One wall-clock reading, two instants, and one that never happens</title>
+  <desc id="d">Autumn: on 26 October 2025 the Paris wall clock reads 02:30 twice, at 00:30Z with offset plus two and at 01:30Z with offset plus one, one hour apart on the UTC timeline. Spring: on 30 March 2025 the local times 02:00 to 02:59 do not exist. Civil day lengths: Paris 23 hours on 30 March and 25 hours on 26 October, New York 23 hours on 9 March and 25 hours on 2 November.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">The instant is unique; the wall clock is not</text>
+    <text x="30" y="64" font-size="14" stroke="none" font-weight="bold">Autumn overlap, Europe/Paris, 26 October 2025</text>
+    <text x="30" y="96" font-size="12" stroke="none">UTC timeline</text>
+    <line x1="150" y1="92" x2="900" y2="92" stroke-width="2" marker-end="url(#a)"/>
+    <g stroke-width="2"><line x1="300" y1="80" x2="300" y2="104"/><line x1="500" y1="80" x2="500" y2="104"/><line x1="700" y1="80" x2="700" y2="104"/></g>
+    <g font-size="12" stroke="none" text-anchor="middle">
+      <text x="300" y="74" font-weight="bold">00:30Z</text><text x="500" y="74" font-weight="bold">01:30Z</text><text x="700" y="74">02:30Z</text>
+    </g>
+    <path d="M300 104 L300 140" fill="none" marker-end="url(#a)"/><path d="M500 104 L500 140" fill="none" marker-end="url(#a)"/>
+    <rect x="30" y="140" width="120" height="44" fill="#ffffff" stroke="#ffffff"/>
+    <text x="30" y="166" font-size="12" stroke="none">Paris wall clock</text>
+    <rect x="230" y="142" width="140" height="44" rx="6" fill="#d9d9d9"/><rect x="430" y="142" width="140" height="44" rx="6" fill="#f0f0f0"/>
+    <g font-size="13" stroke="none" text-anchor="middle">
+      <text x="300" y="162" font-weight="bold">02:30 +02:00</text><text x="300" y="178" font-size="11">first occurrence</text>
+      <text x="500" y="162" font-weight="bold">02:30 +01:00</text><text x="500" y="178" font-size="11">second occurrence</text>
+    </g>
+    <text x="640" y="166" font-size="12" stroke="none">Two valid offsets: the caller must choose.</text>
+    <line x1="30" y1="212" x2="930" y2="212" stroke="#dddddd"/>
+    <text x="30" y="240" font-size="14" stroke="none" font-weight="bold">Spring gap, Europe/Paris, 30 March 2025</text>
+    <rect x="230" y="256" width="120" height="40" fill="#ffffff"/><rect x="350" y="256" width="160" height="40" fill="#dddddd" stroke-dasharray="5 4"/><rect x="510" y="256" width="120" height="40" fill="#ffffff"/>
+    <g font-size="12" stroke="none" text-anchor="middle">
+      <text x="290" y="281">01:59</text><text x="430" y="274" font-weight="bold">02:00 to 02:59</text><text x="430" y="289" font-size="11">no valid offset</text><text x="570" y="281">03:00</text>
+    </g>
+    <text x="30" y="281" font-size="12" stroke="none">Paris wall clock</text>
+    <text x="660" y="274" font-size="12" stroke="none">02:30 shifts forward to 03:30</text><text x="660" y="291" font-size="12" stroke="none">+02:00, which is 01:30Z.</text>
+    <line x1="30" y1="320" x2="930" y2="320" stroke="#dddddd"/>
+    <text x="30" y="346" font-size="14" stroke="none" font-weight="bold">Real length of the civil day (JDK 21 tz data, asserted in tests)</text>
+    <rect x="30" y="358" width="900" height="28" fill="#333333" stroke="none"/>
+    <g font-size="12" stroke="none" fill="#ffffff" font-weight="bold"><text x="42" y="377">Zone</text><text x="260" y="377">Spring change</text><text x="470" y="377">Fall change</text><text x="690" y="377">No-DST control</text></g>
+    <g font-size="12" stroke="none">
+      <rect x="30" y="386" width="900" height="28" fill="#f0f0f0" stroke="none"/>
+      <text x="42" y="405">Europe/Paris</text><text x="260" y="405">30 Mar: 23 h</text><text x="470" y="405">26 Oct: 25 h</text><text x="690" y="405">29 Mar: 24 h</text>
+      <text x="42" y="433">America/New_York</text><text x="260" y="433">9 Mar: 23 h</text><text x="470" y="433">2 Nov: 25 h</text><text x="690" y="433">3 Nov: 24 h</text>
+    </g>
+    <rect x="30" y="452" width="900" height="70" rx="8" fill="#d9d9d9"/>
+    <g font-size="13" stroke="none">
+      <text x="44" y="476" font-weight="bold">Design rule</text>
+      <text x="44" y="497">Store Instant. Apply a ZoneId only at the edges. Make gap and overlap a named policy.</text>
+      <text x="44" y="515" font-size="12">plusDays keeps the wall time (local timeline); plusHours(24) keeps the elapsed time (instant timeline).</text>
+    </g>
+  </g>
+</svg>

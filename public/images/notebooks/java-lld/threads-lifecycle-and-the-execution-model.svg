@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Thread states, start and join edges, and a forced lost update</title>
+  <desc id="d">Top left: the six Thread.State values with NEW to RUNNABLE to TERMINATED and BLOCKED, WAITING and TIMED_WAITING reachable from RUNNABLE. Top right: four steps in which two threads both read 0 and both write 1, leaving the counter at 1. Bottom: a main-thread lane and a worker lane with a start edge into the worker and a join edge back to main.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">One thread: six states, two ordering edges, one forced race</text>
+
+    <g font-size="12" stroke="none" font-weight="bold"><text x="30" y="66">Thread.State (JVM states, not OS states)</text></g>
+    <g font-size="13" text-anchor="middle" stroke="none" font-weight="bold">
+      <rect x="30" y="80" width="90" height="42" rx="8" fill="#f0f0f0"/><text x="75" y="106">NEW</text>
+      <rect x="190" y="80" width="120" height="42" rx="8" fill="#f0f0f0"/><text x="250" y="106">RUNNABLE</text>
+      <rect x="370" y="80" width="120" height="42" rx="8" fill="#d9d9d9"/><text x="430" y="106">TERMINATED</text>
+      <rect x="30" y="200" width="110" height="42" rx="8" fill="#f0f0f0"/><text x="85" y="226">BLOCKED</text>
+      <rect x="170" y="200" width="110" height="42" rx="8" fill="#f0f0f0"/><text x="225" y="226">WAITING</text>
+      <rect x="310" y="200" width="170" height="42" rx="8" fill="#f0f0f0"/><text x="395" y="226">TIMED_WAITING</text>
+    </g>
+    <line x1="120" y1="101" x2="188" y2="101" marker-end="url(#a)"/>
+    <line x1="310" y1="101" x2="368" y2="101" marker-end="url(#a)"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="154" y="94">start()</text>
+      <text x="340" y="94">run ends</text>
+    </g>
+    <line x1="215" y1="122" x2="100" y2="198" marker-end="url(#a)"/>
+    <line x1="250" y1="122" x2="238" y2="198" marker-end="url(#a)"/>
+    <line x1="285" y1="122" x2="380" y2="198" marker-end="url(#a)"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="85" y="262">waits for monitor</text>
+      <text x="225" y="262">join(), wait(), park</text>
+      <text x="395" y="262">same, with a timeout</text>
+      <text x="260" y="292">getState() is a snapshot: do not decide on it.</text>
+    </g>
+
+    <rect x="530" y="60" width="400" height="250" rx="8" fill="#ffffff"/>
+    <g font-size="12" stroke="none" font-weight="bold"><text x="546" y="84">Forced lost update (UnsafeCounter)</text></g>
+    <g font-size="12" stroke="none">
+      <rect x="546" y="98" width="368" height="34" fill="#f0f0f0"/><text x="558" y="120">1. T1 reads value = 0, waits at the barrier</text>
+      <rect x="546" y="140" width="368" height="34" fill="#f0f0f0"/><text x="558" y="162">2. T2 reads value = 0; barrier releases both</text>
+      <rect x="546" y="182" width="368" height="34" fill="#f0f0f0"/><text x="558" y="204">3. T1 writes 1</text>
+      <rect x="546" y="224" width="368" height="34" fill="#d9d9d9"/><text x="558" y="246">4. T2 writes 1  (one increment is lost)</text>
+      <text x="546" y="284">join both, then value() is 1, not 2.</text>
+      <text x="546" y="302">The barrier wait is bounded to 5 seconds.</text>
+    </g>
+
+    <g font-size="12" stroke="none" font-weight="bold"><text x="30" y="340">Ordering edges (JLS 17.4.4)</text></g>
+    <line x1="30" y1="380" x2="930" y2="380"/>
+    <line x1="30" y1="470" x2="930" y2="470"/>
+    <g font-size="12" stroke="none">
+      <text x="30" y="372">main</text>
+      <text x="30" y="462">worker</text>
+    </g>
+    <rect x="80" y="364" width="140" height="32" fill="#f0f0f0"/>
+    <rect x="620" y="364" width="150" height="32" fill="#f0f0f0"/>
+    <rect x="250" y="454" width="420" height="32" fill="#d9d9d9"/>
+    <g font-size="12" text-anchor="middle" stroke="none">
+      <text x="150" y="385">write input</text>
+      <text x="695" y="385">read result</text>
+      <text x="460" y="475">run(): plain reads and writes</text>
+    </g>
+    <line x1="220" y1="396" x2="260" y2="452" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <line x1="660" y1="452" x2="640" y2="398" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <g font-size="12" stroke="none">
+      <text x="40" y="428" text-anchor="start">start() edge: input visible</text>
+      <text x="690" y="428" text-anchor="start">join() edge: result visible</text>
+      <text x="30" y="516">sleep() and yield() create no edge. A test that sleeps and then reads has no visibility guarantee.</text>
+    </g>
+  </g>
+</svg>

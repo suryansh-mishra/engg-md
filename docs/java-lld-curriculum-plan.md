@@ -1,10 +1,17 @@
 # Java Low-Level Design curriculum plan
 
-**Status: plan only.** No lesson, route, manifest entry, example project, diagram
-or test described here exists yet. Nothing in this document is published. Sources
-were link-checked on 2026-10-24 (see [Source register](#12-source-register)); a
-resolving link is not a claim that the full page was read. Lesson authors must
-read the cited sections before citing them.
+**Status: full scoped course implemented and reviewed.**
+The approved scope is Java for
+someone who already knows loops and functions, then complete in-process LLD;
+backend frameworks are optional bridges. The production manifest is
+`src/data/java-lld.ts`: **99 lessons, 14 sections, 13 case studios**. The original
+85-lesson inventory below is supplemented by the 14 gap-closure lessons in §14.
+All 99 lessons have authored content and original diagrams. The Java 21 suite,
+course reading flows, local artifact links, and source download pass local
+validation. Only authored files receive reader links. The source register was link-checked
+on 2026-10-24; additional Java learning resources were inspected on 2026-10-25.
+A resolving link is not a claim that the full page was read. Authors must read
+the cited sections before citing them.
 
 Audience: a learner who can write loops and functions in any language and wants
 to reach a defensible senior or principal Java LLD answer. The course teaches
@@ -68,13 +75,12 @@ links out instead of teaching it.
 | Test framework | JUnit Jupiter 6.x; Maven Central showed 6.1.3 as latest on 2026-10-24; JUnit docs state Java 17+ at runtime | Authors pin the exact version in `pom.xml` and record it. |
 | Dependencies in core examples | JUnit only. No Lombok, no mocking library, no DI framework | Keeps mechanisms visible. |
 
-**Local environment caveat.** The authoring machine reported `openjdk 26.0.1`,
-not 21. `--release 21` restricts the API to 21 but the *runtime* is still 26.
-Authors must run concurrency, virtual-thread and timing examples on a real
-JDK 21 runtime (Maven toolchains or a pinned JDK install), record
-`java -version` in the lesson's evidence, and never describe a result as a JDK 21
-result if it ran on 26. Installing JDK 21 is a later authoring task, not part of
-this plan.
+**Runtime requirement.** Planning found only JDK 26 on the authoring machine.
+Production provisioned a separate real JDK 21 (Homebrew 21.0.13.0.2), without
+changing the machine's global Java selection. `--release 21` on a newer runtime
+is not a Java 21 execution: the example POM now enforces runtime `[21,22)`.
+Authors record actual commands and runtime evidence. Newer-JDK comparisons are
+optional and must never be described as executed unless actually run.
 
 ### Version-specific notes (state only these, only where relevant)
 
@@ -95,15 +101,16 @@ before it is written.
 
 ## 3. Module structure
 
-Fourteen modules, 85 lessons. Tiers: 17 F, 62 C, 6 D.
+Fourteen modules, 99 lessons. Tiers: 21 F, 71 C, 7 D. Section 14 supplies the
+additional inventory rows; the manifest determines displayed lesson numbering.
 
 | Module | Title | Lessons | Unlocks |
 | --- | --- | ---: | --- |
 | M01 | Orientation and tooling | 4 | Everything |
-| M02 | Java semantics you must own | 8 | M03+ |
+| M02 | Java semantics you must own | 12 | M03+ |
 | M03 | Collections, ordering and cost | 5 | Gate G1 |
-| M04 | Domain modeling and invariants | 6 | Cases A |
-| M05 | Responsibility, SOLID and patterns | 9 | Cases A |
+| M04 | Domain modeling, invariants and UML | 8 | Cases A |
+| M05 | Responsibility, SOLID and patterns | 17 | Cases A |
 | M06 | API contracts and first tests | 7 | Cases A |
 | M07 | Time, money and units | 4 | Gate G2, Cases A |
 | M08 | Memory model and synchronization | 10 | Cases B, C |
@@ -340,7 +347,7 @@ protect.
 
 ## 6. Case studios
 
-### 6.1 Fixed studio template (eight stages)
+### 6.1 Fixed studio template (nine stages, S0–S8)
 
 | Stage | Output | Time on first pass |
 | --- | --- | --- |
@@ -509,7 +516,10 @@ real result. Never claim a run from reading code.
 
 ## 9. Pacing (optional, to be recalibrated)
 
-Planning estimates, not promises. Per-lesson effort: F 1–1.5 h, C 1.5–2 h,
+The following estimates describe the original 85-lesson plan, not the expanded
+99-lesson course. The 14 gap-closure lessons add further learning and practice;
+recalibrate with learner feedback rather than presenting these as completion
+promises. Per-lesson effort: F 1–1.5 h, C 1.5–2 h,
 D 1.5–2.5 h, studio 3–4 h plus a 45-minute timed rerun a week later. Totals
 (rounded): F 21 h, non-studio C 86 h, studios 56 h, D 12 h, mocks and gates 15 h.
 
@@ -735,13 +745,48 @@ add"; M11 and each studio's S8 link the HLD lessons; M10.03 and M14 link the
 testing-portfolio lesson. The existing system-design routes are the HLD side of
 every hand-off; no HLD material is re-taught.
 
-## 14. Integration later, risks and open decisions
+## 14. Gap closure for complete LLD coverage
 
-**Integration work (not done here):** add a `java-lld` collection to
-`src/data/notebooks.ts` (proposed route `/java-lld/`, sections = the 14 modules,
-lessons = the §4 slugs and titles); update the knowledge graph, curriculum
-tests and navigation; show unwritten lessons as unwritten; add the example
-project and diagrams only with authored lessons.
+The user confirmed the entry point and scope on 2026-10-25: loops/functions
+already known, Java learned here, complete LLD, frameworks as optional bridges.
+These additions close prerequisite and design-notation gaps rather than adding
+a second backend course. `src/data/java-lld.ts` is the canonical title/order map.
+
+| Module | Additional slug | Tier | Required mechanism and deliverable |
+| --- | --- | --- | --- |
+| M02 | `primitives-strings-boxing-and-overflow` | F | Primitive/reference distinctions, numeric promotion, overflow, null unboxing, string equality/immutability; failing-then-fixed boundary tests |
+| M02 | `packages-access-static-and-nested-types` | F | Packages/imports, access boundaries, static versus instance lifetime, nested-type ownership; package diagram and compile-time boundary exercise |
+| M02 | `lambdas-functional-interfaces-and-streams` | F | Functional interfaces, captured state, lazy one-use streams, pure transformations, explicit parallel caveats; loop/pipeline comparison and tests |
+| M02 | `text-io-charsets-and-resource-ownership` | F | Explicit UTF-8, bounded input, resource lifetime and failure; local text round-trip tests without native object deserialization |
+| M04 | `uml-class-diagrams-and-relationships` | C | Class/interface, association/dependency, inheritance/realization, cardinality and composition lifetime caveats; diagram mapped to actual Java |
+| M04 | `sequence-state-and-package-diagrams` | C | Distinguish interaction order, lifecycle transitions, and package dependencies; three views of one design with whiteboard exercise |
+| M05 | `adapter-and-facade-at-boundaries` | C | Interface translation versus a simpler subsystem entry point; tests and comparison with direct delegation |
+| M05 | `bridge-and-independent-variation` | C | Two independent variation axes and composition instead of subclass cross-products; extension exercise |
+| M05 | `composite-and-iterator-contracts` | C | Tree-shaped ownership and traversal; cycles, mutation and leaf-operation contracts |
+| M05 | `proxy-and-controlled-access` | C | Same-interface access control, lazy/remote boundary caveats; distinguish decorator and adapter |
+| M05 | `abstract-factory-and-prototype` | C | Compatible product families versus copying; distinguish Factory Method/static factory; shallow-copy failure |
+| M05 | `template-method-and-inheritance-cost` | C | Fixed algorithm with overridable steps; constructor dispatch and fragile-hook failures; strategy alternative |
+| M05 | `state-and-mediator` | C | Behavior by lifecycle state versus coordination between peers; transition invariants and central-mediator growth |
+| M05 | `memento-flyweight-interpreter-and-pattern-coverage` | D | Snapshot/undo, shared intrinsic state, and small grammar evaluation; ownership, aliasing and complexity limits; complete 23-pattern coverage map |
+
+Resources inspected for the accompanying Java track include the publisher's
+Helsinki MOOC overview and parts 4/9, official dev.java language and collection
+indexes, JLS 21, version-pinned JUnit 6.1.3 documentation, Maven's getting-started
+guide, Caffeine's design notes, and selected Baeldung equality, SOLID, patterns
+and executor articles. The resource cards identify specific uses and caveats.
+The MOOC explicitly labels itself legacy/unmaintained; it is optional exercise
+practice, not authority on Java 21. Baeldung is secondary reading, not a required
+paid course or a substitute for platform contracts.
+
+## 15. Integration, risks and operating decisions
+
+**Integration:** the collection is registered through `src/data/notebooks.ts`
+and the existing notebook reader at `/java-lld/`. Progress, notes, highlights,
+navigation and graph generation reuse the existing mechanisms. Lesson tiers and
+the learner guide explain entry points and ordering. Example sources live in
+`public/examples/java-lld/`; the repository test command redirects generated
+classes outside `public/`. A reproducible source-only ZIP supplies the public
+download, and CI checks it against the current source.
 
 **Optional new term refreshers** (≤ 6, none authored): happens-before, monitor,
 aggregate, invariant, optimistic concurrency, state machine.
@@ -750,9 +795,9 @@ aggregate, invariant, optimistic concurrency, state machine.
 
 | Item | Risk | Resolution before authoring |
 | --- | --- | --- |
-| JDK 21 runtime | Local JDK is 26 | Provision JDK 21 and a Maven toolchain; record runtime in every lesson |
+| JDK 21 runtime | `--release 21` alone does not pin the runtime | Separate JDK 21 installed; POM runtime gate and Java 21 CI; record actual evidence |
 | jqwik with JUnit 6 | Unverified compatibility | Spike; otherwise stay with hand-rolled properties |
-| Example project location | `public/examples/` is served statically | Confirm the Maven `target/` directory is excluded from the build output |
+| Example project location | `public/examples/` is served statically | Repository test command uses `.java-lld-build/`; no generated `target/` may enter Astro assets; archive includes only README, POM and Java sources |
 | Concurrency demos are nondeterministic | Flaky evidence | Prefer forced-interleaving tests; document probabilistic ones |
 | Scope drift | Studios grow into HLD | Enforce §6.1 time and API-size limits and S8 hand-off |
 | Gate validity | Self-scoring bias | Recommend a second scorer; treat gates as evidence, not certification |

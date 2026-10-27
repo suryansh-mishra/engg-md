@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Versioned compare-and-set with a bounded retry</title>
+  <desc id="d">Writers A and B both read value 0 at version 1. A compares and sets with expected version 1 and wins, producing value 1 at version 2. B tries expected version 1, gets zero rows affected, re-reads value 1 at version 2 and succeeds on attempt 2, producing value 2 at version 3. A blind overwrite instead loses an update: both write 1. Other tools: ordered row locks, unique constraints, and an atomic no-overlap check.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Write only if the row is still at the version you read</text>
+
+    <rect x="24" y="48" width="912" height="250" rx="8" fill="#f0f0f0"/>
+    <text x="40" y="70" font-size="13" stroke="none" font-weight="bold">Versioned path: two writers, one counter (test result: value 2, version 3, attempts 1 and 2)</text>
+    <g font-size="12" stroke="none" font-weight="bold" text-anchor="middle">
+      <rect x="40" y="86" width="120" height="30" fill="#333333" stroke="none"/><text x="100" y="106" fill="#ffffff">Writer A</text>
+      <rect x="40" y="200" width="120" height="30" fill="#333333" stroke="none"/><text x="100" y="220" fill="#ffffff">Writer B</text>
+      <rect x="320" y="136" width="180" height="48" rx="6" fill="#d9d9d9"/><text x="410" y="157">Store: value 0</text><text x="410" y="174" font-weight="normal">version 1</text>
+      <rect x="700" y="136" width="220" height="48" rx="6" fill="#d9d9d9"/><text x="810" y="157">Store: value 1</text><text x="810" y="174" font-weight="normal">version 2</text>
+    </g>
+    <line x1="160" y1="101" x2="318" y2="146" marker-end="url(#a)"/><line x1="160" y1="215" x2="318" y2="176" marker-end="url(#a)"/>
+    <text x="188" y="116" font-size="11" stroke="none">both read v1</text>
+    <line x1="500" y1="150" x2="698" y2="150" marker-end="url(#a)"/>
+    <text x="508" y="140" font-size="11" stroke="none">A: CAS expected v1 wins</text>
+    <g font-size="12" stroke="none">
+      <text x="200" y="256">B: CAS expected v1 gives zero rows affected, so it re-reads value 1 at v2,</text>
+      <text x="200" y="276">re-runs the transform on fresh data, CAS expected v2 wins: value 2, version 3.</text>
+    </g>
+
+    <rect x="24" y="312" width="450" height="110" rx="8" fill="#d9d9d9"/>
+    <g font-size="12" stroke="none">
+      <text x="40" y="336" font-weight="bold">Blind overwrite: the lost update</text>
+      <text x="40" y="358">Both read 0, both write 1, final value 1.</text>
+      <text x="40" y="378">Two increments, one survived. No check, no error.</text>
+      <text x="40" y="404" font-size="11">Kept in the code only so a test can show it.</text>
+    </g>
+    <rect x="490" y="312" width="446" height="110" rx="8" fill="#ffffff"/>
+    <g font-size="12" stroke="none">
+      <text x="506" y="336" font-weight="bold">Bounded retry</text>
+      <text x="506" y="358">Re-run the whole transform each attempt, never patch.</text>
+      <text x="506" y="378">Budget 3 and a rival every time: 3 runs, then an explicit</text>
+      <text x="506" y="396">RetriesExhaustedException. 8 writers x 300: exactly 2,400.</text>
+    </g>
+
+    <g font-size="12" stroke="none">
+      <rect x="24" y="436" width="290" height="62" rx="8" fill="#f0f0f0"/><text x="38" y="458" font-weight="bold">Row locks, sorted order</text><text x="38" y="478">2,000 opposite transfers, no deadlock</text>
+      <rect x="335" y="436" width="290" height="62" rx="8" fill="#f0f0f0"/><text x="349" y="458" font-weight="bold">Unique constraint analogue</text><text x="349" y="478">create throws on a duplicate key</text>
+      <rect x="646" y="436" width="290" height="62" rx="8" fill="#f0f0f0"/><text x="660" y="458" font-weight="bold">No-overlap analogue</text><text x="660" y="478">8 contenders, exactly 1 booking wins</text>
+    </g>
+    <rect x="24" y="506" width="912" height="26" rx="6" fill="#333333"/>
+    <text x="480" y="524" text-anchor="middle" font-size="12" stroke="none" fill="#ffffff" font-weight="bold">In-memory simulations of the contract. The SQL shapes in the lesson are illustrations and were not run.</text>
+  </g>
+</svg>

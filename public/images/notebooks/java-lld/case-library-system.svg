@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Library aggregates: title versus physical copy, and the return that crosses two boundaries</title>
+  <desc id="d">Left: the TitleRecord aggregate owns copies, open loans and the FIFO hold queue, and the MemberAccount aggregate owns the loan count and assessed fines; they reference each other by id only. Centre: the three states of one copy, Available, OnLoan and Reserved, with the transitions between them. Right: checkout and return step order, showing that a member slot is claimed before the title checkout and that a return updates the title first and the account second.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Title, copy, member: three things, two aggregates</text>
+
+    <rect x="20" y="48" width="290" height="250" rx="8" fill="#f0f0f0"/>
+    <text x="165" y="70" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">TitleRecord (aggregate root)</text>
+    <text x="165" y="86" text-anchor="middle" font-size="10" stroke="none">one monitor per title</text>
+    <rect x="34" y="96" width="262" height="48" rx="5" fill="#ffffff"/>
+    <text x="165" y="116" text-anchor="middle" font-size="11" stroke="none" font-weight="bold">copies: CopyId to state</text>
+    <text x="165" y="133" text-anchor="middle" font-size="10" stroke="none">Available, OnLoan(Loan), Reserved</text>
+    <rect x="34" y="152" width="262" height="48" rx="5" fill="#ffffff"/>
+    <text x="165" y="172" text-anchor="middle" font-size="11" stroke="none" font-weight="bold">holds: FIFO queue of MemberId</text>
+    <text x="165" y="189" text-anchor="middle" font-size="10" stroke="none">non-empty means no Available copy</text>
+    <rect x="34" y="208" width="262" height="48" rx="5" fill="#ffffff"/>
+    <text x="165" y="228" text-anchor="middle" font-size="11" stroke="none" font-weight="bold">open loans: due date per copy</text>
+    <text x="165" y="245" text-anchor="middle" font-size="10" stroke="none">fine computed on return</text>
+    <text x="165" y="282" text-anchor="middle" font-size="10" stroke="none">Invariant: a copy has exactly one state</text>
+
+    <rect x="20" y="318" width="290" height="110" rx="8" fill="#f0f0f0"/>
+    <text x="165" y="340" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">MemberAccount (aggregate root)</text>
+    <text x="165" y="356" text-anchor="middle" font-size="10" stroke="none">one monitor per member</text>
+    <text x="165" y="378" text-anchor="middle" font-size="11" stroke="none">open loan count (limit check)</text>
+    <text x="165" y="396" text-anchor="middle" font-size="11" stroke="none">assessed fines, paid in full to borrow</text>
+    <text x="165" y="418" text-anchor="middle" font-size="10" stroke="none">refers to titles by TitleId, never by object</text>
+    <line x1="165" y1="298" x2="165" y2="318" stroke-dasharray="4 3" marker-end="url(#a)"/>
+    <text x="175" y="311" font-size="10" stroke="none">ids only</text>
+
+    <text x="340" y="64" font-size="13" stroke="none" font-weight="bold">One physical copy</text>
+    <rect x="340" y="80" width="130" height="46" rx="10" fill="#ffffff"/>
+    <text x="405" y="108" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Available</text>
+    <rect x="530" y="80" width="130" height="46" rx="10" fill="#dddddd"/>
+    <text x="595" y="108" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">OnLoan</text>
+    <rect x="340" y="220" width="130" height="46" rx="10" fill="#f0f0f0"/>
+    <text x="405" y="248" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Reserved</text>
+    <line x1="470" y1="94" x2="530" y2="94" marker-end="url(#a)"/>
+    <text x="500" y="86" text-anchor="middle" font-size="10" stroke="none">checkout</text>
+    <line x1="530" y1="114" x2="470" y2="114" marker-end="url(#a)"/>
+    <text x="500" y="136" text-anchor="middle" font-size="10" stroke="none">return, no holds</text>
+    <line x1="570" y1="126" x2="470" y2="226" marker-end="url(#a)"/>
+    <text x="560" y="182" font-size="10" stroke="none">return, holds exist:</text>
+    <text x="560" y="196" font-size="10" stroke="none">reserve for queue head</text>
+    <line x1="395" y1="220" x2="395" y2="126" marker-end="url(#a)"/>
+    <text x="388" y="176" text-anchor="end" font-size="10" stroke="none">window lapses,</text>
+    <text x="388" y="190" text-anchor="end" font-size="10" stroke="none">queue empty</text>
+    <path d="M470 244 C560 280 640 260 640 126" fill="none" marker-end="url(#a)"/>
+    <text x="520" y="290" font-size="10" stroke="none">holder checks out</text>
+    <text x="340" y="320" font-size="11" stroke="none">If the window lapses and others still wait, the copy</text>
+    <text x="340" y="336" font-size="11" stroke="none">passes to the next member with a fresh window.</text>
+    <text x="340" y="360" font-size="11" stroke="none">Title: a bibliographic record. Copy: one physical item.</text>
+    <text x="340" y="376" font-size="11" stroke="none">A hold is on the title; a loan is on a copy.</text>
+    <text x="340" y="400" font-size="11" stroke="none">Expiry is lazy: every operation first sweeps lapsed</text>
+    <text x="340" y="416" font-size="11" stroke="none">reservations using the injected Clock.</text>
+
+    <text x="690" y="64" font-size="13" stroke="none" font-weight="bold">Two monitors, never nested</text>
+    <rect x="690" y="76" width="250" height="150" rx="6" fill="#ffffff"/>
+    <text x="700" y="96" font-size="11" stroke="none" font-weight="bold">checkout(member, title)</text>
+    <text x="700" y="114" font-size="10" stroke="none">1 account.claimSlot  (limit, fines)</text>
+    <text x="700" y="130" font-size="10" stroke="none">2 title.checkout     (copy or hold)</text>
+    <text x="700" y="146" font-size="10" stroke="none">3 not lent: release the slot in finally</text>
+    <text x="700" y="168" font-size="11" stroke="none" font-weight="bold">returnCopy(copy)</text>
+    <text x="700" y="186" font-size="10" stroke="none">1 title.returnCopy  (fine, reserve)</text>
+    <text x="700" y="202" font-size="10" stroke="none">2 account.completeReturn(fine)</text>
+    <text x="700" y="218" font-size="10" stroke="none">crash between 1 and 2: audit finds it</text>
+    <rect x="690" y="246" width="250" height="52" rx="6" fill="#f0f0f0"/>
+    <text x="815" y="266" text-anchor="middle" font-size="11" stroke="none" font-weight="bold">No thread holds both locks</text>
+    <text x="815" y="284" text-anchor="middle" font-size="10" stroke="none">so there is no lock order to get wrong</text>
+
+    <text x="340" y="452" font-size="12" stroke="none" font-weight="bold">Cross-aggregate invariants are audited, not transactional</text>
+    <text x="340" y="470" font-size="11" stroke="none">member loan count = number of that member's open loans</text>
+    <text x="340" y="486" font-size="11" stroke="none">checked by violations() when the library is quiescent</text>
+    <text x="20" y="452" font-size="12" stroke="none" font-weight="bold">Fine rule</text>
+    <text x="20" y="470" font-size="11" stroke="none">per full calendar day after due date, capped;</text>
+    <text x="20" y="486" font-size="11" stroke="none">LocalDate in the library time zone, injected Clock</text>
+    <text x="20" y="510" font-size="11" stroke="none">A return on the due date is free.</text>
+    <text x="690" y="330" font-size="11" stroke="none">Why not one Library lock? It would serialize</text>
+    <text x="690" y="346" font-size="11" stroke="none">unrelated titles and members for no invariant.</text>
+    <text x="690" y="372" font-size="11" stroke="none">Why not one lock per copy? The hold queue and the</text>
+    <text x="690" y="388" font-size="11" stroke="none">copy states must change together, so the title is</text>
+    <text x="690" y="404" font-size="11" stroke="none">the smallest consistent unit.</text>
+  </g>
+</svg>

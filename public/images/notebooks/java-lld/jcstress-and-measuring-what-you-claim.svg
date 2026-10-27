@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Reading litmus-test counts against an outcome table</title>
+  <desc id="d">A two-by-two grid of store-buffering outcomes, r1 and r2 each zero or one. Three cells are acceptable for both volatile and plain fields. The zero-zero cell is forbidden for volatile fields and interesting for plain fields. A table of three manual 200,000-iteration runs shows volatile zero-zero always 0 while plain zero-zero was 22,932, 23,569 and 315. A verdict list shows forbidden observed, unexpected outcome, and no forbidden observed as absence of evidence. A note states that jcstress and JMH were not run.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333" stroke="none"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="30" y="30" font-size="20" font-weight="bold" stroke="none">Write the outcome table first, then read the counts</text>
+
+    <rect x="30" y="50" width="440" height="280" rx="6" fill="#f0f0f0"/>
+    <text x="44" y="74" font-size="13" font-weight="bold" stroke="none">Store buffering: x=1; r1=y  ||  y=1; r2=x</text>
+    <text x="150" y="104" font-size="12" font-weight="bold" stroke="none">r2 = 0</text>
+    <text x="310" y="104" font-size="12" font-weight="bold" stroke="none">r2 = 1</text>
+    <text x="52" y="156" font-size="12" font-weight="bold" stroke="none">r1 = 0</text>
+    <text x="52" y="236" font-size="12" font-weight="bold" stroke="none">r1 = 1</text>
+    <rect x="110" y="114" width="170" height="80" rx="4" fill="#d9d9d9"/>
+    <text x="122" y="140" font-size="12" font-weight="bold" stroke="none">(0,0)</text>
+    <text x="122" y="162" font-size="11" stroke="none">volatile: FORBIDDEN</text>
+    <text x="122" y="180" font-size="11" stroke="none">plain: INTERESTING</text>
+    <rect x="280" y="114" width="170" height="80" rx="4" fill="#ffffff"/>
+    <text x="292" y="140" font-size="12" font-weight="bold" stroke="none">(0,1)</text>
+    <text x="292" y="162" font-size="11" stroke="none">ACCEPTABLE</text>
+    <rect x="110" y="194" width="170" height="80" rx="4" fill="#ffffff"/>
+    <text x="122" y="220" font-size="12" font-weight="bold" stroke="none">(1,0)</text>
+    <text x="122" y="242" font-size="11" stroke="none">ACCEPTABLE</text>
+    <rect x="280" y="194" width="170" height="80" rx="4" fill="#ffffff"/>
+    <text x="292" y="220" font-size="12" font-weight="bold" stroke="none">(1,1)</text>
+    <text x="292" y="242" font-size="11" stroke="none">ACCEPTABLE</text>
+    <text x="44" y="300" font-size="11" stroke="none">Volatile: a cycle in the total synchronization order rules (0,0) out.</text>
+    <text x="44" y="318" font-size="11" stroke="none">Plain: JLS 17.4.5 allows it. The table is part of the claim.</text>
+
+    <rect x="490" y="50" width="440" height="280" rx="6" fill="#f0f0f0"/>
+    <text x="504" y="74" font-size="13" font-weight="bold" stroke="none">Three manual runs, 200,000 iterations each</text>
+    <rect x="504" y="90" width="412" height="26" rx="4" fill="#d9d9d9"/>
+    <text x="514" y="108" font-size="11" font-weight="bold" stroke="none">run</text>
+    <text x="574" y="108" font-size="11" font-weight="bold" stroke="none">volatile (0,0)</text>
+    <text x="684" y="108" font-size="11" font-weight="bold" stroke="none">plain (0,0)</text>
+    <text x="794" y="108" font-size="11" font-weight="bold" stroke="none">volatile (1,1)</text>
+    <rect x="504" y="122" width="412" height="26" rx="4" fill="#ffffff"/>
+    <text x="514" y="140" font-size="12" stroke="none">1</text>
+    <text x="574" y="140" font-size="12" stroke="none">0</text>
+    <text x="684" y="140" font-size="12" stroke="none">22,932</text>
+    <text x="794" y="140" font-size="12" stroke="none">19</text>
+    <rect x="504" y="154" width="412" height="26" rx="4" fill="#ffffff"/>
+    <text x="514" y="172" font-size="12" stroke="none">2</text>
+    <text x="574" y="172" font-size="12" stroke="none">0</text>
+    <text x="684" y="172" font-size="12" stroke="none">23,569</text>
+    <text x="794" y="172" font-size="12" stroke="none">5</text>
+    <rect x="504" y="186" width="412" height="26" rx="4" fill="#ffffff"/>
+    <text x="514" y="204" font-size="12" stroke="none">3</text>
+    <text x="574" y="204" font-size="12" stroke="none">0</text>
+    <text x="684" y="204" font-size="12" stroke="none">315</text>
+    <text x="794" y="204" font-size="12" stroke="none">48</text>
+    <text x="504" y="240" font-size="12" stroke="none">Same code, same machine: plain (0,0) moved about 75x.</text>
+    <text x="504" y="260" font-size="12" stroke="none">Plain (1,1) was 0 in every run although it is allowed.</text>
+    <text x="504" y="284" font-size="11" font-style="italic" stroke="none">Apple M5, 10 CPUs, JDK 21.0.13.0.2. Reported, not asserted.</text>
+    <text x="504" y="302" font-size="11" font-style="italic" stroke="none">Hand-written probe with a bounded spin handshake.</text>
+
+    <rect x="30" y="350" width="440" height="156" rx="6" fill="#f0f0f0"/>
+    <text x="44" y="374" font-size="13" font-weight="bold" stroke="none">OutcomeTable.interpret(counts, table)</text>
+    <rect x="44" y="388" width="418" height="30" rx="4" fill="#ffffff"/>
+    <text x="52" y="407" font-size="11" stroke="none">forbidden count &gt; 0: FORBIDDEN_OBSERVED, a counter-example</text>
+    <rect x="44" y="424" width="418" height="30" rx="4" fill="#ffffff"/>
+    <text x="52" y="443" font-size="11" stroke="none">outcome missing from table: UNEXPECTED_OUTCOME, fix the table</text>
+    <rect x="44" y="460" width="418" height="30" rx="4" fill="#d9d9d9"/>
+    <text x="52" y="479" font-size="11" font-weight="bold" stroke="none">else: NO_FORBIDDEN_OBSERVED, absence of evidence, not proof</text>
+
+    <rect x="490" y="350" width="440" height="156" rx="6" fill="#d9d9d9"/>
+    <text x="504" y="374" font-size="13" font-weight="bold" stroke="none">What was and was not run</text>
+    <rect x="504" y="388" width="412" height="104" rx="4" fill="#ffffff"/>
+    <text x="514" y="408" font-size="12" stroke="none">Run: 8 interpreter tests, hand-written litmus probe.</text>
+    <text x="514" y="428" font-size="12" font-weight="bold" stroke="none">Not run: jcstress, JMH (no dependency).</text>
+    <text x="514" y="448" font-size="11" stroke="none">Speed claims need JMH: consume results, fork, warm up.</text>
+    <text x="514" y="466" font-size="11" stroke="none">Zero forbidden outcomes: check which allowed outcomes</text>
+    <text x="514" y="482" font-size="11" stroke="none">were never seen before trusting the run.</text>
+  </g>
+</svg>

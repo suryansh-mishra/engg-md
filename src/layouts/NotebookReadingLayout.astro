@@ -29,6 +29,7 @@ const pad = (number: number) => String(number).padStart(2, '0');
     </nav>
     <header class="pilot-header">
       <div class="pilot-meta"><span class="pilot-badge">SECTION {pad(lesson.sectionNumber)} / LESSON {pad(lesson.number)}</span><span>{metadata.readingTime} read</span></div>
+      {lesson.notebook.slug === 'java-lld' && <p class="eyebrow">{lesson.tier?.replace('-', ' ').toUpperCase() ?? 'CORE'} / JAVA 21</p>}
       <h1>{metadata.title}</h1>
       <p class="pilot-subtitle">{metadata.subtitle}</p>
       {lesson.primaryUrl && <p class="pilot-editorial-note"><a class="text-link" href={lesson.primaryUrl}>Read the original source ↗</a></p>}
@@ -42,7 +43,10 @@ const pad = (number: number) => String(number).padStart(2, '0');
           <ol class="section-reading-nav">{section.map((entry) => <li><a href={entry.path} aria-current={entry.slug === lesson.slug ? 'page' : undefined}><span>{pad(entry.number)}</span>{entry.title}</a></li>)}</ol>
         </nav>
         <nav aria-label="On this page" class="page-outline"><p class="eyebrow">ON THIS PAGE</p><ol>{outline.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav>
-        <div class="reading-note"><p>Sources are cited inline. <a href="/terms/">Refresh a term</a>, or open a diagram at full size.</p></div>
+        <div class="reading-note">
+          <p>Sources are cited inline. <a href="/terms/">Refresh a term</a>, or open a diagram at full size.</p>
+          {lesson.notebook.slug === 'java-lld' && <p><a href="/examples/java-lld.zip" download>Runnable Java examples ↓</a><br /><a href="/resources/#java">Java learning resources →</a><br /><a href="/whiteboard/">Work through your design →</a></p>}
+        </div>
       </aside>
     </div>
     <Connections resource={lesson.path} />

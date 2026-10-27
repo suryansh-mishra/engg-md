@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Text I/O, charsets and resource ownership</title>
+  <desc id="d">Bytes C3 A9 decode to one character under UTF-8 and two under ISO-8859-1; malformed bytes are rejected by a strict reader but replaced by a lenient decoder; the caller that opens a reader closes it while the reading method only borrows it; reads are bounded by line count and line length.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">Three explicit choices around every read</text>
+
+    <rect x="40" y="64" width="290" height="230" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="56" y="88" font-size="14" font-weight="700">1. Charset: bytes to text</text>
+    <rect x="56" y="102" width="100" height="36" fill="#dddddd" stroke="#333333"/>
+    <text x="106" y="125" font-size="12" text-anchor="middle">bytes C3 A9</text>
+    <line x1="106" y1="138" x2="106" y2="160" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="106" y1="138" x2="226" y2="160" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="56" y="162" width="110" height="46" fill="#ffffff" stroke="#333333"/>
+    <text x="111" y="182" font-size="11" text-anchor="middle" font-weight="700">UTF-8</text>
+    <text x="111" y="198" font-size="11" text-anchor="middle">1 char</text>
+    <rect x="186" y="162" width="130" height="46" fill="#ffffff" stroke="#333333"/>
+    <text x="251" y="182" font-size="11" text-anchor="middle" font-weight="700">ISO-8859-1</text>
+    <text x="251" y="198" font-size="11" text-anchor="middle">2 chars, wrong text</text>
+    <text x="56" y="236" font-size="11">Name the charset every time.</text>
+    <text x="56" y="254" font-size="11" fill="#333333">No error is raised for the wrong one.</text>
+    <text x="56" y="272" font-size="11" fill="#333333">getBytes(UTF_8) of one accent: 2 bytes</text>
+
+    <rect x="350" y="64" width="290" height="230" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="366" y="88" font-size="14" font-weight="700">2. Strict or lenient</text>
+    <rect x="366" y="102" width="258" height="36" fill="#dddddd" stroke="#333333"/>
+    <text x="495" y="125" font-size="12" text-anchor="middle">bytes  6F 6B C3 28 0A  (bad pair)</text>
+    <rect x="366" y="158" width="258" height="56" fill="#ffffff" stroke="#333333"/>
+    <text x="378" y="178" font-size="11" font-weight="700">Files.newBufferedReader</text>
+    <text x="378" y="196" font-size="11">MalformedInputException</text>
+    <rect x="366" y="224" width="258" height="56" fill="#ffffff" stroke="#333333"/>
+    <text x="378" y="244" font-size="11" font-weight="700">new String(bytes, UTF_8)</text>
+    <text x="378" y="262" font-size="11">"ok" + U+FFFD + "(" : hidden damage</text>
+
+    <rect x="660" y="64" width="260" height="230" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="676" y="88" font-size="14" font-weight="700">3. Who closes it</text>
+    <rect x="676" y="102" width="228" height="40" fill="#dddddd" stroke="#333333"/>
+    <text x="790" y="126" font-size="11" text-anchor="middle">owner: try (reader) { ... }</text>
+    <line x1="790" y1="142" x2="790" y2="162" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="676" y="164" width="228" height="40" fill="#ffffff" stroke="#333333"/>
+    <text x="790" y="188" font-size="11" text-anchor="middle">readBounded(reader): borrows</text>
+    <text x="676" y="228" font-size="11">closeCalls inside the block: 0</text>
+    <text x="676" y="246" font-size="11" font-weight="700">closeCalls after the block: 1</text>
+    <text x="676" y="272" font-size="11" fill="#333333">opener closes; borrower never does</text>
+
+    <rect x="40" y="320" width="880" height="190" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="56" y="344" font-size="14" font-weight="700">Bounded read: reject before memory is spent</text>
+    <rect x="56" y="360" width="360" height="40" fill="#ffffff" stroke="#333333"/>
+    <text x="236" y="385" font-size="11" text-anchor="middle">read char; at maxLineChars -&gt; TextLimitException</text>
+    <rect x="56" y="412" width="360" height="40" fill="#ffffff" stroke="#333333"/>
+    <text x="236" y="437" font-size="11" text-anchor="middle">add line; at maxLines -&gt; TextLimitException</text>
+    <text x="56" y="480" font-size="11" fill="#333333">Checked: the caller must decide what oversized input means.</text>
+    <text x="470" y="372" font-size="12" font-weight="700">Separators: \n  \r\n  \r</text>
+    <text x="470" y="394" font-size="11">"a\nb\r\nc\rd"  gives  a, b, c, d</text>
+    <text x="470" y="416" font-size="11">"a\n\n"  gives  a and an empty line</text>
+    <text x="470" y="438" font-size="11">empty input gives no lines</text>
+    <text x="470" y="470" font-size="11" fill="#333333">Limits count char units, not bytes.</text>
+  </g>
+</svg>

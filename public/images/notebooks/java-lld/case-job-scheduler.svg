@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">In-process job scheduler: due-ordered queue, wakeups, fixed rate versus fixed delay</title>
+  <desc id="d">Three panels and a band. Left: a worker with a due-ordered priority queue that waits with a timeout equal to the head job's remaining delay, and is woken when an earlier job is inserted, the head is cancelled, or the scheduler shuts down. Middle: start times for a 25 second task with a 10 second period; fixed rate starts at 0, 25, 50 and 75 seconds with back-to-back catch-up, fixed delay starts at 0, 35, 70 and 105 seconds. Right: the job state machine from scheduled to running to done, failed or cancelled, with periodic jobs returning to scheduled only after a run finishes. Bottom: which steps hold the lock and which do not.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Wait for the earliest deadline, wake when it changes, run each trigger once</text>
+
+    <g font-size="13" font-weight="bold" stroke="none">
+      <text x="30" y="66">1. Queue and the worker wait</text>
+      <text x="340" y="66">2. Fixed rate or fixed delay</text>
+      <text x="670" y="66">3. Job states</text>
+    </g>
+
+    <rect x="30" y="80" width="80" height="30" fill="#dddddd"/>
+    <rect x="114" y="80" width="80" height="30" fill="#f0f0f0"/>
+    <rect x="198" y="80" width="80" height="30" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="70" y="99">due 10 s</text><text x="154" y="99">due 40 s</text><text x="238" y="99">due 1 h</text></g>
+    <g font-size="10" stroke="none"><text x="30" y="126">head</text><text x="114" y="126">ordered by due tick, then submission</text></g>
+    <rect x="30" y="140" width="250" height="36" fill="#ffffff"/>
+    <g font-size="11" stroke="none"><text x="38" y="156">worker holds the lock, then waits</text><text x="38" y="170">at most the head's remaining delay</text></g>
+    <g font-size="11" font-weight="bold" stroke="none"><text x="30" y="200">Signal all waiters when:</text></g>
+    <g font-size="11" stroke="none">
+      <text x="30" y="218">an inserted job becomes the new head</text>
+      <text x="30" y="234">the head job is cancelled</text>
+      <text x="30" y="250">the scheduler shuts down</text>
+      <text x="30" y="270">A woken worker recomputes the head and</text>
+      <text x="30" y="286">re-checks in a loop: spurious wakeups</text>
+      <text x="30" y="302">are allowed by the Condition contract.</text>
+    </g>
+
+    <g font-size="10" stroke="none">
+      <text x="340" y="92">task takes 25 s, period 10 s</text>
+      <text x="340" y="106">start times in seconds</text>
+    </g>
+    <g font-size="11" font-weight="bold" stroke="none"><text x="340" y="132">fixed rate</text></g>
+    <rect x="400" y="120" width="50" height="16" fill="#dddddd" stroke="none"/>
+    <rect x="450" y="120" width="50" height="16" fill="#f0f0f0" stroke="none"/>
+    <rect x="500" y="120" width="50" height="16" fill="#dddddd" stroke="none"/>
+    <rect x="550" y="120" width="50" height="16" fill="#f0f0f0" stroke="none"/>
+    <g font-size="10" text-anchor="middle" stroke="none"><text x="425" y="132">0</text><text x="475" y="132">25</text><text x="525" y="132">50</text><text x="575" y="132">75</text></g>
+    <g font-size="11" font-weight="bold" stroke="none"><text x="340" y="172">fixed delay</text></g>
+    <rect x="410" y="160" width="50" height="16" fill="#dddddd" stroke="none"/>
+    <rect x="470" y="160" width="50" height="16" fill="#f0f0f0" stroke="none"/>
+    <rect x="530" y="160" width="50" height="16" fill="#dddddd" stroke="none"/>
+    <rect x="590" y="160" width="50" height="16" fill="#f0f0f0" stroke="none"/>
+    <g font-size="10" text-anchor="middle" stroke="none"><text x="435" y="172">0</text><text x="495" y="172">35</text><text x="555" y="172">70</text><text x="615" y="172">105</text></g>
+    <g font-size="11" stroke="none">
+      <text x="340" y="200">Fixed rate: next due is the previous</text>
+      <text x="340" y="216">due plus the period, so late runs are</text>
+      <text x="340" y="232">followed by back-to-back catch-up.</text>
+      <text x="340" y="252">Fixed delay: next due is the finish</text>
+      <text x="340" y="268">tick plus the delay, so the gap holds.</text>
+      <text x="340" y="288">Neither overlaps: a periodic job is</text>
+      <text x="340" y="304">queued again only after its run ends.</text>
+    </g>
+
+    <rect x="670" y="80" width="100" height="30" fill="#f0f0f0"/>
+    <rect x="820" y="80" width="100" height="30" fill="#dddddd"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="720" y="99">SCHEDULED</text><text x="870" y="99">RUNNING</text></g>
+    <line x1="770" y1="95" x2="818" y2="95" marker-end="url(#a)"/>
+    <path d="M870 80 L870 70 L720 70 L720 78" fill="none" marker-end="url(#a)"/>
+    <g font-size="10" text-anchor="middle" stroke="none"><text x="795" y="64">periodic: requeue after run</text></g>
+    <line x1="840" y1="110" x2="780" y2="150" marker-end="url(#a)"/>
+    <line x1="870" y1="110" x2="870" y2="150" marker-end="url(#a)"/>
+    <rect x="670" y="152" width="80" height="26" fill="#ffffff"/>
+    <rect x="780" y="152" width="80" height="26" fill="#ffffff"/>
+    <rect x="860" y="188" width="70" height="26" fill="#ffffff"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="710" y="169">DONE</text><text x="820" y="169">FAILED</text><text x="895" y="205">CANCELLED</text></g>
+    <line x1="720" y1="110" x2="710" y2="150" marker-end="url(#a)"/>
+    <line x1="745" y1="110" x2="880" y2="186"/>
+    <g font-size="11" stroke="none">
+      <text x="670" y="236">cancel() is true only if it stops a</text>
+      <text x="670" y="252">future start. A running one-shot says</text>
+      <text x="670" y="268">false; a running periodic job stops</text>
+      <text x="670" y="284">after its current run.</text>
+      <text x="670" y="304">A task that throws ends its job.</text>
+    </g>
+
+    <line x1="40" y1="322" x2="920" y2="322" stroke="#dddddd"/>
+
+    <g font-size="13" font-weight="bold" stroke="none"><text x="30" y="346">One lock, short sections; the task runs outside it</text></g>
+    <rect x="30" y="358" width="150" height="48" fill="#dddddd"/>
+    <rect x="220" y="358" width="150" height="48" fill="#f0f0f0"/>
+    <rect x="410" y="358" width="150" height="48" fill="#dddddd"/>
+    <rect x="600" y="358" width="150" height="48" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="105" y="378">locked: remove head,</text><text x="105" y="394">mark RUNNING</text>
+      <text x="295" y="378">unlocked: run the task</text><text x="295" y="394">on the worker thread</text>
+      <text x="485" y="378">locked: record result,</text><text x="485" y="394">pick the next due</text>
+      <text x="675" y="378">locked: requeue or</text><text x="675" y="394">finish the job</text>
+    </g>
+    <line x1="180" y1="382" x2="218" y2="382" marker-end="url(#a)"/>
+    <line x1="370" y1="382" x2="408" y2="382" marker-end="url(#a)"/>
+    <line x1="560" y1="382" x2="598" y2="382" marker-end="url(#a)"/>
+    <rect x="30" y="426" width="900" height="84" fill="#f0f0f0" stroke="none"/>
+    <g font-size="11" stroke="none">
+      <text x="42" y="446">Exactly one worker removes a trigger from the queue under the lock, so each trigger runs once.</text>
+      <text x="42" y="464">Bounds: a fixed number of named daemon workers and a maximum of live jobs; submissions past it are rejected.</text>
+      <text x="42" y="482">A long task delays others once all workers are busy; shutdown cancels queued work, shutdown now interrupts running work.</text>
+      <text x="42" y="500">A wake that only fires when the queue was empty leaves an earlier job stuck behind a far-off deadline.</text>
+    </g>
+  </g>
+</svg>

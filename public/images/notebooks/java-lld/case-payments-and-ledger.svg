@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Unknown gateway outcome, lookup by stable token, and a balanced ledger</title>
+  <desc id="d">Top: a client call records an operation with a stable token before the gateway is called. The gateway applies the request but the response is lost, so the operation becomes IN_DOUBT. A retry with the same key does not send again; it looks the token up. Found applies the stored outcome, NeverReceived resubmits with the same token, StillUnknown stays in doubt. A broken alternative that mints a fresh token on each retry produces three charges. Bottom: a capture of 1000 posts debit processor clearing and credit merchant revenue; a refund of 400 posts debit refunds and credit processor clearing; total debits equal total credits.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">A timeout is not a decline: ask before you send again</text>
+
+    <rect x="30" y="52" width="170" height="56" fill="#f0f0f0"/>
+    <rect x="250" y="52" width="170" height="56" fill="#dddddd"/>
+    <rect x="470" y="52" width="170" height="56" fill="#f0f0f0"/>
+    <rect x="690" y="52" width="240" height="56" fill="#dddddd"/>
+    <g font-size="12" text-anchor="middle" stroke="none">
+      <text x="115" y="75">record op + token</text>
+      <text x="115" y="93">pay-7-op-1, before send</text>
+      <text x="335" y="75">gateway.submit(token)</text>
+      <text x="335" y="93">applies the charge</text>
+      <text x="555" y="75">response lost</text>
+      <text x="555" y="93">timeout: Unknown</text>
+      <text x="810" y="75">operation IN_DOUBT</text>
+      <text x="810" y="93">new commands refused</text>
+    </g>
+    <line x1="200" y1="80" x2="248" y2="80" marker-end="url(#a)"/>
+    <line x1="420" y1="80" x2="468" y2="80" marker-end="url(#a)"/>
+    <line x1="640" y1="80" x2="688" y2="80" marker-end="url(#a)"/>
+
+    <g font-size="13" font-weight="bold" stroke="none"><text x="30" y="148">Retry with the same key: lookup(token), never a blind send</text></g>
+    <rect x="30" y="160" width="190" height="50" fill="#f0f0f0"/>
+    <g font-size="12" text-anchor="middle" stroke="none"><text x="125" y="181">retry, same key</text><text x="125" y="198">same fingerprint</text></g>
+    <line x1="220" y1="185" x2="290" y2="185" marker-end="url(#a)"/>
+    <rect x="292" y="160" width="140" height="50" fill="#dddddd"/>
+    <g font-size="12" text-anchor="middle" stroke="none"><text x="362" y="181">gateway.lookup</text><text x="362" y="198">(token)</text></g>
+    <line x1="432" y1="170" x2="510" y2="150" marker-end="url(#a)"/>
+    <line x1="432" y1="185" x2="510" y2="185" marker-end="url(#a)"/>
+    <line x1="432" y1="200" x2="510" y2="222" marker-end="url(#a)"/>
+    <g font-size="12" stroke="none">
+      <text x="516" y="154">Found: apply the stored outcome</text>
+      <text x="516" y="189">NeverReceived: resend, SAME token</text>
+      <text x="516" y="226">StillUnknown: stay IN_DOUBT, do not send</text>
+    </g>
+    <rect x="780" y="140" width="150" height="90" fill="#f0f0f0" stroke="none"/>
+    <g font-size="11" stroke="none">
+      <text x="788" y="160">Same key, different</text>
+      <text x="788" y="176">payload: conflict</text>
+      <text x="788" y="196">(SHA-256 fingerprint</text>
+      <text x="788" y="212">of kind, id, amount)</text>
+    </g>
+
+    <rect x="30" y="246" width="900" height="56" fill="#ffffff" stroke-dasharray="6 4"/>
+    <g font-size="12" stroke="none">
+      <text x="42" y="268">Broken demo: a fresh token on every retry. Script: apply then timeout, three times.</text>
+      <text x="42" y="288">naive-1, naive-2, naive-3 each applied: 3 effects for one intent.</text>
+    </g>
+
+    <line x1="40" y1="318" x2="920" y2="318" stroke="#dddddd"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="30" y="342">Ledger: append-only, every entry balanced (amounts in minor units)</text></g>
+
+    <rect x="30" y="356" width="420" height="120" fill="#f0f0f0"/>
+    <g font-size="12" stroke="none">
+      <text x="42" y="378" font-weight="bold">Capture 1000</text>
+      <text x="42" y="400">DEBIT   PROCESSOR_CLEARING   1000</text>
+      <text x="42" y="420">CREDIT  MERCHANT_REVENUE     1000</text>
+      <text x="42" y="448" font-weight="bold">Refund 400</text>
+      <text x="42" y="466">DEBIT REFUNDS 400 / CREDIT PROCESSOR_CLEARING 400</text>
+    </g>
+    <rect x="480" y="356" width="450" height="120" fill="#ffffff"/>
+    <g font-size="12" stroke="none">
+      <text x="492" y="378" font-weight="bold">Balances are folds, not stored numbers</text>
+      <text x="492" y="400">processor clearing = 1000 - 400 = 600 (debit)</text>
+      <text x="492" y="420">merchant revenue = 1000 (credit)</text>
+      <text x="492" y="440">refunds = 400 (debit)</text>
+      <text x="492" y="464">total debits 1400 = total credits 1400</text>
+    </g>
+    <g font-size="11" stroke="none"><text x="30" y="506">An unbalanced entry cannot be constructed: the JournalEntry constructor throws.</text></g>
+  </g>
+</svg>

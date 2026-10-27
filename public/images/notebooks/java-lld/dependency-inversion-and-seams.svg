@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Wiring diagram and five singleton variants</title>
+  <desc id="d">Left: LibraryApp composition root creates a Clock and an InMemoryLoanRepository and injects both into LoanService. LoanService depends on the domain-owned LoanRepository interface, and the adapter implements it. Right: a table of eager, holder, enum, broken lazy and volatile double-checked singletons with their hazards.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Source dependencies point at the domain</text>
+    <rect x="20" y="52" width="450" height="60" rx="8" fill="#d9d9d9"/>
+    <text x="245" y="78" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">LibraryApp (composition root)</text>
+    <text x="245" y="98" text-anchor="middle" font-size="12" stroke="none">only class that names concrete types; --at= fixes the clock</text>
+    <rect x="20" y="170" width="190" height="70" rx="8" fill="#f0f0f0"/>
+    <text x="115" y="196" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">LoanService</text>
+    <text x="115" y="216" text-anchor="middle" font-size="12" stroke="none">14 days, 25c per full day</text>
+    <rect x="250" y="150" width="220" height="40" rx="6" fill="#ffffff"/>
+    <text x="360" y="175" text-anchor="middle" font-size="13" stroke="none">Clock (abstract, JDK)</text>
+    <rect x="250" y="206" width="220" height="40" rx="6" fill="#ffffff"/>
+    <text x="360" y="231" text-anchor="middle" font-size="13" stroke="none">LoanRepository (domain)</text>
+    <line x1="210" y1="190" x2="248" y2="172" marker-end="url(#a)"/>
+    <line x1="210" y1="220" x2="248" y2="226" marker-end="url(#a)"/>
+    <line x1="115" y1="112" x2="115" y2="168" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <text x="123" y="145" font-size="11" stroke="none">new LoanService(clock, repo)</text>
+    <rect x="250" y="290" width="220" height="50" rx="6" fill="#f0f0f0"/>
+    <text x="360" y="312" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">InMemoryLoanRepository</text>
+    <text x="360" y="330" text-anchor="middle" font-size="11" stroke="none">adapter, ConcurrentHashMap</text>
+    <line x1="360" y1="290" x2="360" y2="248" marker-end="url(#a)"/>
+    <text x="368" y="272" font-size="11" stroke="none">implements</text>
+    <rect x="20" y="290" width="190" height="50" rx="6" fill="#f0f0f0"/>
+    <text x="115" y="312" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">SettableClock (test)</text>
+    <text x="115" y="330" text-anchor="middle" font-size="11" stroke="none">advance(Duration), no sleeping</text>
+    <text x="20" y="378" font-size="12" stroke="none" font-weight="bold">Static version: hidden inputs</text>
+    <text x="20" y="398" font-size="12" stroke="none">Instant.now() + static HashMap</text>
+    <text x="20" y="416" font-size="12" stroke="none">test A leaves b1 on loan, test B fails</text>
+    <text x="20" y="434" font-size="12" stroke="none">overdue rule cannot be tested at all</text>
+    <text x="500" y="68" font-size="14" stroke="none" font-weight="bold">Five singletons, five outcomes</text>
+    <rect x="500" y="80" width="440" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="510" y="97" font-size="12" stroke="none" font-weight="bold">Eager: static final instance</text>
+    <text x="510" y="113" font-size="11" stroke="none">creation safe (class init lock); mutable global leaks across tests</text>
+    <rect x="500" y="128" width="440" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="510" y="145" font-size="12" stroke="none" font-weight="bold">Holder idiom: nested class</text>
+    <text x="510" y="161" font-size="11" stroke="none">lazy, no volatile or synchronized; recommended over DCL</text>
+    <rect x="500" y="176" width="440" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="510" y="193" font-size="12" stroke="none" font-weight="bold">Enum: one constant</text>
+    <text x="510" y="209" font-size="11" stroke="none">language forbids explicit instantiation of an enum class</text>
+    <rect x="500" y="224" width="440" height="52" rx="6" fill="#d9d9d9"/>
+    <text x="510" y="241" font-size="12" stroke="none" font-weight="bold">Broken lazy: check then assign</text>
+    <text x="510" y="257" font-size="11" stroke="none">forced with latches: X created, then Y; two instances, created() = 2</text>
+    <text x="510" y="271" font-size="11" stroke="none">hook between check and create makes the race deterministic</text>
+    <rect x="500" y="284" width="440" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="510" y="301" font-size="12" stroke="none" font-weight="bold">Double-checked locking</text>
+    <text x="510" y="317" font-size="11" stroke="none">correct only with volatile (Java 5 model); no good reason to prefer it</text>
+    <rect x="500" y="340" width="440" height="100" rx="8" fill="#ffffff"/>
+    <text x="512" y="362" font-size="13" stroke="none" font-weight="bold">Remaining hazard in all five</text>
+    <text x="512" y="382" font-size="12" stroke="none">Global reachability: no signature shows the dependency,</text>
+    <text x="512" y="400" font-size="12" stroke="none">tests need resetForTests() back doors, and mutable state</text>
+    <text x="512" y="418" font-size="12" stroke="none">is shared by every caller in the process.</text>
+    <rect x="20" y="460" width="920" height="60" rx="8" fill="#ffffff"/>
+    <text x="35" y="484" font-size="13" stroke="none" font-weight="bold">Decision</text>
+    <text x="35" y="504" font-size="12" stroke="none">Need exactly one? Create it in the root and pass it in. Invert at the edges (time, I/O, randomness), not between value classes.</text>
+  </g>
+</svg>

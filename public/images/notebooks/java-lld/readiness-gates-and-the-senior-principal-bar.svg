@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Seven readiness gates in order and what the senior bar adds</title>
+  <desc id="d">A ladder of seven gates. G1 after the foundations needs a green build and ten of twelve traps. G2 after modelling needs three non-goals, six enforced invariants and six contract tests. G3 needs five of six snippets diagnosed. G4 needs seven of eight guarantors named. G5 needs four timed studios with a mean of at least 3.0. G6 needs three mocks on different days with two passes. G7, optional, needs five of seven seeded defects found and ranked and a mock mean of 3.3. A side panel contrasts the pass bar with the senior bar.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Closed book, a pass rule, a kept artifact</text>
+
+    <g>
+      <rect x="30" y="52" width="600" height="56" fill="#f0f0f0"/>
+      <rect x="30" y="112" width="600" height="56" fill="#dddddd"/>
+      <rect x="30" y="172" width="600" height="56" fill="#f0f0f0"/>
+      <rect x="30" y="232" width="600" height="56" fill="#dddddd"/>
+      <rect x="30" y="292" width="600" height="56" fill="#f0f0f0"/>
+      <rect x="30" y="352" width="600" height="56" fill="#dddddd"/>
+      <rect x="30" y="412" width="600" height="56" fill="none" stroke-dasharray="6 4"/>
+    </g>
+    <g font-size="13" stroke="none">
+      <text x="42" y="75" font-weight="bold">G1</text><text x="82" y="75">30-minute build plus twelve traps</text>
+      <text x="82" y="95">Green build and at least 10 of 12 correct</text>
+      <text x="42" y="135" font-weight="bold">G2</text><text x="82" y="135">Unseen prompt, 30 minutes</text>
+      <text x="82" y="155">3 non-goals, 6 enforced invariants, 6 contract tests</text>
+      <text x="42" y="195" font-weight="bold">G3</text><text x="82" y="195">Six broken snippets</text>
+      <text x="82" y="215">5 diagnosed, with an edge; 2 fail-then-pass tests</text>
+      <text x="42" y="255" font-weight="bold">G4</text><text x="82" y="255">Eight scenarios, who guarantees it</text>
+      <text x="82" y="275">7 correct, plus one versioned-write amendment</text>
+      <text x="42" y="315" font-weight="bold">G5</text><text x="82" y="315">Four timed studios, 60 minutes each</text>
+      <text x="82" y="335">Mean 3.0, no dimension under 2, tests green in 3</text>
+      <text x="42" y="375" font-weight="bold">G6</text><text x="82" y="375">Three mocks, 45 minutes, held-out prompts</text>
+      <text x="82" y="395">Different days and prompts, 2 passes, no fatal fault</text>
+      <text x="42" y="435" font-weight="bold">G7</text><text x="82" y="435">Optional: review seven seeded defects</text>
+      <text x="82" y="455">5 found and ranked, mock mean 3.3, note with 3 modes</text>
+    </g>
+    <path d="M640 440V80" fill="none" marker-end="url(#a)"/>
+    <text x="652" y="262" font-size="12" stroke="none" transform="rotate(90 652 262)">order of attempt, G1 first</text>
+
+    <g>
+      <rect x="690" y="52" width="240" height="196" fill="#f0f0f0"/>
+      <rect x="690" y="262" width="240" height="206" fill="#dddddd"/>
+    </g>
+    <g font-size="13" stroke="none">
+      <text x="702" y="76" font-weight="bold">Pass bar</text>
+      <text x="702" y="100">Total at least 21 of 28</text>
+      <text x="702" y="120">Model, code, concurrency 3+</text>
+      <text x="702" y="140">Other dimensions 2 or more</text>
+      <text x="702" y="160">No fatal fault: capped at 14</text>
+      <text x="702" y="188">Shows you can design</text>
+      <text x="702" y="206">a sound system.</text>
+      <text x="702" y="286" font-weight="bold">Senior and principal bar</text>
+      <text x="702" y="310">Total at least 24 of 28</text>
+      <text x="702" y="330">Production boundary said</text>
+      <text x="702" y="348">before anyone asks</text>
+      <text x="702" y="372">Finds the faults in a design</text>
+      <text x="702" y="390">you did not write</text>
+      <text x="702" y="414">Plans API evolution without</text>
+      <text x="702" y="432">breaking callers</text>
+    </g>
+    <g font-size="12" stroke="none">
+      <text x="30" y="494">The evaluator counts what can be counted; a second scorer judges quality.</text>
+      <text x="30" y="514">Held-out prompts stay with the assessor; they are not rehearsed.</text>
+    </g>
+  </g>
+</svg>

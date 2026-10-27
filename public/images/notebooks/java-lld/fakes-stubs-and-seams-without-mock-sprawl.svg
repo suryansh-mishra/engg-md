@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Two seams and two test styles</title>
+  <desc id="d">ReminderService depends on two interfaces, InvoiceStore and Mailer, each with a production and a test implementation. A grid compares scripted interaction tests with fake-based state tests under two changes. After a behaviour-preserving refactor the scripted test goes red and the fake test stays green. After an off-by-one date bug the scripted test stays green and the fake test goes red.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Seams in, fakes for outcomes</text>
+    <rect x="330" y="56" width="300" height="56" rx="8" fill="#d9d9d9"/>
+    <g font-size="14" stroke="none"><text x="480" y="80" text-anchor="middle" font-weight="bold">ReminderService</text><text x="480" y="100" text-anchor="middle" font-size="12">remindOverdue(), Clock injected</text></g>
+    <rect x="40" y="150" width="400" height="104" rx="8" fill="#f0f0f0"/>
+    <rect x="520" y="150" width="400" height="104" rx="8" fill="#f0f0f0"/>
+    <path d="M400 112 L240 150" fill="none" marker-end="url(#a)"/>
+    <path d="M560 112 L720 150" fill="none" marker-end="url(#a)"/>
+    <g font-size="13" stroke="none">
+      <text x="240" y="174" text-anchor="middle" font-weight="bold">Seam 1: InvoiceStore</text>
+      <text x="60" y="198" font-size="12">production: database adapter</text>
+      <text x="60" y="218" font-size="12">fake: InMemoryInvoiceStore (real filter)</text>
+      <text x="60" y="238" font-size="12">scripted: canned list, call log</text>
+      <text x="720" y="174" text-anchor="middle" font-weight="bold">Seam 2: Mailer</text>
+      <text x="540" y="198" font-size="12">production: mail client adapter</text>
+      <text x="540" y="218" font-size="12">fake: FakeMailer (records, failFor)</text>
+      <text x="540" y="238" font-size="12">stub: lambda that always throws</text>
+    </g>
+    <line x1="30" y1="276" x2="930" y2="276" stroke="#dddddd"/>
+    <rect x="30" y="292" width="900" height="34" fill="#333333" stroke="none"/>
+    <g font-size="13" stroke="none">
+      <text x="42" y="314" fill="#ffffff" font-weight="bold">Change to the service</text>
+      <text x="350" y="314" fill="#ffffff" font-weight="bold">Scripted interaction test</text>
+      <text x="650" y="314" fill="#ffffff" font-weight="bold">Fake-based state test</text>
+      <rect x="30" y="326" width="900" height="66" fill="#ffffff" stroke="none"/>
+      <text x="42" y="350" font-weight="bold">Refactor, same outcome</text><text x="42" y="370" font-size="11">send all, then save all</text>
+      <text x="350" y="356">RED (order changed)</text><text x="650" y="356">green</text>
+      <rect x="30" y="392" width="900" height="66" fill="#f0f0f0" stroke="none"/>
+      <text x="42" y="416" font-weight="bold">Real bug</text><text x="42" y="436" font-size="11">queries today plus one day</text>
+      <text x="350" y="422">green (canned answer)</text><text x="650" y="422">RED (due-today invoice reminded)</text>
+    </g>
+    <line x1="330" y1="292" x2="330" y2="458" stroke="#dddddd"/><line x1="630" y1="292" x2="630" y2="458" stroke="#dddddd"/>
+    <rect x="30" y="474" width="900" height="48" rx="8" fill="#d9d9d9"/>
+    <g font-size="13" stroke="none"><text x="480" y="496" text-anchor="middle" font-weight="bold">The scripted test answers wrongly in both rows.</text><text x="480" y="514" text-anchor="middle" font-size="12">A fake implements the rule, so outcomes change when behaviour changes and only then.</text></g>
+  </g>
+</svg>

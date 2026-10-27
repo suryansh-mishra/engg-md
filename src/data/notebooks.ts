@@ -1,7 +1,10 @@
+import { javaLldNotebook } from './java-lld';
+
 export interface NotebookTopic {
   slug: string;
   title: string;
   primaryUrl?: string;
+  tier?: 'foundation' | 'deep-dive';
 }
 
 export interface NotebookSection {
@@ -21,6 +24,7 @@ export interface Notebook {
 }
 
 export const notebooks: readonly Notebook[] = [
+  javaLldNotebook,
   {
     slug: 'engg-reading',
     title: 'Engg Reading',

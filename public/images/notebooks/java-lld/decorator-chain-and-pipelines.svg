@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Same layers, different order, different result</title>
+  <desc id="d">Left: a price quote decorator stack where discount then surcharge on 20.00 gives 19.00 and surcharge then discount gives 18.90, and rounding is only correct outermost. Right: a request chain where validate before limit leaves the quota unused by bad requests, while limit before validate lets two bad requests consume the quota and the good request receives 429.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Order is part of the design</text>
+    <text x="20" y="64" font-size="15" stroke="none" font-weight="bold">Decorators: always delegate, keep the contract</text>
+    <rect x="20" y="76" width="430" height="150" rx="8" fill="#f0f0f0"/>
+    <rect x="34" y="88" width="402" height="126" rx="6" fill="#ffffff"/>
+    <text x="46" y="108" font-size="12" stroke="none" font-weight="bold">Surcharge(+1.00)</text>
+    <rect x="56" y="118" width="360" height="86" rx="6" fill="#f0f0f0"/>
+    <text x="68" y="138" font-size="12" stroke="none" font-weight="bold">Discounted(10%)</text>
+    <rect x="78" y="148" width="318" height="46" rx="6" fill="#d9d9d9"/>
+    <text x="237" y="168" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">CatalogQuote</text>
+    <text x="237" y="185" text-anchor="middle" font-size="11" stroke="none">pen = 20.00</text>
+    <text x="20" y="252" font-size="13" stroke="none">20.00 x 0.90 = 18.00, then + 1.00 = 19.00</text>
+    <rect x="20" y="266" width="430" height="150" rx="8" fill="#f0f0f0"/>
+    <rect x="34" y="278" width="402" height="126" rx="6" fill="#ffffff"/>
+    <text x="46" y="298" font-size="12" stroke="none" font-weight="bold">Discounted(10%)</text>
+    <rect x="56" y="308" width="360" height="86" rx="6" fill="#f0f0f0"/>
+    <text x="68" y="328" font-size="12" stroke="none" font-weight="bold">Surcharge(+1.00)</text>
+    <rect x="78" y="338" width="318" height="46" rx="6" fill="#d9d9d9"/>
+    <text x="237" y="358" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">CatalogQuote</text>
+    <text x="237" y="375" text-anchor="middle" font-size="11" stroke="none">pen = 20.00</text>
+    <text x="20" y="442" font-size="13" stroke="none">(20.00 + 1.00) x 0.90 = 18.90</text>
+    <text x="20" y="470" font-size="12" stroke="none">Rounding: RoundedToCents(Discounted(9.99, 10%)) = 8.99</text>
+    <text x="20" y="490" font-size="12" stroke="none">Discounted(RoundedToCents(9.99), 10%) = 8.9910, not cents</text>
+    <text x="20" y="510" font-size="12" stroke="none">Hard to remove one layer; build stacks in one place.</text>
+    <text x="490" y="64" font-size="15" stroke="none" font-weight="bold">Chain links: may answer instead of delegating</text>
+    <text x="490" y="90" font-size="12" stroke="none" font-weight="bold">Order A: Validate, RateLimit (limit 2)</text>
+    <rect x="490" y="100" width="120" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="550" y="125" text-anchor="middle" font-size="12" stroke="none">Validate</text>
+    <rect x="640" y="100" width="120" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="700" y="125" text-anchor="middle" font-size="12" stroke="none">RateLimit</text>
+    <rect x="800" y="100" width="140" height="40" rx="6" fill="#d9d9d9"/>
+    <text x="870" y="125" text-anchor="middle" font-size="12" stroke="none">terminal</text>
+    <line x1="610" y1="120" x2="638" y2="120" marker-end="url(#a)"/>
+    <line x1="760" y1="120" x2="798" y2="120" marker-end="url(#a)"/>
+    <text x="490" y="166" font-size="12" stroke="none">bad, bad: 400, 400; quota used 0</text>
+    <text x="490" y="184" font-size="12" stroke="none">good: 200, terminal called once</text>
+    <text x="490" y="250" font-size="12" stroke="none" font-weight="bold">Order B: RateLimit, Validate (limit 2)</text>
+    <rect x="490" y="260" width="120" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="550" y="285" text-anchor="middle" font-size="12" stroke="none">RateLimit</text>
+    <rect x="640" y="260" width="120" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="700" y="285" text-anchor="middle" font-size="12" stroke="none">Validate</text>
+    <rect x="800" y="260" width="140" height="40" rx="6" fill="#d9d9d9"/>
+    <text x="870" y="285" text-anchor="middle" font-size="12" stroke="none">terminal</text>
+    <line x1="610" y1="280" x2="638" y2="280" marker-end="url(#a)"/>
+    <line x1="760" y1="280" x2="798" y2="280" marker-end="url(#a)"/>
+    <text x="490" y="326" font-size="12" stroke="none">bad, bad: 400, 400; quota used 2</text>
+    <text x="490" y="344" font-size="12" stroke="none">good: 429, terminal called 0 times</text>
+    <rect x="490" y="372" width="450" height="148" rx="8" fill="#f0f0f0"/>
+    <text x="502" y="394" font-size="13" stroke="none" font-weight="bold">Quieter failures</text>
+    <text x="502" y="416" font-size="12" stroke="none">A link that neither answers nor calls next drops the</text>
+    <text x="502" y="434" font-size="12" stroke="none">request while the caller sees 200 (terminal called 0).</text>
+    <text x="502" y="458" font-size="12" stroke="none">Audit outermost logs rejections; innermost never sees them.</text>
+    <text x="502" y="482" font-size="12" stroke="none">Exceptions propagate through outer links; Audit logs, rethrows.</text>
+    <text x="502" y="506" font-size="12" stroke="none">Test every order that matters, plus the full valid path.</text>
+  </g>
+</svg>

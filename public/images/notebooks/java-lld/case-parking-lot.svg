@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Parking lot: one lock, pure policies, injected clock</title>
+  <desc id="d">Left: the ParkingLot class owns the free-spot book, the active tickets, the parked plates and the next ticket id under one ReentrantLock, and calls a pure allocation policy, a pure pricing policy and an injected clock. Right top: sequence of enter(plate, size) between caller, ParkingLot, AllocationPolicy and Clock. Right bottom: ticket id states unknown, active and used with the exceptions each exit attempt produces.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">One lot, one lock: who owns what</text>
+
+    <rect x="20" y="48" width="450" height="316" rx="8" fill="#f0f0f0"/>
+    <text x="245" y="70" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">ParkingLot: one ReentrantLock guards every field below</text>
+    <rect x="40" y="84" width="410" height="52" rx="6" fill="#ffffff"/>
+    <text x="245" y="106" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">freeBySize: EnumMap&lt;VehicleSize, TreeSet&lt;Spot&gt;&gt;</text>
+    <text x="245" y="124" text-anchor="middle" font-size="11" stroke="none">free spots only; the chosen spot is removed on entry</text>
+    <rect x="40" y="146" width="410" height="52" rx="6" fill="#ffffff"/>
+    <text x="245" y="168" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">active: Map&lt;TicketId, Ticket&gt;</text>
+    <text x="245" y="186" text-anchor="middle" font-size="11" stroke="none">tickets whose vehicle has not left yet</text>
+    <rect x="40" y="208" width="410" height="52" rx="6" fill="#ffffff"/>
+    <text x="245" y="230" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">parkedPlates: Set&lt;String&gt;</text>
+    <text x="245" y="248" text-anchor="middle" font-size="11" stroke="none">one vehicle, at most one ticket</text>
+    <rect x="40" y="270" width="410" height="52" rx="6" fill="#ffffff"/>
+    <text x="245" y="292" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">nextTicketId: long, starts at 1, never reused</text>
+    <text x="245" y="310" text-anchor="middle" font-size="11" stroke="none">id below next and not active means already used</text>
+    <text x="245" y="346" text-anchor="middle" font-size="11" stroke="none">public API: enter, quote, exit, freeSpotCount, activeTicketCount</text>
+
+    <line x1="95" y1="364" x2="95" y2="398" marker-end="url(#a)"/>
+    <line x1="245" y1="364" x2="245" y2="398" marker-end="url(#a)"/>
+    <line x1="395" y1="364" x2="395" y2="398" marker-end="url(#a)"/>
+    <rect x="20" y="400" width="150" height="62" rx="6" fill="#ffffff"/>
+    <text x="95" y="420" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">AllocationPolicy</text>
+    <text x="95" y="437" text-anchor="middle" font-size="11" stroke="none">Nearest, BestFit</text>
+    <text x="95" y="453" text-anchor="middle" font-size="11" stroke="none">pure, reads FreeSpots</text>
+    <rect x="170" y="400" width="150" height="62" rx="6" fill="#ffffff"/>
+    <text x="245" y="420" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">PricingPolicy</text>
+    <text x="245" y="437" text-anchor="middle" font-size="11" stroke="none">TieredPricing</text>
+    <text x="245" y="453" text-anchor="middle" font-size="11" stroke="none">pure, Duration to Money</text>
+    <rect x="320" y="400" width="150" height="62" rx="6" fill="#ffffff"/>
+    <text x="395" y="420" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">Clock (injected)</text>
+    <text x="395" y="437" text-anchor="middle" font-size="11" stroke="none">java.time.Clock</text>
+    <text x="395" y="453" text-anchor="middle" font-size="11" stroke="none">fixed or mutable in tests</text>
+    <text x="20" y="490" font-size="11" stroke="none">Invariant: each spot is free or held by exactly one active</text>
+    <text x="20" y="506" font-size="11" stroke="none">ticket; a plate has at most one ticket; ids are unique.</text>
+    <text x="20" y="526" font-size="11" stroke="none">Policies run under the lock, so they must be pure and fast.</text>
+
+    <text x="490" y="64" font-size="13" stroke="none" font-weight="bold">enter(plate, size)</text>
+    <rect x="490" y="72" width="80" height="24" rx="4" fill="#ffffff"/>
+    <text x="530" y="88" text-anchor="middle" font-size="11" stroke="none">Caller</text>
+    <rect x="610" y="72" width="80" height="24" rx="4" fill="#ffffff"/>
+    <text x="650" y="88" text-anchor="middle" font-size="11" stroke="none">ParkingLot</text>
+    <rect x="735" y="72" width="80" height="24" rx="4" fill="#ffffff"/>
+    <text x="775" y="88" text-anchor="middle" font-size="11" stroke="none">Allocation</text>
+    <rect x="850" y="72" width="80" height="24" rx="4" fill="#ffffff"/>
+    <text x="890" y="88" text-anchor="middle" font-size="11" stroke="none">Clock</text>
+    <line x1="530" y1="96" x2="530" y2="262" stroke-dasharray="4 4" stroke="#999999"/>
+    <line x1="775" y1="96" x2="775" y2="262" stroke-dasharray="4 4" stroke="#999999"/>
+    <line x1="890" y1="96" x2="890" y2="262" stroke-dasharray="4 4" stroke="#999999"/>
+    <rect x="644" y="100" width="12" height="164" fill="#dddddd"/>
+    <line x1="530" y1="116" x2="644" y2="116" marker-end="url(#a)"/>
+    <text x="587" y="110" text-anchor="middle" font-size="10" stroke="none">1 enter + lock</text>
+    <line x1="656" y1="144" x2="775" y2="144" marker-end="url(#a)"/>
+    <text x="715" y="138" text-anchor="middle" font-size="10" stroke="none">2 choose(free)</text>
+    <line x1="775" y1="168" x2="656" y2="168" stroke-dasharray="5 3" marker-end="url(#a)"/>
+    <text x="715" y="182" text-anchor="middle" font-size="10" stroke="none">3 Spot or none</text>
+    <line x1="656" y1="198" x2="890" y2="198" marker-end="url(#a)"/>
+    <text x="800" y="192" text-anchor="middle" font-size="10" stroke="none">4 instant()</text>
+    <line x1="890" y1="218" x2="656" y2="218" stroke-dasharray="5 3" marker-end="url(#a)"/>
+    <text x="800" y="232" text-anchor="middle" font-size="10" stroke="none">5 Instant</text>
+    <line x1="644" y1="252" x2="530" y2="252" stroke-dasharray="5 3" marker-end="url(#a)"/>
+    <text x="587" y="246" text-anchor="middle" font-size="10" stroke="none">6 Ticket</text>
+    <text x="490" y="282" font-size="11" stroke="none">Lock held across 1-6. Throwing work runs before the first</text>
+    <text x="490" y="296" font-size="11" stroke="none">mutation; then the spot is removed and the ticket stored.</text>
+
+    <text x="490" y="326" font-size="13" stroke="none" font-weight="bold">Ticket id states</text>
+    <rect x="490" y="338" width="120" height="48" rx="8" fill="#ffffff"/>
+    <text x="550" y="358" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">UNKNOWN</text>
+    <text x="550" y="375" text-anchor="middle" font-size="10" stroke="none">id at or above next</text>
+    <rect x="690" y="338" width="120" height="48" rx="8" fill="#dddddd"/>
+    <text x="750" y="358" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">ACTIVE</text>
+    <text x="750" y="375" text-anchor="middle" font-size="10" stroke="none">in the active map</text>
+    <rect x="860" y="338" width="80" height="48" rx="8" fill="#ffffff"/>
+    <text x="900" y="358" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">USED</text>
+    <text x="900" y="375" text-anchor="middle" font-size="10" stroke="none">below next</text>
+    <line x1="610" y1="362" x2="690" y2="362" marker-end="url(#a)"/>
+    <text x="650" y="355" text-anchor="middle" font-size="10" stroke="none">enter()</text>
+    <line x1="810" y1="362" x2="860" y2="362" marker-end="url(#a)"/>
+    <text x="835" y="355" text-anchor="middle" font-size="10" stroke="none">exit()</text>
+    <text x="490" y="418" font-size="11" stroke="none">exit(UNKNOWN id) throws UnknownTicketException</text>
+    <text x="490" y="436" font-size="11" stroke="none">exit(USED id) throws TicketAlreadyUsedException</text>
+    <text x="490" y="454" font-size="11" stroke="none">two threads exit one ticket: one wins, the other sees USED</text>
+    <text x="490" y="472" font-size="11" stroke="none">ids only grow, so a used id can never be mistaken for a new one</text>
+    <text x="490" y="498" font-size="11" stroke="none">Fee = TieredPricing(stay), where stay = exit time minus entry</text>
+    <text x="490" y="514" font-size="11" stroke="none">time, both read from the same injected Clock.</text>
+  </g>
+</svg>

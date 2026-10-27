@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Notification dispatch: one admission lock, bounded channel lanes, visible per-channel outcomes</title>
+  <desc id="d">Three panels and a band. Left: admission under one lock in order: closed check, duplicate check, one permit on every needed lane all or none, room in the bounded tracking table, record and enqueue. Middle: two channel lanes each with a bounded queue and fixed workers, where a slow SMS lane fills only its own permits. Right: the attempt loop with capped exponential backoff, and the meanings of provider accepted, failed, skipped and pending. Bottom: what at least once does and does not promise.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Admit once, bound every lane, record every outcome</text>
+
+    <g font-size="13" font-weight="bold" stroke="none">
+      <text x="30" y="66">1. Admission, one lock</text>
+      <text x="340" y="66">2. Lanes per channel</text>
+      <text x="670" y="66">3. Attempts and outcomes</text>
+    </g>
+
+    <rect x="30" y="80" width="250" height="30" fill="#f0f0f0"/>
+    <rect x="30" y="120" width="250" height="30" fill="#f0f0f0"/>
+    <rect x="30" y="160" width="250" height="30" fill="#dddddd"/>
+    <rect x="30" y="200" width="250" height="30" fill="#f0f0f0"/>
+    <rect x="30" y="240" width="250" height="30" fill="#f0f0f0"/>
+    <g font-size="11" stroke="none">
+      <text x="40" y="99">closed? reject, change nothing</text>
+      <text x="40" y="139">id already tracked? DUPLICATE</text>
+      <text x="40" y="179">a permit on every lane, or none</text>
+      <text x="40" y="219">room in the tracking table, or evict</text>
+      <text x="40" y="259">record, then enqueue each lane</text>
+    </g>
+    <line x1="155" y1="110" x2="155" y2="118" marker-end="url(#a)"/>
+    <line x1="155" y1="150" x2="155" y2="158" marker-end="url(#a)"/>
+    <line x1="155" y1="190" x2="155" y2="198" marker-end="url(#a)"/>
+    <line x1="155" y1="230" x2="155" y2="238" marker-end="url(#a)"/>
+    <g font-size="11" stroke="none">
+      <text x="30" y="292">Lookup and template rendering happen</text>
+      <text x="30" y="308">before the lock; bad input changes nothing.</text>
+    </g>
+
+    <g font-size="11" font-weight="bold" stroke="none"><text x="340" y="92">EMAIL lane</text></g>
+    <rect x="340" y="100" width="40" height="26" fill="#dddddd"/>
+    <rect x="384" y="100" width="40" height="26" fill="#dddddd"/>
+    <rect x="428" y="100" width="40" height="26" fill="#f0f0f0"/>
+    <rect x="472" y="100" width="40" height="26" fill="#f0f0f0"/>
+    <g font-size="10" stroke="none"><text x="340" y="142">2 workers running, 2 queued: 4 permits</text></g>
+    <g font-size="11" font-weight="bold" stroke="none"><text x="340" y="172">SMS lane (slow provider)</text></g>
+    <rect x="340" y="180" width="40" height="26" fill="#dddddd"/>
+    <rect x="384" y="180" width="40" height="26" fill="#dddddd"/>
+    <rect x="428" y="180" width="40" height="26" fill="#dddddd"/>
+    <rect x="472" y="180" width="40" height="26" fill="#dddddd"/>
+    <g font-size="10" stroke="none"><text x="340" y="222">all 4 permits held: SMS is full</text></g>
+    <g font-size="11" stroke="none">
+      <text x="340" y="252">A request needing SMS is rejected busy</text>
+      <text x="340" y="268">as a whole, with no half sent email.</text>
+      <text x="340" y="288">A permit is held until the outcome is</text>
+      <text x="340" y="304">recorded, not only until a worker starts.</text>
+    </g>
+
+    <rect x="670" y="80" width="250" height="40" fill="#ffffff"/>
+    <g font-size="11" stroke="none"><text x="678" y="97">send, on a retryable failure pause</text><text x="678" y="111">then try again, up to the attempt cap</text></g>
+    <g font-size="10" stroke="none"><text x="670" y="140">pauses: initial, 2x, 4x, capped at the maximum</text></g>
+    <g font-size="11" font-weight="bold" stroke="none"><text x="670" y="166">Channel outcome</text></g>
+    <g font-size="11" stroke="none">
+      <text x="670" y="184">PROVIDER_ACCEPTED: the provider took it</text>
+      <text x="670" y="200">FAILED: permanent, exhausted or unexpected</text>
+      <text x="670" y="216">SKIPPED: muted, disabled or no address</text>
+      <text x="670" y="232">PENDING: not finished yet</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="670" y="260">Accepted is not delivered to the person.</text>
+      <text x="670" y="276">A roll-up shows partial success when</text>
+      <text x="670" y="292">one channel fails and another succeeds.</text>
+    </g>
+
+    <line x1="40" y1="322" x2="920" y2="322" stroke="#dddddd"/>
+
+    <g font-size="13" font-weight="bold" stroke="none"><text x="30" y="346">Three different claims, kept apart</text></g>
+    <rect x="30" y="358" width="280" height="56" fill="#dddddd"/>
+    <rect x="340" y="358" width="280" height="56" fill="#f0f0f0"/>
+    <rect x="650" y="358" width="280" height="56" fill="#dddddd"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="170" y="378">Admitted once per tracked id</text><text x="170" y="394">one decision under one lock</text>
+      <text x="480" y="378">Send attempted, maybe several times</text><text x="480" y="394">at least once, a lost reply is retried</text>
+      <text x="790" y="378">Delivered to a person</text><text x="790" y="394">not knowable from this process</text>
+    </g>
+    <rect x="30" y="432" width="900" height="78" fill="#f0f0f0" stroke="none"/>
+    <g font-size="11" stroke="none">
+      <text x="42" y="452">The key id and channel is passed to the provider on every attempt; it prevents a duplicate only if the provider honors it.</text>
+      <text x="42" y="470">The tracking table is bounded: an evicted id can be sent again. Retries and records are in memory and vanish on restart.</text>
+      <text x="42" y="488">Failures are recorded and passed to a listener, never swallowed; the threads are bounded by workers per channel.</text>
+    </g>
+  </g>
+</svg>

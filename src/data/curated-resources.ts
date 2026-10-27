@@ -1,4 +1,4 @@
-export type ResourceTrack = 'system' | 'databases' | 'distributed' | 'os' | 'networking' | 'delivery';
+export type ResourceTrack = 'system' | 'databases' | 'distributed' | 'os' | 'networking' | 'delivery' | 'java';
 
 export interface ResourceLink {
   title: string;
@@ -16,7 +16,7 @@ export interface PlaylistResource extends ResourceLink {
 
 export interface ReferenceResource extends ResourceLink {
   track: ResourceTrack;
-  kind: 'article' | 'repository';
+  kind: 'article' | 'repository' | 'course' | 'documentation';
   publisher: string;
 }
 
@@ -27,12 +27,24 @@ export const resourceTracks: { id: ResourceTrack; title: string }[] = [
   { id: 'os', title: 'Operating systems' },
   { id: 'networking', title: 'Networking' },
   { id: 'delivery', title: 'Deployments and testing' },
+  { id: 'java', title: 'Java & Low-Level Design' },
 ];
 
 export const resourcesVerifiedOn = '2026-10-24';
+export const javaResourcesVerifiedOn = '2026-10-25';
 
 // Each playlist is the publisher's own; videos are a selection, not the whole playlist.
 export const curatedPlaylists: PlaylistResource[] = [
+  {
+    title: 'Cracking the Java Coding Interview',
+    url: 'https://www.youtube.com/playlist?list=PLX8CzqL3ArzX0zXLKycnQslZaF6viV0oQ',
+    summary: 'Short Java-language interview drills with José Paumard, linked by the official dev.java learning site. Use for vocabulary revision after implementing examples, not as a complete LLD course. Individual clips are not indexed here because their current titles and availability could not be independently confirmed.',
+    lessonPaths: ['/java-lld/identity-equality-and-hashcode/', '/java-lld/collection-contracts-and-unmodifiable-views/', '/java-lld/timed-mock-protocol-and-time-budgets/'],
+    track: 'java',
+    channel: 'Java / José Paumard',
+    verificationUrl: 'https://dev.java/learn/watchlisten/',
+    videos: [],
+  },
   {
     title: 'MIT 6.824 Distributed Systems (Spring 2020)',
     url: 'https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB',
@@ -306,6 +318,97 @@ export const curatedPlaylists: PlaylistResource[] = [
 ];
 
 export const curatedReferences: ReferenceResource[] = [
+  {
+    title: 'Java Programming MOOC: structured practice',
+    url: 'https://java-programming.mooc.fi/',
+    summary: 'University of Helsinki’s exercise-led Java Programming I and II, fourteen parts from programming fundamentals through object orientation and collections. Already know loops? Use the course exercises selectively alongside our Java fluency gate. The publisher explicitly marks this course legacy and unmaintained; it is not a Java 21 reference, and legacy TMC/IDE setup is not required for this notebook.',
+    lessonPaths: ['/java-lld/java-21-baseline-and-project-layout/', '/java-lld/values-references-and-the-heap/', '/java-lld/collection-contracts-and-unmodifiable-views/'],
+    track: 'java', kind: 'course', publisher: 'University of Helsinki',
+  },
+  {
+    title: 'MOOC part 4: objects and file data',
+    url: 'https://java-programming.mooc.fi/part-4/',
+    summary: 'Focused practice connecting classes and objects to data read from files. Use after the values/references lesson, then compare the legacy examples with our Java 21 resource-ownership and charset rules. Exercise availability and account requirements belong to the external course.',
+    lessonPaths: ['/java-lld/classes-construction-and-initialization-order/', '/java-lld/text-io-charsets-and-resource-ownership/'],
+    track: 'java', kind: 'course', publisher: 'University of Helsinki',
+  },
+  {
+    title: 'MOOC part 9: inheritance and interfaces',
+    url: 'https://java-programming.mooc.fi/part-9/',
+    summary: 'Practice subtype relationships, inherited behavior, and implementing interfaces. Pair with our dispatch tests and composition trade-offs; completing inheritance exercises does not mean inheritance is always the right design.',
+    lessonPaths: ['/java-lld/interfaces-inheritance-and-dynamic-dispatch/', '/java-lld/composition-delegation-and-strategy/'],
+    track: 'java', kind: 'course', publisher: 'University of Helsinki',
+  },
+  {
+    title: 'Getting to know the Java language',
+    url: 'https://dev.java/learn/language/',
+    summary: 'Official tutorial map for language basics, object orientation, generics, lambdas, pattern matching, annotations, and exceptions. Good explanatory companion to the foundation chapters; check newer language features against the course’s Java 21 baseline before using them.',
+    lessonPaths: ['/java-lld/records-enums-and-sealed-types/', '/java-lld/generics-bounds-and-type-erasure/', '/java-lld/lambdas-functional-interfaces-and-streams/'],
+    track: 'java', kind: 'documentation', publisher: 'dev.java',
+  },
+  {
+    title: 'Collections and streams: official learning path',
+    url: 'https://dev.java/learn/api/collections-and-streams/',
+    summary: 'Separates storing and retrieving data in collection structures from processing it through stream pipelines. Use to reinforce collection contracts and stream semantics rather than replacing every straightforward loop with a pipeline.',
+    lessonPaths: ['/java-lld/collection-contracts-and-unmodifiable-views/', '/java-lld/lambdas-functional-interfaces-and-streams/'],
+    track: 'java', kind: 'documentation', publisher: 'dev.java',
+  },
+  {
+    title: 'Java equals() and hashCode() contracts',
+    url: 'https://www.baeldung.com/java-equals-hashcode-contracts',
+    summary: 'Readable secondary explanation of equality, hash consistency, and symmetry failures with inheritance. Reproduce the failure with our tests, then use the Java 21 Object API as the authority for the exact contract.',
+    lessonPaths: ['/java-lld/identity-equality-and-hashcode/', '/java-lld/hash-tables-and-mutable-keys/'],
+    track: 'java', kind: 'article', publisher: 'Baeldung',
+  },
+  {
+    title: 'SOLID principles: examples to evaluate',
+    url: 'https://www.baeldung.com/solid-principles',
+    summary: 'An accessible first vocabulary pass over SOLID. Read critically: extending a class does not by itself prove safe substitutability, and more classes do not automatically mean better cohesion. Compare each example with the course’s behavioral contracts, change scenarios, and rejected abstractions.',
+    lessonPaths: ['/java-lld/cohesion-coupling-and-srp/', '/java-lld/ocp-and-extension-points/', '/java-lld/liskov-isp-and-behavioral-contracts/'],
+    track: 'java', kind: 'article', publisher: 'Baeldung',
+  },
+  {
+    title: 'Java design patterns: supplementary topic index',
+    url: 'https://www.baeldung.com/design-patterns-series',
+    summary: 'A browsable index of creational, structural, and behavioral pattern explanations, useful when you need a second worked example. Select the plain-Java articles; Lombok, Spring, and paid-course promotions are not prerequisites. Return to the course to justify the pattern against a real change pressure.',
+    lessonPaths: ['/java-lld/construction-factories-and-builders/', '/java-lld/adapter-and-facade-at-boundaries/', '/java-lld/command-visitor-and-the-pattern-budget/'],
+    track: 'java', kind: 'article', publisher: 'Baeldung',
+  },
+  {
+    title: 'ExecutorService: API walkthrough and lifecycle',
+    url: 'https://www.baeldung.com/java-executor-service-tutorial',
+    summary: 'A secondary walkthrough of task submission, futures, and shutdown. Do not copy its snippets as a bounded production executor: fixed pools may use unbounded queues, interruption must be handled deliberately, and shutdown does not guarantee work has stopped. Use our bounded executor tests and Java 21 API contracts for those guarantees.',
+    lessonPaths: ['/java-lld/executors-bounded-queues-and-rejection/', '/java-lld/interruption-cancellation-and-timeouts/'],
+    track: 'java', kind: 'article', publisher: 'Baeldung',
+  },
+  {
+    title: 'Threads and locks: Java 21 memory model',
+    url: 'https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html',
+    summary: 'The normative source for monitors, wait sets, happens-before (§17.4.5), final-field semantics (§17.5), and long/double access (§17.7). Use after the worked interleavings; name the actual ordering edge instead of treating wall-clock timing as synchronization.',
+    lessonPaths: ['/java-lld/the-java-memory-model-in-practice/', '/java-lld/volatile-final-fields-and-safe-publication/'],
+    track: 'java', kind: 'documentation', publisher: 'Java Language Specification, SE 21',
+  },
+  {
+    title: 'JUnit Jupiter 6.1.3: writing tests',
+    url: 'https://docs.junit.org/6.1.3/writing-tests/intro.html',
+    summary: 'Version-pinned official entry point for the test framework used by the downloadable project. Follow its assertions and test-lifecycle documentation alongside the course’s contract, state-machine, property, and bounded concurrency tests.',
+    lessonPaths: ['/java-lld/first-tests-with-junit/', '/java-lld/table-driven-and-state-machine-tests/', '/java-lld/testing-concurrent-code-honestly/'],
+    track: 'java', kind: 'documentation', publisher: 'JUnit',
+  },
+  {
+    title: 'Maven getting started: layout, compile, test',
+    url: 'https://maven.apache.org/guides/getting-started/',
+    summary: 'Official explanation of the conventional source/test layout, build lifecycle, dependency declarations, and test execution. Start with our supplied pom.xml rather than an unrelated archetype; the course pins Java 21 and plugin versions explicitly.',
+    lessonPaths: ['/java-lld/java-21-baseline-and-project-layout/', '/java-lld/first-tests-with-junit/'],
+    track: 'java', kind: 'documentation', publisher: 'Apache Maven',
+  },
+  {
+    title: 'Caffeine design: beyond a textbook LRU',
+    url: 'https://github.com/ben-manes/caffeine/wiki/Design',
+    summary: 'Engineering notes on access/write ordering, maintenance buffers, lock amortization, entry states, and relaxed cache policy. Read after implementing our small strict in-process cache; Caffeine’s production policies and consistency choices are not interchangeable with a simple locked LRU.',
+    lessonPaths: ['/java-lld/case-in-memory-cache/', '/java-lld/reviewing-a-concurrent-design/'],
+    track: 'java', kind: 'repository', publisher: 'Caffeine',
+  },
   {
     title: 'Service Level Objectives (Google SRE Book)',
     url: 'https://sre.google/sre-book/service-level-objectives/',

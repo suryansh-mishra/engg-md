@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Three scopes of guarantee and six scenarios</title>
+  <desc id="d">Left: three nested scopes. A lock in one JVM gives mutual exclusion only. A database commit gives all-or-nothing, invisibility until commit, and durability after acknowledgement. A second system such as a notification service is covered by neither. Right: six scenarios from the tests: exact counters under a lock; no rollback when an update throws; lock state lost on restart while committed state survives; two locked banks showing 120 mid-transfer; a notifier failing after commit does not undo it; all-or-nothing visibility versus half-visible per-key updates.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Every mechanism has a scope</text>
+
+    <rect x="24" y="52" width="400" height="420" rx="10" fill="#f0f0f0"/>
+    <text x="40" y="76" font-size="13" stroke="none" font-weight="bold">Second system (notifier, other service)</text>
+    <text x="40" y="94" font-size="11" stroke="none">Covered by neither guarantee below.</text>
+    <rect x="44" y="112" width="360" height="300" rx="10" fill="#d9d9d9"/>
+    <text x="60" y="136" font-size="13" stroke="none" font-weight="bold">One database commit</text>
+    <g font-size="11" stroke="none">
+      <text x="60" y="156">all-or-nothing; rollback cancels</text>
+      <text x="60" y="172">invisible to others until commit</text>
+      <text x="60" y="188">durable once acknowledged (WAL flush)</text>
+    </g>
+    <rect x="64" y="208" width="320" height="170" rx="10" fill="#ffffff"/>
+    <text x="80" y="232" font-size="13" stroke="none" font-weight="bold">One lock in one JVM</text>
+    <g font-size="11" stroke="none">
+      <text x="80" y="254">mutual exclusion among its users</text>
+      <text x="80" y="274">no rollback if an update throws</text>
+      <text x="80" y="294">gone when the process dies</text>
+      <text x="80" y="314">no effect on any other lock domain</text>
+      <text x="80" y="346" font-weight="bold">Simulated here, not a real database.</text>
+    </g>
+    <text x="40" y="440" font-size="11" stroke="none">Problems appear where one scope is assumed to cover the next.</text>
+
+    <rect x="448" y="52" width="488" height="30" rx="6" fill="#333333"/>
+    <text x="692" y="73" text-anchor="middle" font-size="14" stroke="none" fill="#ffffff" font-weight="bold">Six scenarios, one test each</text>
+    <g font-size="12" stroke="none">
+      <rect x="448" y="90" width="488" height="56" rx="6" fill="#ffffff"/>
+      <text x="460" y="112" font-weight="bold">1. 8 threads x 2,000 deposits under one lock</text><text x="460" y="132">exact total: the lock prevents lost updates</text>
+      <rect x="448" y="152" width="488" height="56" rx="6" fill="#f0f0f0"/>
+      <text x="460" y="174" font-weight="bold">2. Update throws between debit and credit</text><text x="460" y="194">alice 70, total 120: the lock gave no rollback</text>
+      <rect x="448" y="214" width="488" height="56" rx="6" fill="#ffffff"/>
+      <text x="460" y="236" font-weight="bold">3. Process restarts</text><text x="460" y="256">locked state is lost; committed state survives; uncommitted is gone</text>
+      <rect x="448" y="276" width="488" height="56" rx="6" fill="#f0f0f0"/>
+      <text x="460" y="298" font-weight="bold">4. Two separately locked banks, transfer paused</text><text x="460" y="318">observer sees 120, later 150: nobody owns the pair</text>
+      <rect x="448" y="338" width="488" height="56" rx="6" fill="#ffffff"/>
+      <text x="460" y="360" font-weight="bold">5. Notifier throws after commit</text><text x="460" y="380">the commit stands; the notification outcome is the caller's problem</text>
+      <rect x="448" y="400" width="488" height="72" rx="6" fill="#f0f0f0"/>
+      <text x="460" y="422" font-weight="bold">6. Visibility</text><text x="460" y="442">transaction: reader sees all of the commit or none</text><text x="460" y="460">per-key map updates: reader sees alice 70, bob 50</text>
+    </g>
+
+    <rect x="24" y="486" width="912" height="44" rx="8" fill="#333333"/>
+    <text x="480" y="505" text-anchor="middle" font-size="12" stroke="none" fill="#ffffff" font-weight="bold">Two synchronized updates are not a transaction. Name the guarantee you need, then the mechanism that provides it.</text>
+    <text x="480" y="522" text-anchor="middle" font-size="11" stroke="none" fill="#ffffff">No SQL ran and no database was used: SimulatedDatabase models the contract only.</text>
+  </g>
+</svg>

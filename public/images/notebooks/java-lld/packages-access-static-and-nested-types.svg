@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Packages, access, static and nested types</title>
+  <desc id="d">A ledger package hides a package-private record and method from a client package, an inner Cursor holds a hidden reference to its Ledger while a static nested Builder does not, and a static counter is shared by every Ledger.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">Who can see what: package, class, nesting, static</text>
+
+    <rect x="40" y="64" width="580" height="330" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="56" y="88" font-size="14" font-weight="700">package ...ledger</text>
+    <rect x="56" y="102" width="360" height="236" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="68" y="124" font-size="13" font-weight="700">public final class Ledger</text>
+    <text x="68" y="146" font-size="11">private  List&lt;Posting&gt; postings</text>
+    <text x="68" y="164" font-size="11">private  Ledger(name)  (use named())</text>
+    <text x="68" y="182" font-size="11">public   post(), size(), cursor()</text>
+    <text x="68" y="200" font-size="11" font-weight="700">package  postingsSnapshot()</text>
+    <rect x="68" y="214" width="165" height="104" fill="#dddddd" stroke="#333333"/>
+    <text x="78" y="234" font-size="11" font-weight="700">inner class Cursor</text>
+    <text x="78" y="252" font-size="11">hasNext(), next()</text>
+    <text x="78" y="272" font-size="11">hidden link to the</text>
+    <text x="78" y="288" font-size="11">Ledger that made it</text>
+    <text x="78" y="306" font-size="11" fill="#333333">new Ledger.Cursor() fails</text>
+    <rect x="243" y="214" width="165" height="104" fill="#dddddd" stroke="#333333"/>
+    <text x="253" y="234" font-size="11" font-weight="700">static nested Builder</text>
+    <text x="253" y="252" font-size="11">post(), build()</text>
+    <text x="253" y="272" font-size="11">no outer reference</text>
+    <text x="253" y="288" font-size="11">can call private ctor</text>
+    <text x="253" y="306" font-size="11" fill="#333333">new Ledger.Builder(..) ok</text>
+    <rect x="436" y="102" width="170" height="92" fill="#dddddd" stroke="#333333" stroke-dasharray="6 4"/>
+    <text x="446" y="124" font-size="12" font-weight="700">record Posting</text>
+    <text x="446" y="144" font-size="11">no modifier: type is</text>
+    <text x="446" y="160" font-size="11">package-private</text>
+    <text x="446" y="180" font-size="11" fill="#333333">invisible outside</text>
+    <text x="56" y="366" font-size="11" fill="#333333">Same-package tests may read postingsSnapshot() and Posting.</text>
+    <text x="56" y="382" font-size="11" fill="#333333">Start private; widen only when something needs it.</text>
+
+    <rect x="660" y="64" width="260" height="330" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="676" y="88" font-size="14" font-weight="700">package ...client</text>
+    <rect x="676" y="104" width="228" height="86" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="688" y="126" font-size="13" font-weight="700">LedgerClient</text>
+    <text x="688" y="146" font-size="11">cursor(), post(), Builder</text>
+    <text x="688" y="164" font-size="11">only public members</text>
+    <line x1="660" y1="150" x2="420" y2="150" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="676" y="224" font-size="12" font-weight="700">Rejected by the compiler:</text>
+    <text x="676" y="246" font-size="11">postingsSnapshot() is not</text>
+    <text x="676" y="262" font-size="11">public in Ledger; cannot be</text>
+    <text x="676" y="278" font-size="11">accessed from outside package</text>
+    <text x="676" y="306" font-size="11">an enclosing instance that</text>
+    <text x="676" y="322" font-size="11">contains Ledger.Cursor</text>
+    <text x="676" y="338" font-size="11">is required</text>
+    <text x="676" y="366" font-size="11" fill="#333333">Reproduced with javac --release 21</text>
+
+    <rect x="40" y="414" width="880" height="96" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="56" y="438" font-size="13" font-weight="700">static ledgersCreated: one variable for the class</text>
+    <rect x="56" y="450" width="120" height="40" fill="#ffffff" stroke="#333333"/>
+    <text x="116" y="475" font-size="11" text-anchor="middle">Ledger "one"</text>
+    <rect x="196" y="450" width="120" height="40" fill="#ffffff" stroke="#333333"/>
+    <text x="256" y="475" font-size="11" text-anchor="middle">Ledger "two"</text>
+    <rect x="336" y="450" width="120" height="40" fill="#ffffff" stroke="#333333"/>
+    <text x="396" y="475" font-size="11" text-anchor="middle">Builder "three"</text>
+    <line x1="476" y1="470" x2="526" y2="470" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="530" y="450" width="140" height="40" fill="#dddddd" stroke="#333333"/>
+    <text x="600" y="475" font-size="12" text-anchor="middle" font-weight="700">counter = 3</text>
+    <text x="690" y="466" font-size="11">hidden coupling, test pollution,</text>
+    <text x="690" y="484" font-size="11">unsynchronized increments</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Largest-remainder allocation conserves the total</title>
+  <desc id="d">Three steps: floor each share, rank fractional remainders with ties to the lowest index, give one leftover unit to each top-ranked entry. Worked example: 100 cents with weights 3, 3, 2 gives floors 37, 37, 25, remainders 4, 4, 0, one leftover unit, result 38, 37, 25. Naive rounding of one euro three ways gives 33, 33, 33 and loses a cent; the allocator gives 34, 33, 33.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Decide the whole distribution at once</text>
+
+    <rect x="30" y="52" width="270" height="92" rx="8" fill="#f0f0f0"/><rect x="345" y="52" width="270" height="92" rx="8" fill="#f0f0f0"/><rect x="660" y="52" width="270" height="92" rx="8" fill="#f0f0f0"/>
+    <line x1="300" y1="98" x2="343" y2="98" marker-end="url(#a)"/><line x1="615" y1="98" x2="658" y2="98" marker-end="url(#a)"/>
+    <g font-size="12" stroke="none" text-anchor="middle">
+      <text x="165" y="76" font-size="14" font-weight="bold">1. Floor each share</text><text x="165" y="98">floor(total x weight / sum)</text><text x="165" y="118">keep the remainder as an integer</text>
+      <text x="480" y="76" font-size="14" font-weight="bold">2. Rank remainders</text><text x="480" y="98">largest first</text><text x="480" y="118">ties: lowest index first</text>
+      <text x="795" y="76" font-size="14" font-weight="bold">3. Hand out the leftover</text><text x="795" y="98">leftover = total - sum of floors</text><text x="795" y="118">one unit each, top of the ranking</text>
+    </g>
+
+    <rect x="30" y="166" width="900" height="190" rx="8" fill="#ffffff"/>
+    <text x="44" y="190" font-size="14" stroke="none" font-weight="bold">Worked example: 100 cents, weights 3, 3, 2 (sum 8)</text>
+    <g font-size="12" stroke="none" text-anchor="middle">
+      <rect x="44" y="204" width="130" height="28" fill="#333333" stroke="none"/><rect x="174" y="204" width="230" height="28" fill="#333333" stroke="none"/><rect x="404" y="204" width="230" height="28" fill="#333333" stroke="none"/><rect x="634" y="204" width="230" height="28" fill="#333333" stroke="none"/>
+      <text x="109" y="223" fill="#ffffff" font-weight="bold">entry</text><text x="289" y="223" fill="#ffffff" font-weight="bold">floor</text><text x="519" y="223" fill="#ffffff" font-weight="bold">remainder over 8</text><text x="749" y="223" fill="#ffffff" font-weight="bold">result</text>
+      <rect x="44" y="232" width="820" height="28" fill="#f0f0f0" stroke="none"/><rect x="44" y="288" width="820" height="28" fill="#f0f0f0" stroke="none"/>
+      <text x="109" y="251">0 (weight 3)</text><text x="289" y="251">37</text><text x="519" y="251">4 (ties with 1)</text><text x="749" y="251" font-weight="bold">38 (wins the tie)</text>
+      <text x="109" y="279">1 (weight 3)</text><text x="289" y="279">37</text><text x="519" y="279">4</text><text x="749" y="279" font-weight="bold">37</text>
+      <text x="109" y="307">2 (weight 2)</text><text x="289" y="307">25</text><text x="519" y="307">0</text><text x="749" y="307" font-weight="bold">25</text>
+    </g>
+    <text x="44" y="342" font-size="12" stroke="none">Floors sum to 99, so the leftover is 1 unit. 38 + 37 + 25 = 100, by arithmetic and not by luck.</text>
+
+    <rect x="30" y="372" width="440" height="96" rx="8" fill="#d9d9d9"/><rect x="490" y="372" width="440" height="96" rx="8" fill="#d9d9d9"/>
+    <g font-size="12" stroke="none">
+      <text x="44" y="394" font-weight="bold">Naive: round each of 100 / 3</text>
+      <text x="44" y="416">33 + 33 + 33 = 99. A cent vanished.</text>
+      <text x="44" y="436">Rounding up instead gives 102: one appeared.</text>
+      <text x="44" y="456">Local errors have nothing to cancel them.</text>
+      <text x="504" y="394" font-weight="bold">Allocator: 100 over 1, 1, 1</text>
+      <text x="504" y="416">34 + 33 + 33 = 100. Deterministic.</text>
+      <text x="504" y="436">Negative totals mirror: -34, -33, -33.</text>
+      <text x="504" y="456">BigInteger intermediates: no overflow.</text>
+    </g>
+
+    <rect x="30" y="484" width="900" height="38" rx="8" fill="#333333"/>
+    <text x="480" y="508" text-anchor="middle" font-size="13" stroke="none" fill="#ffffff" font-weight="bold">Seeded property test: 5,000 rounds check conservation, within-one-unit fairness, mirror and determinism.</text>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Order state matrix and return-window boundaries</title>
+  <desc id="d">A five by four grid of order states against events. Legal cells name the target state. The SHIPPED by CANCEL cell is highlighted because a mutant implementation allows it while the oracle forbids it. On the right a number line for the 30 day return window shows an invalid negative class, an allowed class from 0 to 30, and a not allowed class from 31 upward, with boundary test values.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">20 cells from an oracle, boundaries from classes</text>
+    <text x="30" y="68" font-size="14" stroke="none" font-weight="bold">Oracle: hand-written, 5 states by 4 events</text>
+    <g font-size="12" stroke="none" text-anchor="middle">
+      <rect x="30" y="80" width="100" height="32" fill="#333333" stroke="none"/>
+      <rect x="130" y="80" width="80" height="32" fill="#333333" stroke="none"/><text x="170" y="101" fill="#ffffff" font-weight="bold">PAY</text>
+      <rect x="210" y="80" width="80" height="32" fill="#333333" stroke="none"/><text x="250" y="101" fill="#ffffff" font-weight="bold">SHIP</text>
+      <rect x="290" y="80" width="90" height="32" fill="#333333" stroke="none"/><text x="335" y="101" fill="#ffffff" font-weight="bold">DELIVER</text>
+      <rect x="380" y="80" width="90" height="32" fill="#333333" stroke="none"/><text x="425" y="101" fill="#ffffff" font-weight="bold">CANCEL</text>
+      <text x="80" y="101" fill="#ffffff" font-weight="bold">state</text>
+    </g>
+    <g font-size="12" stroke="#dddddd" stroke-width="1">
+      <rect x="30" y="112" width="100" height="44" fill="#f0f0f0"/><rect x="130" y="112" width="80" height="44" fill="#d9d9d9"/><rect x="210" y="112" width="80" height="44" fill="#ffffff"/><rect x="290" y="112" width="90" height="44" fill="#ffffff"/><rect x="380" y="112" width="90" height="44" fill="#d9d9d9"/>
+      <rect x="30" y="156" width="100" height="44" fill="#f0f0f0"/><rect x="130" y="156" width="80" height="44" fill="#ffffff"/><rect x="210" y="156" width="80" height="44" fill="#d9d9d9"/><rect x="290" y="156" width="90" height="44" fill="#ffffff"/><rect x="380" y="156" width="90" height="44" fill="#d9d9d9"/>
+      <rect x="30" y="200" width="100" height="44" fill="#f0f0f0"/><rect x="130" y="200" width="80" height="44" fill="#ffffff"/><rect x="210" y="200" width="80" height="44" fill="#ffffff"/><rect x="290" y="200" width="90" height="44" fill="#d9d9d9"/><rect x="380" y="200" width="90" height="44" fill="#ffffff" stroke="#333333" stroke-width="3"/>
+      <rect x="30" y="244" width="100" height="44" fill="#f0f0f0"/><rect x="130" y="244" width="80" height="44" fill="#ffffff"/><rect x="210" y="244" width="80" height="44" fill="#ffffff"/><rect x="290" y="244" width="90" height="44" fill="#ffffff"/><rect x="380" y="244" width="90" height="44" fill="#ffffff"/>
+      <rect x="30" y="288" width="100" height="44" fill="#f0f0f0"/><rect x="130" y="288" width="80" height="44" fill="#ffffff"/><rect x="210" y="288" width="80" height="44" fill="#ffffff"/><rect x="290" y="288" width="90" height="44" fill="#ffffff"/><rect x="380" y="288" width="90" height="44" fill="#ffffff"/>
+    </g>
+    <g font-size="12" stroke="none" text-anchor="middle">
+      <text x="80" y="139" font-weight="bold">NEW</text><text x="170" y="139">PAID</text><text x="425" y="139">CANCELLED</text>
+      <text x="80" y="183" font-weight="bold">PAID</text><text x="250" y="183">SHIPPED</text><text x="425" y="183">CANCELLED</text>
+      <text x="80" y="227" font-weight="bold">SHIPPED</text><text x="335" y="227">DELIVERED</text><text x="425" y="222" font-weight="bold">illegal</text><text x="425" y="238" font-size="10">mutant allows</text>
+      <text x="80" y="271" font-weight="bold">DELIVERED</text><text x="250" y="271" font-size="11">terminal: all four cells illegal</text>
+      <text x="80" y="315" font-weight="bold">CANCELLED</text><text x="250" y="315" font-size="11">terminal: all four cells illegal</text>
+    </g>
+    <g font-size="12" stroke="none">
+      <text x="30" y="360" font-weight="bold">Blank cell = illegal: apply() throws, state unchanged</text>
+      <text x="30" y="380">Failure reads &quot;SHIPPED x CANCEL&quot;, not &quot;test[17]&quot;.</text>
+      <text x="30" y="400">One body, 20 parameterized invocations, plus a size guard.</text>
+    </g>
+    <line x1="500" y1="68" x2="500" y2="420" stroke="#dddddd"/>
+    <text x="520" y="68" font-size="14" stroke="none" font-weight="bold">Return window: classes and boundaries</text>
+    <line x1="520" y1="190" x2="920" y2="190" stroke-width="2"/>
+    <g stroke-width="1.5">
+      <line x1="560" y1="176" x2="560" y2="204"/><line x1="720" y1="176" x2="720" y2="204"/><line x1="760" y1="176" x2="760" y2="204"/>
+    </g>
+    <rect x="520" y="110" width="40" height="50" fill="#f0f0f0"/><rect x="560" y="110" width="160" height="50" fill="#d9d9d9"/><rect x="720" y="110" width="200" height="50" fill="#ffffff"/>
+    <g font-size="11" stroke="none" text-anchor="middle">
+      <text x="540" y="132">invalid</text><text x="540" y="148">&lt; 0</text>
+      <text x="640" y="132" font-weight="bold">allowed</text><text x="640" y="148">0 to 30 days</text>
+      <text x="820" y="132" font-weight="bold">not allowed</text><text x="820" y="148">31 and up</text>
+      <text x="560" y="222">0</text><text x="720" y="222">30</text><text x="760" y="222">31</text>
+    </g>
+    <g font-size="12" stroke="none">
+      <text x="520" y="262" font-weight="bold">Cases chosen</text>
+      <text x="520" y="284">-1, MIN_VALUE: IllegalArgumentException</text>
+      <text x="520" y="304">0, 1, 29, 30: true</text>
+      <text x="520" y="324">31, 365, MAX_VALUE: false</text>
+      <text x="520" y="348" font-size="11">30 and 31 pin the exact edge: where a &lt; versus &lt;= typo lives.</text>
+    </g>
+    <rect x="30" y="436" width="900" height="86" rx="8" fill="#f0f0f0"/>
+    <g font-size="13" stroke="none">
+      <text x="44" y="460" font-weight="bold">Mutant LooseRules</text>
+      <text x="44" y="481">Allows CANCEL from SHIPPED. Comparing all 20 cells against the oracle reports exactly one difference.</text>
+      <text x="44" y="501">An oracle derived from the implementation would agree with the bug and prove nothing.</text>
+    </g>
+  </g>
+</svg>

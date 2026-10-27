@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">From a prompt to a model</title>
+  <desc id="d">The prompt "a cloakroom takes coats" is narrowed by a scope sheet of five requirements and five non-goals, then each noun is classified as class, record, attribute or rejected.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="36" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">From prompt to model: decide scope before types</text>
+    <rect x="30" y="80" width="220" height="150" rx="8" fill="#f0f0f0"/>
+    <text x="140" y="110" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">Prompt</text>
+    <text x="140" y="145" text-anchor="middle" font-size="14" stroke="none">"a cloakroom takes</text>
+    <text x="140" y="165" text-anchor="middle" font-size="14" stroke="none">coats and gives</text>
+    <text x="140" y="185" text-anchor="middle" font-size="14" stroke="none">them back"</text>
+    <line x1="250" y1="155" x2="300" y2="155" marker-end="url(#a)"/>
+    <rect x="300" y="60" width="300" height="190" rx="8" fill="#ffffff"/>
+    <text x="450" y="88" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">Scope sheet</text>
+    <text x="316" y="115" font-size="13" stroke="none">R1 check in -&gt; unique ticket</text>
+    <text x="316" y="135" font-size="13" stroke="none">R2 no free hook -&gt; refuse, no change</text>
+    <text x="316" y="155" font-size="13" stroke="none">R3 retrieve frees the hook</text>
+    <text x="316" y="175" font-size="13" stroke="none">R4 ticket works once</text>
+    <text x="316" y="195" font-size="13" stroke="none">R5 staff see hooks in use</text>
+    <line x1="316" y1="207" x2="584" y2="207" stroke="#dddddd"/>
+    <text x="316" y="228" font-size="13" stroke="none">Non-goals: lost ticket, payment, restart, 2 rooms, threads</text>
+    <line x1="600" y1="155" x2="650" y2="155" marker-end="url(#a)"/>
+    <rect x="650" y="80" width="280" height="150" rx="8" fill="#f0f0f0"/>
+    <text x="790" y="110" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">Candidates (nouns)</text>
+    <text x="790" y="140" text-anchor="middle" font-size="13" stroke="none">guest, coat, ticket, hook,</text>
+    <text x="790" y="160" text-anchor="middle" font-size="13" stroke="none">coat check, staff</text>
+    <text x="790" y="195" text-anchor="middle" font-size="13" stroke="none">each must pass the table below</text>
+    <line x1="790" y1="230" x2="790" y2="280" marker-end="url(#a)"/>
+    <rect x="30" y="290" width="900" height="30" fill="#ffffff"/>
+    <g font-size="14" font-weight="bold" stroke="none" text-anchor="middle">
+      <text x="120" y="310">CoatCheck</text><text x="300" y="310">Ticket</text><text x="480" y="310">Coat</text><text x="660" y="310">hook</text><text x="840" y="310">guest</text>
+    </g>
+    <rect x="30" y="325" width="180" height="120" rx="6" fill="#d9d9d9"/>
+    <rect x="215" y="325" width="170" height="120" rx="6" fill="#f0f0f0"/>
+    <rect x="395" y="325" width="170" height="120" rx="6" fill="#f0f0f0"/>
+    <rect x="575" y="325" width="170" height="120" rx="6" fill="#ffffff" stroke-dasharray="6 4"/>
+    <rect x="755" y="325" width="175" height="120" rx="6" fill="#ffffff" stroke-dasharray="2 4"/>
+    <g font-size="12.5" stroke="none" text-anchor="middle">
+      <text x="120" y="355">class: owns the rules</text><text x="120" y="375">capacity, numbering,</text><text x="120" y="395">single use</text>
+      <text x="300" y="355">record (value):</text><text x="300" y="375">same number = same</text><text x="300" y="395">ticket; carries identity</text>
+      <text x="480" y="355">record: described,</text><text x="480" y="375">looked up only</text><text x="480" y="395">by ticket</text>
+      <text x="660" y="355">not a type: only a</text><text x="660" y="375">count is required;</text><text x="660" y="395">size() of the map</text>
+      <text x="840" y="355">rejected: appears in</text><text x="840" y="375">the prompt, in no</text><text x="840" y="395">requirement</text>
+    </g>
+    <text x="480" y="480" text-anchor="middle" font-size="14" stroke="none">Failure the sheet prevents: description as identity -&gt; put("black wool") twice replaces the first coat silently</text>
+    <text x="480" y="508" text-anchor="middle" font-size="13" stroke="none">Solid = modeled, dashed = deliberately not modeled</text>
+  </g>
+</svg>

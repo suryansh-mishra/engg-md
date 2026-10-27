@@ -13,6 +13,8 @@
     "check": "bun --bun astro check",
     "test": "playwright test",
     "test:server": "bun test server-tests",
+    "test:java-lld": "mvn -B -q -f public/examples/java-lld/pom.xml -Djava-lld.build.directory=\"$PWD/.java-lld-build\" test",
+    "package:java-lld": "python3 scripts/package-java-lld.py",
     "import:curriculum": "bun scripts/import-curriculum.ts"
   },
   "dependencies": {

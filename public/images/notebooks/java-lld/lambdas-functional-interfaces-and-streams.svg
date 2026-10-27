@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Lambdas, functional interfaces and streams</title>
+  <desc id="d">A functional interface with one abstract method filled by a lambda, a lazy stream pipeline with a trace showing elements flowing one at a time, and three pitfalls: reused stream, checked exception, non-associative parallel reduction.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">A lambda fills one slot; a stream runs only when asked</text>
+
+    <rect x="40" y="64" width="400" height="250" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="56" y="88" font-size="14" font-weight="700">Functional interface</text>
+    <rect x="56" y="102" width="368" height="70" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="68" y="124" font-size="12" font-weight="700">interface Discount</text>
+    <text x="68" y="142" font-size="11">abstract: long apply(long priceCents)</text>
+    <text x="68" y="160" font-size="11">default: then(next)   static: percentOff()</text>
+    <rect x="56" y="196" width="170" height="46" fill="#dddddd" stroke="#333333"/>
+    <text x="141" y="216" font-size="11" text-anchor="middle" font-weight="700">lambda</text>
+    <text x="141" y="232" font-size="11" text-anchor="middle">price -&gt; price - 200</text>
+    <line x1="141" y1="196" x2="141" y2="176" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="254" y="196" width="170" height="46" fill="#dddddd" stroke="#333333"/>
+    <text x="339" y="216" font-size="11" text-anchor="middle" font-weight="700">compose with then</text>
+    <text x="339" y="232" font-size="11" text-anchor="middle">1000 -&gt; 900 -&gt; 700</text>
+    <line x1="339" y1="196" x2="339" y2="176" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="56" y="268" font-size="11">Captured locals must be effectively final:</text>
+    <text x="56" y="286" font-size="11" fill="#333333">reassigning one is a compile error.</text>
+    <text x="56" y="304" font-size="11" fill="#333333">A second abstract method breaks every lambda.</text>
+
+    <rect x="480" y="64" width="440" height="250" fill="#f2f2f2" stroke="#333333" stroke-width="2"/>
+    <text x="496" y="88" font-size="14" font-weight="700">Pipeline over [1, 2, 3, 4]</text>
+    <rect x="496" y="102" width="80" height="34" fill="#ffffff" stroke="#333333"/>
+    <text x="536" y="124" font-size="11" text-anchor="middle">source</text>
+    <rect x="600" y="102" width="80" height="34" fill="#dddddd" stroke="#333333"/>
+    <text x="640" y="124" font-size="11" text-anchor="middle">keep evens</text>
+    <rect x="704" y="102" width="80" height="34" fill="#dddddd" stroke="#333333"/>
+    <text x="744" y="124" font-size="11" text-anchor="middle">map x 10</text>
+    <rect x="808" y="102" width="96" height="34" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+    <text x="856" y="124" font-size="11" text-anchor="middle" font-weight="700">toList()</text>
+    <line x1="576" y1="119" x2="598" y2="119" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="680" y1="119" x2="702" y2="119" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="784" y1="119" x2="806" y2="119" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="496" y="166" font-size="12" font-weight="700">Without a terminal operation</text>
+    <text x="496" y="184" font-size="11">trace = [ ]   nothing ran</text>
+    <text x="496" y="212" font-size="12" font-weight="700">With toList(): one element at a time</text>
+    <text x="496" y="232" font-size="11">test 1, test 2, map 2,</text>
+    <text x="496" y="250" font-size="11">test 3, test 4, map 4   result [20, 40]</text>
+    <text x="496" y="278" font-size="11" fill="#333333">findFirst() stops at the first match:</text>
+    <text x="496" y="296" font-size="11" fill="#333333">3 elements examined of 6</text>
+
+    <text x="40" y="346" font-size="14" font-weight="700">Pitfalls</text>
+    <rect x="40" y="358" width="280" height="140" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="52" y="380" font-size="12" font-weight="700">Stream used twice</text>
+    <text x="52" y="402" font-size="11">stream.toList();</text>
+    <text x="52" y="418" font-size="11">stream.toList();</text>
+    <text x="52" y="444" font-size="11">IllegalStateException</text>
+    <text x="52" y="468" font-size="11" fill="#333333">get a fresh stream from</text>
+    <text x="52" y="484" font-size="11" fill="#333333">the source instead</text>
+    <rect x="340" y="358" width="280" height="140" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="352" y="380" font-size="12" font-weight="700">Checked exception</text>
+    <text x="352" y="402" font-size="11">map(n -&gt; load(n))</text>
+    <text x="352" y="428" font-size="11">unreported exception</text>
+    <text x="352" y="444" font-size="11">IOException</text>
+    <text x="352" y="468" font-size="11" fill="#333333">wrap in UncheckedIOException</text>
+    <text x="352" y="484" font-size="11" fill="#333333">at the lambda boundary</text>
+    <rect x="640" y="358" width="280" height="140" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="652" y="380" font-size="12" font-weight="700">Parallel stream</text>
+    <text x="652" y="402" font-size="11">safe: stateless and</text>
+    <text x="652" y="418" font-size="11">associative (addition)</text>
+    <text x="652" y="444" font-size="11">unsafe: shared list, or</text>
+    <text x="652" y="460" font-size="11">subtraction</text>
+    <text x="652" y="484" font-size="11" fill="#333333">default sequential; measure</text>
+  </g>
+</svg>
