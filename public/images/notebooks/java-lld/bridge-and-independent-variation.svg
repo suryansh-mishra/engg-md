@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Bridge and independent variation</title>
+  <desc id="d">Left: four cross-product subclasses AlertEmail, AlertSms, DigestEmail and DigestSms, where a truncation fix reached AlertSms but not DigestSms. Right: a Notification abstraction with Alert, Digest and Receipt joined by a channel reference to a Channel interface with EmailChannel, SmsChannel and a new JsonChannel. Class counts are three times three versus three plus three.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Two independent axes: multiply classes or add them</text>
+    <text x="20" y="64" font-size="15" stroke="none" font-weight="bold">Cross-product: one class per pair</text>
+    <rect x="20" y="76" width="200" height="60" rx="6" fill="#ffffff"/>
+    <text x="120" y="102" text-anchor="middle" font-size="13" stroke="none">AlertEmail</text>
+    <text x="120" y="122" text-anchor="middle" font-size="11" stroke="none">email rules copied</text>
+    <rect x="240" y="76" width="200" height="60" rx="6" fill="#f0f0f0"/>
+    <text x="340" y="102" text-anchor="middle" font-size="13" stroke="none">AlertSms</text>
+    <text x="340" y="122" text-anchor="middle" font-size="11" stroke="none">truncates at 160: fixed</text>
+    <rect x="20" y="152" width="200" height="60" rx="6" fill="#ffffff"/>
+    <text x="120" y="178" text-anchor="middle" font-size="13" stroke="none">DigestEmail</text>
+    <text x="120" y="198" text-anchor="middle" font-size="11" stroke="none">email rules copied</text>
+    <rect x="240" y="152" width="200" height="60" rx="6" fill="#d9d9d9"/>
+    <text x="340" y="178" text-anchor="middle" font-size="13" stroke="none">DigestSms</text>
+    <text x="340" y="198" text-anchor="middle" font-size="11" stroke="none">fix forgotten: 400+ chars</text>
+    <text x="20" y="240" font-size="12" stroke="none">3 kinds x 3 channels = 9 leaf classes; the</text>
+    <text x="20" y="258" font-size="12" stroke="none">same channel rule lives in 3 places.</text>
+    <text x="20" y="282" font-size="12" stroke="none">crossProductCopiesDriftApart: 160 vs 400+</text>
+    <text x="500" y="64" font-size="15" stroke="none" font-weight="bold">Bridge: abstraction and implementation</text>
+    <rect x="500" y="76" width="190" height="52" rx="8" fill="#f0f0f0"/>
+    <text x="595" y="98" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Notification</text>
+    <text x="595" y="116" text-anchor="middle" font-size="11" stroke="none">send(recipient): decides what</text>
+    <rect x="500" y="160" width="58" height="34" rx="6" fill="#ffffff"/>
+    <text x="529" y="182" text-anchor="middle" font-size="11" stroke="none">Alert</text>
+    <rect x="566" y="160" width="58" height="34" rx="6" fill="#ffffff"/>
+    <text x="595" y="182" text-anchor="middle" font-size="11" stroke="none">Digest</text>
+    <rect x="632" y="160" width="58" height="34" rx="6" fill="#ffffff"/>
+    <text x="661" y="182" text-anchor="middle" font-size="11" stroke="none">Receipt</text>
+    <line x1="595" y1="158" x2="595" y2="130" marker-end="url(#a)"/>
+    <line x1="710" y1="102" x2="770" y2="102" marker-end="url(#a)"/>
+    <text x="740" y="94" text-anchor="middle" font-size="11" stroke="none">channel</text>
+    <rect x="772" y="76" width="168" height="52" rx="8" fill="#f0f0f0"/>
+    <text x="856" y="98" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Channel</text>
+    <text x="856" y="116" text-anchor="middle" font-size="11" stroke="none">deliver(Message): how</text>
+    <rect x="750" y="160" width="62" height="34" rx="6" fill="#ffffff"/>
+    <text x="781" y="182" text-anchor="middle" font-size="11" stroke="none">Email</text>
+    <rect x="818" y="160" width="62" height="34" rx="6" fill="#ffffff"/>
+    <text x="849" y="182" text-anchor="middle" font-size="11" stroke="none">Sms</text>
+    <rect x="886" y="160" width="54" height="34" rx="6" fill="#d9d9d9"/>
+    <text x="913" y="182" text-anchor="middle" font-size="11" stroke="none">Json</text>
+    <line x1="856" y1="158" x2="856" y2="130" marker-end="url(#a)"/>
+    <text x="500" y="226" font-size="12" stroke="none">3 kinds + 3 channels = 6 leaf classes. Each rule lives once:</text>
+    <text x="500" y="244" font-size="12" stroke="none">SMS truncation in SmsChannel, header-injection check in</text>
+    <text x="500" y="262" font-size="12" stroke="none">EmailChannel. Json was added in a test; no kind changed.</text>
+    <rect x="20" y="304" width="920" height="108" rx="8" fill="#ffffff"/>
+    <text x="35" y="328" font-size="14" stroke="none" font-weight="bold">Same shape, different intent</text>
+    <g font-size="12" stroke="none">
+      <text x="35" y="352"><tspan font-weight="bold">Bridge</tspan>: two axes grow independently; designed up front.</text>
+      <text x="35" y="372"><tspan font-weight="bold">Strategy</tspan>: swap one algorithm.  <tspan font-weight="bold">Adapter</tspan>: reuse a foreign interface in an existing app.</text>
+      <text x="35" y="392"><tspan font-weight="bold">State</tspan>: behaviour follows the lifecycle. All hold a collaborator behind an interface and delegate.</text>
+    </g>
+    <rect x="20" y="430" width="920" height="90" rx="8" fill="#f0f0f0"/>
+    <text x="35" y="454" font-size="13" stroke="none" font-weight="bold">When not to use</text>
+    <text x="35" y="476" font-size="12" stroke="none">Only one axis varies, or the matrix is small and fixed. Most kind-and-channel pairs need special handling (axes are not independent).</text>
+    <text x="35" y="494" font-size="12" stroke="none">The Channel interface keeps growing capability checks the abstraction branches on: the platform is leaking upward.</text>
+    <text x="35" y="512" font-size="12" stroke="none">A highly cohesive class: the split adds indirection and nothing else.</text>
+  </g>
+</svg>

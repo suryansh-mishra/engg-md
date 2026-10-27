@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Timed mock: six phases on a 45 and a 60 minute clock, declared phase against clock phase</title>
+  <desc id="d">Two horizontal timelines, one for a 45 minute mock and one for a 60 minute mock, each divided into six phases with their end minutes. Below, a comparison of the declared phase with the clock phase: a candidate still modelling at minute 20 of 45 is two phases behind and is told to cut the model. A strip lists four items that are never cut.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Budget the minutes, then compare where you are with where the clock is</text>
+
+    <text x="40" y="70" font-size="13" font-weight="bold" stroke="none">45-minute mock</text>
+    <rect x="40" y="78" width="97.8" height="40" fill="#f0f0f0"/>
+    <rect x="137.8" y="78" width="136.9" height="40" fill="#dddddd"/>
+    <rect x="274.7" y="78" width="97.8" height="40" fill="#f0f0f0"/>
+    <rect x="372.4" y="78" width="352" height="40" fill="#dddddd"/>
+    <rect x="724.4" y="78" width="117.3" height="40" fill="#f0f0f0"/>
+    <rect x="841.7" y="78" width="78.3" height="40" fill="#dddddd"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="88.9" y="102">Clarify</text>
+      <text x="206.2" y="102">Model</text>
+      <text x="323.6" y="102">API, states</text>
+      <text x="548.4" y="102">Core code, 18 min</text>
+      <text x="783" y="102">Conc, tests</text>
+      <text x="880.9" y="102">Ext</text>
+    </g>
+    <g font-size="10" text-anchor="middle" stroke="none">
+      <text x="40" y="134">0</text><text x="137.8" y="134">5</text><text x="274.7" y="134">12</text><text x="372.4" y="134">17</text><text x="724.4" y="134">35</text><text x="841.7" y="134">41</text><text x="920" y="134">45</text>
+    </g>
+
+    <text x="40" y="164" font-size="13" font-weight="bold" stroke="none">60-minute mock</text>
+    <rect x="40" y="172" width="88" height="40" fill="#f0f0f0"/>
+    <rect x="128" y="172" width="132" height="40" fill="#dddddd"/>
+    <rect x="260" y="172" width="102.7" height="40" fill="#f0f0f0"/>
+    <rect x="362.7" y="172" width="322.7" height="40" fill="#dddddd"/>
+    <rect x="685.4" y="172" width="146.6" height="40" fill="#f0f0f0"/>
+    <rect x="832" y="172" width="88" height="40" fill="#dddddd"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="84" y="196">Clarify</text>
+      <text x="194" y="196">Model</text>
+      <text x="311.4" y="196">API, states</text>
+      <text x="524" y="196">Core code, 22 min</text>
+      <text x="758.7" y="196">Conc, tests</text>
+      <text x="876" y="196">Ext</text>
+    </g>
+    <g font-size="10" text-anchor="middle" stroke="none">
+      <text x="40" y="228">0</text><text x="128" y="228">6</text><text x="260" y="228">15</text><text x="362.7" y="228">22</text><text x="685.4" y="228">44</text><text x="832" y="228">54</text><text x="920" y="228">60</text>
+    </g>
+
+    <line x1="40" y1="246" x2="920" y2="246" stroke="#dddddd"/>
+
+    <g font-size="13" font-weight="bold" stroke="none">
+      <text x="40" y="272">Declared phase against clock phase</text>
+      <text x="520" y="272">Never cut, however late</text>
+    </g>
+
+    <rect x="40" y="284" width="420" height="30" fill="#f0f0f0"/>
+    <rect x="40" y="320" width="420" height="30" fill="#f0f0f0"/>
+    <rect x="40" y="356" width="420" height="30" fill="#dddddd"/>
+    <g font-size="11" stroke="none">
+      <text x="50" y="303">You say: still in Model (phase 2 of 6)</text>
+      <text x="50" y="339">Clock at minute 20 of 45 says: Core code (phase 4 of 6)</text>
+      <text x="50" y="375">Two phases behind: cut the model, not the code</text>
+    </g>
+    <line x1="250" y1="314" x2="250" y2="319" marker-end="url(#a)"/>
+    <line x1="250" y1="350" x2="250" y2="355" marker-end="url(#a)"/>
+    <g font-size="11" stroke="none">
+      <text x="40" y="408">Advice comes from the phase you are stuck in.</text>
+      <text x="40" y="424">A declared phase only moves forward, and each</text>
+      <text x="40" y="440">move is logged, for example 5' CLARIFY -&gt; MODEL.</text>
+    </g>
+
+    <rect x="520" y="284" width="400" height="30" fill="#dddddd"/>
+    <rect x="520" y="320" width="400" height="30" fill="#dddddd"/>
+    <rect x="520" y="356" width="400" height="30" fill="#dddddd"/>
+    <rect x="520" y="392" width="400" height="30" fill="#dddddd"/>
+    <g font-size="11" stroke="none">
+      <text x="530" y="303">1. Invariants stated</text>
+      <text x="530" y="339">2. Core code compiles</text>
+      <text x="530" y="375">3. Shared state acknowledged, guard named</text>
+      <text x="530" y="411">4. Money in minor units, never double</text>
+    </g>
+
+    <rect x="40" y="460" width="880" height="56" fill="#f0f0f0" stroke="none"/>
+    <g font-size="11" stroke="none">
+      <text x="52" y="481">Cut breadth before depth, and cut by saying instead of writing: list an extension aloud rather than coding it.</text>
+      <text x="52" y="499">Time comes from a monotonic source, so the same protocol can be run against a fake clock in a test.</text>
+    </g>
+  </g>
+</svg>

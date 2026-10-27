@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">View versus snapshot, and the immutability checklist</title>
+  <desc id="d">Left: ViewSchedule wraps the caller's list so the owner's later add shows through. Right: Schedule.of copies the list, so the owner's add changes only the owner's list. Bottom: seven checklist items.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">A view is a window; a copy is a snapshot</text>
+
+    <rect x="30" y="60" width="440" height="250" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="46" y="86" font-size="14" font-weight="700">ViewSchedule (broken)</text>
+    <rect x="46" y="104" width="150" height="46" fill="#ffffff" stroke="#333333"/>
+    <text x="56" y="124" font-size="12">owner: source</text>
+    <text x="56" y="142" font-size="11" fill="#333333">source.add(1) later</text>
+    <rect x="270" y="104" width="180" height="46" fill="#dddddd" stroke="#333333" stroke-width="1.5"/>
+    <text x="360" y="124" font-size="12" text-anchor="middle">ArrayList [540, 600]</text>
+    <text x="360" y="142" font-size="11" text-anchor="middle" fill="#333333">the only list</text>
+    <line x1="196" y1="127" x2="268" y2="127" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="46" y="190" width="170" height="52" fill="#ffffff" stroke="#333333" stroke-dasharray="6 4"/>
+    <text x="56" y="212" font-size="12">unmodifiableList view</text>
+    <text x="56" y="230" font-size="11" fill="#333333">reads through</text>
+    <line x1="216" y1="206" x2="300" y2="152" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <text x="46" y="272" font-size="12">startMinutes() now returns [540, 600, 1]</text>
+    <text x="46" y="292" font-size="12" fill="#333333">Callers cannot edit it; the owner can.</text>
+
+    <rect x="490" y="60" width="440" height="250" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="506" y="86" font-size="14" font-weight="700">Schedule.of (correct)</text>
+    <rect x="506" y="104" width="150" height="46" fill="#ffffff" stroke="#333333"/>
+    <text x="516" y="124" font-size="12">owner: source</text>
+    <text x="516" y="142" font-size="11" fill="#333333">source.add(1) later</text>
+    <rect x="730" y="104" width="180" height="46" fill="#dddddd" stroke="#333333" stroke-width="1.5"/>
+    <text x="820" y="124" font-size="12" text-anchor="middle">owner's ArrayList</text>
+    <text x="820" y="142" font-size="11" text-anchor="middle" fill="#333333">[540, 600, 1]</text>
+    <line x1="656" y1="127" x2="728" y2="127" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="506" y="190" width="170" height="52" fill="#ffffff" stroke="#333333"/>
+    <text x="516" y="212" font-size="12">Schedule field</text>
+    <text x="516" y="230" font-size="11" fill="#333333">private, final</text>
+    <rect x="730" y="190" width="180" height="52" fill="#dddddd" stroke="#333333" stroke-width="1.5"/>
+    <text x="820" y="212" font-size="12" text-anchor="middle">List.copyOf snapshot</text>
+    <text x="820" y="230" font-size="11" text-anchor="middle" fill="#333333">[540, 600]</text>
+    <line x1="676" y1="216" x2="728" y2="216" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="506" y="272" font-size="12">Validate the copy, then store the same copy.</text>
+    <text x="506" y="292" font-size="12" fill="#333333">The owner's later changes never reach it.</text>
+
+    <rect x="30" y="334" width="900" height="180" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="46" y="360" font-size="14" font-weight="700">Immutability checklist</text>
+    <g font-size="12">
+      <text x="46" y="386">1 class is final (or constructors closed)</text>
+      <text x="46" y="410">2 all fields private and final</text>
+      <text x="46" y="434">3 no mutators; "changes" return new objects</text>
+      <text x="46" y="458">4 copy mutable input first, validate the copy</text>
+      <text x="480" y="386">5 never return mutable internals</text>
+      <text x="480" y="410">6 do not leak this from the constructor</text>
+      <text x="480" y="434">7 elements are immutable or documented</text>
+      <text x="480" y="458" fill="#333333">unmodifiable is not the same as immutable</text>
+    </g>
+    <text x="46" y="494" font-size="12" fill="#333333">Safe sharing across threads follows from 1-6 plus a reference published after construction.</text>
+  </g>
+</svg>

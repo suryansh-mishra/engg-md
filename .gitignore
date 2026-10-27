@@ -6,6 +6,8 @@ public/vendor/excalidraw/
 .DS_Store
 playwright-report/
 test-results/
+.java-lld-build/
+public/examples/java-lld/target/
 .env
 .env.*
 !.env.example

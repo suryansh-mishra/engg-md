@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Backpressure: bounded queue, poison-pill shutdown, semaphore permits</title>
+  <desc id="d">Left: producers offer items into a bounded queue of capacity two in front of one busy worker; the fourth offer returns false after its timeout. Middle: shutdown inserts one poison pill per worker behind the real items, workers drain the backlog and stop on a pill, and leftover items are returned to the caller. Right: a semaphore with three permits and nine tasks, acquire before the task, release in finally, and the observed maximum equals three.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Overload becomes a timed answer, not a hidden backlog</text>
+
+    <rect x="20" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="34" y="76">1. Bounded queue, timed offer</text></g>
+    <rect x="40" y="96" width="70" height="30" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="75" y="115">producer</text></g>
+    <line x1="110" y1="111" x2="136" y2="111" marker-end="url(#a)"/>
+    <rect x="138" y="92" width="62" height="38" fill="#d9d9d9"/>
+    <rect x="200" y="92" width="62" height="38" fill="#d9d9d9"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="169" y="115">item 3</text><text x="231" y="115">item 2</text></g>
+    <g font-size="10" stroke="none"><text x="138" y="146">capacity 2: remaining 0</text></g>
+    <line x1="262" y1="111" x2="276" y2="111" marker-end="url(#a)"/>
+    <rect x="278" y="96" width="30" height="30" fill="#f0f0f0"/>
+    <g font-size="10" text-anchor="middle" stroke="none"><text x="293" y="115">W</text></g>
+    <g font-size="11" stroke="none">
+      <text x="40" y="180" font-weight="bold">Worker W holds item 1,</text>
+      <text x="40" y="198">blocked on a latch the test owns.</text>
+    </g>
+    <rect x="40" y="214" width="240" height="30" fill="#ffffff"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="160" y="234">offer(4, 10 ms) returns false</text></g>
+    <g font-size="11" stroke="none">
+      <text x="40" y="276">The caller chooses: retry, shed, or fail.</text>
+      <text x="40" y="294">queued() stays 2; memory stays bounded.</text>
+      <text x="40" y="326" font-weight="bold">Visibility</text>
+      <text x="40" y="346">Writes before offer happen-before the</text>
+      <text x="40" y="364">worker's read after take.</text>
+      <text x="40" y="392">Do not mutate the item after offering.</text>
+      <text x="40" y="424" font-weight="bold">Tests</text>
+      <text x="40" y="444">A latch proves the worker entered;</text>
+      <text x="40" y="462">no sleep guesses. RepeatedTest(50),</text>
+      <text x="40" y="480">20-second timeout as a backstop.</text>
+    </g>
+
+    <rect x="330" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="344" y="76">2. Shutdown has no queue.close()</text></g>
+    <g font-size="11" font-weight="bold" stroke="none"><text x="350" y="102">Queue, head to tail</text></g>
+    <rect x="350" y="112" width="40" height="32" fill="#f0f0f0"/>
+    <rect x="394" y="112" width="40" height="32" fill="#f0f0f0"/>
+    <rect x="438" y="112" width="40" height="32" fill="#f0f0f0"/>
+    <rect x="482" y="112" width="52" height="32" fill="#d9d9d9"/>
+    <rect x="538" y="112" width="52" height="32" fill="#d9d9d9"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="370" y="132">i1</text><text x="414" y="132">i2</text><text x="458" y="132">i3</text>
+      <text x="508" y="132">pill</text><text x="564" y="132">pill</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="344" y="174" font-weight="bold">close()</text>
+      <text x="344" y="194">1. accepting = false; later offers: false</text>
+      <text x="344" y="214">2. offer one pill per worker, deadline-bound</text>
+      <text x="344" y="234">3. workers drain items, stop on a pill</text>
+      <text x="344" y="254">4. join each worker within the deadline</text>
+      <text x="344" y="274">5. return anything left in the queue</text>
+    </g>
+    <rect x="350" y="292" width="240" height="34" fill="#ffffff"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="470" y="313">A stuck worker: exception, not a hang</text></g>
+    <g font-size="11" stroke="none">
+      <text x="344" y="358" font-weight="bold">Why leftover can exist</text>
+      <text x="344" y="378">A producer that passed the accepting</text>
+      <text x="344" y="396">check may enqueue behind the pills.</text>
+      <text x="344" y="424" font-weight="bold">Handler failures</text>
+      <text x="344" y="444">RuntimeException: counted, worker lives.</text>
+      <text x="344" y="462">An Error ends that worker; not tested.</text>
+      <text x="344" y="490">Interrupted take: restore flag, return.</text>
+    </g>
+
+    <rect x="640" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="654" y="76">3. Semaphore: cap concurrent work</text></g>
+    <rect x="660" y="96" width="260" height="40" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="790" y="121">9 tasks, 3 permits</text></g>
+    <line x1="790" y1="136" x2="790" y2="160" marker-end="url(#a)"/>
+    <rect x="660" y="162" width="80" height="34" fill="#d9d9d9"/>
+    <rect x="750" y="162" width="80" height="34" fill="#d9d9d9"/>
+    <rect x="840" y="162" width="80" height="34" fill="#d9d9d9"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="700" y="183">inside 1</text><text x="790" y="183">inside 2</text><text x="880" y="183">inside 3</text></g>
+    <g font-size="11" stroke="none">
+      <text x="654" y="224" font-weight="bold">Shape of run()</text>
+      <text x="654" y="244">acquire()   outside the try</text>
+      <text x="654" y="262">try { task } finally { release() }</text>
+      <text x="654" y="290">Interrupted acquire: no permit held,</text>
+      <text x="654" y="308">so nothing to release.</text>
+      <text x="654" y="336" font-weight="bold">Proof by barrier</text>
+      <text x="654" y="356">3-party barrier trips only when three</text>
+      <text x="654" y="374">tasks are inside: the limit is reached.</text>
+      <text x="654" y="392">maxObserved = 3: never exceeded.</text>
+      <text x="654" y="420">Failing task: permit still returned.</text>
+      <text x="654" y="452" font-weight="bold">Hazard</text>
+      <text x="654" y="472">An unmatched release is not detected;</text>
+      <text x="654" y="490">it silently raises the limit.</text>
+    </g>
+  </g>
+</svg>

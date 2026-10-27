@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Compatibility matrix for six API changes</title>
+  <desc id="d">Six library changes compared on two questions: does old bytecode still run against the new library, and does old source still compile. Adding an overload and adding a default method pass both. Changing a return type fails both. Adding an abstract interface method links but fails at the call and fails to compile. Adding a sealed subtype links but a switch throws MatchException and the recompile fails. Deprecation passes both with a warning.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Same edit, two different verdicts</text>
+    <text x="480" y="54" text-anchor="middle" font-size="13" stroke="none">Executed on JDK 21: old caller bytes + new library, then old source recompiled</text>
+    <rect x="30" y="72" width="900" height="34" fill="#333333" stroke="none"/>
+    <g font-size="13" stroke="none" fill="#ffffff" font-weight="bold">
+      <text x="42" y="94">Change in v2</text><text x="330" y="94">Old bytecode runs?</text><text x="520" y="94">Old source compiles?</text><text x="720" y="94">What reports it</text>
+    </g>
+    <g font-size="13" stroke="none">
+      <rect x="30" y="106" width="900" height="52" fill="#ffffff" stroke="none"/>
+      <text x="42" y="130" font-weight="bold">Add overload</text><text x="42" y="148" font-size="11">price(int) plus price(int,int)</text>
+      <text x="330" y="136">yes</text><text x="520" y="136">yes</text><text x="720" y="136">nothing</text>
+      <rect x="30" y="158" width="900" height="52" fill="#f0f0f0" stroke="none"/>
+      <text x="42" y="182" font-weight="bold">Change return type</text><text x="42" y="200" font-size="11">int to long, same name</text>
+      <text x="330" y="188">NO</text><text x="520" y="188">NO</text><text x="720" y="182" font-size="12">NoSuchMethodError at call;</text><text x="720" y="200" font-size="12">&quot;possible lossy conversion&quot;</text>
+      <rect x="30" y="210" width="900" height="52" fill="#ffffff" stroke="none"/>
+      <text x="42" y="234" font-weight="bold">Add abstract method</text><text x="42" y="252" font-size="11">to a published interface</text>
+      <text x="330" y="240">links, then NO</text><text x="520" y="240">NO</text><text x="720" y="234" font-size="12">AbstractMethodError on call;</text><text x="720" y="252" font-size="12">&quot;does not override abstract&quot;</text>
+      <rect x="30" y="262" width="900" height="52" fill="#f0f0f0" stroke="none"/>
+      <text x="42" y="286" font-weight="bold">Add default method</text><text x="42" y="304" font-size="11">default String name()</text>
+      <text x="330" y="292">yes</text><text x="520" y="292">yes</text><text x="720" y="292" font-size="12">nothing (clash risk noted in JLS)</text>
+      <rect x="30" y="314" width="900" height="52" fill="#ffffff" stroke="none"/>
+      <text x="42" y="338" font-weight="bold">Add sealed subtype</text><text x="42" y="356" font-size="11">permits Circle, Square, Triangle</text>
+      <text x="330" y="344">links, then NO</text><text x="520" y="344">NO</text><text x="720" y="338" font-size="12">MatchException at switch;</text><text x="720" y="356" font-size="12">&quot;does not cover all inputs&quot;</text>
+      <rect x="30" y="366" width="900" height="52" fill="#f0f0f0" stroke="none"/>
+      <text x="42" y="390" font-weight="bold">Deprecate for removal</text><text x="42" y="408" font-size="11">since 2.0, forRemoval = true</text>
+      <text x="330" y="396">yes</text><text x="520" y="396">yes, warns</text><text x="720" y="396" font-size="12">&quot;marked for removal&quot;</text>
+    </g>
+    <rect x="30" y="106" width="900" height="312" fill="none"/>
+    <line x1="310" y1="72" x2="310" y2="418" stroke="#dddddd"/><line x1="500" y1="72" x2="500" y2="418" stroke="#dddddd"/><line x1="700" y1="72" x2="700" y2="418" stroke="#dddddd"/>
+    <rect x="30" y="436" width="900" height="86" rx="8" fill="#d9d9d9" stroke="#333333"/>
+    <g font-size="13" stroke="none">
+      <text x="44" y="460" font-weight="bold">Reading the matrix</text>
+      <text x="44" y="481">&quot;links, then NO&quot; is the dangerous row type: startup succeeds, one code path fails later.</text>
+      <text x="44" y="501">Behaviour is a third promise: no compiler or linker sees a changed rounding rule.</text>
+    </g>
+  </g>
+</svg>

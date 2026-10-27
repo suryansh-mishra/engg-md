@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">A final template method calls one mandatory step and two hooks, and inheritance has two traced costs</title>
+  <desc id="d">Left: the final importAll loop handles each line in order: skip blank lines, parse which is an abstract mandatory step, accept which is a hook defaulting to true, and afterAccepted which is a hook with an empty default. CsvImporter supplies parse and MinimumAmountImporter overrides accept. A hook that throws propagates out of importAll. Right: two failure traces. A base constructor calls an overridable prefix method before the subclass field is assigned, giving the greeting null hello. A subclass that overrides both runAll and run counts six calls for three items. A strategy importer takes the steps as functions and is final.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">A fixed skeleton, and what inheritance costs</text>
+
+    <text x="20" y="68" font-size="15" stroke="none" font-weight="bold">final importAll: steps per line</text>
+    <rect x="20" y="84" width="200" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="120" y="109" text-anchor="middle" font-size="12" stroke="none">1. skip blank line</text>
+    <rect x="20" y="144" width="200" height="40" rx="6" fill="#d9d9d9"/>
+    <text x="120" y="162" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">2. parse(line)</text>
+    <text x="120" y="177" text-anchor="middle" font-size="10" stroke="none">abstract, mandatory</text>
+    <rect x="20" y="204" width="200" height="40" rx="6" fill="#ffffff"/>
+    <text x="120" y="222" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">3. accept(entry)</text>
+    <text x="120" y="237" text-anchor="middle" font-size="10" stroke="none">optional step, default true</text>
+    <rect x="20" y="264" width="200" height="40" rx="6" fill="#ffffff"/>
+    <text x="120" y="282" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">4. afterAccepted(entry)</text>
+    <text x="120" y="297" text-anchor="middle" font-size="10" stroke="none">hook, empty default</text>
+    <line x1="120" y1="124" x2="120" y2="142" marker-end="url(#a)"/>
+    <line x1="120" y1="184" x2="120" y2="202" marker-end="url(#a)"/>
+    <line x1="120" y1="244" x2="120" y2="262" marker-end="url(#a)"/>
+
+    <rect x="250" y="144" width="210" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="355" y="162" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">CsvImporter</text>
+    <text x="355" y="177" text-anchor="middle" font-size="10" stroke="none">supplies parse (key,amount)</text>
+    <rect x="250" y="204" width="210" height="40" rx="6" fill="#f0f0f0"/>
+    <text x="355" y="222" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">MinimumAmountImporter</text>
+    <text x="355" y="237" text-anchor="middle" font-size="10" stroke="none">overrides accept only</text>
+    <line x1="250" y1="164" x2="222" y2="164" marker-end="url(#a)"/>
+    <line x1="250" y1="224" x2="222" y2="224" marker-end="url(#a)"/>
+
+    <rect x="20" y="322" width="440" height="116" rx="6" fill="#ffffff" stroke-dasharray="6 4"/>
+    <text x="32" y="344" font-size="12" stroke="none" font-weight="bold">Contracts stated and tested</text>
+    <text x="32" y="364" font-size="11" stroke="none">importAll is final: a subclass changes steps, never the order.</text>
+    <text x="32" y="382" font-size="11" stroke="none">parse throws IllegalArgumentException: line is rejected.</text>
+    <text x="32" y="400" font-size="11" stroke="none">A hook that throws propagates; it is not a rejection.</text>
+    <text x="32" y="418" font-size="11" stroke="none">Blank lines still count toward line numbers.</text>
+
+    <line x1="480" y1="60" x2="480" y2="450" stroke="#d9d9d9"/>
+
+    <text x="500" y="68" font-size="15" stroke="none" font-weight="bold">Failure traces</text>
+    <rect x="500" y="84" width="440" height="116" rx="6" fill="#f0f0f0"/>
+    <text x="512" y="106" font-size="12" stroke="none" font-weight="bold">Constructor dispatch: [null] hello</text>
+    <text x="512" y="126" font-size="11" stroke="none">1. fields get defaults, so Polite.prefix is null</text>
+    <text x="512" y="144" font-size="11" stroke="none">2. super() runs GreeterBase, which calls prefix()</text>
+    <text x="512" y="162" font-size="11" stroke="none">3. dispatch uses the run-time class: Polite.prefix()</text>
+    <text x="512" y="180" font-size="11" stroke="none">4. Polite assigns its field only after super() returns</text>
+
+    <rect x="500" y="212" width="440" height="116" rx="6" fill="#f0f0f0"/>
+    <text x="512" y="234" font-size="12" stroke="none" font-weight="bold">Fragile base: 6 calls counted for 3 items</text>
+    <text x="512" y="254" font-size="11" stroke="none">Counting overrides runAll (adds 3) and run (adds 1 each).</text>
+    <text x="512" y="272" font-size="11" stroke="none">super.runAll calls run for every item, so the total is 6.</text>
+    <text x="512" y="290" font-size="11" stroke="none">The base never promised that runAll calls run.</text>
+    <text x="512" y="308" font-size="11" stroke="none">Change that detail and the count silently becomes 3.</text>
+
+    <rect x="500" y="340" width="440" height="98" rx="6" fill="#d9d9d9"/>
+    <text x="512" y="362" font-size="12" stroke="none" font-weight="bold">StrategyImporter: same loop, final class</text>
+    <text x="512" y="382" font-size="11" stroke="none">Takes Function parser, Predicate filter, Consumer hook.</text>
+    <text x="512" y="400" font-size="11" stroke="none">Nothing to override; collaborators checked for null.</text>
+    <text x="512" y="418" font-size="11" stroke="none">Test: its Report equals MinimumAmountImporter(3).</text>
+
+    <rect x="20" y="462" width="920" height="56" rx="6" fill="#f0f0f0"/>
+    <text x="32" y="486" font-size="12" stroke="none" font-weight="bold">Choosing</text>
+    <text x="32" y="505" font-size="11" stroke="none">Template: stable skeleton, few documented steps, chosen at compile time. Strategy by composition: steps vary independently or at run time.</text>
+  </g>
+</svg>

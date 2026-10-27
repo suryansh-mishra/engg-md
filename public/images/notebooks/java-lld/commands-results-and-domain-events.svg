@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Command, result and event flow</title>
+  <desc id="d">A caller sends a confirm command to a Reservation. Accepted commands change state and append an event; rejected commands return a reason and change nothing. A service then publishes the pending events, and a failed publish keeps the state and returns the undelivered events.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Command in, result back, events out</text>
+    <rect x="30" y="70" width="150" height="70" rx="6" fill="#f0f0f0"/>
+    <text x="105" y="100" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">Caller</text>
+    <text x="105" y="120" text-anchor="middle" font-size="12" stroke="none">service.confirm(r)</text>
+    <rect x="260" y="70" width="190" height="70" rx="6" fill="#f0f0f0"/>
+    <text x="355" y="98" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">ReservationService</text>
+    <text x="355" y="118" text-anchor="middle" font-size="12" stroke="none">clock.instant() = now</text>
+    <rect x="540" y="70" width="190" height="70" rx="6" fill="#d9d9d9"/>
+    <text x="635" y="98" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">Reservation</text>
+    <text x="635" y="118" text-anchor="middle" font-size="12" stroke="none">confirm(now): rules here</text>
+    <line x1="180" y1="105" x2="258" y2="105" marker-end="url(#a)"/>
+    <line x1="450" y1="105" x2="538" y2="105" marker-end="url(#a)"/>
+    <rect x="540" y="200" width="190" height="95" rx="6" fill="#ffffff"/>
+    <text x="635" y="225" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Accepted(CONFIRMED)</text>
+    <text x="635" y="247" text-anchor="middle" font-size="12" stroke="none">status changes</text>
+    <text x="635" y="267" text-anchor="middle" font-size="12" stroke="none">pending += Confirmed(id, now)</text>
+    <rect x="770" y="200" width="160" height="95" rx="6" fill="#ffffff" stroke-dasharray="6 4"/>
+    <text x="850" y="225" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Rejected(reason)</text>
+    <text x="850" y="247" text-anchor="middle" font-size="12" stroke="none">HOLD_EXPIRED,</text>
+    <text x="850" y="265" text-anchor="middle" font-size="12" stroke="none">ALREADY_FINISHED</text>
+    <text x="850" y="283" text-anchor="middle" font-size="12" stroke="none">no change, no event</text>
+    <line x1="610" y1="140" x2="610" y2="198" marker-end="url(#a)"/>
+    <line x1="700" y1="140" x2="820" y2="198" marker-end="url(#a)" stroke-dasharray="6 4"/>
+    <rect x="260" y="200" width="190" height="95" rx="6" fill="#f0f0f0"/>
+    <text x="355" y="225" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">publishPending(r)</text>
+    <text x="355" y="247" text-anchor="middle" font-size="12" stroke="none">pullEvents() drains the list</text>
+    <text x="355" y="267" text-anchor="middle" font-size="12" stroke="none">publisher.accept(e) in order</text>
+    <line x1="538" y1="250" x2="452" y2="250" marker-end="url(#a)"/>
+    <text x="495" y="240" text-anchor="middle" font-size="11" stroke="none">after state</text>
+    <rect x="30" y="200" width="150" height="95" rx="6" fill="#ffffff"/>
+    <text x="105" y="225" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Subscribers</text>
+    <text x="105" y="247" text-anchor="middle" font-size="12" stroke="none">see facts, never</text>
+    <text x="105" y="265" text-anchor="middle" font-size="12" stroke="none">refusals</text>
+    <line x1="258" y1="250" x2="182" y2="250" marker-end="url(#a)"/>
+    <rect x="30" y="330" width="900" height="95" rx="8" fill="#f0f0f0"/>
+    <g font-size="13" stroke="none">
+      <text x="48" y="356" font-weight="bold">Failure trace: broker down while publishing Confirmed</text>
+      <text x="48" y="378">Held published OK, Confirmed throws -&gt; PublishFailedException(cause, undelivered = [Confirmed])</text>
+      <text x="48" y="400">Reservation stays CONFIRMED (no rollback, no swallow). Caller retries exactly the undelivered events.</text>
+      <text x="48" y="418" font-size="12">Limit: undelivered events live in memory only; a durable system stores them with the state (outbox).</text>
+    </g>
+    <rect x="30" y="445" width="900" height="70" rx="8" fill="#ffffff"/>
+    <g font-size="13" stroke="none">
+      <text x="48" y="470" font-weight="bold">Rule of thumb</text>
+      <text x="48" y="492">Legitimate caller can cause it -&gt; return a typed value. Only a buggy caller can -&gt; throw. Time is an argument, never read inside.</text>
+    </g>
+  </g>
+</svg>

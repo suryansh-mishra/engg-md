@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Whiteboard run: eight steps in fixed order, each with a spoken claim, finished in ten minutes</title>
+  <desc id="d">A strip of eight numbered steps in order: scope, entities, invariants, states, API, flow, overlay and tests. Each step shows what to draw and what to say, and a row of minute marks 1, 3, 4, 5, 6, 8, 9 and 10 shows the pace. Below are three columns: what stays on the board, what is left to the code, and the six problems a recording check reports.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Draw in order, say one claim per step, finish by minute ten</text>
+
+    <g font-size="12" font-weight="bold" stroke="none">
+      <text x="10" y="86">Draw</text>
+      <text x="10" y="166">Say</text>
+      <text x="10" y="246">Minute</text>
+    </g>
+
+    <g>
+      <rect x="60" y="64" width="104" height="64" fill="#dddddd"/>
+      <rect x="170" y="64" width="104" height="64" fill="#f0f0f0"/>
+      <rect x="280" y="64" width="104" height="64" fill="#dddddd"/>
+      <rect x="390" y="64" width="104" height="64" fill="#f0f0f0"/>
+      <rect x="500" y="64" width="104" height="64" fill="#dddddd"/>
+      <rect x="610" y="64" width="104" height="64" fill="#f0f0f0"/>
+      <rect x="720" y="64" width="104" height="64" fill="#dddddd"/>
+      <rect x="830" y="64" width="104" height="64" fill="#f0f0f0"/>
+    </g>
+    <g font-size="11" font-weight="bold" stroke="none">
+      <text x="66" y="82">1 Scope</text>
+      <text x="176" y="82">2 Entities</text>
+      <text x="286" y="82">3 Invariants</text>
+      <text x="396" y="82">4 States</text>
+      <text x="506" y="82">5 API</text>
+      <text x="616" y="82">6 Flow</text>
+      <text x="726" y="82">7 Overlay</text>
+      <text x="836" y="82">8 Tests</text>
+    </g>
+    <g font-size="10" stroke="none">
+      <text x="66" y="100">3-6 needs,</text><text x="66" y="114">non-goals</text>
+      <text x="176" y="100">boxes with</text><text x="176" y="114">owns edges</text>
+      <text x="286" y="100">list, each with</text><text x="286" y="114">an enforcer</text>
+      <text x="396" y="100">states and</text><text x="396" y="114">transitions</text>
+      <text x="506" y="100">up to 8</text><text x="506" y="114">signatures</text>
+      <text x="616" y="100">one sequence,</text><text x="616" y="114">happy path</text>
+      <text x="726" y="100">mark shared</text><text x="726" y="114">state, guard</text>
+      <text x="836" y="100">tests and</text><text x="836" y="114">extensions</text>
+    </g>
+
+    <g>
+      <rect x="60" y="144" width="104" height="52" fill="#ffffff"/>
+      <rect x="170" y="144" width="104" height="52" fill="#ffffff"/>
+      <rect x="280" y="144" width="104" height="52" fill="#ffffff"/>
+      <rect x="390" y="144" width="104" height="52" fill="#ffffff"/>
+      <rect x="500" y="144" width="104" height="52" fill="#ffffff"/>
+      <rect x="610" y="144" width="104" height="52" fill="#ffffff"/>
+      <rect x="720" y="144" width="104" height="52" fill="#ffffff"/>
+      <rect x="830" y="144" width="104" height="52" fill="#ffffff"/>
+    </g>
+    <g font-size="10" stroke="none">
+      <text x="66" y="164">in, out,</text><text x="66" y="178">I assume X</text>
+      <text x="176" y="164">owner, because</text><text x="176" y="178">of an invariant</text>
+      <text x="286" y="164">must always</text><text x="286" y="178">hold, enforced</text>
+      <text x="396" y="164">illegal moves</text><text x="396" y="178">fail like this</text>
+      <text x="506" y="164">callers get a</text><text x="506" y="178">result or error</text>
+      <text x="616" y="164">walk the</text><text x="616" y="178">happy path</text>
+      <text x="726" y="164">callers can</text><text x="726" y="178">interleave here</text>
+      <text x="836" y="164">tests prove it,</text><text x="836" y="178">extension moves Y</text>
+    </g>
+
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="112" y="246">1</text><text x="222" y="246">3</text><text x="332" y="246">4</text><text x="442" y="246">5</text>
+      <text x="552" y="246">6</text><text x="662" y="246">8</text><text x="772" y="246">9</text><text x="882" y="246">10</text>
+    </g>
+    <line x1="60" y1="256" x2="934" y2="256" marker-end="url(#a)"/>
+
+    <line x1="40" y1="276" x2="920" y2="276" stroke="#dddddd"/>
+
+    <g font-size="13" font-weight="bold" stroke="none">
+      <text x="40" y="300">Stays on the board</text>
+      <text x="340" y="300">Left to the code</text>
+      <text x="640" y="300">A recording check reports</text>
+    </g>
+    <rect x="40" y="312" width="270" height="130" fill="#f0f0f0" stroke="none"/>
+    <rect x="340" y="312" width="270" height="130" fill="#f0f0f0" stroke="none"/>
+    <rect x="640" y="312" width="280" height="130" fill="#dddddd" stroke="none"/>
+    <g font-size="11" stroke="none">
+      <text x="52" y="334">things with identity and who owns them</text>
+      <text x="52" y="354">invariants and who enforces them</text>
+      <text x="52" y="374">states, signatures, the main flow</text>
+      <text x="52" y="394">the guard and one failure point</text>
+      <text x="52" y="414">tests and extension notes</text>
+
+      <text x="352" y="334">field types and constructors</text>
+      <text x="352" y="354">getters, setters, visibility words</text>
+      <text x="352" y="374">any line that belongs inside a method</text>
+      <text x="352" y="394">secondary overloads and helpers</text>
+
+      <text x="652" y="334">steps drawn out of order</text>
+      <text x="652" y="354">a step drawn with no spoken claim</text>
+      <text x="652" y="374">code noise in a label</text>
+      <text x="652" y="394">a missing step, minutes going backwards</text>
+      <text x="652" y="414">finishing after minute ten</text>
+    </g>
+    <rect x="40" y="460" width="880" height="56" fill="#f0f0f0" stroke="none"/>
+    <g font-size="11" stroke="none">
+      <text x="52" y="481">A clean check means the run was complete, ordered, spoken and on time. It is the floor, not the grade:</text>
+      <text x="52" y="499">whether a claim names a real invariant or a real interleaving is for the listener to judge.</text>
+    </g>
+  </g>
+</svg>

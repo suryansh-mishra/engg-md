@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">LLD versus HLD and the 45-minute artifact strip</title>
+  <desc id="d">Left: an altitude scale from high-level design questions at the top to low-level design questions at the bottom, with an overlap band. Right: a 45-minute strip of six phases and the artifact each produces.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="40" y="40" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#111111">Where LLD sits, and what 45 minutes produce</text>
+
+  <text x="40" y="78" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#333333">Altitude of the question</text>
+  <rect x="40" y="90" width="330" height="110" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+  <text x="56" y="116" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">HLD: needs a network or a store</text>
+  <text x="56" y="140" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">shard the table, replication factor</text>
+  <text x="56" y="160" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">CDN, which database to pick</text>
+  <text x="56" y="180" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">retry policy across servers</text>
+
+  <rect x="40" y="200" width="330" height="90" fill="#dddddd" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="56" y="226" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">Both: say which half you answer</text>
+  <text x="56" y="250" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">result type here, unique key there</text>
+  <text x="56" y="270" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">queue overflow policy, worker count</text>
+
+  <rect x="40" y="290" width="330" height="130" fill="#eeeeee" stroke="#333333" stroke-width="1.5"/>
+  <text x="56" y="316" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">LLD: one process can prove it</text>
+  <text x="56" y="340" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">a class refuses an invalid state</text>
+  <text x="56" y="360" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">distinct results for distinct failures</text>
+  <text x="56" y="380" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">a lock makes check and update one step</text>
+  <text x="56" y="400" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">one test per invariant</text>
+  <line x1="385" y1="100" x2="385" y2="410" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="40" y="450" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">Test: can compiling and running code in one</text>
+  <text x="40" y="468" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">process show the answer is true? Then LLD.</text>
+
+  <text x="430" y="78" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#333333">A 45-minute session (course budget)</text>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <rect x="430" y="90" width="490" height="52" fill="#f2f2f2" stroke="#333333"/>
+    <text x="444" y="112" font-size="13" font-weight="700">0-5  Scope sheet</text>
+    <text x="444" y="132" font-size="12" fill="#333333">six requirements, three non-goals</text>
+    <rect x="430" y="148" width="490" height="52" fill="#eeeeee" stroke="#333333"/>
+    <text x="444" y="170" font-size="13" font-weight="700">5-12  Model</text>
+    <text x="444" y="190" font-size="12" fill="#333333">entities, values, who owns each rule</text>
+    <rect x="430" y="206" width="490" height="52" fill="#f2f2f2" stroke="#333333"/>
+    <text x="444" y="228" font-size="13" font-weight="700">12-17  API and states</text>
+    <text x="444" y="248" font-size="12" fill="#333333">at most eight methods, lifecycle diagram</text>
+    <rect x="430" y="264" width="490" height="76" fill="#dddddd" stroke="#333333" stroke-width="2"/>
+    <text x="444" y="288" font-size="13" font-weight="700">17-35  Core code (18 of 45 minutes)</text>
+    <text x="444" y="308" font-size="12" fill="#333333">the one distinctive algorithm or policy, compiling</text>
+    <text x="444" y="326" font-size="12" fill="#333333">typing at minute 3 skips everything above this block</text>
+    <rect x="430" y="346" width="490" height="52" fill="#eeeeee" stroke="#333333"/>
+    <text x="444" y="368" font-size="13" font-weight="700">35-41  Concurrency, failure, tests</text>
+    <text x="444" y="388" font-size="12" fill="#333333">the guard, what failure leaves, one test per invariant</text>
+    <rect x="430" y="404" width="490" height="52" fill="#f2f2f2" stroke="#333333"/>
+    <text x="444" y="426" font-size="13" font-weight="700">41-45  Extensions</text>
+    <text x="444" y="446" font-size="12" fill="#333333">two follow-ups, what each breaks, production boundary</text>
+  </g>
+  <text x="430" y="490" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">Scored: model, code and concurrency are critical dimensions.</text>
+  <text x="430" y="510" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333333">Interviewers may use a different clock; this one is drilled.</text>
+</svg>

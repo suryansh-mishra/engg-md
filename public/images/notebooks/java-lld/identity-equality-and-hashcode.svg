@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Identity, equality and hash lookup</title>
+  <desc id="d">Top: two Sku objects that are equal but not identical. Bottom: hash table lookups that miss because BrokenSku's hash disagrees with equals and because MutableKey's hash changed after insertion.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">Same object, same value, same bucket: three different questions</text>
+
+    <rect x="40" y="64" width="200" height="70" fill="#dddddd" stroke="#333333" stroke-width="1.5"/>
+    <text x="140" y="92" font-size="13" text-anchor="middle" font-weight="700">a = new Sku("ab-1")</text>
+    <text x="140" y="114" font-size="12" text-anchor="middle" fill="#333333">code "AB-1"</text>
+    <rect x="400" y="64" width="200" height="70" fill="#dddddd" stroke="#333333" stroke-width="1.5"/>
+    <text x="500" y="92" font-size="13" text-anchor="middle" font-weight="700">b = new Sku(" AB-1 ")</text>
+    <text x="500" y="114" font-size="12" text-anchor="middle" fill="#333333">code "AB-1"</text>
+    <line x1="244" y1="88" x2="396" y2="88" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="396" y1="112" x2="244" y2="112" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="320" y="80" font-size="12" text-anchor="middle">equals: true</text>
+    <text x="320" y="132" font-size="12" text-anchor="middle">hashCode: same</text>
+    <text x="320" y="156" font-size="12" text-anchor="middle" fill="#333333">a == b is false (two objects)</text>
+    <rect x="650" y="64" width="280" height="110" fill="#f2f2f2" stroke="#333333"/>
+    <text x="664" y="88" font-size="12" font-weight="700">The two rules</text>
+    <text x="664" y="110" font-size="12">equal objects: equal hash codes</text>
+    <text x="664" y="130" font-size="12">hash fixed while in a hash table</text>
+    <text x="664" y="154" font-size="11" fill="#333333">lookup: hash, then bucket, then equals</text>
+
+    <rect x="40" y="200" width="430" height="310" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="56" y="226" font-size="14" font-weight="700">BrokenSku: hash disagrees with equals</text>
+    <text x="56" y="250" font-size="12">add(first)    hashCode = serial 1  -> bucket 1</text>
+    <rect x="56" y="262" width="400" height="36" fill="#dddddd" stroke="#333333"/>
+    <text x="68" y="285" font-size="12">bucket 1: first ("AB-1")</text>
+    <text x="56" y="326" font-size="12">contains(second)  equals first: true</text>
+    <text x="56" y="346" font-size="12">second.hashCode = serial 2  -> bucket 2</text>
+    <rect x="56" y="358" width="400" height="36" fill="#ffffff" stroke="#333333" stroke-dasharray="6 4"/>
+    <text x="68" y="381" font-size="12">bucket 2: empty</text>
+    <text x="56" y="426" font-size="13" font-weight="700">result: contains(...) is false</text>
+    <text x="56" y="448" font-size="12" fill="#333333">An equal element is in the set but the</text>
+    <text x="56" y="466" font-size="12" fill="#333333">lookup never visits its bucket.</text>
+    <text x="56" y="490" font-size="12" fill="#333333">Fix: hashCode from the same fields as equals.</text>
+
+    <rect x="490" y="200" width="440" height="310" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="506" y="226" font-size="14" font-weight="700">MutableKey: the hash moves after add</text>
+    <text x="506" y="250" font-size="12">add(key)    label "before"  -> bucket 3</text>
+    <rect x="506" y="262" width="410" height="36" fill="#dddddd" stroke="#333333"/>
+    <text x="518" y="285" font-size="12">bucket 3: key (stored here)</text>
+    <text x="506" y="326" font-size="12">key.rename("after")   hash now -> bucket 7</text>
+    <rect x="506" y="338" width="410" height="36" fill="#ffffff" stroke="#333333" stroke-dasharray="6 4"/>
+    <text x="518" y="361" font-size="12">bucket 7: empty (lookup goes here)</text>
+    <text x="506" y="404" font-size="13" font-weight="700">contains(key) false; size() still 1;</text>
+    <text x="506" y="424" font-size="13" font-weight="700">add(key) true, size() now 2</text>
+    <text x="506" y="450" font-size="12" fill="#333333">The set was never told the key moved.</text>
+    <text x="506" y="490" font-size="12" fill="#333333">Fix: immutable keys, as in Sku.</text>
+  </g>
+</svg>

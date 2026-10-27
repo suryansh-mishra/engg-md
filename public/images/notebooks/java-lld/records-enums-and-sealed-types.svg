@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Records, enums and sealed types</title>
+  <desc id="d">A record validates then assigns its fields; an enum is a fixed list of constants; a sealed interface with three records is switched over exhaustively, and adding a fourth variant makes the switch fail to compile.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">Close the fields, the instances, the variants</text>
+
+    <rect x="40" y="64" width="270" height="440" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="56" y="90" font-size="14" font-weight="700">record Deposit</text>
+    <rect x="56" y="104" width="238" height="52" fill="#dddddd" stroke="#333333"/>
+    <text x="68" y="126" font-size="12">String accountId</text>
+    <text x="68" y="146" font-size="12">long amountCents</text>
+    <line x1="175" y1="160" x2="175" y2="196" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="56" y="200" width="238" height="86" fill="#ffffff" stroke="#333333"/>
+    <text x="68" y="222" font-size="12" font-weight="700">compact constructor</text>
+    <text x="68" y="242" font-size="12">text not blank?</text>
+    <text x="68" y="260" font-size="12">amountCents &gt; 0 ?</text>
+    <text x="68" y="278" font-size="11" fill="#333333">else throw: no object made</text>
+    <line x1="175" y1="290" x2="175" y2="322" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="56" y="326" width="238" height="64" fill="#dddddd" stroke="#333333"/>
+    <text x="68" y="348" font-size="12" font-weight="700">fields assigned</text>
+    <text x="68" y="368" font-size="12">equals, hashCode, toString</text>
+    <text x="68" y="384" font-size="11" fill="#333333">from all components</text>
+    <text x="56" y="420" font-size="12" fill="#333333">Shallow: a List component</text>
+    <text x="56" y="438" font-size="12" fill="#333333">needs List.copyOf in the</text>
+    <text x="56" y="456" font-size="12" fill="#333333">compact constructor.</text>
+
+    <rect x="330" y="64" width="270" height="440" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="346" y="90" font-size="14" font-weight="700">enum Priority</text>
+    <rect x="346" y="106" width="238" height="48" fill="#dddddd" stroke="#333333"/>
+    <text x="358" y="136" font-size="13">LOW      weight 1</text>
+    <rect x="346" y="162" width="238" height="48" fill="#dddddd" stroke="#333333"/>
+    <text x="358" y="192" font-size="13">NORMAL   weight 5</text>
+    <rect x="346" y="218" width="238" height="48" fill="#dddddd" stroke="#333333"/>
+    <text x="358" y="248" font-size="13">URGENT   weight 10</text>
+    <text x="346" y="296" font-size="12">exactly one instance each</text>
+    <text x="346" y="316" font-size="12">new Priority(...) is an error</text>
+    <text x="346" y="348" font-size="12" font-weight="700">valueOf("LOW")  finds it</text>
+    <text x="346" y="368" font-size="12" font-weight="700">valueOf("low")  throws</text>
+    <text x="346" y="400" font-size="12" fill="#333333">== is safe: one instance each.</text>
+    <text x="346" y="430" font-size="12" fill="#333333">Store the name, not ordinal():</text>
+    <text x="346" y="448" font-size="12" fill="#333333">inserting a constant renumbers.</text>
+
+    <rect x="620" y="64" width="300" height="440" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="636" y="90" font-size="14" font-weight="700">sealed interface Command</text>
+    <rect x="636" y="106" width="80" height="34" fill="#dddddd" stroke="#333333"/>
+    <text x="676" y="128" font-size="12" text-anchor="middle">Open</text>
+    <rect x="726" y="106" width="86" height="34" fill="#dddddd" stroke="#333333"/>
+    <text x="769" y="128" font-size="12" text-anchor="middle">Deposit</text>
+    <rect x="822" y="106" width="80" height="34" fill="#dddddd" stroke="#333333"/>
+    <text x="862" y="128" font-size="12" text-anchor="middle">Close</text>
+    <rect x="636" y="160" width="266" height="110" fill="#ffffff" stroke="#333333"/>
+    <text x="648" y="182" font-size="12" font-weight="700">switch (command), no default</text>
+    <text x="648" y="202" font-size="12">case Open  -&gt; ...</text>
+    <text x="648" y="220" font-size="12">case Deposit  -&gt; ...</text>
+    <text x="648" y="238" font-size="12">case Close  -&gt; ...</text>
+    <text x="648" y="258" font-size="11" fill="#333333">compiles: all variants covered</text>
+    <rect x="636" y="296" width="266" height="34" fill="#ffffff" stroke="#333333" stroke-dasharray="6 4"/>
+    <text x="648" y="318" font-size="12">new variant: record Freeze</text>
+    <line x1="769" y1="334" x2="769" y2="364" stroke="#333333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="636" y="368" width="266" height="62" fill="#dddddd" stroke="#333333" stroke-width="1.5"/>
+    <text x="648" y="390" font-size="12" font-weight="700">compile error at each switch:</text>
+    <text x="648" y="410" font-size="11">does not cover all possible</text>
+    <text x="648" y="424" font-size="11">input values</text>
+    <text x="636" y="456" font-size="12" fill="#333333">A default branch would hide it.</text>
+    <text x="636" y="476" font-size="12" fill="#333333">Run with javac --release 21.</text>
+  </g>
+</svg>

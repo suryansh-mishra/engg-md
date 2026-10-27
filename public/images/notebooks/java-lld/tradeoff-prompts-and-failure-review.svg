@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">A four-part trade-off answer and a five-step failure review loop</title>
+  <desc id="d">Left: four stacked boxes for a trade-off answer, which are option, constraint, consequence and reversal condition, with a note that a reversal that repeats the constraint does not count. Right: a loop of five review steps, which are listen to the recording, tag failure modes, log them per mock, find modes seen in at least two mocks, and practise the weakest dimension. Below the loop a small table shows three mocks and the check-then-act mode recurring in all three.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">One decision in four parts; many mocks in one log</text>
+
+    <text x="30" y="64" font-size="14" font-weight="bold" stroke="none">One answer</text>
+    <rect x="30" y="76" width="330" height="62" fill="#dddddd"/>
+    <rect x="30" y="148" width="330" height="62" fill="#f0f0f0"/>
+    <rect x="30" y="220" width="330" height="62" fill="#dddddd"/>
+    <rect x="30" y="292" width="330" height="62" fill="#f0f0f0"/>
+    <g font-size="13" stroke="none">
+      <text x="42" y="98" font-weight="bold">1  Option</text>
+      <text x="42" y="120">What exactly was chosen</text>
+      <text x="42" y="170" font-weight="bold">2  Constraint</text>
+      <text x="42" y="192">The fact of this problem that favours it</text>
+      <text x="42" y="242" font-weight="bold">3  Consequence</text>
+      <text x="42" y="264">The cost you knowingly accept</text>
+      <text x="42" y="314" font-weight="bold">4  Reversal condition</text>
+      <text x="42" y="336">What would change your mind</text>
+    </g>
+    <path d="M195 138V148M195 210V220M195 282V292" fill="none" marker-end="url(#a)"/>
+    <rect x="30" y="372" width="330" height="62" fill="none" stroke-dasharray="5 4"/>
+    <g font-size="12" stroke="none">
+      <text x="42" y="392">A reversal that repeats the constraint</text>
+      <text x="42" y="410">("Throughput" after "Throughput") is flagged.</text>
+      <text x="42" y="428">Blank parts are listed by name.</text>
+    </g>
+
+    <text x="400" y="64" font-size="14" font-weight="bold" stroke="none">Review loop over several mocks</text>
+    <g>
+      <rect x="400" y="76" width="530" height="40" fill="#f0f0f0"/>
+      <rect x="400" y="124" width="530" height="40" fill="#dddddd"/>
+      <rect x="400" y="172" width="530" height="40" fill="#f0f0f0"/>
+      <rect x="400" y="220" width="530" height="40" fill="#dddddd"/>
+      <rect x="400" y="268" width="530" height="40" fill="#f0f0f0"/>
+    </g>
+    <g font-size="13" stroke="none">
+      <text x="412" y="101">1  Listen to the recording; stop at each rubric loss</text>
+      <text x="412" y="149">2  Tag each loss with one of sixteen failure modes</text>
+      <text x="412" y="197">3  Record the modes against the mock id</text>
+      <text x="412" y="245">4  Which modes recur in at least two mocks?</text>
+      <text x="412" y="293">5  Practise the dimension with most recurring modes</text>
+    </g>
+    <path d="M665 116V124M665 164V172M665 212V220M665 260V268" fill="none" marker-end="url(#a)"/>
+    <path d="M930 288H945V96H936" fill="none" marker-end="url(#a)"/>
+
+    <g>
+      <rect x="400" y="330" width="530" height="26" fill="#dddddd"/>
+      <rect x="400" y="356" width="530" height="26" fill="#f0f0f0"/>
+      <rect x="400" y="382" width="530" height="26" fill="#dddddd"/>
+      <rect x="400" y="408" width="530" height="26" fill="#f0f0f0"/>
+    </g>
+    <g font-size="12" stroke="none">
+      <text x="412" y="348" font-weight="bold">Mock</text>
+      <text x="470" y="348" font-weight="bold">Modes logged</text>
+      <text x="412" y="374">1</text>
+      <text x="470" y="374">check-then-act, no non-goals, money as double</text>
+      <text x="412" y="400">2</text>
+      <text x="470" y="400">check-then-act, guard not named</text>
+      <text x="412" y="426">3</text>
+      <text x="470" y="426">check-then-act, guard not named, no non-goals</text>
+    </g>
+    <g font-size="12" stroke="none">
+      <text x="30" y="470">Seen in two or more mocks: check-then-act, no non-goals, guard not named.</text>
+      <text x="30" y="490">Two of the three belong to concurrency, so concurrency is practised next.</text>
+      <text x="30" y="510">Count mocks, not occurrences; a fatal fault matters after a single mock.</text>
+    </g>
+  </g>
+</svg>

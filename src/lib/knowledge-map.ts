@@ -23,6 +23,7 @@ const palette: Record<string, string> = {
   'Operating systems': styles.getPropertyValue('--graph-os').trim(),
   Networking: styles.getPropertyValue('--graph-network').trim(),
   'Deployments & Testing': styles.getPropertyValue('--graph-deploy').trim(),
+  'Java & Low-Level Design': styles.getPropertyValue('--graph-java').trim(),
   Terms: styles.getPropertyValue('--graph-term').trim(),
   Self: styles.getPropertyValue('--graph-self').trim(),
   'Personal notes': styles.getPropertyValue('--graph-self').trim(),
@@ -42,6 +43,7 @@ const clusterCenters: Record<string, [number, number]> = {
   'System design': [-165, -35], 'Engg Reading': [135, -135],
   'Operating systems': [145, 140], Networking: [-45, -190],
   'Deployments & Testing': [-65, 195], Terms: [0, 0],
+  'Java & Low-Level Design': [285, -15],
   Self: [-225, 125], 'Personal notes': [-225, 125],
 };
 

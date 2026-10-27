@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Counter interval and the eight tests</title>
+  <desc id="d">A number line from zero to the limit ten with the legal interval shaded, a rejected decrement at zero and a rejected increment at ten that leave the value unchanged, and the eight Counter behaviours grouped by what they check.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111111">
+    <text x="40" y="40" font-size="20" font-weight="700">Counter: one interval, eight behaviours</text>
+
+    <text x="40" y="84" font-size="14" font-weight="700" fill="#333333">The rule: 0 &lt;= value &lt;= limit (here 10)</text>
+    <rect x="130" y="110" width="360" height="34" fill="#dddddd" stroke="#333333" stroke-width="1.5"/>
+    <line x1="60" y1="127" x2="560" y2="127" stroke="#333333" stroke-width="1"/>
+    <g font-size="12" fill="#333333" text-anchor="middle">
+      <text x="130" y="168">0</text><text x="310" y="168">5</text><text x="490" y="168">10</text>
+      <text x="310" y="104" font-size="13">legal values</text>
+    </g>
+    <path d="M130,200 L90,200" stroke="#333333" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+    <text x="40" y="228" font-size="12" fill="#333333">decrement at 0:</text>
+    <text x="40" y="246" font-size="12" fill="#333333">throws, value stays 0</text>
+    <path d="M490,200 L530,200" stroke="#333333" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+    <text x="440" y="228" font-size="12" fill="#333333">increment at 10:</text>
+    <text x="440" y="246" font-size="12" fill="#333333">throws, value stays 10</text>
+
+    <rect x="40" y="290" width="520" height="210" fill="#f2f2f2" stroke="#333333" stroke-width="1.5"/>
+    <text x="56" y="316" font-size="14" font-weight="700">Failure atomicity (test 5)</text>
+    <text x="56" y="344" font-size="13">Correct: compute result, check it, then assign</text>
+    <text x="56" y="368" font-size="13">Mutant:  assign value, then check it</text>
+    <text x="56" y="400" font-size="13" fill="#333333">Mutant run: 13 of 14 executions pass;</text>
+    <text x="56" y="420" font-size="13" fill="#333333">test 5 fails: expected 10 but was 11</text>
+    <text x="56" y="452" font-size="12" fill="#333333">Only the assertion after assertThrows catches it.</text>
+    <text x="56" y="476" font-size="12" fill="#333333">A test protects only what it names.</text>
+
+    <rect x="600" y="70" width="320" height="430" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+    <text x="616" y="96" font-size="14" font-weight="700">The eight tests</text>
+    <g font-size="13">
+      <text x="616" y="126">1 starts at its initial value</text>
+      <text x="616" y="152">2 increment adds one</text>
+      <rect x="610" y="164" width="300" height="28" fill="#dddddd" stroke="#333333"/>
+      <text x="616" y="183">3 add: +, -, 0 and both edges (4 rows)</text>
+      <text x="616" y="216">4 below zero rejected, exact message</text>
+      <text x="616" y="242">5 rejected change leaves value alone</text>
+      <text x="616" y="268">6 reset goes to initial, not zero</text>
+      <rect x="610" y="280" width="300" height="28" fill="#dddddd" stroke="#333333"/>
+      <text x="616" y="299">7 invalid constructor args (4 rows)</text>
+      <text x="616" y="332">8 two counters share nothing</text>
+    </g>
+    <text x="616" y="372" font-size="12" fill="#333333">Shaded = parameterized, @CsvSource.</text>
+    <text x="616" y="396" font-size="12" fill="#333333">14 executions from 8 methods;</text>
+    <text x="616" y="416" font-size="12" fill="#333333">JUnit's default lifecycle builds</text>
+    <text x="616" y="436" font-size="12" fill="#333333">a new test instance per method.</text>
+  </g>
+</svg>

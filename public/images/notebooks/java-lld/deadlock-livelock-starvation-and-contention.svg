@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">A wait-for cycle, three ways out, and four failures told apart</title>
+  <desc id="d">Left: two threads and two locks form a wait-for cycle, thread one holds lock A and waits for B, thread two holds B and waits for A; below, the same threads both take the lower-ranked lock first so no cycle can form. Middle: three escape routes: rank ordering, tryLock with bounded attempts releasing between attempts, and an open call that copies listeners under the lock and calls them after release. Right: a table comparing deadlock, livelock, starvation and contention by whether threads are blocked and whether progress occurs.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Find the cycle, then remove it</text>
+
+    <rect x="20" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="34" y="76">1. The cycle, and its absence</text></g>
+    <rect x="44" y="96" width="90" height="34" rx="17" fill="#f0f0f0"/>
+    <rect x="206" y="96" width="90" height="34" rx="17" fill="#f0f0f0"/>
+    <rect x="44" y="186" width="90" height="34" fill="#d9d9d9"/>
+    <rect x="206" y="186" width="90" height="34" fill="#d9d9d9"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="89" y="118">cycle-1</text><text x="251" y="118">cycle-2</text>
+      <text x="89" y="208">lock A</text><text x="251" y="208">lock B</text>
+    </g>
+    <line x1="80" y1="186" x2="80" y2="132" marker-end="url(#a)"/>
+    <line x1="260" y1="186" x2="260" y2="132" marker-end="url(#a)"/>
+    <line x1="110" y1="132" x2="224" y2="184" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <line x1="230" y1="132" x2="116" y2="184" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <g font-size="10" stroke="none">
+      <text x="40" y="244">Solid arrow: holds.  Dashed: waits for.</text>
+      <text x="40" y="262">Follow the arrows: they return to start.</text>
+    </g>
+    <g font-size="11" font-weight="bold" stroke="none"><text x="40" y="302">With rank order (A=1, B=2)</text></g>
+    <rect x="40" y="314" width="240" height="26" fill="#f0f0f0"/>
+    <rect x="40" y="346" width="240" height="26" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="160" y="332">cycle-1: lock A, then lock B</text>
+      <text x="160" y="364">cycle-2: lock A, then lock B</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="40" y="402">A waiter always wants a higher rank than</text>
+      <text x="40" y="420">any it holds, so no cycle can close.</text>
+      <text x="40" y="448" font-weight="bold">Reproduced on demand</text>
+      <text x="40" y="468">2-party barrier between the two locks;</text>
+      <text x="40" y="486">second lock interruptible so the test</text>
+      <text x="40" y="504">can end it. RepeatedTest(50).</text>
+    </g>
+
+    <rect x="330" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="344" y="76">2. Three ways out</text></g>
+    <rect x="350" y="94" width="260" height="106" rx="4" fill="#f0f0f0"/>
+    <g font-size="11" stroke="none">
+      <text x="362" y="114" font-weight="bold">Rank ordering</text>
+      <text x="362" y="134">Lower rank first, always. Removes</text>
+      <text x="362" y="152">circular wait. Ranks must be unique,</text>
+      <text x="362" y="170">stable. Evidence: 40,000 increments,</text>
+      <text x="362" y="188">argument: the order.</text>
+    </g>
+    <rect x="350" y="212" width="260" height="106" rx="4" fill="#ffffff"/>
+    <g font-size="11" stroke="none">
+      <text x="362" y="232" font-weight="bold">tryLock back-off</text>
+      <text x="362" y="252">Timed tryLock, bounded attempts,</text>
+      <text x="362" y="270">release the first lock between tries.</text>
+      <text x="362" y="288">Removes hold-and-wait. Returns false;</text>
+      <text x="362" y="306">livelock risk is not reproduced.</text>
+    </g>
+    <rect x="350" y="330" width="260" height="106" rx="4" fill="#d9d9d9"/>
+    <g font-size="11" stroke="none">
+      <text x="362" y="350" font-weight="bold">Open call</text>
+      <text x="362" y="370">Under the lock: copy the listeners.</text>
+      <text x="362" y="388">After release: call them.</text>
+      <text x="362" y="406">Test: lock not held in the listener;</text>
+      <text x="362" y="424">broken version: held.</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="344" y="468" font-weight="bold">Striping</text>
+      <text x="344" y="488">Four stripes, index order. Less shared</text>
+      <text x="344" y="506">locking is intent; not measured.</text>
+    </g>
+
+    <rect x="640" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="654" y="76">3. Four failures, told apart</text></g>
+    <rect x="660" y="94" width="260" height="84" rx="4" fill="#d9d9d9"/>
+    <g font-size="11" stroke="none">
+      <text x="672" y="114" font-weight="bold">Deadlock</text>
+      <text x="672" y="134">Blocked forever, waiting for each other.</text>
+      <text x="672" y="152">Read it from the JVM's deadlock report:</text>
+      <text x="672" y="170">follow "held by" back to the start.</text>
+    </g>
+    <rect x="660" y="188" width="260" height="84" rx="4" fill="#f0f0f0"/>
+    <g font-size="11" stroke="none">
+      <text x="672" y="208" font-weight="bold">Livelock</text>
+      <text x="672" y="228">Not blocked, but busy answering each</text>
+      <text x="672" y="246">other. No progress. Symmetric retry.</text>
+      <text x="672" y="264">Described only.</text>
+    </g>
+    <rect x="660" y="282" width="260" height="84" rx="4" fill="#ffffff"/>
+    <g font-size="11" stroke="none">
+      <text x="672" y="302" font-weight="bold">Starvation</text>
+      <text x="672" y="322">One thread cannot get regular access;</text>
+      <text x="672" y="340">others run. Greedy holder; barging.</text>
+      <text x="672" y="358">Fair lock: less variance, lower throughput.</text>
+    </g>
+    <rect x="660" y="376" width="260" height="76" rx="4" fill="#ffffff"/>
+    <g font-size="11" stroke="none">
+      <text x="672" y="396" font-weight="bold">Contention</text>
+      <text x="672" y="416">Everyone progresses, slowly, through</text>
+      <text x="672" y="434">one hot lock. A performance issue.</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="654" y="480">The deadlock finder is a diagnostic: it</text>
+      <text x="654" y="498">may be expensive, and it misses cycles</text>
+      <text x="654" y="514">that include virtual threads.</text>
+    </g>
+  </g>
+</svg>

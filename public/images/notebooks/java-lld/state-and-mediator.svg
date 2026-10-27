@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Shipment states refuse illegal operations; a chat room mediator delivers on a snapshot outside its lock</title>
+  <desc id="d">Left: a shipment moves from Created to Packed with pack, from Packed to Shipped with ship and a tracking number, and from Shipped to Delivered with deliver. Created and Packed can move to Cancelled with cancel. Any other operation is refused with IllegalTransitionException and the state stays unchanged. Right: three participants talk only to a ChatRoom mediator. The room copies its members under a lock, consults veto policies, bounds re-entrant posts at depth eight, then delivers outside the lock and reports delivered, failed and vetoed results.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">One object over time, many objects at once</text>
+
+    <text x="20" y="68" font-size="15" stroke="none" font-weight="bold">State: one record per stage</text>
+    <rect x="20" y="112" width="120" height="50" rx="6" fill="#f0f0f0"/>
+    <text x="80" y="142" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Created</text>
+    <rect x="170" y="112" width="120" height="50" rx="6" fill="#f0f0f0"/>
+    <text x="230" y="142" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Packed</text>
+    <rect x="320" y="112" width="120" height="50" rx="6" fill="#f0f0f0"/>
+    <text x="380" y="136" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Shipped</text>
+    <text x="380" y="152" text-anchor="middle" font-size="10" stroke="none">carries tracking no.</text>
+    <line x1="140" y1="137" x2="168" y2="137" marker-end="url(#a)"/>
+    <line x1="290" y1="137" x2="318" y2="137" marker-end="url(#a)"/>
+    <text x="155" y="104" text-anchor="middle" font-size="10" stroke="none">pack</text>
+    <text x="305" y="104" text-anchor="middle" font-size="10" stroke="none">ship(t)</text>
+
+    <rect x="320" y="226" width="120" height="50" rx="6" fill="#d9d9d9"/>
+    <text x="380" y="256" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Delivered</text>
+    <line x1="380" y1="162" x2="380" y2="224" marker-end="url(#a)"/>
+    <text x="388" y="196" font-size="10" stroke="none">deliver</text>
+
+    <rect x="95" y="226" width="120" height="50" rx="6" fill="#d9d9d9"/>
+    <text x="155" y="256" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Cancelled</text>
+    <line x1="70" y1="162" x2="130" y2="224" marker-end="url(#a)"/>
+    <line x1="240" y1="162" x2="180" y2="224" marker-end="url(#a)"/>
+    <text x="64" y="200" text-anchor="end" font-size="10" stroke="none">cancel</text>
+    <text x="250" y="200" font-size="10" stroke="none">cancel</text>
+
+    <rect x="20" y="296" width="440" height="68" rx="6" fill="#ffffff" stroke-dasharray="6 4"/>
+    <text x="32" y="318" font-size="12" stroke="none" font-weight="bold">Anything else is refused</text>
+    <text x="32" y="338" font-size="11" stroke="none">ship in CREATED: IllegalTransitionException</text>
+    <text x="32" y="355" font-size="11" stroke="none">"ship is not allowed in state CREATED"; state unchanged.</text>
+
+    <rect x="20" y="376" width="440" height="62" rx="6" fill="#f0f0f0"/>
+    <text x="32" y="396" font-size="12" stroke="none" font-weight="bold">Why not flags</text>
+    <text x="32" y="414" font-size="11" stroke="none">FlagShipment: pack, ship, cancel ends shipped and cancelled.</text>
+    <text x="32" y="430" font-size="11" stroke="none">Shipment is synchronized: of two ship calls, one wins.</text>
+
+    <line x1="480" y1="60" x2="480" y2="450" stroke="#d9d9d9"/>
+
+    <text x="500" y="68" font-size="15" stroke="none" font-weight="bold">Mediator: peers know only the room</text>
+    <rect x="500" y="92" width="100" height="36" rx="6" fill="#f0f0f0"/>
+    <text x="550" y="115" text-anchor="middle" font-size="12" stroke="none">ann</text>
+    <rect x="500" y="142" width="100" height="36" rx="6" fill="#f0f0f0"/>
+    <text x="550" y="165" text-anchor="middle" font-size="12" stroke="none">bob</text>
+    <rect x="500" y="192" width="100" height="36" rx="6" fill="#f0f0f0"/>
+    <text x="550" y="215" text-anchor="middle" font-size="12" stroke="none">cy</text>
+    <rect x="700" y="100" width="240" height="120" rx="6" fill="#d9d9d9"/>
+    <text x="820" y="128" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">ChatRoom</text>
+    <text x="820" y="150" text-anchor="middle" font-size="11" stroke="none">post / direct, join / leave</text>
+    <text x="820" y="168" text-anchor="middle" font-size="11" stroke="none">MessagePolicy veto list</text>
+    <text x="820" y="186" text-anchor="middle" font-size="11" stroke="none">MAX_DEPTH = 8</text>
+    <text x="820" y="204" text-anchor="middle" font-size="11" stroke="none">returns Delivery</text>
+    <line x1="602" y1="110" x2="698" y2="130" marker-end="url(#a)"/>
+    <line x1="602" y1="160" x2="698" y2="160" marker-end="url(#a)"/>
+    <line x1="602" y1="210" x2="698" y2="190" marker-end="url(#a)"/>
+
+    <rect x="500" y="244" width="440" height="194" rx="6" fill="#f0f0f0"/>
+    <text x="512" y="266" font-size="12" stroke="none" font-weight="bold">What post does, in order</text>
+    <text x="512" y="288" font-size="11" stroke="none">1. under the lock: check the sender, copy the members</text>
+    <text x="512" y="306" font-size="11" stroke="none">2. policies: a veto returns Delivery.vetoed, nothing sent</text>
+    <text x="512" y="324" font-size="11" stroke="none">3. depth at 8: IllegalStateException (caught as a failure)</text>
+    <text x="512" y="342" font-size="11" stroke="none">4. outside the lock: receive() for each snapshot member</text>
+    <text x="512" y="360" font-size="11" stroke="none">5. a throwing receiver goes to Delivery.failed; others go on</text>
+    <text x="512" y="384" font-size="11" stroke="none">A peer that leaves mid-delivery still gets this message.</text>
+    <text x="512" y="402" font-size="11" stroke="none">Replies and leave() are safe: no lock held, no live iteration.</text>
+    <text x="512" y="420" font-size="11" stroke="none">An echo loop stops: the echo count stays at most 8.</text>
+
+    <rect x="20" y="462" width="920" height="56" rx="6" fill="#f0f0f0"/>
+    <text x="32" y="486" font-size="12" stroke="none" font-weight="bold">Different jobs</text>
+    <text x="32" y="505" font-size="11" stroke="none">State governs which operations one object accepts over time. Mediator governs who talks to whom among many objects; rules go in policies, not the room.</text>
+  </g>
+</svg>

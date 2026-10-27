@@ -1,0 +1,33 @@
+---
+---
+<aside class="lld-guide" aria-labelledby="lld-guide-title">
+  <p class="eyebrow">HOW TO USE THIS COURSE</p>
+  <h2 id="lld-guide-title">From Java fluency to a defensible design</h2>
+  <p>You should already know loops and functions in any language. No Java, UML, design-pattern, or framework knowledge is assumed. Use <strong>Java 21 without preview features</strong>; the examples pin JUnit and Maven plugins so the same tests can be run again.</p>
+  <ol>
+    <li><strong>Learn the language and model.</strong> Sections 01–07 build Java fluency, collection contracts, invariants, diagrams, patterns, APIs, time, and money. If you already know Java, attempt the <a href="/java-lld/readiness-gates-and-the-senior-principal-bar/">Java fluency gate</a> before skipping foundations.</li>
+    <li><strong>Implement, then challenge the design.</strong> Take the rules-and-lifecycle studios after section 07; take the elevator after thread lifecycle and bounded queues too. Sections 08–11 supply the concurrency, verification, and persistence reasoning needed for the second studio group.</li>
+    <li><strong>Demonstrate transfer.</strong> Run the tests, introduce the documented failure, extend the design, and repeat a studio cold. Finish with held-out timed mocks and the <a href="/java-lld/rubric-and-scoring/">scoring rubric</a>, not a video-completion count.</li>
+  </ol>
+  <p><strong>Foundation</strong> marks Java prerequisites; unmarked lessons are core; <strong>deep dive</strong> marks optional production depth. The senior/principal path includes the deep dives. Spring and backend frameworks are optional bridges, not prerequisites or substitutes for understanding the design.</p>
+  <div class="lld-guide-actions">
+    <a class="personal-button" href="/examples/java-lld.zip" download>Download runnable Java examples <span aria-hidden="true">↓</span></a>
+    <a class="personal-button" href="/resources/#java">Java courses &amp; references <span aria-hidden="true">→</span></a>
+    <a class="personal-button" href="/whiteboard/">Draw and explain your design <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="lld-guide-note">Unzip the examples, open the <code>java-lld</code> folder, and run <code>mvn test</code> with JDK 21. Each lesson identifies its exercise and relevant source files. Reading is public; progress, notes, and drawings use the existing private notebook tools.</p>
+</aside>
+<style>
+  .lld-guide { margin: 0 0 30px; padding: 26px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: 0 3px 0 -1px var(--line); }
+  h2 { margin: 12px 0 16px; font-size: clamp(21px, 3vw, 27px); letter-spacing: -.6px; line-height: 1.3; }
+  p, li { font-size: 14px; line-height: 1.85; color: var(--muted); }
+  p + p, ol { margin-top: 16px; }
+  ol { padding-left: 22px; }
+  li { padding-left: 5px; margin-bottom: 12px; }
+  strong { color: var(--ink); }
+  li a, p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .lld-guide-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .lld-guide-note { margin-top: 18px; font-size: 12px; }
+  code { font: .9em var(--mono); overflow-wrap: anywhere; }
+  @media (max-width: 680px) { .lld-guide { padding: 20px; } }
+</style>

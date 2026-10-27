@@ -31,12 +31,21 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: '1.2.10'
+      - name: Set up Java 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
       - name: Typecheck
         run: bun run check
       - name: Test database and authentication
         run: bun run test:server
+      - name: Test runnable Java LLD examples
+        run: bun run test:java-lld
+      - name: Verify downloadable Java examples
+        run: python3 scripts/package-java-lld.py --check
       - name: Build public pages and APIs
         run: bun run build
       - name: Install Chromium and system dependencies

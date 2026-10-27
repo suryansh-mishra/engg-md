@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import CompletionToggle from './CompletionToggle.astro';
 import NotesButton from './NotesButton.astro';
 import ProgressSummary from './ProgressSummary.astro';
+import JavaLldGuide from './JavaLldGuide.astro';
 import type { Notebook } from '../data/notebooks';
 import { sectionIcon } from '../data/icons';
 import { publishedNotebookLessons } from '../data/notebook-content';
@@ -38,6 +39,7 @@ const pad = (number: number) => String(number).padStart(2, '0');
         {authored[0] ? <LinkButton href={authored[0].path}>Start reading</LinkButton> : <span class="small-muted">Curriculum finalized · lessons in preparation</span>}
       </div>
     </header>
+    {notebook.slug === 'java-lld' && <JavaLldGuide />}
     <ProgressSummary resources={authored.map((lesson) => lesson.path)} />
     <nav class="part-nav" aria-label="Curriculum sections">
       {notebook.sections.map((section, index) => <a href={`#${section.slug}`}><Icon name={sectionIcon(section.slug)} size={15} /><span>{pad(index + 1)}</span>{section.title}</a>)}
@@ -53,8 +55,8 @@ const pad = (number: number) => String(number).padStart(2, '0');
             {section.lessons.map((lesson, lessonIndex) => <li class="curriculum-topic">
               <div class="topic-title">
                 {authoredSlugs.has(lesson.slug)
-                  ? <a href={`${notebook.path}${lesson.slug}/`}><span class="lesson-number">{pad(sectionIndex + 1)}.{pad(lessonIndex + 1)}</span><span>{lesson.title}</span><Icon name="arrow" size={16} /></a>
-                  : <div class="planned-lesson"><span class="lesson-number">{pad(sectionIndex + 1)}.{pad(lessonIndex + 1)}</span><span>{lesson.title}</span></div>}
+                  ? <a href={`${notebook.path}${lesson.slug}/`}><span class="lesson-number">{pad(sectionIndex + 1)}.{pad(lessonIndex + 1)}</span><span>{lesson.title}{lesson.tier && <small class="lesson-tier"> · {lesson.tier.replace('-', ' ')}</small>}</span><Icon name="arrow" size={16} /></a>
+                  : <div class="planned-lesson"><span class="lesson-number">{pad(sectionIndex + 1)}.{pad(lessonIndex + 1)}</span><span>{lesson.title}{lesson.tier && <small class="lesson-tier"> · {lesson.tier.replace('-', ' ')}</small>}</span></div>}
               </div>
               {lesson.primaryUrl && <a class="original-source" href={lesson.primaryUrl}>Original source ↗</a>}
               {authoredSlugs.has(lesson.slug) && <CompletionToggle resource={`${notebook.path}${lesson.slug}/`} title={lesson.title} />}
@@ -74,3 +76,6 @@ const pad = (number: number) => String(number).padStart(2, '0');
   openNotebookSection();
   window.addEventListener('hashchange', openNotebookSection);
 </script>
+<style>
+  .lesson-tier { color: var(--muted); font: 10px/1.6 var(--mono); white-space: normal; }
+</style>

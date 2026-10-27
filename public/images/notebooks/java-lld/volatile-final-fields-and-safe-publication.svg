@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">What volatile and final promise, and where they stop</title>
+  <desc id="d">Three panels. Left: a writer writes data then a volatile ready flag; a reader reads the flag then data; the flag edge carries the earlier plain write. Middle: two threads each read a volatile counter as 0 and each write 1, so the counter ends at 1. Right: a constructor timeline where the freeze happens at constructor exit, and an escaped this reaches a listener before the fields are assigned, so it sees default values.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Ordering one variable is not atomicity, and final starts at constructor exit</text>
+
+    <rect x="20" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="34" y="76">1. Volatile flag carries data</text></g>
+    <g font-size="11" font-weight="bold" text-anchor="middle" stroke="none">
+      <text x="90" y="104">writer</text>
+      <text x="250" y="104">reader</text>
+    </g>
+    <line x1="90" y1="112" x2="90" y2="352" stroke="#d9d9d9" stroke-width="3"/>
+    <line x1="250" y1="112" x2="250" y2="352" stroke="#d9d9d9" stroke-width="3"/>
+    <rect x="40" y="140" width="100" height="32" fill="#f0f0f0"/>
+    <rect x="40" y="200" width="100" height="32" fill="#d9d9d9"/>
+    <rect x="200" y="250" width="100" height="32" fill="#d9d9d9"/>
+    <rect x="200" y="310" width="100" height="32" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="90" y="161">data = 42</text>
+      <text x="90" y="221">ready = true</text>
+      <text x="250" y="271">read ready</text>
+      <text x="250" y="331">read data</text>
+    </g>
+    <line x1="142" y1="216" x2="198" y2="266" marker-end="url(#a)"/>
+    <g font-size="11" stroke="none">
+      <text x="34" y="372" font-weight="bold">The edge carries the earlier plain write.</text>
+      <text x="34" y="392">A reader that sees true reads 42.</text>
+      <text x="34" y="412">Drop volatile: the loop may never end.</text>
+      <text x="34" y="440">Fits: a stop flag, a whole-value swap.</text>
+      <text x="34" y="460">Bounded spin, five-second deadline.</text>
+      <text x="34" y="488">Test: flagWriteHappensBeforeFlagRead.</text>
+    </g>
+
+    <rect x="330" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="344" y="76">2. Volatile counter loses one</text></g>
+    <g font-size="11" font-weight="bold" text-anchor="middle" stroke="none">
+      <text x="400" y="104">thread A</text>
+      <text x="560" y="104">thread B</text>
+    </g>
+    <line x1="400" y1="112" x2="400" y2="352" stroke="#d9d9d9" stroke-width="3"/>
+    <line x1="560" y1="112" x2="560" y2="352" stroke="#d9d9d9" stroke-width="3"/>
+    <rect x="350" y="130" width="100" height="32" fill="#f0f0f0"/>
+    <rect x="510" y="130" width="100" height="32" fill="#f0f0f0"/>
+    <rect x="350" y="230" width="100" height="32" fill="#d9d9d9"/>
+    <rect x="510" y="290" width="100" height="32" fill="#d9d9d9"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="400" y="151">read value: 0</text>
+      <text x="560" y="151">read value: 0</text>
+      <text x="400" y="251">write 1</text>
+      <text x="560" y="311">write 1</text>
+    </g>
+    <line x1="330" y1="186" x2="630" y2="186" stroke-dasharray="5 4"/>
+    <g font-size="10" stroke="none"><text x="338" y="180">barrier in the test hook: both have read</text></g>
+    <g font-size="11" stroke="none">
+      <text x="344" y="372" font-weight="bold">Final value is 1, not 2.</text>
+      <text x="344" y="392">Every access was ordered: no data race.</text>
+      <text x="344" y="412">Still a race condition: read then write</text>
+      <text x="344" y="428">is two steps, not one.</text>
+      <text x="344" y="456">Use a lock or an atomic for increments.</text>
+      <text x="344" y="488">RepeatedTest(50) asserts 1 every run.</text>
+    </g>
+
+    <rect x="640" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="654" y="76">3. Final: freeze at constructor exit</text></g>
+    <line x1="660" y1="150" x2="920" y2="150" stroke-width="3"/>
+    <g font-size="11" stroke="none">
+      <text x="660" y="132">constructor runs</text>
+      <text x="880" y="132" text-anchor="end">exits</text>
+    </g>
+    <line x1="840" y1="140" x2="840" y2="160" stroke-width="3"/>
+    <rect x="660" y="172" width="110" height="30" fill="#d9d9d9"/>
+    <rect x="780" y="172" width="140" height="30" fill="#f0f0f0"/>
+    <g font-size="10" text-anchor="middle" stroke="none">
+      <text x="715" y="191">name, port set</text>
+      <text x="850" y="191">frozen: safe</text>
+    </g>
+    <rect x="660" y="226" width="140" height="34" fill="#ffffff"/>
+    <g font-size="10" text-anchor="middle" stroke="none">
+      <text x="730" y="240">this escapes to</text>
+      <text x="730" y="254">a listener</text>
+    </g>
+    <line x1="730" y1="226" x2="700" y2="204" marker-end="url(#a)"/>
+    <g font-size="11" stroke="none">
+      <text x="654" y="296" font-weight="bold">Escaping version: listener runs first</text>
+      <text x="654" y="316">Sees name = null, port = 0.</text>
+      <text x="654" y="334">Defaults, on a single thread.</text>
+      <text x="654" y="368" font-weight="bold">Factory version: construct, then notify</text>
+      <text x="654" y="388">Listener sees orders and 8080.</text>
+      <text x="654" y="418">Final covers writes made before exit,</text>
+      <text x="654" y="436">not later changes to an object a</text>
+      <text x="654" y="452">final field points to.</text>
+      <text x="654" y="480">Still publish the reference with an edge.</text>
+      <text x="654" y="500">Holder class, volatile, monitor, join.</text>
+    </g>
+  </g>
+</svg>

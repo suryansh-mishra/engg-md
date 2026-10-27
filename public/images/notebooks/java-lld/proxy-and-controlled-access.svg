@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Layers that implement one interface can answer without reaching the real store</title>
+  <desc id="d">A client calls the DocumentStore interface. An authorization proxy refuses a caller without the role before anything else runs. A caching proxy answers a repeat read from memory. A lazy proxy creates the real store on first use. Only a permitted cache miss reaches the real store. A second panel shows a write made directly on the real store: the cache still returns the old value v1 while the real store holds v2.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">One interface, several stand-ins</text>
+    <text x="20" y="64" font-size="15" stroke="none" font-weight="bold">Every layer implements DocumentStore and may answer or refuse</text>
+
+    <rect x="20" y="86" width="110" height="64" rx="6" fill="#f0f0f0"/>
+    <text x="75" y="114" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Client</text>
+    <text x="75" y="134" text-anchor="middle" font-size="11" stroke="none">read("a")</text>
+
+    <rect x="170" y="86" width="150" height="64" rx="6" fill="#ffffff"/>
+    <text x="245" y="110" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Authorized</text>
+    <text x="245" y="128" text-anchor="middle" font-size="11" stroke="none">needs role "reader"</text>
+    <text x="245" y="142" text-anchor="middle" font-size="11" stroke="none">outermost layer</text>
+
+    <rect x="360" y="86" width="150" height="64" rx="6" fill="#f0f0f0"/>
+    <text x="435" y="110" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Caching</text>
+    <text x="435" y="128" text-anchor="middle" font-size="11" stroke="none">LRU, bound of N</text>
+    <text x="435" y="142" text-anchor="middle" font-size="11" stroke="none">misses not stored</text>
+
+    <rect x="550" y="86" width="150" height="64" rx="6" fill="#ffffff"/>
+    <text x="625" y="110" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Lazy</text>
+    <text x="625" y="128" text-anchor="middle" font-size="11" stroke="none">creates once, on</text>
+    <text x="625" y="142" text-anchor="middle" font-size="11" stroke="none">first use</text>
+
+    <rect x="740" y="86" width="200" height="64" rx="6" fill="#d9d9d9"/>
+    <text x="840" y="110" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">InMemoryDocumentStore</text>
+    <text x="840" y="128" text-anchor="middle" font-size="11" stroke="none">real subject</text>
+    <text x="840" y="142" text-anchor="middle" font-size="11" stroke="none">counts reads()</text>
+
+    <line x1="130" y1="118" x2="168" y2="118" marker-end="url(#a)"/>
+    <line x1="320" y1="118" x2="358" y2="118" marker-end="url(#a)"/>
+    <line x1="510" y1="118" x2="548" y2="118" marker-end="url(#a)"/>
+    <line x1="700" y1="118" x2="738" y2="118" marker-end="url(#a)"/>
+
+    <text x="20" y="190" font-size="14" stroke="none" font-weight="bold">Where each call stops</text>
+    <rect x="20" y="202" width="920" height="30" rx="4" fill="#f0f0f0"/>
+    <text x="32" y="222" font-size="12" stroke="none">Caller without the role: stops at Authorized with AccessDeniedException. Real store reads: 0.</text>
+    <rect x="20" y="240" width="920" height="30" rx="4" fill="#ffffff"/>
+    <text x="32" y="260" font-size="12" stroke="none">Permitted repeat read: stops at Caching, returns the stored value. Real store reads stay at 1.</text>
+    <rect x="20" y="278" width="920" height="30" rx="4" fill="#f0f0f0"/>
+    <text x="32" y="298" font-size="12" stroke="none">Permitted first read: Lazy builds the store, the real store answers, Caching keeps the result.</text>
+    <rect x="20" y="316" width="920" height="30" rx="4" fill="#ffffff"/>
+    <text x="32" y="336" font-size="12" stroke="none">Missing id: MissingDocumentException passes through every layer unchanged; the cache stores nothing.</text>
+
+    <text x="20" y="384" font-size="14" stroke="none" font-weight="bold">Failure: a write that goes around the cache</text>
+    <rect x="20" y="398" width="280" height="64" rx="6" fill="#f0f0f0"/>
+    <text x="160" y="422" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">Cache holds a = "v1"</text>
+    <text x="160" y="442" text-anchor="middle" font-size="11" stroke="none">read("a") through the cache: "v1"</text>
+    <rect x="340" y="398" width="280" height="64" rx="6" fill="#ffffff"/>
+    <text x="480" y="422" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">real.write("a", "v2")</text>
+    <text x="480" y="442" text-anchor="middle" font-size="11" stroke="none">direct call, cache never told</text>
+    <rect x="660" y="398" width="280" height="64" rx="6" fill="#d9d9d9"/>
+    <text x="800" y="422" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">cache says "v1", real says "v2"</text>
+    <text x="800" y="442" text-anchor="middle" font-size="11" stroke="none">stale until evicted</text>
+    <line x1="300" y1="430" x2="338" y2="430" marker-end="url(#a)"/>
+    <line x1="620" y1="430" x2="658" y2="430" marker-end="url(#a)"/>
+
+    <text x="20" y="494" font-size="12" stroke="none">Authorization sits outside the cache so a cached value is never served to a refused caller.</text>
+    <text x="20" y="514" font-size="12" stroke="none">A dynamic JDK proxy is another stand-in: it must unwrap InvocationTargetException and rethrow the cause.</text>
+  </g>
+</svg>

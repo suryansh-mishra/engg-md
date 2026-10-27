@@ -8,9 +8,10 @@ const groups = [
   { title: 'Continue the connection', nodes: connections.links },
   { title: 'Linked from / used in', nodes: connections.backlinks },
 ].filter((group) => group.nodes.length);
+const referenceLabels = { article: 'Article', repository: 'Repository', course: 'Course', documentation: 'Documentation' };
 const resources = [
   ...curatedPlaylists.flatMap((playlist) => playlist.videos.map((video) => ({ ...video, kind: 'Video' }))),
-  ...curatedReferences.map((reference) => ({ ...reference, kind: reference.kind === 'article' ? 'Article' : 'Repository' })),
+  ...curatedReferences.map((reference) => ({ ...reference, kind: referenceLabels[reference.kind] })),
 ].filter((resource) => resource.lessonPaths.includes(Astro.props.resource));
 ---
 <section class="connections" aria-labelledby="connections-heading">

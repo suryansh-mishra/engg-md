@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Memento, flyweight and interpreter, each with its traced failure</title>
+  <desc id="d">Three panels. Memento: an Editor originator creates an opaque Snapshot that copies the line list and cursor, and a History caretaker stores snapshots in a bounded deque that drops the oldest. A snapshot that kept the live list would change with the editor. Flyweight: a grid of ten thousand cell references points to two shared immutable TileType objects, grass and rock, and the position is passed in as extrinsic state. Interpreter: the source a times b plus c is parsed by recursive descent, with length and depth limits, into a tree of plus, times and variable nodes, and evaluation uses exact arithmetic so overflow, division by zero and the minimum value divided by minus one are reported as ArithmeticException.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Save it, share it, interpret it</text>
+
+    <text x="20" y="68" font-size="15" stroke="none" font-weight="bold">Memento</text>
+    <rect x="20" y="82" width="290" height="56" rx="6" fill="#d9d9d9"/>
+    <text x="165" y="104" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Editor (originator)</text>
+    <text x="165" y="124" text-anchor="middle" font-size="11" stroke="none">lines, cursor; save(), restore(s)</text>
+    <line x1="165" y1="138" x2="165" y2="160" marker-end="url(#a)"/>
+    <rect x="20" y="162" width="290" height="62" rx="6" fill="#f0f0f0"/>
+    <text x="165" y="184" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">Snapshot (opaque)</text>
+    <text x="165" y="202" text-anchor="middle" font-size="11" stroke="none">private fields, List.copyOf(lines)</text>
+    <text x="165" y="216" text-anchor="middle" font-size="11" stroke="none">cursor, owner check</text>
+    <line x1="165" y1="224" x2="165" y2="246" marker-end="url(#a)"/>
+    <rect x="20" y="248" width="290" height="62" rx="6" fill="#ffffff"/>
+    <text x="165" y="270" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">History (caretaker)</text>
+    <text x="165" y="288" text-anchor="middle" font-size="11" stroke="none">bounded ArrayDeque; holds, never reads</text>
+    <text x="165" y="302" text-anchor="middle" font-size="11" stroke="none">full: the oldest is dropped</text>
+    <rect x="20" y="326" width="290" height="112" rx="6" fill="#ffffff" stroke-dasharray="6 4"/>
+    <text x="32" y="346" font-size="12" stroke="none" font-weight="bold">Failures tested</text>
+    <text x="32" y="366" font-size="11" stroke="none">Aliasing: a memento holding the live list</text>
+    <text x="32" y="382" font-size="11" stroke="none">restores [a, b] instead of [a].</text>
+    <text x="32" y="402" font-size="11" stroke="none">Foreign snapshot into another editor:</text>
+    <text x="32" y="418" font-size="11" stroke="none">IllegalArgumentException.</text>
+
+    <line x1="322" y1="60" x2="322" y2="450" stroke="#d9d9d9"/>
+
+    <text x="340" y="68" font-size="15" stroke="none" font-weight="bold">Flyweight</text>
+    <rect x="340" y="82" width="160" height="100" fill="#f0f0f0"/>
+    <rect x="360" y="82" width="20" height="20" fill="#d9d9d9"/>
+    <rect x="380" y="102" width="20" height="20" fill="#d9d9d9"/>
+    <rect x="400" y="122" width="20" height="20" fill="#d9d9d9"/>
+    <rect x="420" y="142" width="20" height="20" fill="#d9d9d9"/>
+    <rect x="440" y="162" width="20" height="20" fill="#d9d9d9"/>
+    <text x="340" y="204" font-size="11" stroke="none">TileMap: 10,000 cell references</text>
+    <rect x="530" y="82" width="90" height="44" rx="6" fill="#f0f0f0"/>
+    <text x="575" y="102" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">grass</text>
+    <text x="575" y="117" text-anchor="middle" font-size="10" stroke="none">walkable</text>
+    <rect x="530" y="138" width="90" height="44" rx="6" fill="#d9d9d9"/>
+    <text x="575" y="158" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">rock</text>
+    <text x="575" y="173" text-anchor="middle" font-size="10" stroke="none">blocked</text>
+    <line x1="502" y1="104" x2="528" y2="104" marker-end="url(#a)"/>
+    <line x1="502" y1="160" x2="528" y2="160" marker-end="url(#a)"/>
+    <rect x="340" y="220" width="280" height="90" rx="6" fill="#ffffff"/>
+    <text x="352" y="240" font-size="12" stroke="none" font-weight="bold">TileType record</text>
+    <text x="352" y="259" font-size="11" stroke="none">intrinsic: name, glyph, walkable (final)</text>
+    <text x="352" y="277" font-size="11" stroke="none">extrinsic: x, y passed to describe(x, y)</text>
+    <text x="352" y="295" font-size="11" stroke="none">TilePool.intern: same name, same object</text>
+    <rect x="340" y="326" width="280" height="112" rx="6" fill="#ffffff" stroke-dasharray="6 4"/>
+    <text x="352" y="346" font-size="12" stroke="none" font-weight="bold">Failures tested</text>
+    <text x="352" y="366" font-size="11" stroke="none">Mutable shared tile: one setter changes</text>
+    <text x="352" y="382" font-size="11" stroke="none">every cell at once.</text>
+    <text x="352" y="402" font-size="11" stroke="none">Conflicting redefinition of a pooled name</text>
+    <text x="352" y="418" font-size="11" stroke="none">throws; the pool never evicts.</text>
+
+    <line x1="632" y1="60" x2="632" y2="450" stroke="#d9d9d9"/>
+
+    <text x="650" y="68" font-size="15" stroke="none" font-weight="bold">Interpreter</text>
+    <rect x="650" y="82" width="290" height="30" rx="6" fill="#f0f0f0"/>
+    <text x="795" y="102" text-anchor="middle" font-size="12" stroke="none">source:  a*b + c</text>
+    <line x1="795" y1="112" x2="795" y2="126" marker-end="url(#a)"/>
+    <rect x="650" y="128" width="290" height="46" rx="6" fill="#d9d9d9"/>
+    <text x="795" y="148" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">ExpressionParser</text>
+    <text x="795" y="164" text-anchor="middle" font-size="10" stroke="none">recursive descent; length 200, depth 50</text>
+    <line x1="795" y1="174" x2="795" y2="190" marker-end="url(#a)"/>
+
+    <line x1="795" y1="226" x2="745" y2="258"/>
+    <line x1="795" y1="226" x2="855" y2="258"/>
+    <line x1="745" y1="278" x2="715" y2="300"/>
+    <line x1="745" y1="278" x2="775" y2="300"/>
+    <circle cx="795" cy="212" r="16" fill="#f0f0f0"/>
+    <text x="795" y="217" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">+</text>
+    <circle cx="745" cy="268" r="16" fill="#f0f0f0"/>
+    <text x="745" y="273" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">*</text>
+    <circle cx="855" cy="268" r="16" fill="#ffffff"/>
+    <text x="855" y="273" text-anchor="middle" font-size="12" stroke="none">c</text>
+    <circle cx="715" cy="312" r="14" fill="#ffffff"/>
+    <text x="715" y="317" text-anchor="middle" font-size="12" stroke="none">a</text>
+    <circle cx="775" cy="312" r="14" fill="#ffffff"/>
+    <text x="775" y="317" text-anchor="middle" font-size="12" stroke="none">b</text>
+    <text x="826" y="214" font-size="10" stroke="none">inner: Binary</text>
+    <text x="826" y="228" font-size="10" stroke="none">leaves: Num, Var</text>
+
+    <rect x="650" y="338" width="290" height="100" rx="6" fill="#ffffff" stroke-dasharray="6 4"/>
+    <text x="662" y="358" font-size="12" stroke="none" font-weight="bold">Failures tested</text>
+    <text x="662" y="376" font-size="11" stroke="none">addExact and friends: overflow is an error.</text>
+    <text x="662" y="392" font-size="11" stroke="none">1 / 0 and MIN_VALUE / -1: ArithmeticException.</text>
+    <text x="662" y="408" font-size="11" stroke="none">Unbound variable, bad syntax, too deep or long:</text>
+    <text x="662" y="424" font-size="11" stroke="none">ExpressionException.</text>
+
+    <rect x="20" y="462" width="920" height="56" rx="6" fill="#f0f0f0"/>
+    <text x="32" y="486" font-size="12" stroke="none" font-weight="bold">Coverage map</text>
+    <text x="32" y="505" font-size="11" stroke="none">The lesson ends with a table of all 23 classic patterns: 5 creational, 7 structural, 11 behavioral, each linked to the lesson that teaches it.</text>
+  </g>
+</svg>

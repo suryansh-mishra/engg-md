@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Aggregate boundaries and the lost race</title>
+  <desc id="d">Top: two small aggregates, Student and Seminar, referencing each other by id, with a timeline where a competing save makes the seminar save stale and the student side is compensated. Bottom: one large Registrar aggregate where unrelated writes share one version.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Where the consistency boundary goes</text>
+    <text x="30" y="62" font-size="15" stroke="none" font-weight="bold">Design A: two aggregates, ids only</text>
+    <rect x="30" y="72" width="200" height="100" rx="8" fill="#f0f0f0"/>
+    <text x="130" y="97" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">Student (root)</text>
+    <text x="130" y="120" text-anchor="middle" font-size="12" stroke="none">SeminarId set, max 2</text>
+    <text x="130" y="140" text-anchor="middle" font-size="12" stroke="none">version v</text>
+    <rect x="300" y="72" width="200" height="100" rx="8" fill="#f0f0f0"/>
+    <text x="400" y="97" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">Seminar (root)</text>
+    <text x="400" y="120" text-anchor="middle" font-size="12" stroke="none">StudentId set, capacity</text>
+    <text x="400" y="140" text-anchor="middle" font-size="12" stroke="none">version v</text>
+    <line x1="230" y1="122" x2="298" y2="122" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <text x="264" y="112" text-anchor="middle" font-size="11" stroke="none">by id</text>
+    <text x="130" y="195" text-anchor="middle" font-size="12" stroke="none">rule 2 atomic here</text>
+    <text x="400" y="195" text-anchor="middle" font-size="12" stroke="none">rule 1 atomic here</text>
+    <g font-size="12" stroke="none">
+      <text x="540" y="62" font-weight="bold" font-size="14">Timeline of one enroll()</text>
+      <text x="540" y="86">1. load Student v1, load Seminar v1</text>
+      <text x="540" y="106">2. rival saves Seminar -&gt; v2</text>
+      <text x="540" y="126">3. save Student: v1 = v1 ok -&gt; v2</text>
+      <rect x="536" y="134" width="380" height="22" fill="#d9d9d9" stroke="none"/>
+      <text x="540" y="150" font-weight="bold">4. save Seminar expects v1, found v2: STALE</text>
+      <text x="540" y="176">5. compensate: Student.leave(), save</text>
+      <text x="540" y="196">6. rethrow; Chi keeps the seat</text>
+    </g>
+    <line x1="30" y1="225" x2="930" y2="225" stroke="#dddddd"/>
+    <text x="30" y="252" font-size="15" stroke="none" font-weight="bold">Design B: one Registrar aggregate</text>
+    <rect x="30" y="265" width="440" height="150" rx="8" fill="#f0f0f0"/>
+    <text x="250" y="288" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">Registrar (one version)</text>
+    <rect x="50" y="300" width="190" height="45" fill="#ffffff"/><text x="145" y="327" text-anchor="middle" font-size="12" stroke="none">SQL seats: Asha</text>
+    <rect x="260" y="300" width="190" height="45" fill="#ffffff"/><text x="355" y="327" text-anchor="middle" font-size="12" stroke="none">Go seats: Ben</text>
+    <text x="250" y="375" text-anchor="middle" font-size="12" stroke="none">both rules checked in one method: no compensation</text>
+    <text x="250" y="397" text-anchor="middle" font-size="12" stroke="none">whole object loaded and saved every time</text>
+    <g font-size="12" stroke="none">
+      <text x="510" y="288" font-weight="bold" font-size="14">Unrelated writes still conflict</text>
+      <text x="510" y="312">copy 1: enroll Asha in SQL</text>
+      <text x="510" y="332">copy 2: enroll Ben in Go</text>
+      <text x="510" y="352">save copy 1: ok, version 2</text>
+      <rect x="506" y="360" width="400" height="22" fill="#d9d9d9" stroke="none"/>
+      <text x="510" y="376" font-weight="bold">save copy 2: STALE (different data, same version)</text>
+    </g>
+    <rect x="30" y="435" width="900" height="85" rx="8" fill="#ffffff"/>
+    <g font-size="13" stroke="none">
+      <text x="48" y="460" font-weight="bold">Decision rule</text>
+      <text x="48" y="482">Ask per rule: must it hold atomically even for a moment? Yes = same boundary. No (false invariant) = id reference,</text>
+      <text x="48" y="502">eventual consistency, and a designed path for the partial failure between saves.</text>
+    </g>
+  </g>
+</svg>

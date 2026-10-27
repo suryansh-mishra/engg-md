@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Crash windows in a payment flow and their recovery rules</title>
+  <desc id="d">A five-step pay flow with six numbered crash windows, each with durable state and a recovery rule, and a lower band contrasting the naive double-charging flow with compensation by an appended refund line.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333" stroke="none"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff" stroke="none"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <rect x="0" y="0" width="960" height="44" fill="#333333" stroke="none"/>
+    <text x="45" y="28" font-size="18" font-weight="bold" fill="#ffffff" stroke="none">Six crash windows, six written recovery rules</text>
+
+    <rect x="45" y="62" width="150" height="40" fill="#f0f0f0"/>
+    <text x="120" y="86" font-size="12" text-anchor="middle" stroke="none">record intent</text>
+    <rect x="225" y="62" width="150" height="40" fill="#f0f0f0"/>
+    <text x="300" y="86" font-size="12" text-anchor="middle" stroke="none">charge (same key)</text>
+    <rect x="405" y="62" width="150" height="40" fill="#f0f0f0"/>
+    <text x="480" y="86" font-size="12" text-anchor="middle" stroke="none">mark captured</text>
+    <rect x="585" y="62" width="150" height="40" fill="#f0f0f0"/>
+    <text x="660" y="86" font-size="12" text-anchor="middle" stroke="none">publish event</text>
+    <rect x="765" y="62" width="150" height="40" fill="#f0f0f0"/>
+    <text x="840" y="86" font-size="12" text-anchor="middle" stroke="none">mark published</text>
+    <line x1="195" y1="82" x2="223" y2="82" marker-end="url(#a)"/>
+    <line x1="375" y1="82" x2="403" y2="82" marker-end="url(#a)"/>
+    <line x1="555" y1="82" x2="583" y2="82" marker-end="url(#a)"/>
+    <line x1="735" y1="82" x2="763" y2="82" marker-end="url(#a)"/>
+    <text x="45" y="130" font-size="12" stroke="none">Windows sit before, between and inside these steps. Cards show durable state and the rule.</text>
+
+    <rect x="45" y="146" width="140" height="170" fill="#ffffff"/>
+    <rect x="45" y="146" width="140" height="26" fill="#333333" stroke="none"/>
+    <text x="55" y="164" font-size="12" font-weight="bold" fill="#ffffff" stroke="none">1 Before intent</text>
+    <text x="55" y="192" font-size="11" font-weight="bold" stroke="none">Durable</text>
+    <text x="55" y="208" font-size="11" stroke="none">nothing written</text>
+    <text x="55" y="236" font-size="11" font-weight="bold" stroke="none">Rule</text>
+    <text x="55" y="252" font-size="11" stroke="none">nothing to recover;</text>
+    <text x="55" y="267" font-size="11" stroke="none">the caller retries</text>
+
+    <rect x="190" y="146" width="140" height="170" fill="#ffffff"/>
+    <rect x="190" y="146" width="140" height="26" fill="#333333" stroke="none"/>
+    <text x="200" y="164" font-size="12" font-weight="bold" fill="#ffffff" stroke="none">2 After intent</text>
+    <text x="200" y="192" font-size="11" font-weight="bold" stroke="none">Durable</text>
+    <text x="200" y="208" font-size="11" stroke="none">PENDING, no charge</text>
+    <text x="200" y="236" font-size="11" font-weight="bold" stroke="none">Rule</text>
+    <text x="200" y="252" font-size="11" stroke="none">lookup finds nothing,</text>
+    <text x="200" y="267" font-size="11" stroke="none">charge with the</text>
+    <text x="200" y="282" font-size="11" stroke="none">same key</text>
+
+    <rect x="335" y="146" width="140" height="170" fill="#ffffff"/>
+    <rect x="335" y="146" width="140" height="26" fill="#333333" stroke="none"/>
+    <text x="345" y="164" font-size="12" font-weight="bold" fill="#ffffff" stroke="none">3 Provider timeout</text>
+    <text x="345" y="192" font-size="11" font-weight="bold" stroke="none">Durable</text>
+    <text x="345" y="208" font-size="11" stroke="none">PENDING; provider</text>
+    <text x="345" y="223" font-size="11" stroke="none">did charge</text>
+    <text x="345" y="251" font-size="11" font-weight="bold" stroke="none">Rule</text>
+    <text x="345" y="267" font-size="11" stroke="none">unknown stays pending;</text>
+    <text x="345" y="282" font-size="11" stroke="none">lookup finds it, record</text>
+
+    <rect x="480" y="146" width="140" height="170" fill="#ffffff"/>
+    <rect x="480" y="146" width="140" height="26" fill="#333333" stroke="none"/>
+    <text x="490" y="164" font-size="12" font-weight="bold" fill="#ffffff" stroke="none">4 After provider</text>
+    <text x="490" y="192" font-size="11" font-weight="bold" stroke="none">Durable</text>
+    <text x="490" y="208" font-size="11" stroke="none">PENDING; provider</text>
+    <text x="490" y="223" font-size="11" stroke="none">did charge</text>
+    <text x="490" y="251" font-size="11" font-weight="bold" stroke="none">Rule</text>
+    <text x="490" y="267" font-size="11" stroke="none">lookup shows effect,</text>
+    <text x="490" y="282" font-size="11" stroke="none">so record, no call</text>
+
+    <rect x="625" y="146" width="140" height="170" fill="#ffffff"/>
+    <rect x="625" y="146" width="140" height="26" fill="#333333" stroke="none"/>
+    <text x="635" y="164" font-size="12" font-weight="bold" fill="#ffffff" stroke="none">5 After record</text>
+    <text x="635" y="192" font-size="11" font-weight="bold" stroke="none">Durable</text>
+    <text x="635" y="208" font-size="11" stroke="none">CAPTURED, event</text>
+    <text x="635" y="223" font-size="11" stroke="none">queued, unpublished</text>
+    <text x="635" y="251" font-size="11" font-weight="bold" stroke="none">Rule</text>
+    <text x="635" y="267" font-size="11" stroke="none">publish the queued</text>
+    <text x="635" y="282" font-size="11" stroke="none">event</text>
+
+    <rect x="770" y="146" width="145" height="170" fill="#ffffff"/>
+    <rect x="770" y="146" width="145" height="26" fill="#333333" stroke="none"/>
+    <text x="780" y="164" font-size="12" font-weight="bold" fill="#ffffff" stroke="none">6 After publish</text>
+    <text x="780" y="192" font-size="11" font-weight="bold" stroke="none">Durable</text>
+    <text x="780" y="208" font-size="11" stroke="none">event still marked</text>
+    <text x="780" y="223" font-size="11" stroke="none">unpublished</text>
+    <text x="780" y="251" font-size="11" font-weight="bold" stroke="none">Rule</text>
+    <text x="780" y="267" font-size="11" stroke="none">publish again: a</text>
+    <text x="780" y="282" font-size="11" stroke="none">duplicate; dedupe</text>
+
+    <text x="45" y="338" font-size="12" stroke="none">Result of each window in the tests: one charge, CAPTURED, event at least once.</text>
+
+    <rect x="45" y="362" width="425" height="158" fill="#f0f0f0"/>
+    <rect x="45" y="362" width="425" height="26" fill="#d9d9d9"/>
+    <text x="57" y="380" font-size="13" font-weight="bold" stroke="none">Naive flow: charges twice</text>
+    <text x="57" y="408" font-size="12" stroke="none">1. new key per attempt, nothing durable first</text>
+    <text x="57" y="428" font-size="12" stroke="none">2. provider charges, process crashes</text>
+    <text x="57" y="448" font-size="12" stroke="none">3. nothing says it already charged</text>
+    <text x="57" y="468" font-size="12" stroke="none">4. retry uses another key: second charge</text>
+    <text x="57" y="500" font-size="12" font-weight="bold" stroke="none">Fix: intent first, stable key, record after</text>
+
+    <rect x="490" y="362" width="425" height="158" fill="#f0f0f0"/>
+    <rect x="490" y="362" width="425" height="26" fill="#d9d9d9"/>
+    <text x="502" y="380" font-size="13" font-weight="bold" stroke="none">Compensation: a new fact, not rollback</text>
+    <text x="502" y="408" font-size="12" stroke="none">ledger: charge p1 +100  (kept)</text>
+    <text x="502" y="428" font-size="12" stroke="none">ledger: refund p1 -100  (appended)</text>
+    <text x="502" y="448" font-size="12" stroke="none">refund key refund-p1, retried on unknown</text>
+    <text x="502" y="468" font-size="12" stroke="none">line added only after provider returned</text>
+    <text x="502" y="500" font-size="12" font-weight="bold" stroke="none">Simulated stores; no database ran</text>
+  </g>
+</svg>

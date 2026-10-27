@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Reading a trace with happens-before, and what race-free buys</title>
+  <desc id="d">Left: two thread lanes with six actions. Arrows show program order inside each lane, a volatile write to volatile read edge, and an unlock to lock edge. A dashed pair of plain accesses with no path between them is marked data race. Right: nested sets for data race free, correctly synchronized and sequentially consistent, a separate box showing that race conditions can still occur in race-free programs, and a note that racy Java is weak but defined.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">A data race is a missing edge, not a bad run</text>
+
+    <rect x="20" y="52" width="480" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="34" y="76">One trace, edges derived by the rules</text></g>
+    <g font-size="11" font-weight="bold" text-anchor="middle" stroke="none">
+      <text x="140" y="104">T1</text>
+      <text x="380" y="104">T2</text>
+    </g>
+    <rect x="60" y="120" width="160" height="30" fill="#f0f0f0"/>
+    <rect x="60" y="176" width="160" height="30" fill="#d9d9d9"/>
+    <rect x="60" y="232" width="160" height="30" fill="#d9d9d9"/>
+    <rect x="300" y="176" width="160" height="30" fill="#d9d9d9"/>
+    <rect x="300" y="232" width="160" height="30" fill="#f0f0f0"/>
+    <rect x="300" y="288" width="160" height="30" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="140" y="140">write x</text>
+      <text x="140" y="196">write data</text>
+      <text x="140" y="252">volatile write ready</text>
+      <text x="380" y="196">volatile read ready</text>
+      <text x="380" y="252">read data</text>
+      <text x="380" y="308">read x</text>
+    </g>
+    <line x1="140" y1="150" x2="140" y2="174" marker-end="url(#a)"/>
+    <line x1="140" y1="206" x2="140" y2="230" marker-end="url(#a)"/>
+    <line x1="380" y1="206" x2="380" y2="230" marker-end="url(#a)"/>
+    <line x1="380" y1="262" x2="380" y2="286" marker-end="url(#a)"/>
+    <line x1="222" y1="248" x2="298" y2="198" marker-end="url(#a)"/>
+    <path d="M222 135 C 262 135 262 303 298 303" fill="none" stroke-dasharray="6 4"/>
+    <g font-size="10" stroke="none" font-weight="bold"><text x="236" y="150">data race:</text><text x="236" y="164">no path of edges</text></g>
+    <g font-size="11" stroke="none">
+      <text x="34" y="350" font-weight="bold">Reading the diagram</text>
+      <text x="34" y="372">Solid arrows: program order inside a lane.</text>
+      <text x="34" y="392">Diagonal: synchronizes-with, write then later read.</text>
+      <text x="34" y="412">write data happens-before read data, by transitivity.</text>
+      <text x="34" y="432">write x and read x are conflicting and unordered.</text>
+      <text x="34" y="460">Program order, synchronization order, happens-before:</text>
+      <text x="34" y="478">three relations. Only the last one defines a data race.</text>
+      <text x="34" y="502">An edge is a visibility rule, not a wall clock.</text>
+    </g>
+
+    <rect x="520" y="52" width="420" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="534" y="76">What removing data races buys</text></g>
+    <rect x="540" y="92" width="380" height="188" rx="10" fill="#f0f0f0"/>
+    <rect x="560" y="132" width="340" height="126" rx="10" fill="#d9d9d9"/>
+    <rect x="580" y="170" width="300" height="70" rx="10" fill="#ffffff"/>
+    <g font-size="11" stroke="none">
+      <text x="554" y="112" font-weight="bold">Programs with no data race in any execution</text>
+      <text x="574" y="152" font-weight="bold">Correctly synchronized</text>
+      <text x="594" y="192" font-weight="bold">Appear sequentially consistent</text>
+      <text x="594" y="212">No reordering to reason about.</text>
+      <text x="594" y="230">Per-action atomicity, one total order.</text>
+    </g>
+    <rect x="540" y="296" width="380" height="76" rx="6" fill="#ffffff" stroke-dasharray="6 4"/>
+    <g font-size="11" stroke="none">
+      <text x="554" y="318" font-weight="bold">Race conditions live inside as well</text>
+      <text x="554" y="338">Volatile counter: reads and writes ordered,</text>
+      <text x="554" y="356">yet two threads both read 0 and both write 1.</text>
+    </g>
+    <g font-size="12" stroke="none" font-weight="bold"><text x="534" y="402">Racy Java is weak, not undefined</text></g>
+    <g font-size="11" stroke="none">
+      <text x="534" y="424">A racy read may see any write hb does not forbid.</text>
+      <text x="534" y="442">An array length stays correct; a cast stays checked.</text>
+      <text x="534" y="460">Non-volatile long and double may be split in two.</text>
+      <text x="534" y="478">Passing runs show executions, not absence of races.</text>
+      <text x="534" y="500">Model here: one trace, rules 17.4.4 and 17.4.5.</text>
+    </g>
+  </g>
+</svg>

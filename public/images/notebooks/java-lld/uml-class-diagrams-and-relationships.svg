@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Class diagram relationships mapped to Java</title>
+  <desc id="d">Six relationships drawn with their line styles and cardinalities: association Book to Author, aggregation Team to Player, composition Folder to DiskFile, generalization Account and SavingsAccount, realization AccountFormatter and PlainFormatter, dependency Statement to AccountFormatter, each with its Java form.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker>
+    <marker id="t1" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L12 6L0 12z" fill="#ffffff" stroke="#333333" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Six relationships, what the code shows, what it cannot</text>
+    <g font-size="13" text-anchor="middle">
+      <rect x="30" y="55" width="110" height="40" fill="#f0f0f0"/><text x="85" y="80" stroke="none">Book</text>
+      <rect x="250" y="55" width="110" height="40" fill="#f0f0f0"/><text x="305" y="80" stroke="none">Author</text>
+      <line x1="140" y1="75" x2="248" y2="75" marker-end="url(#a)"/>
+      <text x="157" y="68" font-size="11" stroke="none">0..*</text><text x="235" y="68" font-size="11" stroke="none">1</text>
+      <text x="480" y="72" font-size="12" text-anchor="start" stroke="none" font-weight="bold">Association (navigable one way)</text>
+      <text x="480" y="90" font-size="12" text-anchor="start" stroke="none">field Author in Book; constructor enforces 1</text>
+      <rect x="30" y="125" width="110" height="40" fill="#f0f0f0"/><text x="85" y="150" stroke="none">Team</text>
+      <rect x="250" y="125" width="110" height="40" fill="#f0f0f0"/><text x="305" y="150" stroke="none">Player</text>
+      <path d="M140 145 L152 137 L164 145 L152 153 Z" fill="#ffffff"/>
+      <line x1="164" y1="145" x2="248" y2="145"/>
+      <text x="236" y="138" font-size="11" stroke="none">0..*</text>
+      <text x="480" y="142" font-size="12" text-anchor="start" stroke="none" font-weight="bold">Shared aggregation (hollow diamond)</text>
+      <text x="480" y="160" font-size="12" text-anchor="start" stroke="none">List of Player; parts survive disband(), can be shared</text>
+      <rect x="30" y="195" width="110" height="40" fill="#f0f0f0"/><text x="85" y="220" stroke="none">Folder</text>
+      <rect x="250" y="195" width="110" height="40" fill="#f0f0f0"/><text x="305" y="220" stroke="none">DiskFile</text>
+      <path d="M140 215 L152 207 L164 215 L152 223 Z" fill="#333333"/>
+      <line x1="164" y1="215" x2="248" y2="215"/>
+      <text x="236" y="208" font-size="11" stroke="none">0..*</text><text x="150" y="240" font-size="11" stroke="none">1</text>
+      <text x="480" y="212" font-size="12" text-anchor="start" stroke="none" font-weight="bold">Composition (filled diamond)</text>
+      <text x="480" y="230" font-size="12" text-anchor="start" stroke="none">package-private ctor, one owner; dispose() flags parts, no destructor</text>
+      <rect x="30" y="265" width="110" height="40" fill="#f0f0f0"/><text x="85" y="290" stroke="none">Account</text>
+      <rect x="250" y="265" width="140" height="40" fill="#f0f0f0"/><text x="320" y="290" stroke="none">SavingsAccount</text>
+      <line x1="250" y1="285" x2="141" y2="285" marker-end="url(#t1)"/>
+      <text x="480" y="282" font-size="12" text-anchor="start" stroke="none" font-weight="bold">Generalization (solid, hollow triangle)</text>
+      <text x="480" y="300" font-size="12" text-anchor="start" stroke="none">extends; must keep every Account rule (substitutable)</text>
+      <rect x="30" y="335" width="140" height="40" fill="#f0f0f0"/><text x="100" y="360" stroke="none">AccountFormatter</text>
+      <rect x="250" y="335" width="130" height="40" fill="#f0f0f0"/><text x="315" y="360" stroke="none">PlainFormatter</text>
+      <line x1="250" y1="355" x2="171" y2="355" stroke-dasharray="6 4" marker-end="url(#t1)"/>
+      <text x="480" y="352" font-size="12" text-anchor="start" stroke="none" font-weight="bold">Realization (dashed, hollow triangle)</text>
+      <text x="480" y="370" font-size="12" text-anchor="start" stroke="none">implements the interface contract</text>
+      <rect x="30" y="405" width="110" height="40" fill="#f0f0f0"/><text x="85" y="430" stroke="none">Statement</text>
+      <rect x="250" y="405" width="140" height="40" fill="#f0f0f0"/><text x="320" y="430" stroke="none">AccountFormatter</text>
+      <line x1="140" y1="425" x2="248" y2="425" stroke-dasharray="6 4" marker-end="url(#a)"/>
+      <text x="480" y="422" font-size="12" text-anchor="start" stroke="none" font-weight="bold">Dependency (dashed arrow, client to supplier)</text>
+      <text x="480" y="440" font-size="12" text-anchor="start" stroke="none">parameter only; no field, so not an association</text>
+    </g>
+    <rect x="30" y="465" width="900" height="62" rx="8" fill="#d9d9d9"/>
+    <g font-size="13" stroke="none">
+      <text x="48" y="490" font-weight="bold">Limit of structure: Team and Folder are both "a collection field of parts" to a tool.</text>
+      <text x="48" y="512">Shared vs owned, lower bound, and what disposal means are decided by people and proved by lifetime tests.</text>
+    </g>
+  </g>
+</svg>

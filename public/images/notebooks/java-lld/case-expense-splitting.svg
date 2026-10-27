@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Largest-remainder allocation and derived balances</title>
+  <desc id="d">Two worked allocations of 100 minor units. Equal split over a, b, c: each exact share is 33.33, floors are 33, 33, 33, one unit is left over, remainders tie so the lowest id a receives it giving 34, 33, 33. Percent split 33.33, 33.33, 33.34 percent: floors 33, 33, 33, remainders 33, 33, 34 hundredths of a percent scaled, so c receives the leftover giving 33, 33, 34. Below, balances are derived from an append-only log: a paid 90 equal split and b paid 30 with an exact split give a plus 50, b 0, c minus 50, all summing to zero, and one transfer from c to a settles everything.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Shares always add up: floors first, then hand out the leftover units</text>
+
+    <g font-size="13" font-weight="bold" stroke="none"><text x="30" y="62">Equal split of 100 over a, b, c</text><text x="500" y="62">Percent split of 100: 3333 / 3333 / 3334 basis points</text></g>
+
+    <g font-size="12" font-weight="bold" stroke="none">
+      <text x="30" y="90">member</text><text x="110" y="90">floor</text><text x="180" y="90">remainder</text><text x="290" y="90">leftover</text><text x="370" y="90">share</text>
+      <text x="500" y="90">member</text><text x="580" y="90">floor</text><text x="650" y="90">remainder</text><text x="760" y="90">leftover</text><text x="840" y="90">share</text>
+    </g>
+    <line x1="30" y1="97" x2="440" y2="97" stroke="#dddddd"/>
+    <line x1="500" y1="97" x2="930" y2="97" stroke="#dddddd"/>
+    <g font-size="12" stroke="none">
+      <text x="30" y="120">a</text><text x="110" y="120">33</text><text x="180" y="120">1 of 3</text><text x="290" y="120">+1</text><text x="370" y="120" font-weight="bold">34</text>
+      <text x="30" y="144">b</text><text x="110" y="144">33</text><text x="180" y="144">1 of 3</text><text x="290" y="144">0</text><text x="370" y="144" font-weight="bold">33</text>
+      <text x="30" y="168">c</text><text x="110" y="168">33</text><text x="180" y="168">1 of 3</text><text x="290" y="168">0</text><text x="370" y="168" font-weight="bold">33</text>
+      <text x="500" y="120">a</text><text x="580" y="120">33</text><text x="650" y="120">3300 of 10000</text><text x="760" y="120">0</text><text x="840" y="120" font-weight="bold">33</text>
+      <text x="500" y="144">b</text><text x="580" y="144">33</text><text x="650" y="144">3300 of 10000</text><text x="760" y="144">0</text><text x="840" y="144" font-weight="bold">33</text>
+      <text x="500" y="168">c</text><text x="580" y="168">33</text><text x="650" y="168">3400 of 10000</text><text x="760" y="168">+1</text><text x="840" y="168" font-weight="bold">34</text>
+    </g>
+    <rect x="30" y="184" width="410" height="42" fill="#f0f0f0" stroke="none"/>
+    <rect x="500" y="184" width="430" height="42" fill="#f0f0f0" stroke="none"/>
+    <g font-size="11" stroke="none">
+      <text x="38" y="202">Remainders tie, so the lowest id gets the unit.</text>
+      <text x="38" y="218">Same input in any order gives the same shares.</text>
+      <text x="508" y="202">Largest remainder wins the unit.</text>
+      <text x="508" y="218">The floors sum to 99, the shares sum to exactly 100.</text>
+    </g>
+
+    <line x1="40" y1="246" x2="920" y2="246" stroke="#dddddd"/>
+
+    <g font-size="13" font-weight="bold" stroke="none"><text x="30" y="270">Balances are derived from an append-only log, never stored</text></g>
+    <rect x="30" y="284" width="300" height="86" fill="#dddddd"/>
+    <g font-size="12" stroke="none">
+      <text x="42" y="306">Expense 1: a paid 90, equal split a, b, c</text>
+      <text x="42" y="326">   shares 30 / 30 / 30</text>
+      <text x="42" y="348">Expense 2: b paid 30, exact a 10, c 20</text>
+      <text x="42" y="364">   shares 10 / 0 / 20</text>
+    </g>
+    <line x1="330" y1="327" x2="400" y2="327" marker-end="url(#a)"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="365" y="318">fold</text></g>
+    <rect x="404" y="284" width="250" height="86" fill="#f0f0f0"/>
+    <g font-size="12" stroke="none">
+      <text x="416" y="306">net = paid - owed</text>
+      <text x="416" y="326">a: 90 - 30 - 10 = +50</text>
+      <text x="416" y="346">b: 30 - 30 = 0</text>
+      <text x="416" y="364">c: 0 - 30 - 20 = -50</text>
+    </g>
+    <rect x="690" y="284" width="240" height="86" fill="#ffffff"/>
+    <g font-size="12" stroke="none">
+      <text x="702" y="306" font-weight="bold">Conservation check</text>
+      <text x="702" y="328">+50 + 0 - 50 = 0</text>
+      <text x="702" y="348">Every expense moves equal</text>
+      <text x="702" y="364">amounts in and out.</text>
+    </g>
+
+    <g font-size="13" font-weight="bold" stroke="none"><text x="30" y="406">Greedy settlement: largest debtor pays largest creditor</text></g>
+    <rect x="30" y="420" width="90" height="40" fill="#dddddd"/>
+    <rect x="270" y="420" width="90" height="40" fill="#dddddd"/>
+    <g font-size="12" text-anchor="middle" stroke="none"><text x="75" y="445">c owes 50</text><text x="315" y="445">a owed 50</text></g>
+    <line x1="120" y1="440" x2="268" y2="440" marker-end="url(#a)"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="194" y="432">pays 50</text></g>
+    <rect x="410" y="420" width="520" height="86" fill="#f0f0f0" stroke="none"/>
+    <g font-size="11" stroke="none">
+      <text x="420" y="440">Each step clears at least one member, so at most n - 1 transfers.</text>
+      <text x="420" y="458">That is a bound, not a minimum: the fewest possible transfers</text>
+      <text x="420" y="476">means finding the most zero-sum groups of members; not claimed here.</text>
+      <text x="420" y="494">Overflow in total times weight throws instead of wrapping.</text>
+    </g>
+    <g font-size="11" stroke="none"><text x="30" y="494">Money is a long of minor units, one currency.</text></g>
+  </g>
+</svg>

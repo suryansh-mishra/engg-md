@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Half-open intervals, the overlap query and the hold deadline</title>
+  <desc id="d">A timeline from minute 0 to 30 with an existing hold on the half-open interval from 10 to 20. A candidate ending at 10 and a candidate starting at 20 touch it without overlapping and are accepted. Candidates 5 to 11 and 15 to 25 overlap and are refused. Below, the overlap query uses the floor entry at or before the new start plus the entries that start strictly inside the new interval. A second panel shows a hold deadline: confirm before the deadline succeeds, at the deadline the hold is expired and the slot is free again.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">[start, end): touching is allowed, overlapping is not</text>
+
+    <g font-size="12" stroke="none">
+      <text x="30" y="64">Existing hold on [10, 20) in minutes</text>
+    </g>
+    <line x1="80" y1="260" x2="900" y2="260"/>
+    <g stroke-width="1">
+      <line x1="80" y1="254" x2="80" y2="266"/>
+      <line x1="285" y1="254" x2="285" y2="266"/>
+      <line x1="490" y1="254" x2="490" y2="266"/>
+      <line x1="695" y1="254" x2="695" y2="266"/>
+      <line x1="900" y1="254" x2="900" y2="266"/>
+    </g>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="80" y="282">0</text><text x="285" y="282">10</text><text x="490" y="282">20</text><text x="695" y="282">30</text><text x="900" y="282">40</text>
+    </g>
+    <rect x="285" y="226" width="205" height="28" fill="#dddddd"/>
+    <g font-size="12" text-anchor="middle" stroke="none"><text x="387" y="245">held: alice</text></g>
+    <circle cx="285" cy="240" r="4" fill="#333333"/>
+    <circle cx="490" cy="240" r="4" fill="#ffffff"/>
+    <g font-size="11" stroke="none"><text x="30" y="92">Filled dot: start is included. Open dot: end is not.</text></g>
+
+    <g stroke-width="1.5">
+      <rect x="80" y="110" width="205" height="22" fill="#f0f0f0"/>
+      <rect x="490" y="110" width="205" height="22" fill="#f0f0f0"/>
+      <rect x="182" y="144" width="123" height="22" fill="#ffffff" stroke-dasharray="5 3"/>
+      <rect x="387" y="176" width="205" height="22" fill="#ffffff" stroke-dasharray="5 3"/>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="90" y="126">[0,10) accepted: ends where the hold starts</text>
+      <text x="500" y="126">[20,30) accepted: starts where it ends</text>
+      <text x="312" y="160">[5,11) refused: minute 10 is shared</text>
+      <text x="397" y="192">[15,25) refused: starts inside</text>
+    </g>
+
+    <line x1="40" y1="310" x2="920" y2="310" stroke="#dddddd"/>
+
+    <g font-size="13" font-weight="bold" stroke="none"><text x="30" y="334">Overlap query on a TreeMap keyed by start</text></g>
+    <rect x="30" y="346" width="420" height="92" fill="#f0f0f0"/>
+    <g font-size="12" stroke="none">
+      <text x="42" y="368">1. floorEntry(wanted.start): the one entry that</text>
+      <text x="42" y="386">    starts at or before the new start. Live entries</text>
+      <text x="42" y="404">    never overlap, so only this one can reach it.</text>
+      <text x="42" y="426">2. subMap(start, false, end, false): starts inside.</text>
+    </g>
+    <g font-size="11" stroke="none"><text x="30" y="462">Two lookups replace a scan of every entry.</text></g>
+
+    <line x1="480" y1="326" x2="480" y2="520" stroke="#dddddd"/>
+
+    <g font-size="13" font-weight="bold" stroke="none"><text x="500" y="334">Hold deadline, strict</text></g>
+    <line x1="510" y1="410" x2="920" y2="410" marker-end="url(#a)"/>
+    <rect x="510" y="384" width="270" height="18" fill="#dddddd" stroke="none"/>
+    <line x1="780" y1="376" x2="780" y2="420" stroke-dasharray="4 3"/>
+    <g font-size="11" stroke="none">
+      <text x="510" y="374">HELD: competitors see the slot as taken</text>
+      <text x="790" y="436">deadline</text>
+      <text x="510" y="432">hold made</text>
+      <text x="540" y="456">deadline minus 1 ns: confirm succeeds</text>
+      <text x="540" y="474">at the deadline: confirm throws, slot is free</text>
+    </g>
+    <rect x="500" y="488" width="420" height="34" fill="#f0f0f0" stroke="none"/>
+    <g font-size="11" stroke="none"><text x="510" y="509">Wall clock: a backward step extends holds. Stated limit.</text></g>
+  </g>
+</svg>

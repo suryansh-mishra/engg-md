@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">A concurrent map makes each call safe, not each sequence</title>
+  <desc id="d">Left: two threads each call get on a concurrent map and see nothing, then each put 1, leaving a count of 1; beside it a merge version where one atomic call per thread leaves a count of 2. Middle: a callback box under merge or computeIfAbsent listing what is allowed, short and simple work, and what is forbidden, modifying the map, since other updates may block. Right: three iterator contracts: ArrayList fail-fast best effort, ConcurrentHashMap weakly consistent, and CopyOnWriteArrayList snapshot.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" stroke="none">Each call is safe; the sequence is your problem</text>
+
+    <rect x="20" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="34" y="76">1. get then put, versus merge</text></g>
+    <g font-size="11" font-weight="bold" stroke="none"><text x="40" y="104">Thread A</text><text x="190" y="104">Thread B</text></g>
+    <rect x="40" y="112" width="110" height="28" fill="#f0f0f0"/>
+    <rect x="190" y="112" width="110" height="28" fill="#f0f0f0"/>
+    <rect x="40" y="150" width="110" height="28" fill="#ffffff"/>
+    <rect x="190" y="150" width="110" height="28" fill="#ffffff"/>
+    <rect x="40" y="188" width="110" height="28" fill="#d9d9d9"/>
+    <rect x="190" y="188" width="110" height="28" fill="#d9d9d9"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="95" y="130">get: null</text><text x="245" y="130">get: null</text>
+      <text x="95" y="168">barrier</text><text x="245" y="168">barrier</text>
+      <text x="95" y="206">put(k, 1)</text><text x="245" y="206">put(k, 1)</text>
+    </g>
+    <rect x="40" y="228" width="260" height="30" fill="#d9d9d9"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="170" y="248">count(k) = 1, expected 2</text></g>
+    <g font-size="11" stroke="none">
+      <text x="40" y="286">No data race: every call is ordered.</text>
+      <text x="40" y="304">A race condition across two calls.</text>
+    </g>
+    <g font-size="11" font-weight="bold" stroke="none"><text x="40" y="340">With merge(k, 1, Integer::sum)</text></g>
+    <rect x="40" y="350" width="110" height="28" fill="#f0f0f0"/>
+    <rect x="190" y="350" width="110" height="28" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="95" y="368">merge</text><text x="245" y="368">merge</text></g>
+    <rect x="40" y="388" width="260" height="30" fill="#d9d9d9"/>
+    <g font-size="11" text-anchor="middle" stroke="none"><text x="170" y="408">count(k) = 2, always</text></g>
+    <g font-size="11" stroke="none">
+      <text x="40" y="446">computeIfAbsent: factory runs once</text>
+      <text x="40" y="464">per absent key; both callers share it.</text>
+      <text x="40" y="492">Tests: RepeatedTest(50), bounded barriers.</text>
+    </g>
+
+    <rect x="330" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="344" y="76">2. The callback you pass in</text></g>
+    <rect x="352" y="94" width="256" height="62" rx="4" fill="#f0f0f0"/>
+    <g font-size="11" text-anchor="middle" stroke="none">
+      <text x="480" y="118">merge, compute, computeIfAbsent</text>
+      <text x="480" y="138">atomic for the key; your function runs inside</text>
+    </g>
+    <line x1="480" y1="156" x2="480" y2="180" marker-end="url(#a)"/>
+    <rect x="352" y="182" width="256" height="76" rx="4" fill="#ffffff"/>
+    <g font-size="11" stroke="none">
+      <text x="364" y="204" font-weight="bold">Allowed</text>
+      <text x="364" y="224">Short, simple work on its arguments.</text>
+      <text x="364" y="244">Integer::sum, new LongAdder().</text>
+    </g>
+    <rect x="352" y="270" width="256" height="104" rx="4" fill="#d9d9d9"/>
+    <g font-size="11" stroke="none">
+      <text x="364" y="292" font-weight="bold">Forbidden or risky</text>
+      <text x="364" y="312">Modifying this map from the callback.</text>
+      <text x="364" y="332">Recursive update: may fail or never end.</text>
+      <text x="364" y="352">I/O, other locks, waiting on a future.</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="344" y="404" font-weight="bold">Why</text>
+      <text x="344" y="424">Other updates may block meanwhile.</text>
+      <text x="344" y="452" font-weight="bold">If it throws</text>
+      <text x="344" y="472">The mapping is unchanged or</text>
+      <text x="344" y="490">unestablished; the caller sees it.</text>
+    </g>
+
+    <rect x="640" y="52" width="300" height="468" rx="6" fill="#ffffff"/>
+    <g font-size="13" font-weight="bold" stroke="none"><text x="654" y="76">3. Three iterator contracts</text></g>
+    <rect x="660" y="94" width="260" height="104" rx="4" fill="#f0f0f0"/>
+    <g font-size="11" stroke="none">
+      <text x="672" y="114" font-weight="bold">ArrayList: fail-fast</text>
+      <text x="672" y="134">Add during loop: throws CME,</text>
+      <text x="672" y="152">on a best-effort basis only.</text>
+      <text x="672" y="176">Detects bugs; never rely on it.</text>
+    </g>
+    <rect x="660" y="210" width="260" height="104" rx="4" fill="#ffffff"/>
+    <g font-size="11" stroke="none">
+      <text x="672" y="230" font-weight="bold">ConcurrentHashMap: weakly consistent</text>
+      <text x="672" y="250">Never throws CME; one thread per</text>
+      <text x="672" y="268">iterator. May or may not show</text>
+      <text x="672" y="286">later changes. size(): estimate.</text>
+    </g>
+    <rect x="660" y="326" width="260" height="104" rx="4" fill="#d9d9d9"/>
+    <g font-size="11" stroke="none">
+      <text x="672" y="346" font-weight="bold">CopyOnWriteArrayList: snapshot</text>
+      <text x="672" y="366">Sees the array as of creation.</text>
+      <text x="672" y="384">Test: loop adds 2, sees only 2,</text>
+      <text x="672" y="402">list ends with 4 elements.</text>
+    </g>
+    <g font-size="11" stroke="none">
+      <text x="654" y="462">Copy on every write: documented</text>
+      <text x="654" y="480">as ordinarily too costly. No timing</text>
+      <text x="654" y="498">measured here.</text>
+    </g>
+  </g>
+</svg>

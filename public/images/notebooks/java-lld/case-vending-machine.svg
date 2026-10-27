@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Vending machine states, dispense outcomes and the escrow path</title>
+  <desc id="d">State diagram with IDLE, CREDITED and FAULT. insertCoin moves IDLE to CREDITED. select with a dispenser that confirms delivery returns to IDLE with a sale. select with a known dispense failure refunds the inserted coins and returns to IDLE. select with an unknown outcome moves to FAULT and holds the money in escrow until the operator calls resolveFault. Below: the cash ledger identity and a change-making example where greedy fails.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Three states, and the one the hardware forces on you</text>
+
+    <rect x="40" y="130" width="150" height="70" rx="12" fill="#ffffff"/>
+    <text x="115" y="160" text-anchor="middle" font-size="16" stroke="none" font-weight="bold">IDLE</text>
+    <text x="115" y="182" text-anchor="middle" font-size="11" stroke="none">credit 0, no session</text>
+    <rect x="395" y="130" width="170" height="70" rx="12" fill="#f0f0f0"/>
+    <text x="480" y="160" text-anchor="middle" font-size="16" stroke="none" font-weight="bold">CREDITED</text>
+    <text x="480" y="182" text-anchor="middle" font-size="11" stroke="none">session coins held</text>
+    <rect x="770" y="130" width="150" height="70" rx="12" fill="#dddddd"/>
+    <text x="845" y="160" text-anchor="middle" font-size="16" stroke="none" font-weight="bold">FAULT</text>
+    <text x="845" y="182" text-anchor="middle" font-size="11" stroke="none">out of service, escrow</text>
+
+    <line x1="190" y1="150" x2="395" y2="150" marker-end="url(#a)"/>
+    <text x="292" y="142" text-anchor="middle" font-size="11" stroke="none">insertCoin(c)</text>
+    <path d="M440 130 C440 92 520 92 520 130" fill="none" marker-end="url(#a)"/>
+    <text x="480" y="86" text-anchor="middle" font-size="11" stroke="none">insertCoin (credit grows)</text>
+    <line x1="565" y1="165" x2="770" y2="165" marker-end="url(#a)"/>
+    <text x="667" y="157" text-anchor="middle" font-size="11" stroke="none">select: outcome unknown</text>
+    <text x="667" y="182" text-anchor="middle" font-size="10" stroke="none">hold session coins in escrow</text>
+    <path d="M420 200 C405 232 200 232 160 200" fill="none" marker-end="url(#a)"/>
+    <text x="290" y="248" text-anchor="middle" font-size="11" stroke="none">select: delivered (Sold + change)</text>
+    <path d="M445 200 C430 290 130 290 100 200" fill="none" marker-end="url(#a)"/>
+    <text x="330" y="288" text-anchor="middle" font-size="11" stroke="none">select: known failure, or cancel (Refunded)</text>
+    <path d="M845 200 C845 355 70 355 70 200" fill="none" marker-end="url(#a)"/>
+    <text x="480" y="338" text-anchor="middle" font-size="11" stroke="none">FAULT to IDLE: resolveFault(true) pays out change; resolveFault(false) refunds in full</text>
+
+    <text x="40" y="360" font-size="13" stroke="none" font-weight="bold">Cash ledger (checked by Ledger and the invariant tests)</text>
+    <rect x="40" y="370" width="440" height="62" rx="6" fill="#f0f0f0"/>
+    <text x="260" y="396" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">inserted = revenue + returned + escrow + credit</text>
+    <text x="260" y="418" text-anchor="middle" font-size="11" stroke="none">no coin appears or vanishes in any outcome</text>
+    <text x="40" y="456" font-size="11" stroke="none">Inserted coins join the stock only when a sale commits.</text>
+    <text x="40" y="474" font-size="11" stroke="none">Change is planned from stock plus session coins before the</text>
+    <text x="40" y="490" font-size="11" stroke="none">dispenser is called; the commit afterwards cannot fail.</text>
+
+    <text x="520" y="360" font-size="13" stroke="none" font-weight="bold">Change with limited coins: greedy is not enough</text>
+    <rect x="520" y="370" width="400" height="62" rx="6" fill="#ffffff"/>
+    <text x="720" y="392" text-anchor="middle" font-size="12" stroke="none">stock 25c x1, 10c x3; owe 30c</text>
+    <text x="720" y="410" text-anchor="middle" font-size="12" stroke="none">greedy takes 25c, needs 5c, fails</text>
+    <text x="720" y="426" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">bounded DP finds 10c + 10c + 10c</text>
+    <text x="520" y="456" font-size="11" stroke="none">Denominations {25, 10, 1}, owe 40c: greedy pays 7 coins,</text>
+    <text x="520" y="474" font-size="11" stroke="none">the optimum is 4 x 10c. Greedy is kept only as an oracle.</text>
+    <text x="520" y="500" font-size="11" stroke="none">The dispenser is the unknown: a timeout is not a failure.</text>
+    <text x="520" y="516" font-size="11" stroke="none">Held in FAULT, never guessed.</text>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Money as exact minor units, with explicit rounding</title>
+  <desc id="d">Left: the Money record holds a Currency and a long of minor units; EUR has two fraction digits, JPY none, BHD three. Middle: rounding modes applied to 5, 7, negative 5 and negative 7 times 0.5, showing half-up, half-even, floor and ceiling. Right: tax on three 10 cent lines at 5 percent rounds to 3 cents per line or 2 cents on the total.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Exact integers; rounding is a named decision</text>
+
+    <rect x="24" y="52" width="290" height="410" rx="8" fill="#f0f0f0"/>
+    <rect x="24" y="52" width="290" height="30" rx="8" fill="#333333"/>
+    <text x="169" y="73" text-anchor="middle" font-size="14" stroke="none" fill="#ffffff" font-weight="bold">Money(currency, long minor)</text>
+    <g font-size="12" stroke="none">
+      <text x="40" y="108">Currency knows its fraction digits:</text>
+    </g>
+    <rect x="40" y="120" width="258" height="44" rx="6" fill="#ffffff"/><rect x="40" y="174" width="258" height="44" rx="6" fill="#ffffff"/><rect x="40" y="228" width="258" height="44" rx="6" fill="#ffffff"/>
+    <g font-size="12" stroke="none">
+      <text x="52" y="140" font-weight="bold">EUR: 2 digits</text><text x="52" y="157" font-size="11">1234 minor = 12.34 EUR</text>
+      <text x="52" y="194" font-weight="bold">JPY: 0 digits</text><text x="52" y="211" font-size="11">500 minor = 500 JPY</text>
+      <text x="52" y="248" font-weight="bold">BHD: 3 digits</text><text x="52" y="265" font-size="11">1234 minor = 1.234 BHD</text>
+      <text x="40" y="302" font-weight="bold">Pseudo-currency (XXX): -1, rejected</text>
+      <text x="40" y="330">Arithmetic: Math.addExact and friends.</text>
+      <text x="40" y="350">Overflow throws, never wraps.</text>
+      <text x="40" y="376">Mixed currencies throw.</text>
+      <text x="40" y="396">parse uses UNNECESSARY: extra</text>
+      <text x="40" y="414">decimals are an error.</text>
+      <text x="40" y="440">equals: same currency, same units.</text>
+    </g>
+
+    <rect x="334" y="52" width="320" height="410" rx="8" fill="#ffffff"/>
+    <rect x="334" y="52" width="320" height="30" rx="8" fill="#333333"/>
+    <text x="494" y="73" text-anchor="middle" font-size="14" stroke="none" fill="#ffffff" font-weight="bold">Minor units times 0.5</text>
+    <rect x="344" y="96" width="300" height="28" fill="#d9d9d9"/>
+    <g font-size="12" stroke="none" text-anchor="middle" font-weight="bold">
+      <text x="364" y="115">input</text><text x="418" y="115">HALF_UP</text><text x="488" y="115">HALF_EVEN</text><text x="561" y="115">FLOOR</text><text x="620" y="115">CEIL</text>
+    </g>
+    <g font-size="13" stroke="none" text-anchor="middle">
+      <text x="364" y="150">5</text><text x="418" y="150">3</text><text x="488" y="150">2</text><text x="561" y="150">2</text><text x="620" y="150">3</text>
+      <text x="364" y="184">7</text><text x="418" y="184">4</text><text x="488" y="184">4</text><text x="561" y="184">3</text><text x="620" y="184">4</text>
+      <text x="364" y="218">-5</text><text x="418" y="218">-3</text><text x="488" y="218">-2</text><text x="561" y="218">-3</text><text x="620" y="218">-2</text>
+      <text x="364" y="252">-7</text><text x="418" y="252">-4</text><text x="488" y="252">-4</text><text x="561" y="252">-4</text><text x="620" y="252">-3</text>
+      <text x="364" y="286">4</text><text x="418" y="286">2</text><text x="488" y="286">2</text><text x="561" y="286">2</text><text x="620" y="286">2</text>
+    </g>
+    <line x1="344" y1="130" x2="644" y2="130" stroke="#dddddd"/><line x1="344" y1="164" x2="644" y2="164" stroke="#dddddd"/><line x1="344" y1="198" x2="644" y2="198" stroke="#dddddd"/><line x1="344" y1="232" x2="644" y2="232" stroke="#dddddd"/><line x1="344" y1="266" x2="644" y2="266" stroke="#dddddd"/>
+    <g font-size="12" stroke="none">
+      <text x="348" y="322">Modes differ only on exact ties (odd input).</text>
+      <text x="348" y="344">HALF_UP: ties away from zero.</text>
+      <text x="348" y="364">HALF_EVEN: ties to the even neighbour.</text>
+      <text x="348" y="384">FLOOR/CEIL swap roles for negatives.</text>
+      <text x="348" y="410">UNNECESSARY throws on every odd row.</text>
+      <text x="348" y="440">The mode is business policy, not a default.</text>
+    </g>
+
+    <rect x="674" y="52" width="262" height="410" rx="8" fill="#f0f0f0"/>
+    <rect x="674" y="52" width="262" height="30" rx="8" fill="#333333"/>
+    <text x="805" y="73" text-anchor="middle" font-size="14" stroke="none" fill="#ffffff" font-weight="bold">5% tax on 3 lines of 10</text>
+    <rect x="688" y="98" width="234" height="150" rx="6" fill="#ffffff"/>
+    <rect x="688" y="262" width="234" height="150" rx="6" fill="#d9d9d9"/>
+    <g font-size="12" stroke="none">
+      <text x="700" y="120" font-weight="bold">Round each line</text>
+      <text x="700" y="144">10 x 0.05 = 0.5 gives 1</text>
+      <text x="700" y="164">three lines: 1 + 1 + 1</text>
+      <text x="700" y="200" font-size="18" font-weight="bold">3 cents</text>
+      <text x="700" y="226" font-size="11">asserted by MoneyTest</text>
+      <text x="700" y="284" font-weight="bold">Round the total</text>
+      <text x="700" y="308">30 x 0.05 = 1.5 gives 2</text>
+      <text x="700" y="328">one rounding step</text>
+      <text x="700" y="364" font-size="18" font-weight="bold">2 cents</text>
+      <text x="700" y="390" font-size="11">asserted by MoneyTest</text>
+      <text x="688" y="440" font-size="11">Both are consistent; the rule decides.</text>
+    </g>
+
+    <rect x="24" y="480" width="912" height="40" rx="8" fill="#333333"/>
+    <text x="480" y="505" text-anchor="middle" font-size="13" stroke="none" fill="#ffffff" font-weight="bold">BigDecimal appears only for rates and parsing. BigDecimal equals compares scale: 2.0 differs from 2.00.</text>
+  </g>
+</svg>

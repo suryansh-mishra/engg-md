@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Elevator car modes, one tick, and a traced run</title>
+  <desc id="d">Top left: car mode state diagram with IDLE, MOVING and DOORS_OPEN; the car can only reach MOVING from IDLE after a tick with doors closed, and DOORS_OPEN always implies stopped. Top right: the order of work inside one tick: drain the inbox, dispatch requests, step every car, publish a snapshot. Bottom: timeline of a cabin call to floor 3 with door time of two ticks, one row per tick, and a LOOK ordering example.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="30" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">A deterministic tick: state, order and a traced run</text>
+
+    <text x="30" y="62" font-size="13" stroke="none" font-weight="bold">Car mode</text>
+    <rect x="30" y="140" width="110" height="50" rx="12" fill="#ffffff"/>
+    <text x="85" y="170" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">IDLE</text>
+    <rect x="205" y="76" width="120" height="50" rx="12" fill="#f0f0f0"/>
+    <text x="265" y="106" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">MOVING</text>
+    <rect x="205" y="200" width="150" height="50" rx="12" fill="#dddddd"/>
+    <text x="280" y="230" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">DOORS_OPEN</text>
+    <line x1="120" y1="140" x2="215" y2="124" marker-end="url(#a)"/>
+    <text x="30" y="112" font-size="10" stroke="none">stops pending, not here</text>
+    <line x1="95" y1="190" x2="205" y2="236" marker-end="url(#a)"/>
+    <text x="20" y="252" font-size="10" stroke="none">request for this floor</text>
+    <line x1="290" y1="126" x2="290" y2="200" marker-end="url(#a)"/>
+    <text x="298" y="168" font-size="10" stroke="none">arrive at a stop</text>
+    <line x1="205" y1="210" x2="138" y2="188" marker-end="url(#a)"/>
+    <text x="150" y="178" font-size="10" stroke="none">timer ends</text>
+    <path d="M325 92 C370 80 370 112 325 108" fill="none" marker-end="url(#a)"/>
+    <text x="378" y="100" font-size="10" stroke="none">one floor per tick</text>
+    <text x="30" y="276" font-size="11" stroke="none">Safety: DOORS_OPEN implies stopped. After the doors close the car</text>
+    <text x="30" y="292" font-size="11" stroke="none">spends one IDLE tick before any movement.</text>
+
+    <text x="500" y="62" font-size="13" stroke="none" font-weight="bold">One tick(), owner thread only</text>
+    <rect x="500" y="74" width="430" height="34" rx="5" fill="#ffffff"/>
+    <text x="515" y="96" font-size="12" stroke="none">1 drain the bounded inbox (ArrayBlockingQueue)</text>
+    <rect x="500" y="116" width="430" height="34" rx="5" fill="#ffffff"/>
+    <text x="515" y="138" font-size="12" stroke="none">2 dispatch hall calls to a car; cabin calls go to their car</text>
+    <rect x="500" y="158" width="430" height="34" rx="5" fill="#ffffff"/>
+    <text x="515" y="180" font-size="12" stroke="none">3 each car steps once (lowest car number first)</text>
+    <rect x="500" y="200" width="430" height="34" rx="5" fill="#f0f0f0"/>
+    <text x="515" y="222" font-size="12" stroke="none">4 publish an immutable Snapshot, then notify the listener</text>
+    <text x="500" y="256" font-size="11" stroke="none">submit() from any thread only offers to the inbox; it never</text>
+    <text x="500" y="272" font-size="11" stroke="none">touches car state. A full inbox returns a rejected result.</text>
+    <text x="500" y="288" font-size="11" stroke="none">No wall-clock sleeps: time is the tick counter.</text>
+
+    <line x1="20" y1="306" x2="940" y2="306" stroke="#dddddd"/>
+    <text x="30" y="328" font-size="13" stroke="none" font-weight="bold">Traced run: cabin call to floor 3, door time 2</text>
+    <g font-size="9" stroke="none">
+      <rect x="30" y="338" width="68" height="28" fill="#f0f0f0"/><text x="64" y="357" text-anchor="middle" font-weight="bold">tick 1</text>
+      <rect x="30" y="366" width="68" height="40" fill="#ffffff"/><text x="64" y="383" text-anchor="middle">MOVING</text><text x="64" y="397" text-anchor="middle">floor 1</text>
+      <rect x="98" y="338" width="68" height="28" fill="#f0f0f0"/><text x="132" y="357" text-anchor="middle" font-weight="bold">tick 2</text>
+      <rect x="98" y="366" width="68" height="40" fill="#ffffff"/><text x="132" y="383" text-anchor="middle">MOVING</text><text x="132" y="397" text-anchor="middle">floor 2</text>
+      <rect x="166" y="338" width="68" height="28" fill="#f0f0f0"/><text x="200" y="357" text-anchor="middle" font-weight="bold">tick 3</text>
+      <rect x="166" y="366" width="68" height="40" fill="#dddddd"/><text x="200" y="383" text-anchor="middle">DOORS_OPEN</text><text x="200" y="397" text-anchor="middle">floor 3, left 2</text>
+      <rect x="234" y="338" width="68" height="28" fill="#f0f0f0"/><text x="268" y="357" text-anchor="middle" font-weight="bold">tick 4</text>
+      <rect x="234" y="366" width="68" height="40" fill="#dddddd"/><text x="268" y="383" text-anchor="middle">DOORS_OPEN</text><text x="268" y="397" text-anchor="middle">left 1</text>
+      <rect x="302" y="338" width="68" height="28" fill="#f0f0f0"/><text x="336" y="357" text-anchor="middle" font-weight="bold">tick 5</text>
+      <rect x="302" y="366" width="68" height="40" fill="#ffffff"/><text x="336" y="383" text-anchor="middle">IDLE</text><text x="336" y="397" text-anchor="middle">floor 3</text>
+    </g>
+    <text x="30" y="428" font-size="11" stroke="none">The request is served on tick 3, when the doors open; the car then</text>
+    <text x="30" y="444" font-size="11" stroke="none">sits one more tick with doors closed (IDLE) before it could move.</text>
+    <text x="30" y="470" font-size="11" stroke="none">Bound: worstCaseTicks = 1 + 2(floors - 1) + (2 floors + 1) x doorTicks;</text>
+    <text x="30" y="486" font-size="11" stroke="none">12 floors, door time 2 gives 73; the worst of 40 seeded runs was 54.</text>
+
+    <text x="380" y="328" font-size="13" stroke="none" font-weight="bold">LOOK order, car at floor 0 going up</text>
+    <rect x="380" y="338" width="270" height="116" rx="6" fill="#ffffff"/>
+    <text x="392" y="358" font-size="11" stroke="none">requests: cabin 5, cabin 2, hall 4 down, hall 3 up</text>
+    <text x="392" y="378" font-size="11" stroke="none" font-weight="bold">floors served: 2, 3, 5, then 4 going down</text>
+    <text x="392" y="396" font-size="11" stroke="none">keeps its heading while stops lie ahead,</text>
+    <text x="392" y="412" font-size="11" stroke="none">reverses only at the last stop, and serves a</text>
+    <text x="392" y="428" font-size="11" stroke="none">hall call only if it matches the direction of</text>
+    <text x="392" y="444" font-size="11" stroke="none">travel or the car is turning around there.</text>
+
+    <rect x="680" y="338" width="250" height="148" rx="6" fill="#f0f0f0"/>
+    <text x="805" y="358" text-anchor="middle" font-size="12" stroke="none" font-weight="bold">What this model is not</text>
+    <text x="692" y="378" font-size="11" stroke="none">no motor, brake or door sensor</text>
+    <text x="692" y="396" font-size="11" stroke="none">no deceleration, load or fire mode</text>
+    <text x="692" y="414" font-size="11" stroke="none">no real-time deadline: a tick is a unit</text>
+    <text x="692" y="432" font-size="11" stroke="none">of simulated time, not milliseconds</text>
+    <text x="692" y="456" font-size="11" stroke="none">Real safety belongs to a certified</text>
+    <text x="692" y="472" font-size="11" stroke="none">controller, not to this class.</text>
+  </g>
+</svg>

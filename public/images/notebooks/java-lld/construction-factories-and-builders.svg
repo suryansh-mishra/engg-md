@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Four construction tools and what each absorbs</title>
+  <desc id="d">Four columns: constructor, static factory, builder and factory method, each listing what it absorbs and what it cannot do. Below, a call through a Parent variable holding a Child: the static create is resolved by the declared type and returns Parent.create, while the instance createInstance is overridden and returns Child.createInstance.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Pick the lightest tool that absorbs the variation</text>
+    <rect x="20" y="52" width="220" height="230" rx="8" fill="#ffffff"/>
+    <rect x="20" y="52" width="220" height="36" rx="8" fill="#d9d9d9"/>
+    <text x="130" y="76" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">Constructor</text>
+    <g font-size="12" stroke="none">
+      <text x="32" y="112" font-weight="bold">Absorbs</text>
+      <text x="32" y="130">required fields, few of them</text>
+      <text x="32" y="148">compiler checks types</text>
+      <text x="32" y="180" font-weight="bold">Cannot</text>
+      <text x="32" y="198">name its arguments</text>
+      <text x="32" y="216">refuse by returning a value</text>
+      <text x="32" y="234">tell (Duration, Duration)</text>
+      <text x="32" y="252">apart: swapped timeouts</text>
+      <text x="32" y="270">compile silently</text>
+    </g>
+    <rect x="260" y="52" width="220" height="230" rx="8" fill="#ffffff"/>
+    <rect x="260" y="52" width="220" height="36" rx="8" fill="#d9d9d9"/>
+    <text x="370" y="76" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">Static factory</text>
+    <g font-size="12" stroke="none">
+      <text x="272" y="112" font-weight="bold">Absorbs</text>
+      <text x="272" y="130">a name: Endpoint.https(h)</text>
+      <text x="272" y="148">normalise, validate, cache</text>
+      <text x="272" y="166">return a subtype</text>
+      <text x="272" y="198" font-weight="bold">Cannot</text>
+      <text x="272" y="216">be overridden: static methods</text>
+      <text x="272" y="234">are hidden (JLS 8.4.8.2)</text>
+      <text x="272" y="252">let a subclass pick the product</text>
+    </g>
+    <rect x="500" y="52" width="220" height="230" rx="8" fill="#ffffff"/>
+    <rect x="500" y="52" width="220" height="36" rx="8" fill="#d9d9d9"/>
+    <text x="610" y="76" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">Builder</text>
+    <g font-size="12" stroke="none">
+      <text x="512" y="112" font-weight="bold">Absorbs</text>
+      <text x="512" y="130">many optional parameters</text>
+      <text x="512" y="148">defaults in one place</text>
+      <text x="512" y="166">cross-field rules in build()</text>
+      <text x="512" y="198" font-weight="bold">Cannot</text>
+      <text x="512" y="216">stop a half-built builder</text>
+      <text x="512" y="234">leak its map: copy on build</text>
+      <text x="512" y="252">justify itself for 2 fields</text>
+    </g>
+    <rect x="740" y="52" width="200" height="230" rx="8" fill="#ffffff"/>
+    <rect x="740" y="52" width="200" height="36" rx="8" fill="#d9d9d9"/>
+    <text x="840" y="76" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">Factory Method</text>
+    <g font-size="12" stroke="none">
+      <text x="752" y="112" font-weight="bold">Absorbs</text>
+      <text x="752" y="130">product class chosen by</text>
+      <text x="752" y="148">a subclass of the creator</text>
+      <text x="752" y="166">workflow stays closed</text>
+      <text x="752" y="198" font-weight="bold">Cannot</text>
+      <text x="752" y="216">vary without a subclass</text>
+      <text x="752" y="234">return unrelated types:</text>
+      <text x="752" y="252">needs a shared interface</text>
+    </g>
+    <text x="20" y="316" font-size="15" stroke="none" font-weight="bold">Parent p = new Child();   which method runs?</text>
+    <rect x="20" y="332" width="270" height="48" rx="6" fill="#f0f0f0"/>
+    <text x="155" y="352" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">p.create()  (static)</text>
+    <text x="155" y="370" text-anchor="middle" font-size="12" stroke="none">chosen by declared type Parent</text>
+    <line x1="290" y1="356" x2="350" y2="356" marker-end="url(#a)"/>
+    <rect x="352" y="332" width="200" height="48" rx="6" fill="#ffffff"/>
+    <text x="452" y="361" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">"Parent.create"</text>
+    <rect x="20" y="396" width="270" height="48" rx="6" fill="#f0f0f0"/>
+    <text x="155" y="416" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">p.createInstance()  (instance)</text>
+    <text x="155" y="434" text-anchor="middle" font-size="12" stroke="none">chosen by runtime class Child</text>
+    <line x1="290" y1="420" x2="350" y2="420" marker-end="url(#a)"/>
+    <rect x="352" y="396" width="200" height="48" rx="6" fill="#ffffff"/>
+    <text x="452" y="425" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">"Child.createInstance"</text>
+    <rect x="590" y="316" width="350" height="204" rx="8" fill="#f0f0f0"/>
+    <text x="605" y="340" font-size="14" stroke="none" font-weight="bold">Builder.build() contract</text>
+    <g font-size="12" stroke="none">
+      <text x="605" y="364">readTimeout 5 s, connectTimeout 30 s</text>
+      <text x="605" y="382">maxRetries 11, tls off on port 443</text>
+      <text x="605" y="408">IllegalStateException lists all three:</text>
+      <text x="605" y="426">readTimeout must be at least connectTimeout;</text>
+      <text x="605" y="444">maxRetries must be in 0..10 but was 11;</text>
+      <text x="605" y="462">port 443 requires tls</text>
+      <text x="605" y="490">Later builder changes never alter a built config.</text>
+      <text x="605" y="508">Headers are copied, then exposed unmodifiable.</text>
+    </g>
+    <text x="20" y="480" font-size="12" stroke="none">Only the instance method is a Factory Method.</text>
+    <text x="20" y="500" font-size="12" stroke="none">If no second product is foreseen, use a plain constructor.</text>
+  </g>
+</svg>

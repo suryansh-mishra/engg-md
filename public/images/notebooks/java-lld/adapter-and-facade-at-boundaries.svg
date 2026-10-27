@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Adapter and facade at boundaries</title>
+  <desc id="d">A CheckoutFacade calls Stock, a PaymentPort and Shipping. The PaymentPort is implemented by a LegacyGatewayAdapter that converts BigDecimal to cents, checks the twelve character reference, translates reply codes and turns a timeout into Unavailable before calling the vendor LegacyGateway. A table lists the four checkout results and when stock is released.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="sans-serif" fill="#333333" stroke="#333333" stroke-width="1.5">
+    <text x="480" y="32" text-anchor="middle" font-size="22" stroke="none" font-weight="bold">Adapter translates one interface; facade orders a subsystem</text>
+    <rect x="20" y="60" width="250" height="150" rx="8" fill="#f0f0f0"/>
+    <text x="145" y="84" text-anchor="middle" font-size="15" stroke="none" font-weight="bold">CheckoutFacade</text>
+    <text x="145" y="108" text-anchor="middle" font-size="12" stroke="none">placeOrder(id, sku, qty, total)</text>
+    <text x="145" y="130" text-anchor="middle" font-size="12" stroke="none">validate, reserve, charge,</text>
+    <text x="145" y="148" text-anchor="middle" font-size="12" stroke="none">then ship or compensate</text>
+    <text x="145" y="176" text-anchor="middle" font-size="11" stroke="none">subsystems stay reachable</text>
+    <text x="145" y="194" text-anchor="middle" font-size="11" stroke="none">for uncommon paths</text>
+    <rect x="340" y="60" width="150" height="44" rx="6" fill="#ffffff"/>
+    <text x="415" y="87" text-anchor="middle" font-size="13" stroke="none">Stock</text>
+    <rect x="340" y="124" width="150" height="44" rx="6" fill="#d9d9d9"/>
+    <text x="415" y="151" text-anchor="middle" font-size="13" stroke="none">PaymentPort</text>
+    <rect x="340" y="188" width="150" height="44" rx="6" fill="#ffffff"/>
+    <text x="415" y="215" text-anchor="middle" font-size="13" stroke="none">Shipping</text>
+    <line x1="270" y1="100" x2="338" y2="84" marker-end="url(#a)"/>
+    <line x1="270" y1="135" x2="338" y2="146" marker-end="url(#a)"/>
+    <line x1="270" y1="170" x2="338" y2="208" marker-end="url(#a)"/>
+    <rect x="560" y="106" width="380" height="124" rx="8" fill="#f0f0f0"/>
+    <text x="750" y="128" text-anchor="middle" font-size="14" stroke="none" font-weight="bold">LegacyGatewayAdapter implements PaymentPort</text>
+    <text x="574" y="152" font-size="12" stroke="none">cents: setScale(2, UNNECESSARY), longValueExact</text>
+    <text x="574" y="170" font-size="12" stroke="none">reference: upper-case, at most 12 else reject</text>
+    <text x="574" y="188" font-size="12" stroke="none">reply: 00 approved, 05 and 51 declined</text>
+    <text x="574" y="206" font-size="12" stroke="none">anything else, or a timeout: Unavailable</text>
+    <line x1="490" y1="146" x2="558" y2="146" marker-end="url(#a)"/>
+    <text x="524" y="138" text-anchor="middle" font-size="10" stroke="none">is a</text>
+    <rect x="620" y="262" width="260" height="56" rx="8" fill="#ffffff"/>
+    <text x="750" y="284" text-anchor="middle" font-size="13" stroke="none" font-weight="bold">LegacyGateway (vendor)</text>
+    <text x="750" y="304" text-anchor="middle" font-size="11" stroke="none">submit(ref, cents) throws timeout</text>
+    <line x1="750" y1="230" x2="750" y2="260" marker-end="url(#a)"/>
+    <text x="20" y="262" font-size="15" stroke="none" font-weight="bold">Checkout results and stock</text>
+    <rect x="20" y="272" width="560" height="140" rx="8" fill="#ffffff"/>
+    <g font-size="12" stroke="none">
+      <text x="34" y="296" font-weight="bold">Result</text>
+      <text x="210" y="296" font-weight="bold">Stock</text>
+      <text x="330" y="296" font-weight="bold">Why</text>
+      <text x="34" y="320">Placed</text>
+      <text x="210" y="320">kept, shipped</text>
+      <text x="330" y="320">approved by the vendor</text>
+      <text x="34" y="344">OutOfStock</text>
+      <text x="210" y="344">never reserved</text>
+      <text x="330" y="344">customer is not charged</text>
+      <text x="34" y="368">PaymentDeclined</text>
+      <text x="210" y="368">released</text>
+      <text x="330" y="368">known: nothing was charged</text>
+      <text x="34" y="392">PaymentUnknown</text>
+      <text x="210" y="392">stays reserved</text>
+      <text x="330" y="392">may have charged; reconcile</text>
+    </g>
+    <line x1="34" y1="302" x2="566" y2="302" stroke-width="1"/>
+    <rect x="620" y="334" width="320" height="78" rx="8" fill="#d9d9d9"/>
+    <text x="634" y="356" font-size="13" stroke="none" font-weight="bold">Demo failure: double conversion</text>
+    <text x="634" y="376" font-size="11" stroke="none">19.99 as double times 100 is 1998.9999999999998</text>
+    <text x="634" y="394" font-size="11" stroke="none">the long cast gives 1998: a cent lost, no error</text>
+    <rect x="20" y="436" width="920" height="84" rx="8" fill="#f0f0f0"/>
+    <text x="35" y="460" font-size="13" stroke="none" font-weight="bold">When not to use</text>
+    <text x="35" y="482" font-size="12" stroke="none">Adapter where the interfaces already match or you own the class: change it or call it. Facade over a single object, or as the only way in.</text>
+    <text x="35" y="500" font-size="12" stroke="none">A facade is not a transaction: a crash between charge and shipment leaves the order half done.</text>
+  </g>
+</svg>
